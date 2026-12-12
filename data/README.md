@@ -1,1 +1,28 @@
-# Datos CiudadanIA
+# Datos · CiudadanIA "¿A qué puerta toco?"
+
+Datos del equipo CiudadanIA para el reto de MinJusticia de la Hackatón GovTech 2026 (12-13 dic). La persona cuenta su problema y la herramienta le dice a qué autoridad acudir, con la norma y si debe conciliar antes.
+
+**Criterio:** la herramienta orienta. No da asesoría legal ni califica conductas como legales o ilegales: solo da la vía correcta. Ver `guia_respuesta.md`.
+
+## Estructura
+- `json/rutas_puertas.json`: archivo principal para el agente. Trae 21 rutas verificadas, más 10 propuestas en la llave `propuestos`, sin aprobar todavía. Por cada ruta: autoridades, normas, conciliación previa, criterio de remisión y columna del directorio.
+- `json/` y `csv/`: las mismas tablas en los dos formatos.
+  - `directorio_puertas`: 1.102 municipios con personería, alcaldía, inspección, comisaría, juzgado municipal y puerta de familia. Llave: `codigo_dane`, de 5 dígitos.
+  - `sedes_por_localidad`: sedes por localidad o comuna en Bogotá, Medellín y Cali.
+  - `matriz_materias_entidades`: 12 materias del DANE por 20 entidades.
+  - `casos_prueba`, `casos_prueba_ampliados` y `casos_limite`: 160 relatos con la respuesta esperada.
+  - `juzgados_familia` y `juzgados_municipales`: directorio de la Rama Judicial, con corte al 7-dic-2026.
+  - `legalapp_rutas` y `legalapp_glosario`: contenido oficial de LegalApp (MinJusticia).
+- `guia_respuesta.md`: cómo responde el agente, con las frases que sí y las que no.
+- `docs/`: informes de verificación jurídica y de datos, cobertura frente a la encuesta del DANE, estado de verificación y documento de entrega.
+
+## Fuentes
+- SIGEP II (Función Pública), copia diaria del 12-dic-2026.
+- Directorio de correos de la Rama Judicial, con corte al 7-dic-2026.
+- Comisarías de familia de MinJusticia en datos.gov.co, actualizadas en jul-2026.
+- LegalApp (MinJusticia); las sedes son de dic-2020.
+- Datos abiertos de Bogotá y Medellín de 2026.
+- Biblioteca de normas de la Rama Judicial (SIDN) y Gestor Normativo de Función Pública.
+- Encuesta de Convivencia y Seguridad Ciudadana del DANE, 2024.
+
+Todos los contactos son institucionales y publicados por las entidades. Los conciliadores en equidad van sin nombre ni contacto.
