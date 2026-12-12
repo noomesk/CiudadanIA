@@ -105,3 +105,16 @@ La persona cuenta su problema como lo diría a un amigo. La IA lo entiende y hac
 - **La cifra de 6.821 conciliaciones.** Son solicitudes de conciliación de 2018 a 2025, en el área Familia, con el asunto "Convivencia" y la clasificación "Prevención de violencia intrafamiliar". Las tramitan sobre todo entidades públicas (3.923) y alcaldías (2.047). No prueba que se concilie la violencia: es una categoría de convivencia.
   - **En el video no decir** "se concilia la violencia".
   - **Sí se puede decir:** "el propio sistema mezcla convivencia y violencia en una misma categoría; nuestra herramienta separa primero los casos de violencia y nunca los manda a conciliar".
+
+## 6. Taxonomía por rama del derecho (noche del 12-dic)
+
+Primer filtro por rama del derecho, alineado con las categorías de LegalApp (MinJusticia), luego submateria y luego entidades.
+
+- 14 ramas: Familia, Laboral, Salud y seguridad social, Civil, Consumidor y comercial, Penal, Policivo, Administrativo, Servicios públicos, Constitucional, Víctimas, Agrario, Ambiental y Personas privadas de la libertad.
+- 71 submaterias: 25 verificadas (rutas.csv), 12 propuestas (R22 a R31) y 34 nuevas, marcadas "verificar_con_abogada = sí".
+- 39 entidades: las 20 del directorio + 19 con canal nacional o alcaldía (Policía, Registraduría, Unidad para las Víctimas, URT, ANT, UBPD, UNP, juntas de calificación, Migración, autoridad ambiental, autoridad étnica, juzgado administrativo, juez de ejecución de penas, secretarías de tránsito, salud, educación, Sisbén, comités de convivencia).
+- 8 enfoques transversales (mujer, niñez, persona mayor, discapacidad, étnico, LGBTIQ+, migrante, víctima) que suman puertas.
+- 11 reglas de desempate: la pregunta que hace el agente cuando el relato cabe en dos ramas ("¿del trabajo o de la casa?").
+- Los 120 casos de prueba quedan con rama y submaterias válidas (casos_taxonomia.csv), para medir acierto en dos niveles.
+
+Archivos: taxonomia_ramas.csv, taxonomia_submaterias.csv, enfoques_diferenciales.csv, reglas_desempate.csv, casos_taxonomia.csv y json/taxonomia.json (construir_taxonomia.py los regenera).
