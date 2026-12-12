@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Tokens de diseño (placeholders). Esto es lo que manda en Tailwind v4;
+   tailwind.config.ts es solo un espejo de referencia. */
+@theme {
+  --color-primary: #1d4ed8;
+  --color-primary-fg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-surface-fg: #0f172a;
+  --color-danger: #b91c1c;
+  --color-danger-fg: #ffffff;
+  --color-success: #15803d;
+  --color-success-fg: #ffffff;
+
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+
+  --radius-card: 1rem;
+  --radius-button: 9999px;
+}
+
+html { font-size: 100%; }
+body { @apply bg-surface text-surface-fg font-sans text-base; }
