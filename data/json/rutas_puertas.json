@@ -1,0 +1,1954 @@
+{
+  "version": "2026-12-12",
+  "fuente": "Equipo CiudadanIA: rutas.csv verificado contra SIDN y Función Pública; criterio en guia_respuesta.md",
+  "criterio": "Orientar sin asesorar ni calificar: se da la vía (autoridad, si hay que conciliar antes, qué llevar, siguiente puerta).",
+  "casos": [
+    {
+      "id_caso": "alimentos_cuota",
+      "id_ruta": "R01",
+      "estado": "verificada",
+      "tema": "El papá o la mamá no paga la cuota de los niños",
+      "categoria_dane": "Familiares",
+      "palabras_clave": [
+        "no paga la cuota",
+        "no da plata para los niños",
+        "alimentos",
+        "cuota alimentaria",
+        "el papá no responde",
+        "la mamá no responde"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Comisaría de familia o Defensoría de familia del ICBF (conciliación gratuita)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1098 de 2006 (arts. 24 y 111); Ley 2220 de 2022 art. 69; Ley 2126 de 2021",
+          "requisito_clave": "¿Hay que conciliar antes? Sí, en familia es requisito para demandar (Ley 2220 de 2022, art. 69)"
+        },
+        {
+          "nombre": "Centro de conciliación",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1098 de 2006 (arts. 24 y 111); Ley 2220 de 2022 art. 69; Ley 2126 de 2021",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1098 de 2006 (arts. 24 y 111); Ley 2220 de 2022 art. 69; Ley 2126 de 2021",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "notaría",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1098 de 2006 (arts. 24 y 111); Ley 2220 de 2022 art. 69; Ley 2126 de 2021",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "conciliador en equidad",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1098 de 2006 (arts. 24 y 111); Ley 2220 de 2022 art. 69; Ley 2126 de 2021",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez de familia (o promiscuo municipal donde no haya)",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1098 de 2006 (arts. 24 y 111); Ley 2220 de 2022 art. 69; Ley 2126 de 2021",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "Sí, en familia es requisito para demandar (Ley 2220 de 2022, art. 69)",
+      "criterio_remision": "Hay violencia en la familia o el niño está en riesgo",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "comisarias_familia",
+        "icbf_centro_zonal",
+        "puerta_familia_juzgado"
+      ],
+      "verificacion": "Verificado: Ley 2220 art. 69 num. 2 (alimentos, conciliación previa); CGP art. 21 num. 7 (juez de familia, única instancia) y art. 17 num. 6 (juez civil municipal si no hay juez de familia en el municipio)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "custodia_visitas",
+      "id_ruta": "R02",
+      "estado": "verificada",
+      "tema": "No me dejan ver a mis hijos / quién se queda con los niños",
+      "categoria_dane": "Familiares",
+      "palabras_clave": [
+        "no me deja ver a mi hijo",
+        "custodia",
+        "visitas",
+        "quién se queda con los niños",
+        "se llevó a los niños"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Comisaría de familia o Defensoría de familia del ICBF",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1098 de 2006; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "¿Hay que conciliar antes? Sí (Ley 2220 de 2022, art. 69)"
+        },
+        {
+          "nombre": "Centro de conciliación",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1098 de 2006; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1098 de 2006; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez de familia",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1098 de 2006; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "Sí (Ley 2220 de 2022, art. 69)",
+      "criterio_remision": "Hay violencia, abuso o riesgo para el niño",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "comisarias_familia",
+        "icbf_centro_zonal"
+      ],
+      "verificacion": "Verificado: Ley 2220 art. 69 num. 1 (custodia y visitas); CGP art. 21 num. 3 (juez de familia)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "violencia_familia",
+      "id_ruta": "R03",
+      "estado": "verificada",
+      "tema": "Mi pareja o un familiar me pega, me amenaza o me humilla",
+      "categoria_dane": "Familiares",
+      "palabras_clave": [
+        "me pega",
+        "me amenaza",
+        "me humilla",
+        "violencia en la casa",
+        "maltrato de mi pareja",
+        "me grita y me pega"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Comisaría de familia (medida de protección) y denuncia en Fiscalía",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 294 de 1996; Ley 575 de 2000; Ley 2126 de 2021 art. 20; Código Penal art. 229 (mod. Ley 1959 de 2019); Ley 1542 de 2012 art. 2 (no querellable); Ley 906 art. 522",
+          "requisito_clave": "¿Hay que conciliar antes? No. Nunca se manda a conciliar la violencia"
+        },
+        {
+          "nombre": "Línea 155 (orientación a mujeres)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 294 de 1996; Ley 575 de 2000; Ley 2126 de 2021 art. 20; Código Penal art. 229 (mod. Ley 1959 de 2019); Ley 1542 de 2012 art. 2 (no querellable); Ley 906 art. 522",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "123 en emergencia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 294 de 1996; Ley 575 de 2000; Ley 2126 de 2021 art. 20; Código Penal art. 229 (mod. Ley 1959 de 2019); Ley 1542 de 2012 art. 2 (no querellable); Ley 906 art. 522",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "casa de justicia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 294 de 1996; Ley 575 de 2000; Ley 2126 de 2021 art. 20; Código Penal art. 229 (mod. Ley 1959 de 2019); Ley 1542 de 2012 art. 2 (no querellable); Ley 906 art. 522",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "No aplica: la violencia no se concilia",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 294 de 1996; Ley 575 de 2000; Ley 2126 de 2021 art. 20; Código Penal art. 229 (mod. Ley 1959 de 2019); Ley 1542 de 2012 art. 2 (no querellable); Ley 906 art. 522",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No. Nunca se manda a conciliar la violencia",
+      "criterio_remision": "SIEMPRE: mostrar líneas de emergencia primero",
+      "lineas_primero": [
+        "155",
+        "123"
+      ],
+      "columnas_directorio": [
+        "comisarias_familia",
+        "casas_justicia"
+      ],
+      "verificacion": "Verificado (agente jurídico 12-dic, ver investigacion/verificacion_juridica_2_12dic.md): desde la Ley 1542 de 2012 (exequible C-022/15) la violencia intrafamiliar no es querellable; sin querella no hay conciliación penal (Ley 906 art. 522)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "arriendo",
+      "id_ruta": "R04",
+      "estado": "verificada",
+      "tema": "El arrendador no me devuelve el depósito / el inquilino no paga / me quieren sacar",
+      "categoria_dane": "Vivienda y vecinos",
+      "palabras_clave": [
+        "arriendo",
+        "depósito",
+        "inquilino no paga",
+        "arrendador",
+        "me quieren sacar del apartamento",
+        "casero"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Centro de conciliación, consultorio jurídico o conciliador en equidad",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 820 de 2003; Código General del Proceso art. 384; Ley 2220 de 2022 art. 68",
+          "requisito_clave": "¿Hay que conciliar antes? No para pedir la restitución del inmueble (Ley 2220 art. 68 inc. 2); sí para otras peleas del arriendo"
+        },
+        {
+          "nombre": "Casa de justicia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 820 de 2003; Código General del Proceso art. 384; Ley 2220 de 2022 art. 68",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "personería (orientación)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 820 de 2003; Código General del Proceso art. 384; Ley 2220 de 2022 art. 68",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez civil municipal o de pequeñas causas (restitución de inmueble arrendado)",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 820 de 2003; Código General del Proceso art. 384; Ley 2220 de 2022 art. 68",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No para pedir la restitución del inmueble (Ley 2220 art. 68 inc. 2); sí para otras peleas del arriendo",
+      "criterio_remision": "La persona ya recibió una demanda o una orden de desalojo",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "centros_conciliacion",
+        "consultorios_juridicos",
+        "conciliadores_equidad_nombrados"
+      ],
+      "verificacion": "Corregido: Ley 2220 art. 68 inc. 2: en la restitución de bien arrendado (CGP art. 384) NO es obligatoria la conciliación previa; el arrendador puede demandar directo. Para otras peleas del arriendo (depósito, reparaciones) sí es la regla general",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "deuda_me_deben",
+      "id_ruta": "R05",
+      "estado": "verificada",
+      "tema": "Me deben plata y no me pagan (préstamo, trabajo hecho)",
+      "categoria_dane": "Deudas y dinero",
+      "palabras_clave": [
+        "me deben plata",
+        "préstamo",
+        "no me pagan",
+        "me quedó debiendo",
+        "letra",
+        "pagaré"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Conciliación (centro, consultorio jurídico, conciliador en equidad)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Código General del Proceso arts. 25 y 419-421; Ley 2220 de 2022 arts. 67-68",
+          "requisito_clave": "¿Hay que conciliar antes? Sí en civil por regla general, salvo medidas cautelares (Ley 2220 de 2022, arts. 67 y 68)"
+        },
+        {
+          "nombre": "Casa de justicia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Código General del Proceso arts. 25 y 419-421; Ley 2220 de 2022 arts. 67-68",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez civil municipal o de pequeñas causas",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Código General del Proceso arts. 25 y 419-421; Ley 2220 de 2022 arts. 67-68",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "proceso monitorio si no hay título",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Código General del Proceso arts. 25 y 419-421; Ley 2220 de 2022 arts. 67-68",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "Sí en civil por regla general, salvo medidas cautelares (Ley 2220 de 2022, arts. 67 y 68)",
+      "criterio_remision": "La deuda pasa de mínima cuantía: 40 SMMLV = $70.036.200 en 2026",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "centros_conciliacion",
+        "consultorios_juridicos"
+      ],
+      "verificacion": "Verificado: Ley 2220 art. 67 (regla general y par. 3: con medidas cautelares se va directo al juez) y art. 68 (excepción: los monitorios no exigen conciliación)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "deudas_no_puedo_pagar",
+      "id_ruta": "R06",
+      "estado": "verificada",
+      "tema": "Debo mucho y ya no puedo pagar a nadie",
+      "categoria_dane": "Deudas y dinero",
+      "palabras_clave": [
+        "debo mucho",
+        "no puedo pagar",
+        "me van a embargar",
+        "insolvencia",
+        "muchas deudas"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Insolvencia de persona natural no comerciante en un centro de conciliación autorizado o en notaría",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Código General del Proceso arts. 531 y siguientes",
+          "requisito_clave": "¿Hay que conciliar antes? No aplica (es un trámite propio)"
+        },
+        {
+          "nombre": "Consultorio jurídico (orientación gratuita)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Código General del Proceso arts. 531 y siguientes",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez civil municipal",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Código General del Proceso arts. 531 y siguientes",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No aplica (es un trámite propio)",
+      "criterio_remision": "Ya tiene embargos o un proceso ejecutivo",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "centros_conciliacion"
+      ],
+      "verificacion": "Verificado: CGP art. 533 (centros autorizados por MinJusticia y notarías del domicilio) y art. 535 (gratis en consultorios jurídicos y centros de entidades públicas; notarías y centros privados cobran)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "garantia_producto",
+      "id_ruta": "R07",
+      "estado": "verificada",
+      "tema": "Compré algo que salió malo y no me responden la garantía",
+      "categoria_dane": "Consumo de un producto, bien o servicio",
+      "palabras_clave": [
+        "garantía",
+        "salió malo",
+        "producto defectuoso",
+        "no me responden por la compra",
+        "devolución"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Reclamo directo y por escrito al vendedor",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1480 de 2011 arts. 7, 56 y 58",
+          "requisito_clave": "¿Hay que conciliar antes? No; sí se exige reclamar antes al vendedor"
+        },
+        {
+          "nombre": "Superintendencia de Industria y Comercio (demanda de protección al consumidor, sin abogado)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1480 de 2011 arts. 7, 56 y 58",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "casa del consumidor o personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1480 de 2011 arts. 7, 56 y 58",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "SIC con funciones de juez o juez civil",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1480 de 2011 arts. 7, 56 y 58",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No; sí se exige reclamar antes al vendedor",
+      "criterio_remision": "El producto causó daño a la salud",
+      "lineas_primero": [],
+      "columnas_directorio": [],
+      "verificacion": "Verificado: Ley 1480 art. 58 (acción ante la SIC o el juez)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "banco_credito_seguro",
+      "id_ruta": "R08",
+      "estado": "verificada",
+      "tema": "El banco me cobró de más / problema con un crédito o un seguro",
+      "categoria_dane": "Consumo de un producto, bien o servicio",
+      "palabras_clave": [
+        "el banco me cobró",
+        "crédito",
+        "seguro",
+        "tarjeta de crédito",
+        "intereses",
+        "cobro de más del banco"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Defensor del consumidor financiero de la entidad",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1328 de 2009 art. 13; Ley 1480 de 2011 art. 58",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Superintendencia Financiera (queja o demanda con funciones de juez)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1328 de 2009 art. 13; Ley 1480 de 2011 art. 58",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Superintendencia Financiera o juez civil",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1328 de 2009 art. 13; Ley 1480 de 2011 art. 58",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "Hay fraude o suplantación (además denunciar en Fiscalía)",
+      "lineas_primero": [],
+      "columnas_directorio": [],
+      "verificacion": "Verificado con ajuste: Ley 1328 art. 13 b (Defensor resuelve gratis); se cita Ley 1480 art. 58 (reclamación directa previa ante SIC), no el 57",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "factura_servicios_publicos",
+      "id_ruta": "R09",
+      "estado": "verificada",
+      "tema": "Me llegó la factura del agua, la luz o el gas muy cara",
+      "categoria_dane": "Prestación de un servicio público domiciliario",
+      "palabras_clave": [
+        "factura del agua",
+        "factura de la luz",
+        "factura del gas",
+        "recibo muy caro",
+        "cobro excesivo servicios"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Reclamo a la empresa dentro de los 5 meses siguientes a la factura, pagando lo que no se discute",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 152 a 159 (5 meses art. 154; pago de lo no discutido art. 155; 15 días hábiles y silencio positivo art. 158; apelación ante Superservicios art. 159)",
+          "requisito_clave": "¿Hay que conciliar antes? No ante la empresa. Sí antes del juez contencioso (Procuraduría, Ley 2220 art. 92)"
+        },
+        {
+          "nombre": "Personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 152 a 159 (5 meses art. 154; pago de lo no discutido art. 155; 15 días hábiles y silencio positivo art. 158; apelación ante Superservicios art. 159)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "vocal de control",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 152 a 159 (5 meses art. 154; pago de lo no discutido art. 155; 15 días hábiles y silencio positivo art. 158; apelación ante Superservicios art. 159)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Superintendencia de Servicios Públicos en apelación",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 152 a 159 (5 meses art. 154; pago de lo no discutido art. 155; 15 días hábiles y silencio positivo art. 158; apelación ante Superservicios art. 159)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Recurso de reposición y en subsidio apelación (5 días hábiles): decide la Superservicios. Después, juez contencioso con conciliación previa ante la Procuraduría",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 152 a 159 (5 meses art. 154; pago de lo no discutido art. 155; 15 días hábiles y silencio positivo art. 158; apelación ante Superservicios art. 159)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No ante la empresa. Sí antes del juez contencioso (Procuraduría, Ley 2220 art. 92)",
+      "criterio_remision": "Le van a cortar el servicio a un hogar con niños o personas enfermas",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "personeria_por_norma"
+      ],
+      "verificacion": "Verificado (agente jurídico 12-dic, ver investigacion/verificacion_juridica_2_12dic.md): Ley 142 arts. 154, 155, 158 y 159 leídos en Función Pública",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "celular_internet",
+      "id_ruta": "R10",
+      "estado": "verificada",
+      "tema": "La empresa de celular o internet me cobra algo que no pedí",
+      "categoria_dane": "Consumo de un producto, bien o servicio",
+      "palabras_clave": [
+        "plan de celular",
+        "internet",
+        "cobro que no pedí",
+        "operador",
+        "línea telefónica"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Reclamo al operador (PQR)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1341 de 2009; Ley 1978 de 2019; Ley 1480 de 2011",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Superintendencia de Industria y Comercio en apelación",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1341 de 2009; Ley 1978 de 2019; Ley 1480 de 2011",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "SIC",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1341 de 2009; Ley 1978 de 2019; Ley 1480 de 2011",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "Si el caso ya tiene un proceso abierto o la persona pide redactar una demanda: consultorio jurídico, Defensoría del Pueblo o personería.",
+      "lineas_primero": [],
+      "columnas_directorio": [],
+      "verificacion": "Verificado: Ley 1341 art. 54: reposición y en subsidio apelación ante el operador; la apelación la resuelve la autoridad de vigilancia de usuarios (SIC); 15 días hábiles; si no responde, silencio administrativo positivo",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "eps_no_autoriza",
+      "id_ruta": "R11",
+      "estado": "verificada",
+      "tema": "La EPS no me autoriza un medicamento, una cita o una cirugía",
+      "categoria_dane": "Prestación de los servicios de salud, pensión, riesgos laborales",
+      "palabras_clave": [
+        "la EPS no autoriza",
+        "medicamento",
+        "cita médica",
+        "cirugía",
+        "tutela salud"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Petición escrita a la EPS",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1122 de 2007 art. 41 (texto vigente: Ley 1949 de 2019 art. 6); Decreto 2591 de 1991 art. 1; Ley 1751 de 2015",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Superintendencia Nacional de Salud (queja o función de juez)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1122 de 2007 art. 41 (texto vigente: Ley 1949 de 2019 art. 6); Decreto 2591 de 1991 art. 1; Ley 1751 de 2015",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1122 de 2007 art. 41 (texto vigente: Ley 1949 de 2019 art. 6); Decreto 2591 de 1991 art. 1; Ley 1751 de 2015",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "defensoría",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1122 de 2007 art. 41 (texto vigente: Ley 1949 de 2019 art. 6); Decreto 2591 de 1991 art. 1; Ley 1751 de 2015",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Acción de tutela ante cualquier juez si hay urgencia",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1122 de 2007 art. 41 (texto vigente: Ley 1949 de 2019 art. 6); Decreto 2591 de 1991 art. 1; Ley 1751 de 2015",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "Hay riesgo para la vida: tutela de inmediato",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "personeria_por_norma"
+      ],
+      "verificacion": "Verificado: Ley 1949 art. 6 (Supersalud decide en 20 días, sin abogado); Decreto 2591 art. 1 (tutela)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "trabajo_despido_pago",
+      "id_ruta": "R12",
+      "estado": "verificada",
+      "tema": "Me echaron y no me pagaron la liquidación / no me pagan el sueldo",
+      "categoria_dane": "Trabajo o empleo",
+      "palabras_clave": [
+        "me echaron",
+        "liquidación",
+        "no me pagan el sueldo",
+        "despido",
+        "prestaciones",
+        "vacaciones"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Inspector de trabajo del Ministerio del Trabajo (conciliación gratuita)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Código Sustantivo del Trabajo; Código Procesal del Trabajo (Ley 2452 de 2025, vigente desde 2-abr-2026) arts. 13 y 19; Ley 2220 de 2022 art. 67",
+          "requisito_clave": "¿Hay que conciliar antes? No: en laboral la conciliación no es requisito (Ley 2220 de 2022, art. 67)"
+        },
+        {
+          "nombre": "Consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Código Sustantivo del Trabajo; Código Procesal del Trabajo (Ley 2452 de 2025, vigente desde 2-abr-2026) arts. 13 y 19; Ley 2220 de 2022 art. 67",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "centro de conciliación",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Código Sustantivo del Trabajo; Código Procesal del Trabajo (Ley 2452 de 2025, vigente desde 2-abr-2026) arts. 13 y 19; Ley 2220 de 2022 art. 67",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez laboral municipal (hasta 40 SMMLV) o del circuito",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Código Sustantivo del Trabajo; Código Procesal del Trabajo (Ley 2452 de 2025, vigente desde 2-abr-2026) arts. 13 y 19; Ley 2220 de 2022 art. 67",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "donde no hay juez laboral, juez civil o promiscuo del circuito",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Código Sustantivo del Trabajo; Código Procesal del Trabajo (Ley 2452 de 2025, vigente desde 2-abr-2026) arts. 13 y 19; Ley 2220 de 2022 art. 67",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No: en laboral la conciliación no es requisito (Ley 2220 de 2022, art. 67)",
+      "criterio_remision": "Acoso laboral, accidente de trabajo o despido estando embarazada o enfermo. Acoso o discriminación laboral: comité de convivencia laboral e inspector de trabajo (Ley 1010 art. 9), también para servidores públicos; la falta disciplinaria la revisa la Procuraduría o la personería (art. 12)",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "consultorios_juridicos"
+      ],
+      "verificacion": "Verificado (agente jurídico 12-dic, ver investigacion/verificacion_juridica_2_12dic.md): Ley 2452 de 2025 art. 13 (competencia) y art. 19 (la conciliación no es requisito)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "convivencia_ruido",
+      "id_ruta": "R13",
+      "estado": "verificada",
+      "tema": "El vecino pone música a todo volumen / problemas con mascotas o basuras",
+      "categoria_dane": "Vivienda y vecinos",
+      "palabras_clave": [
+        "música a todo volumen",
+        "ruido",
+        "vecino",
+        "mascotas",
+        "basuras",
+        "convivencia"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Inspección de policía de la alcaldía",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia); Ley 675 de 2001; art. 33 mod. Ley 2450 de 2025 art. 18; art. 93 num. 15; Ley 675 de 2001",
+          "requisito_clave": "¿Hay que conciliar antes? No es obligatoria; se recomienda conciliar"
+        },
+        {
+          "nombre": "Conciliador en equidad",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia); Ley 675 de 2001; art. 33 mod. Ley 2450 de 2025 art. 18; art. 93 num. 15; Ley 675 de 2001",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "casa de justicia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia); Ley 675 de 2001; art. 33 mod. Ley 2450 de 2025 art. 18; art. 93 num. 15; Ley 675 de 2001",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "comité de convivencia si es conjunto",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia); Ley 675 de 2001; art. 33 mod. Ley 2450 de 2025 art. 18; art. 93 num. 15; Ley 675 de 2001",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "comité de convivencia de la propiedad horizontal (sus actas y grabaciones sirven de prueba)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia); Ley 675 de 2001; art. 33 mod. Ley 2450 de 2025 art. 18; art. 93 num. 15; Ley 675 de 2001",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Inspección de policía (proceso verbal abreviado)",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia); Ley 675 de 2001; art. 33 mod. Ley 2450 de 2025 art. 18; art. 93 num. 15; Ley 675 de 2001",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No es obligatoria; se recomienda conciliar",
+      "criterio_remision": "Hay amenazas o agresiones (Fiscalía)",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "inspeccion_policia_por_norma",
+        "conciliadores_equidad_nombrados"
+      ],
+      "verificacion": "Ley 1801 de 2016 art. 33 num. 1: sonidos o ruidos en fiestas, reuniones o con aparatos que afecten la convivencia del vecindario no deben hacerse; la policía puede apagar la fuente del ruido. Art. 33 modificado por Ley 2450 de 2025 (parágrafos nuevos). · Verificado 12-dic (investigacion/verificacion_juridica_3_12dic.md): Ley 2450 art. 18 agrega parágrafos al art. 33",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "lote_linderos",
+      "id_ruta": "R14",
+      "estado": "verificada",
+      "tema": "El vecino se metió en mi lote / me corrió la cerca / me tapó el paso",
+      "categoria_dane": "Propiedad, uso y tenencia de la tierra",
+      "palabras_clave": [
+        "se metió en mi lote",
+        "cerca",
+        "lindero",
+        "me tapó el paso",
+        "servidumbre",
+        "invadió mi terreno"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Inspección de policía (perturbación de la posesión)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 77; Código General del Proceso",
+          "requisito_clave": "¿Hay que conciliar antes? No; la querella caduca a los 4 meses de la perturbación (Ley 1801 art. 80)"
+        },
+        {
+          "nombre": "Conciliador en equidad",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 77; Código General del Proceso",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 77; Código General del Proceso",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez civil",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 77; Código General del Proceso",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No; la querella caduca a los 4 meses de la perturbación (Ley 1801 art. 80)",
+      "criterio_remision": "Conflictos de tierras con víctimas del conflicto (Unidad de Restitución de Tierras)",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "inspeccion_policia_por_norma"
+      ],
+      "verificacion": "Verificado: Ley 1801 art. 77 (conductas), art. 79 (querella ante el inspector de policía) y art. 80 par. (caduca a los 4 meses de la perturbación por ocupación)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "denuncia_robo_estafa_amenaza",
+      "id_ruta": "R15",
+      "estado": "verificada",
+      "tema": "Me robaron, me estafaron o me amenazaron",
+      "categoria_dane": "Afectaciones derivadas de delitos",
+      "palabras_clave": [
+        "me robaron",
+        "me estafaron",
+        "me amenazaron",
+        "hurto",
+        "denuncia",
+        "me sacaron plata engañándome"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Denuncia ante la Fiscalía (en línea, URI o sala de denuncias) o la Policía",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 906 de 2004 arts. 74 y 522",
+          "requisito_clave": "¿Hay que conciliar antes? En algunos casos (hurto o estafa de menor cuantía, injuria, lesiones leves) la Fiscalía cita primero a conciliar; las amenazas van directo a denuncia. La Fiscalía indica cuál aplica"
+        },
+        {
+          "nombre": "Casa de justicia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 906 de 2004 arts. 74 y 522",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 906 de 2004 arts. 74 y 522",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Defensoría para representación de víctimas",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 906 de 2004 arts. 74 y 522",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Fiscalía y juez penal",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 906 de 2004 arts. 74 y 522",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "En algunos casos (hurto o estafa de menor cuantía, injuria, lesiones leves) la Fiscalía cita primero a conciliar; las amenazas van directo a denuncia. La Fiscalía indica cuál aplica",
+      "criterio_remision": "Riesgo para la vida: 123",
+      "lineas_primero": [
+        "123"
+      ],
+      "columnas_directorio": [
+        "casas_justicia"
+      ],
+      "verificacion": "Verificado (agente jurídico 12-dic, ver investigacion/verificacion_juridica_2_12dic.md): la amenaza (CP 347) no está en el art. 74 vigente de la Ley 906; art. 522 exige conciliación previa solo en querellables",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "victima_conflicto",
+      "id_ruta": "R16",
+      "estado": "verificada",
+      "tema": "Soy víctima del conflicto armado y no sé cómo registrarme",
+      "categoria_dane": "Conflicto armado u orden público",
+      "palabras_clave": [
+        "víctima del conflicto",
+        "desplazado",
+        "registro de víctimas",
+        "me sacaron de mi tierra los armados",
+        "declaración"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Declaración ante el Ministerio Público: personería, Defensoría o Procuraduría",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1448 de 2011 art. 155 (mod. Ley 2343 de 2023: 3 años desde el hecho); Ley 2421 de 2024 art. 77 (parágrafo transitorio)",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Enlace de víctimas de la alcaldía",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1448 de 2011 art. 155 (mod. Ley 2343 de 2023: 3 años desde el hecho); Ley 2421 de 2024 art. 77 (parágrafo transitorio)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "casa de justicia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1448 de 2011 art. 155 (mod. Ley 2343 de 2023: 3 años desde el hecho); Ley 2421 de 2024 art. 77 (parágrafo transitorio)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Unidad para las Víctimas decide la inclusión",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1448 de 2011 art. 155 (mod. Ley 2343 de 2023: 3 años desde el hecho); Ley 2421 de 2024 art. 77 (parágrafo transitorio)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "Amenaza actual (Defensoría y Unidad Nacional de Protección), o los hechos tienen más de 3 años: declarar igual y explicar qué impidió hacerlo antes (fuerza mayor)",
+      "lineas_primero": [
+        "Defensoría del Pueblo",
+        "123"
+      ],
+      "columnas_directorio": [
+        "personeria_por_norma"
+      ],
+      "verificacion": "Verificado (agente jurídico 12-dic, ver investigacion/verificacion_juridica_2_12dic.md): la Ley 2421 (22-ago-2024) solo abrió una ventana de 24 meses que venció el 22-ago-2026; hoy rige el plazo de 3 años desde el hecho (Ley 2343 de 2023) con excepción por fuerza mayor. Nunca decir \"ya no puede\" · Verificado 12-dic (investigacion/verificacion_juridica_3_12dic.md): Ley 2343 de 2023 art. 3, 3 años desde el hecho; con fuerza mayor, desde que cesa",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "entidad_no_responde",
+      "id_ruta": "R17",
+      "estado": "verificada",
+      "tema": "Una entidad pública no me responde o me negó algo",
+      "categoria_dane": "Relación con el Estado",
+      "palabras_clave": [
+        "la entidad no responde",
+        "derecho de petición",
+        "me negaron",
+        "la alcaldía no contesta",
+        "trámite público"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Derecho de petición a la entidad (15 días hábiles)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1755 de 2015; Decreto 2591 de 1991; Ley 2220 de 2022",
+          "requisito_clave": "¿Hay que conciliar antes? Sí para demandar a una entidad (Ley 2220 de 2022)"
+        },
+        {
+          "nombre": "Personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1755 de 2015; Decreto 2591 de 1991; Ley 2220 de 2022",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Procuraduría",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1755 de 2015; Decreto 2591 de 1991; Ley 2220 de 2022",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Tutela si no responde",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1755 de 2015; Decreto 2591 de 1991; Ley 2220 de 2022",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "demanda ante lo contencioso, con conciliación previa ante la Procuraduría",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1755 de 2015; Decreto 2591 de 1991; Ley 2220 de 2022",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "Sí para demandar a una entidad (Ley 2220 de 2022)",
+      "criterio_remision": "Si el caso ya tiene un proceso abierto o la persona pide redactar una demanda: consultorio jurídico, Defensoría del Pueblo o personería.",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "personeria_por_norma"
+      ],
+      "verificacion": "Verificado: Ley 2220 art. 92 (conciliación previa para demandar nulidad y restablecimiento, reparación directa y contractuales)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "discriminacion",
+      "id_ruta": "R18",
+      "estado": "verificada",
+      "tema": "Me discriminaron por mi color, mi origen, mi orientación o mi discapacidad",
+      "categoria_dane": "Trato discriminatorio",
+      "palabras_clave": [
+        "me discriminaron",
+        "racismo",
+        "por mi color",
+        "por ser gay",
+        "por mi discapacidad",
+        "por ser venezolano"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Denuncia en Fiscalía",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1482 de 2011; Ley 1752 de 2015",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Defensoría del Pueblo",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1482 de 2011; Ley 1752 de 2015",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1482 de 2011; Ley 1752 de 2015",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez penal",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1482 de 2011; Ley 1752 de 2015",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "Si el caso ya tiene un proceso abierto o la persona pide redactar una demanda: consultorio jurídico, Defensoría del Pueblo o personería.",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "personeria_por_norma"
+      ],
+      "verificacion": "Verificado (agente jurídico 12-dic, ver investigacion/verificacion_juridica_2_12dic.md): CP arts. 134A y 134B no están en la lista de querellables del art. 74 de la Ley 906: no se concilia",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "separacion_divorcio",
+      "id_ruta": "R19",
+      "estado": "verificada",
+      "tema": "Nos queremos separar o divorciar",
+      "categoria_dane": "Familiares",
+      "palabras_clave": [
+        "separarnos",
+        "divorcio",
+        "separación",
+        "unión libre",
+        "repartir bienes de la pareja"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Notaría si hay mutuo acuerdo",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 962 de 2005 art. 34; Código Civil art. 154; Ley 979 de 2005 (unión marital)",
+          "requisito_clave": "¿Hay que conciliar antes? Sí en familia (Ley 2220 de 2022, art. 69)"
+        },
+        {
+          "nombre": "Centro de conciliación",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 962 de 2005 art. 34; Código Civil art. 154; Ley 979 de 2005 (unión marital)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 962 de 2005 art. 34; Código Civil art. 154; Ley 979 de 2005 (unión marital)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "comisaría (alimentos y custodia)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 962 de 2005 art. 34; Código Civil art. 154; Ley 979 de 2005 (unión marital)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez de familia",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 962 de 2005 art. 34; Código Civil art. 154; Ley 979 de 2005 (unión marital)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "Sí en familia (Ley 2220 de 2022, art. 69)",
+      "criterio_remision": "Hay violencia (ver R03)",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "centros_conciliacion"
+      ],
+      "verificacion": "Verificado: Ley 2220 art. 69 num. 3 y 7 (unión marital, separación de bienes y de cuerpos)",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "herencia",
+      "id_ruta": "R20",
+      "estado": "verificada",
+      "tema": "Murió un familiar y hay que repartir la herencia",
+      "categoria_dane": "Familiares",
+      "palabras_clave": [
+        "herencia",
+        "murió mi papá",
+        "sucesión",
+        "repartir la casa",
+        "herederos"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Notaría si todos los herederos están de acuerdo",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Decreto 902 de 1988 (mod. Decreto 1729 de 1989); CGP arts. 487 y 522",
+          "requisito_clave": "¿Hay que conciliar antes? No para abrir la sucesión; sí para rescindir la partición (Ley 2220 art. 69 num. 4)"
+        },
+        {
+          "nombre": "Consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Decreto 902 de 1988 (mod. Decreto 1729 de 1989); CGP arts. 487 y 522",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "centro de conciliación",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Decreto 902 de 1988 (mod. Decreto 1729 de 1989); CGP arts. 487 y 522",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez de familia o civil según cuantía",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Decreto 902 de 1988 (mod. Decreto 1729 de 1989); CGP arts. 487 y 522",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No para abrir la sucesión; sí para rescindir la partición (Ley 2220 art. 69 num. 4)",
+      "criterio_remision": "Hay menores de edad o personas sin plena capacidad entre los herederos, o no hay acuerdo",
+      "lineas_primero": [],
+      "columnas_directorio": [],
+      "verificacion": "Verificado (agente jurídico 12-dic, ver investigacion/verificacion_juridica_2_12dic.md): Decreto 902 de 1988 vigente (mod. Decreto 1729 de 1989): en notaría si todos los herederos son plenamente capaces y están de acuerdo",
+      "pendiente_abogada": "El art. 69 de la Ley 2220 solo nombra la rescisión de la partición; su num. 8 es abierto y no trae excepción expresa para la sucesión",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "choque_solo_danos",
+      "id_ruta": "R21",
+      "estado": "verificada",
+      "tema": "Me chocaron y solo hubo daños en el carro o la moto",
+      "categoria_dane": "Afectaciones derivadas de delitos",
+      "palabras_clave": [
+        "me chocaron",
+        "choque",
+        "accidente de tránsito",
+        "daños en el carro",
+        "daños en la moto"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Conciliación (centro de conciliación o tránsito según el municipio)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 769 de 2002 art. 143; Ley 2220 de 2022 arts. 67 y 68",
+          "requisito_clave": "¿Hay que conciliar antes? Sí en civil por regla general"
+        },
+        {
+          "nombre": "Aseguradora (SOAT solo cubre personas)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 769 de 2002 art. 143; Ley 2220 de 2022 arts. 67 y 68",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez civil",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 769 de 2002 art. 143; Ley 2220 de 2022 arts. 67 y 68",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "Sí en civil por regla general",
+      "criterio_remision": "Hubo heridos (Fiscalía: lesiones culposas)",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "centros_conciliacion"
+      ],
+      "verificacion": "Verificado: Ley 769 art. 143 (pueden conciliar en centros de conciliación; acta con mérito ejecutivo); Ley 2220 arts. 67 y 68",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "alimentos_incumplimiento",
+      "id_ruta": "R01",
+      "estado": "verificada (variante de R01: ya hay cuota fijada)",
+      "tema": "Incumplimiento de cuota alimentaria ya fijada",
+      "palabras_clave": [
+        "no me paga alimentos",
+        "debe cuota",
+        "embargo alimentos",
+        "padre no responde"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Juzgado de familia (proceso ejecutivo de alimentos); donde no hay, juzgado civil o promiscuo municipal",
+          "orden": "primera puerta",
+          "para_que_sirve": "Para cobrar las cuotas atrasadas y pedir el embargo del sueldo o de bienes.",
+          "norma_aplicable": "Código General del Proceso art. 422 (título ejecutivo) y Ley 1098 de 2006 art. 129",
+          "requisito_clave": "Llevar el acta de conciliación o la sentencia donde se fijó la cuota. Para este proceso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "Fiscalía General de la Nación (denuncia en URI o sala de denuncias)",
+          "orden": "alternativa",
+          "para_que_sirve": "Para poner la denuncia por no pago de la cuota; la Fiscalía es la que la evalúa.",
+          "norma_aplicable": "Código Penal art. 233 (Ley 599 de 2000)",
+          "requisito_clave": "No requiere abogado para poner la denuncia."
+        }
+      ],
+      "conciliacion_previa": "No para cobrar una cuota ya fijada en acta o sentencia",
+      "criterio_remision": "Si aún no existe un documento firmado donde se fijó el valor de la cuota, primero debe ir a una comisaría de familia o al ICBF para fijarla (ruta alimentos_cuota).",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "puerta_familia_juzgado",
+        "puerta_familia_correo"
+      ],
+      "verificacion": "Formato propuesto por el equipo, ajustado al criterio de no calificar",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    }
+  ],
+  "propuestos": [
+    {
+      "id_caso": "espacio_publico_obras",
+      "id_ruta": "R22",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "Hay un hueco, un andén dañado o una obra que me afectó / invadieron el andén o el parque",
+      "categoria_dane": "Entorno y espacio público",
+      "palabras_clave": [
+        "hueco",
+        "andén",
+        "obra",
+        "espacio público",
+        "invadieron la calle"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Petición o queja escrita a la alcaldía (secretaría de obras, infraestructura o gobierno)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 140 (espacio público); Ley 1755 de 2015 (petición); Ley 472 de 1998 (acción popular); Ley 1437 de 2011 arts. 140 y 164 (reparación directa); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "¿Hay que conciliar antes? Sí para demandar reparación directa (conciliación ante la Procuraduría, Ley 2220 de 2022 art. 92); no para la queja ni para la acción popular"
+        },
+        {
+          "nombre": "si alguien ocupa el andén o el parque, queja ante la inspección de policía",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 140 (espacio público); Ley 1755 de 2015 (petición); Ley 472 de 1998 (acción popular); Ley 1437 de 2011 arts. 140 y 164 (reparación directa); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "¿Hay que conciliar antes? Sí para demandar reparación directa (conciliación ante la Procuraduría, Ley 2220 de 2022 art. 92); no para la queja ni para la acción popular"
+        },
+        {
+          "nombre": "Personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 140 (espacio público); Ley 1755 de 2015 (petición); Ley 472 de 1998 (acción popular); Ley 1437 de 2011 arts. 140 y 164 (reparación directa); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "casa de justicia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 140 (espacio público); Ley 1755 de 2015 (petición); Ley 472 de 1998 (acción popular); Ley 1437 de 2011 arts. 140 y 164 (reparación directa); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico (si hubo daño a su persona o sus cosas)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 140 (espacio público); Ley 1755 de 2015 (petición); Ley 472 de 1998 (acción popular); Ley 1437 de 2011 arts. 140 y 164 (reparación directa); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "123 si hay riesgo",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 140 (espacio público); Ley 1755 de 2015 (petición); Ley 472 de 1998 (acción popular); Ley 1437 de 2011 arts. 140 y 164 (reparación directa); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Si sufrió un daño: demanda de reparación directa contra la entidad (juez administrativo, 2 años)",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 140 (espacio público); Ley 1755 de 2015 (petición); Ley 472 de 1998 (acción popular); Ley 1437 de 2011 arts. 140 y 164 (reparación directa); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "para defender el espacio de todos: acción popular",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1801 de 2016 art. 140 (espacio público); Ley 1755 de 2015 (petición); Ley 472 de 1998 (acción popular); Ley 1437 de 2011 arts. 140 y 164 (reparación directa); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "Sí para demandar reparación directa (conciliación ante la Procuraduría, Ley 2220 de 2022 art. 92); no para la queja ni para la acción popular",
+      "criterio_remision": "Hubo lesiones o un accidente por el mal estado de la vía (corre el plazo de 2 años)",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "inspeccion_policia_por_norma",
+        "personeria_por_norma"
+      ],
+      "verificacion": "Respaldo LegalApp 308 (inspección de policía, Ley 1801 de 2016); Ley 2220 art. 92 ya verificado en R17",
+      "pendiente_abogada": "Revisar si las Leyes 2000 de 2019 y 2318 de 2023 modificaron el art. 140 de la Ley 1801 (num. 4 confirmado) y leer el art. 164 de la Ley 1437",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "corte_servicio_publico",
+      "id_ruta": "R23",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "Me cortaron el agua, la luz o el gas / el servicio llega mal o se va a cada rato",
+      "categoria_dane": "Prestación de un servicio público domiciliario",
+      "palabras_clave": [
+        "me cortaron el agua",
+        "me cortaron la luz",
+        "se va la luz",
+        "el servicio llega mal",
+        "reconexión"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Reclamo escrito a la empresa pidiendo reconexión o descuento por falla en el servicio (guardar el número de radicado)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 136 y 137 (falla en la prestación) y 152 a 159 (reclamos y recursos); Ley 1755 de 2015; Ley 142 arts. 136 a 139 y 154 a 159 (descuento de oficio si la falla dura 15 días o más, art. 137.1)",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 136 y 137 (falla en la prestación) y 152 a 159 (reclamos y recursos); Ley 1755 de 2015; Ley 142 arts. 136 a 139 y 154 a 159 (descuento de oficio si la falla dura 15 días o más, art. 137.1)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "vocal de control",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 136 y 137 (falla en la prestación) y 152 a 159 (reclamos y recursos); Ley 1755 de 2015; Ley 142 arts. 136 a 139 y 154 a 159 (descuento de oficio si la falla dura 15 días o más, art. 137.1)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Superintendencia de Servicios Públicos (apelación y queja)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 136 y 137 (falla en la prestación) y 152 a 159 (reclamos y recursos); Ley 1755 de 2015; Ley 142 arts. 136 a 139 y 154 a 159 (descuento de oficio si la falla dura 15 días o más, art. 137.1)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "casa de justicia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 136 y 137 (falla en la prestación) y 152 a 159 (reclamos y recursos); Ley 1755 de 2015; Ley 142 arts. 136 a 139 y 154 a 159 (descuento de oficio si la falla dura 15 días o más, art. 137.1)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Recurso de apelación ante la Superservicios y luego juez",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 136 y 137 (falla en la prestación) y 152 a 159 (reclamos y recursos); Ley 1755 de 2015; Ley 142 arts. 136 a 139 y 154 a 159 (descuento de oficio si la falla dura 15 días o más, art. 137.1)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "tutela si un hogar con niños, personas enfermas o mayores queda sin agua mínima",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 142 de 1994 arts. 136 y 137 (falla en la prestación) y 152 a 159 (reclamos y recursos); Ley 1755 de 2015; Ley 142 arts. 136 a 139 y 154 a 159 (descuento de oficio si la falla dura 15 días o más, art. 137.1)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "Hogar con niños, personas enfermas o adultas mayores sin agua o sin luz",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "personeria_por_norma"
+      ],
+      "verificacion": "Ley 142 arts. 152 y 153 verificados en R09 vía SIDN",
+      "pendiente_abogada": "Leer arts. 136, 137 y 154 a 159 de la Ley 142 (falla, términos, silencio positivo)",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "fraude_bancario",
+      "id_ruta": "R24",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "Me sacaron plata de la cuenta o la tarjeta por internet / me hackearon / aparece una compra que no hice",
+      "categoria_dane": "Afectaciones derivadas de delitos",
+      "palabras_clave": [
+        "me sacaron plata de la cuenta",
+        "fraude",
+        "me hackearon",
+        "compra que no hice",
+        "me robaron por internet"
+      ],
+      "autoridades": [
+        {
+          "nombre": "El banco: bloquear de inmediato y reclamo escrito pidiendo la reversión (si fue compra por internet, dentro de 5 días hábiles)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1480 de 2011 art. 51 (reversión del pago); Ley 1328 de 2009 art. 13; Ley 1273 de 2009 (delitos informáticos)",
+          "requisito_clave": "¿Hay que conciliar antes? No para reclamar ni para denunciar"
+        },
+        {
+          "nombre": "Defensor del consumidor financiero",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1480 de 2011 art. 51 (reversión del pago); Ley 1328 de 2009 art. 13; Ley 1273 de 2009 (delitos informáticos)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Superintendencia Financiera",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1480 de 2011 art. 51 (reversión del pago); Ley 1328 de 2009 art. 13; Ley 1273 de 2009 (delitos informáticos)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "denuncia en Fiscalía (en línea) o CAI Virtual de la Policía",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1480 de 2011 art. 51 (reversión del pago); Ley 1328 de 2009 art. 13; Ley 1273 de 2009 (delitos informáticos)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "SIC si fue una tienda en línea",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1480 de 2011 art. 51 (reversión del pago); Ley 1328 de 2009 art. 13; Ley 1273 de 2009 (delitos informáticos)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Superintendencia Financiera (funciones de juez) o juez civil contra el banco",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1480 de 2011 art. 51 (reversión del pago); Ley 1328 de 2009 art. 13; Ley 1273 de 2009 (delitos informáticos)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "proceso penal en la Fiscalía",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1480 de 2011 art. 51 (reversión del pago); Ley 1328 de 2009 art. 13; Ley 1273 de 2009 (delitos informáticos)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No para reclamar ni para denunciar",
+      "criterio_remision": "Le suplantaron la identidad para sacar créditos (además reclamo en centrales de riesgo, ruta R26)",
+      "lineas_primero": [
+        "línea del banco para bloquear"
+      ],
+      "columnas_directorio": [
+        "casas_justicia"
+      ],
+      "verificacion": "Ley 1480 art. 51 leído en el Gestor Normativo; respaldo LegalApp 821 y 255",
+      "pendiente_abogada": "Confirmar si la reversión del art. 51 cubre transferencias por suplantación que no son compras; si no, la vía es la responsabilidad del banco (Ley 1328)",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "comparendo_multa",
+      "id_ruta": "R25",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "Me llegó un comparendo o una fotomulta que no es justa / me cobran una multa o un impuesto que no debo",
+      "categoria_dane": "Relación con el Estado",
+      "palabras_clave": [
+        "comparendo",
+        "fotomulta",
+        "multa de tránsito",
+        "cobro coactivo",
+        "impuesto"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Comparendo: pedir audiencia en la secretaría de tránsito o movilidad dentro del plazo que trae la notificación. Impuesto o multa: recurso escrito ante la secretaría de hacienda o la entidad que la expidió",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 769 de 2002 arts. 135, 136 y 159; Ley 1843 de 2017 (fotodetección); Estatuto Tributario arts. 823 a 831 (cobro coactivo); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "¿Hay que conciliar antes? No para impugnar. Antes de demandar ante el juez administrativo, conciliación ante la Procuraduría (Ley 2220 art. 92), salvo asuntos tributarios"
+        },
+        {
+          "nombre": "Personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 769 de 2002 arts. 135, 136 y 159; Ley 1843 de 2017 (fotodetección); Estatuto Tributario arts. 823 a 831 (cobro coactivo); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 769 de 2002 arts. 135, 136 y 159; Ley 1843 de 2017 (fotodetección); Estatuto Tributario arts. 823 a 831 (cobro coactivo); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "derecho de petición pidiendo las pruebas o la prescripción",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 769 de 2002 arts. 135, 136 y 159; Ley 1843 de 2017 (fotodetección); Estatuto Tributario arts. 823 a 831 (cobro coactivo); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Si ya hay cobro coactivo: oponerse en 15 días",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 769 de 2002 arts. 135, 136 y 159; Ley 1843 de 2017 (fotodetección); Estatuto Tributario arts. 823 a 831 (cobro coactivo); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "después, demanda ante el juez administrativo",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 769 de 2002 arts. 135, 136 y 159; Ley 1843 de 2017 (fotodetección); Estatuto Tributario arts. 823 a 831 (cobro coactivo); Ley 2220 de 2022 art. 92",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No para impugnar. Antes de demandar ante el juez administrativo, conciliación ante la Procuraduría (Ley 2220 art. 92), salvo asuntos tributarios",
+      "criterio_remision": "Ya le embargaron la cuenta o el salario",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "personeria_por_norma",
+        "consultorios_juridicos"
+      ],
+      "verificacion": "Respaldo LegalApp 893 y 890; Ley 1843 regula los medios tecnológicos (Concepto C.E. 2433 de 2020, Gestor Normativo)",
+      "pendiente_abogada": "Plazo del comparendo presencial (Ley 769 art. 136, mod. Decreto Ley 019 de 2012). Confirmado: 11 días hábiles solo para fotomultas (Ley 1843 art. 8); caducidad 1 año (art. 161); prescripción 3 años (art. 159)",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "datacredito",
+      "id_ruta": "R26",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "Me reportaron en Datacrédito sin avisarme o por una deuda que no es mía / usan mis datos sin permiso",
+      "categoria_dane": "Deudas y dinero; Consumo de un producto, bien o servicio",
+      "palabras_clave": [
+        "Datacrédito",
+        "reporte negativo",
+        "centrales de riesgo",
+        "me reportaron",
+        "habeas data"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Reclamo escrito a quien reportó (fuente) o a la central de riesgo (operador): deben responder en 15 días hábiles",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1266 de 2008 art. 16 (mod. Ley 2157 de 2021); Ley 1581 de 2012 arts. 14 a 16; Constitución art. 15",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Superintendencia de Industria y Comercio (queja gratis)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1266 de 2008 art. 16 (mod. Ley 2157 de 2021); Ley 1581 de 2012 arts. 14 a 16; Constitución art. 15",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Superintendencia Financiera si es un banco",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1266 de 2008 art. 16 (mod. Ley 2157 de 2021); Ley 1581 de 2012 arts. 14 a 16; Constitución art. 15",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1266 de 2008 art. 16 (mod. Ley 2157 de 2021); Ley 1581 de 2012 arts. 14 a 16; Constitución art. 15",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1266 de 2008 art. 16 (mod. Ley 2157 de 2021); Ley 1581 de 2012 arts. 14 a 16; Constitución art. 15",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Tutela por hábeas data",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1266 de 2008 art. 16 (mod. Ley 2157 de 2021); Ley 1581 de 2012 arts. 14 a 16; Constitución art. 15",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "demanda contra la fuente ante juez civil",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1266 de 2008 art. 16 (mod. Ley 2157 de 2021); Ley 1581 de 2012 arts. 14 a 16; Constitución art. 15",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "Suplantación de identidad (además denuncia en Fiscalía)",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "consultorios_juridicos",
+        "personeria_por_norma"
+      ],
+      "verificacion": "Ley 1266 art. 16 leído en el Gestor Normativo; respaldo LegalApp 452 y 136",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "difamacion",
+      "id_ruta": "R27",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "Me están difamando o hablando mal de mí, en el barrio o en redes",
+      "categoria_dane": "Vivienda y vecinos; Afectaciones derivadas de delitos",
+      "palabras_clave": [
+        "me difaman",
+        "hablan mal de mí",
+        "calumnia",
+        "me insultan en redes",
+        "injuria"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Conciliación: centro de conciliación, conciliador en equidad o el fiscal (la injuria y la calumnia son querellables)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Código Penal (Ley 599 de 2000) arts. 220 a 222; Ley 906 de 2004 arts. 74 y 522; Constitución arts. 15 y 21",
+          "requisito_clave": "¿Hay que conciliar antes? Sí: en delitos querellables la conciliación va antes de la acción penal (Ley 906 de 2004 art. 522)"
+        },
+        {
+          "nombre": "Casa de justicia",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Código Penal (Ley 599 de 2000) arts. 220 a 222; Ley 906 de 2004 arts. 74 y 522; Constitución arts. 15 y 21",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Código Penal (Ley 599 de 2000) arts. 220 a 222; Ley 906 de 2004 arts. 74 y 522; Constitución arts. 15 y 21",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "inspección de policía si es una pelea de vecinos",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Código Penal (Ley 599 de 2000) arts. 220 a 222; Ley 906 de 2004 arts. 74 y 522; Constitución arts. 15 y 21",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Querella ante la Fiscalía y juez penal",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Código Penal (Ley 599 de 2000) arts. 220 a 222; Ley 906 de 2004 arts. 74 y 522; Constitución arts. 15 y 21",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "tutela por buen nombre si es en redes",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Código Penal (Ley 599 de 2000) arts. 220 a 222; Ley 906 de 2004 arts. 74 y 522; Constitución arts. 15 y 21",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "Sí: en delitos querellables la conciliación va antes de la acción penal (Ley 906 de 2004 art. 522)",
+      "criterio_remision": "Hay amenazas, o el acoso en redes es contra una mujer (Ley 1257 de 2008) o un menor",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "conciliadores_equidad_nombrados",
+        "casas_justicia"
+      ],
+      "verificacion": "Ley 906 art. 522 verificado en R15 vía SIDN; LegalApp 824 marca la conciliación como obligatoria",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "adulto_mayor",
+      "id_ruta": "R28",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "Mi mamá o mi papá mayor está abandonado o lo maltratan / los hijos no responden por él",
+      "categoria_dane": "Familiares",
+      "palabras_clave": [
+        "adulto mayor",
+        "mi mamá mayor abandonada",
+        "maltratan a mi papá",
+        "abuelo",
+        "los hijos no ayudan"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Comisaría de familia (medida de protección si lo maltrata un familiar o quien lo cuida)",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 2126 de 2021 art. 5; Ley 1251 de 2008; Ley 1850 de 2017; Código Civil art. 411; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "¿Hay que conciliar antes? Para la cuota de alimentos sí (Ley 2220 de 2022 art. 69). Nunca para el maltrato"
+        },
+        {
+          "nombre": "Personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 2126 de 2021 art. 5; Ley 1251 de 2008; Ley 1850 de 2017; Código Civil art. 411; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "123 si hay riesgo",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 2126 de 2021 art. 5; Ley 1251 de 2008; Ley 1850 de 2017; Código Civil art. 411; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "centro de conciliación o comisaría para fijar cuota de alimentos",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 2126 de 2021 art. 5; Ley 1251 de 2008; Ley 1850 de 2017; Código Civil art. 411; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 2126 de 2021 art. 5; Ley 1251 de 2008; Ley 1850 de 2017; Código Civil art. 411; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez de familia (alimentos)",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 2126 de 2021 art. 5; Ley 1251 de 2008; Ley 1850 de 2017; Código Civil art. 411; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "Fiscalía por violencia intrafamiliar o abandono",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 2126 de 2021 art. 5; Ley 1251 de 2008; Ley 1850 de 2017; Código Civil art. 411; Ley 2220 de 2022 art. 69",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "Para la cuota de alimentos sí (Ley 2220 de 2022 art. 69). Nunca para el maltrato",
+      "criterio_remision": "SIEMPRE si hay maltrato o abandono grave: 123 y comisaría de familia",
+      "lineas_primero": [
+        "123"
+      ],
+      "columnas_directorio": [
+        "comisarias_familia"
+      ],
+      "verificacion": "Ley 2126 art. 5 leído en el Gestor Normativo; respaldo LegalApp 256 y 738",
+      "pendiente_abogada": "Leer la Ley 1850 de 2017 (no aparece por número en el Gestor Normativo)",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "sin_eps_sisben",
+      "id_ruta": "R29",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "No tengo EPS o me desafiliaron / me sacaron del Sisbén o mi puntaje está mal",
+      "categoria_dane": "Prestación de los servicios de salud, pensión, riesgos laborales",
+      "palabras_clave": [
+        "no tengo EPS",
+        "me desafiliaron",
+        "Sisbén",
+        "puntaje del Sisbén",
+        "sin salud"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Oficina del Sisbén de la alcaldía (pedir encuesta o revisión) y secretaría de salud del municipio para la afiliación",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Decreto 780 de 2016 mod. Decreto 064 de 2020 (afiliación de oficio); Decreto 1082 de 2015 (Sisbén); Ley 1751 de 2015",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Decreto 780 de 2016 mod. Decreto 064 de 2020 (afiliación de oficio); Decreto 1082 de 2015 (Sisbén); Ley 1751 de 2015",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Superintendencia Nacional de Salud",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Decreto 780 de 2016 mod. Decreto 064 de 2020 (afiliación de oficio); Decreto 1082 de 2015 (Sisbén); Ley 1751 de 2015",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "cualquier EPS del régimen subsidiado",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Decreto 780 de 2016 mod. Decreto 064 de 2020 (afiliación de oficio); Decreto 1082 de 2015 (Sisbén); Ley 1751 de 2015",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Tutela si le niegan atención en salud por no estar afiliado",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Decreto 780 de 2016 mod. Decreto 064 de 2020 (afiliación de oficio); Decreto 1082 de 2015 (Sisbén); Ley 1751 de 2015",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "Necesita atención urgente (la urgencia se atiende aunque no esté afiliado)",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "personeria_por_norma"
+      ],
+      "verificacion": "Decreto 064 de 2020 en el Gestor Normativo; respaldo LegalApp 1081",
+      "pendiente_abogada": "Ubicar el artículo exacto del Decreto 780 sobre afiliación de oficio y la norma vigente del Sisbén IV",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "registro_civil_cedula",
+      "id_ruta": "R30",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "Mi registro civil o mi cédula tienen un error / no tengo papeles",
+      "categoria_dane": "Relación con el Estado",
+      "palabras_clave": [
+        "registro civil",
+        "cédula",
+        "error en mi nombre",
+        "no tengo papeles",
+        "corregir documento"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Errores de digitación u ortografía: la notaría o registraduría donde se hizo el registro, con solicitud escrita. Cédula: Registraduría, después de corregir el registro civil",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Decreto 1260 de 1970 arts. 89 a 91 y 95 (mod. Decreto 999 de 1988)",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Casa de justicia (muchas tienen Registraduría)",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Decreto 1260 de 1970 arts. 89 a 91 y 95 (mod. Decreto 999 de 1988)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Decreto 1260 de 1970 arts. 89 a 91 y 95 (mod. Decreto 999 de 1988)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Decreto 1260 de 1970 arts. 89 a 91 y 95 (mod. Decreto 999 de 1988)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consulado si está fuera del país",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Decreto 1260 de 1970 arts. 89 a 91 y 95 (mod. Decreto 999 de 1988)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Otros errores: escritura pública en notaría",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Decreto 1260 de 1970 arts. 89 a 91 y 95 (mod. Decreto 999 de 1988)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "si cambia el estado civil, juez de familia",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Decreto 1260 de 1970 arts. 89 a 91 y 95 (mod. Decreto 999 de 1988)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "Persona sin ningún registro (riesgo de apatridia) o migrante: Registraduría y Migración Colombia",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "casas_justicia"
+      ],
+      "verificacion": "Decreto 1260 art. 91 leído en el Gestor Normativo; respaldo LegalApp 207 y 697",
+      "pendiente_abogada": "",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    },
+    {
+      "id_caso": "tierra_despojo",
+      "id_ruta": "R31",
+      "estado": "propuesta (sin aprobar por el equipo)",
+      "tema": "Me quitaron la tierra por el conflicto / no tengo papeles de mi finca o lote rural",
+      "categoria_dane": "Propiedad, uso y tenencia de la tierra",
+      "palabras_clave": [
+        "me quitaron la tierra",
+        "despojo",
+        "finca sin papeles",
+        "restitución de tierras",
+        "abandoné mi tierra"
+      ],
+      "autoridades": [
+        {
+          "nombre": "Despojo o abandono por el conflicto: Unidad de Restitución de Tierras (solicitud gratuita). Predio rural sin papeles: Agencia Nacional de Tierras",
+          "orden": "primera puerta",
+          "para_que_sirve": "Es el primer paso para resolver el problema.",
+          "norma_aplicable": "Ley 1448 de 2011 arts. 75, 76 y 79 a 82; vigencia hasta el 10-jun-2031 (Ley 2078 art. 2)",
+          "requisito_clave": "¿Hay que conciliar antes? No"
+        },
+        {
+          "nombre": "Personería",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1448 de 2011 arts. 75, 76 y 79 a 82; vigencia hasta el 10-jun-2031 (Ley 2078 art. 2)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Defensoría del Pueblo",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1448 de 2011 arts. 75, 76 y 79 a 82; vigencia hasta el 10-jun-2031 (Ley 2078 art. 2)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "enlace de víctimas de la alcaldía",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1448 de 2011 arts. 75, 76 y 79 a 82; vigencia hasta el 10-jun-2031 (Ley 2078 art. 2)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "consultorio jurídico",
+          "orden": "alternativa gratuita",
+          "para_que_sirve": "Otra puerta gratuita que orienta, acompaña o concilia.",
+          "norma_aplicable": "Ley 1448 de 2011 arts. 75, 76 y 79 a 82; vigencia hasta el 10-jun-2031 (Ley 2078 art. 2)",
+          "requisito_clave": "Es gratis."
+        },
+        {
+          "nombre": "Juez de restitución de tierras (la Unidad representa gratis)",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1448 de 2011 arts. 75, 76 y 79 a 82; vigencia hasta el 10-jun-2031 (Ley 2078 art. 2)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        },
+        {
+          "nombre": "juez civil para pertenencia",
+          "orden": "si no hay acuerdo",
+          "para_que_sirve": "Siguiente paso si en la primera puerta no se resolvió.",
+          "norma_aplicable": "Ley 1448 de 2011 arts. 75, 76 y 79 a 82; vigencia hasta el 10-jun-2031 (Ley 2078 art. 2)",
+          "requisito_clave": "Se acude después de intentar la primera puerta. Para este paso puede pedir ayuda gratis en un consultorio jurídico."
+        }
+      ],
+      "conciliacion_previa": "No",
+      "criterio_remision": "SIEMPRE si hay amenaza de grupos armados (Defensoría y Unidad Nacional de Protección)",
+      "lineas_primero": [],
+      "columnas_directorio": [
+        "personeria_por_norma"
+      ],
+      "verificacion": "Respaldo LegalApp 480 (Unidad de Restitución, Ley 1448) y 152 (ANT, Decreto 902 de 2017)",
+      "pendiente_abogada": "Si la Ley 2421 de 2024 modifica los arts. 72 a 76",
+      "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+    }
+  ]
+}
