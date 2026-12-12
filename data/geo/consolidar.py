@@ -26,9 +26,14 @@ NOMBRE_ENT = {"COM": "Comisaría de familia", "ICBF": "ICBF / Defensoría de fam
     "SIC": "Superintendencia de Industria y Comercio", "SFC": "Superintendencia Financiera", "SSP": "Superservicios", "SNS": "Supersalud",
     "SSO": "Supersociedades", "UNP": "Unidad Nacional de Protección", "JEPAZ": "Jurisdicción Especial para la Paz", "JUD": "Sede judicial", "CADE": "SuperCADE o CADE", "CIOM": "Casa de Igualdad de Oportunidades para las Mujeres", "MJD": "Ministerio de Justicia y del Derecho"}
 CAPA_EXTRA = {"JUD": "Juzgados", "CADE": "Trámites del Estado", "CIOM": "Acceso a la justicia", "MJD": "Acceso a la justicia"}
-RANGO = {"sede_oficial": 0, "geocodificado_direccion": 1, "legalapp_sede": 2, "geocodificado_nombre": 3, "centroide_municipio": 9}
+RANGO = {"sede_oficial": 0, "geocodificado_direccion": 1, "legalapp_sede": 2, "osm_nombre": 3, "misma_direccion": 4, "geocodificado_nombre": 5,
+         "osm_unico_municipio": 6, "palacio_municipal": 7, "centro_poblado": 8, "cabecera_municipal": 9, "centroide_municipio": 10}
 ETIQUETA = {"sede_oficial": "Sede (fuente oficial)", "geocodificado_direccion": "Cuadra de la dirección (cruce de sus vías)", "legalapp_sede": "Sede según LegalApp",
-            "geocodificado_nombre": "Ubicada por el nombre en OpenStreetMap", "centroide_municipio": "Aproximada: centro del municipio"}
+            "misma_direccion": "Misma dirección que otra sede ya ubicada", "geocodificado_nombre": "Ubicada por el nombre en OpenStreetMap",
+            "osm_nombre": "Edificio de OpenStreetMap con el nombre de la sede", "osm_unico_municipio": "Único edificio de esa entidad en OpenStreetMap dentro del municipio",
+            "palacio_municipal": "En el palacio municipal (punto de la alcaldía)", "centro_poblado": "Aproximada: centro poblado (corregimiento) de la sede",
+            "cabecera_municipal": "Aproximada: casco urbano del municipio", "centroide_municipio": "Aproximada: centro del municipio"}
+APROX = {"centro_poblado", "cabecera_municipal", "centroide_municipio", "sin_coordenada"}  # no llevan a la sede
 
 def norm(s):
     s = unicodedata.normalize("NFD", (s or "").upper()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
@@ -100,6 +105,7 @@ for f in sorted(glob.glob(os.path.join(F, "nacional_*.csv")) + glob.glob(os.path
         if not en_colombia(la, lo) or not x.get("codigo_entidad"): continue
         if (x.get("precision") or "sede_oficial") == "centroide_municipio": continue
         x["_lat"], x["_lon"], x["_archivo"] = la, lo, os.path.basename(f); x["codigo_dane"] = dane5(x.get("codigo_dane"))
+        if x.get("precision") in RANGO and x["precision"] != "sede_oficial": x["_prec"] = x["precision"]  # p. ej. directorio geocodificado
         oficiales.append(x)
 geo, geo_externos = {}, []
 IDS_BASE = {b["id"] for b in base}
@@ -209,17 +215,127 @@ for o in nuevos:
     la, lo, prec, fu, url, met = resolver(b, [(o["_lat"], o["_lon"], o.get("_prec", "sede_oficial"), o.get("fuente", o["_archivo"]), o.get("url_fuente", ""))])
     filas.append((b, la, lo, prec, fu, url, met))
 
+# --- afinar las sedes que quedaron sin punto propio, de la señal más fuerte a la más débil:
+# 1) otra sede ya ubicada con la misma dirección en el mismo municipio; 2) dirección en el palacio municipal -> punto de la alcaldía;
+# 3) el nombre (o la dirección, si dice corregimiento) nombra un centro poblado del municipio -> ese centro poblado (DANE);
+# 4) casco urbano (cabecera) del municipio según el DANE, que queda más cerca de las oficinas que el centro geométrico del municipio.
+CPS, CAB = collections.defaultdict(list), {}
+f = os.path.join(F, "divipola_centros_poblados.csv")
+if os.path.exists(f):
+    for x in leer(f):
+        la_, lo_ = num(x.get("lat")), num(x.get("lon"))
+        if not en_colombia(la_, lo_): continue
+        if x.get("tipo") == "CM": CAB[dane5(x["codigo_dane"])] = (la_, lo_)
+        else:
+            nm = norm(re.sub(r"\(.*?\)", "", x.get("centro_poblado", "")))
+            if len(nm) >= 5: CPS[dane5(x["codigo_dane"])].append((nm, la_, lo_, x.get("centro_poblado", "")))
+CAB.setdefault("05001", (6.251840, -75.563590))  # Medellín: el archivo DIVIPOLA descargado no trae su cabecera; se usa el Parque Berrío (centro)
+DEPTOS = {norm(v[0]) for v in NOM_MUN.values()} | {"VALLE", "NORTE SANTANDER", "SAN ANDRES", "BOGOTA"}
+REALES = {"sede_oficial", "geocodificado_direccion", "legalapp_sede", "geocodificado_nombre", "osm_nombre", "osm_unico_municipio"}
+# 0) edificios de OpenStreetMap (scripts/osm_puntos_entidades.py): por nombre, o el único de esa entidad en el municipio
+JUZGADOS = {"JFA", "JCM", "JLA", "JAD", "JPA", "JPE", "JPC", "JRT", "JEP", "CSJ", "JUD"}
+SEDE_UNICA = {"ALC", "PER", "REG", "NOT", "COM", "ORIP", "CJ", "MED", "TTO"} | JUZGADOS  # suelen tener una sola sede por municipio
+GEN_OSM = set("DE DEL LA LAS LOS EL MUNICIPAL MUNICIPIO DISTRITAL ESTACION SUBESTACION POLICIA ALCALDIA PALACIO JUSTICIA JUZGADO PROMISCUO "
+              "CIVIL PENAL FAMILIA CIRCUITO REGISTRADURIA NOTARIA UNICA PERSONERIA COMISARIA INSPECCION CASA CENTRO ZONAL ICBF FISCALIA".split())
+osm = collections.defaultdict(list)
+f = os.path.join(F, "osm_puntos_entidades.csv")
+if os.path.exists(f):
+    for x in leer(f):
+        la_, lo_ = num(x["lat"]), num(x["lon"])
+        d_ = dane_por_punto(la_, lo_) if en_colombia(la_, lo_) else ""
+        if d_: osm[(d_, x["codigo_entidad"])].append((la_, lo_, x["nombre"], {t for t in tokens(x["nombre"]) if t not in GEN_OSM}))
+def clase_osm(c): return "JUD" if c in JUZGADOS else c
+RX_CLASE = {"JUD": r"JUZGAD|JUSTICIA|TRIBUNAL|JUDICIAL", "ALC": r"ALCALD|MUNICIPAL|PALACIO|ADMINISTRATIV", "POL": r"POLIC|ESTACION|\bCAI\b",
+            "NOT": r"NOTAR", "REG": r"REGISTRAD", "CJ": r"JUSTICIA", "PER": r"PERSONER", "COM": r"COMISAR", "TTO": r"TRANSITO", "MED": r"MEDICINA"}
+def osm_coherente(c, nombre): return not nombre or re.search(RX_CLASE.get(c, "."), norm(nombre))
+# municipios que el nombre de la sede menciona y que no son el suyo (p. ej. "ESTACIÓN DE POLICÍA CHÁMEZA" con municipio El Santuario)
+MUN_NOM = collections.defaultdict(set)
+for d_, (dep_, mun_) in NOM_MUN.items():
+    m_ = norm(re.sub(r"\(.*?\)", "", mun_)).strip()
+    if len(m_) >= 6: MUN_NOM[m_].add(d_)
+DEP_NOM = {norm(v[0]) for v in NOM_MUN.values()}
+CPS_NOM = collections.defaultdict(list)
+if os.path.exists(os.path.join(F, "divipola_centros_poblados.csv")):
+    for x in leer(os.path.join(F, "divipola_centros_poblados.csv")):
+        CPS_NOM[dane5(x["codigo_dane"])].append((norm(re.sub(r"\(.*?\)", "", x.get("centro_poblado", ""))).strip(),))
+RX_MUN = re.compile(r"\b(" + "|".join(sorted(map(re.escape, MUN_NOM), key=len, reverse=True)) + r")\b")
+def otro_municipio(b):
+    n, propio = norm(b["nombre"]), norm(b["municipio"])
+    cps = {c_[0] for c_ in CPS_NOM.get(b["codigo_dane"], ())}
+    for m_ in RX_MUN.findall(n):
+        if m_ in propio or propio in m_ or m_ in DEP_NOM or m_ == norm(b["departamento"]) or m_ in cps: continue
+        if m_ == "FUNDACION" and not n.rstrip().endswith("FUNDACION"): continue  # "Centro de Conciliación de la Fundación..."
+        if b["codigo_dane"] not in MUN_NOM[m_]: return m_.title()
+    return ""
+n_por = collections.Counter((b["codigo_dane"], clase_osm(b["codigo_entidad"])) for b, *_ in filas)
+afinado = collections.Counter()
+for i, (b, la, lo, prec, fu, url, met) in enumerate(filas):
+    if prec not in APROX or not b["codigo_dane"]: continue
+    d, c = b["codigo_dane"], clase_osm(b["codigo_entidad"])
+    cand = osm.get((d, c), [])
+    if not cand: continue
+    tk = {t for t in tokens(b["nombre"]) if t not in GEN_OSM} - set(tokens(b["municipio"]))
+    por_nombre = [o for o in cand if tk and o[3] and len(tk & o[3]) / len(o[3]) >= 0.6]
+    nuevo = None
+    if len(por_nombre) == 1:
+        o = por_nombre[0]; nuevo = (o[0], o[1], "osm_nombre", f"OpenStreetMap: {o[2]}")
+    elif (len(cand) == 1 and osm_coherente(c, cand[0][2]) and not otro_municipio(b) and n_por[(d, c)] <= (6 if c == "JUD" else 3)
+          and (c in SEDE_UNICA or (c == "POL" and n_por[(d, c)] == 1 and not re.search(r"SUBESTACI|\bCAI\b|PUESTO", norm(b["nombre"]))))):
+        o = cand[0]; nuevo = (o[0], o[1], "osm_unico_municipio", f"OpenStreetMap: {o[2] or 'sin nombre'} (único en el municipio)")
+    if nuevo:
+        filas[i] = (b, nuevo[0], nuevo[1], nuevo[2], nuevo[3], "https://www.openstreetmap.org/", "inferido_en_municipio"); afinado[nuevo[2]] += 1
+# entidades obligatorias que no aparecen en ninguna fuente del municipio pero sí en OpenStreetMap: se agregan como sede nueva
+ya = {(b["codigo_dane"], clase_osm(b["codigo_entidad"])) for b, *_ in filas}
+for (d, c), lista in sorted(osm.items()):
+    if c not in ("ALC", "PER", "REG", "COM", "INS", "POL", "NOT", "JUD") or (d, c) in ya or d not in NOM_MUN: continue
+    for k, (la_, lo_, nm, _) in enumerate(lista[:3]):
+        dep, mun = NOM_MUN[d]
+        b = dict(id=f"OSM-{d}-{c}-{k + 1}", fuente_registro="OpenStreetMap (Geofabrik, ODbL)", codigo_entidad=c,
+                 capa=CAPA_EXTRA.get(c) or next((x["capa"] for x in base if x["codigo_entidad"] == c), "Otras"), tipo_institucion=NOMBRE_ENT.get(c, c),
+                 nombre=nm or f"{NOMBRE_ENT.get(c, c)} de {mun.title()}", departamento=dep, municipio=mun, codigo_dane=d, localidad="", direccion="",
+                 telefono="", correo="", web="", horario="", lat_legalapp="", lon_legalapp="", legalapp_es_centroide="sin dato")
+        filas.append((b, la_, lo_, "osm_nombre", "OpenStreetMap (sede que no aparece en LegalApp)", "https://www.openstreetmap.org/", "en_municipio"))
+        afinado["sede_nueva_osm"] += 1
+dir_real, alc_real = {}, {}
+for b, la, lo, prec, *_ in filas:
+    if prec not in REALES: continue
+    k = dir_clave(b["direccion"])
+    if len(k.split()) >= 3 and re.search(r"\d", k): dir_real.setdefault((b["codigo_dane"], k), (la, lo, b["nombre"]))
+    if b["codigo_entidad"] == "ALC": alc_real.setdefault(b["codigo_dane"], (la, lo))
+PALACIO = re.compile(r"PALACIO MUNICIPAL|ALCALDIA|EDIFICIO MUNICIPAL|CENTRO ADMINISTRATIVO MUNICIPAL|\bCAM\b|PALACIO DE GOBIERNO")
+RURAL = re.compile(r"(CORREGIMIENTO|CORREG|CENTRO POBLADO|INSPECCION|CASERIO|VEREDA) (DE |DEL )?")
+for i, (b, la, lo, prec, fu, url, met) in enumerate(filas):
+    if prec not in ("centroide_municipio", "sin_coordenada", "cabecera_municipal"): continue
+    d, k, nuevo = b["codigo_dane"], dir_clave(b["direccion"]), None
+    if (d, k) in dir_real:
+        la2, lo2, nom = dir_real[(d, k)]; nuevo = (la2, lo2, "misma_direccion", f"Misma dirección que: {nom}")
+    elif PALACIO.search(norm(b["direccion"])) and d in alc_real:
+        nuevo = (*alc_real[d], "palacio_municipal", "Punto de la alcaldía del municipio")
+    else:
+        mun_n, nom_n, dir_n = norm(b["municipio"]), " " + norm(b["nombre"]) + " ", " " + norm(b["direccion"]) + " "
+        cand = [c for c in CPS.get(d, []) if c[0] not in mun_n and mun_n not in c[0] and c[0] not in DEPTOS and
+                (f" {c[0]} " in nom_n or re.search(RURAL.pattern + re.escape(c[0]) + " ", dir_n))]
+        if cand:
+            c = max(cand, key=lambda c: len(c[0])); nuevo = (c[1], c[2], "centro_poblado", f"DANE, centro poblado {c[3]}")
+        elif d in CAB:
+            nuevo = (*CAB[d], "cabecera_municipal", "DANE, cabecera municipal (DIVIPOLA)")
+    if nuevo:
+        filas[i] = (b, nuevo[0], nuevo[1], nuevo[2], nuevo[3], "", "inferido_en_municipio"); afinado[nuevo[2]] += 1
+
 # --- puntos que se repiten entre muchas entidades distintas (posible centroide no detectado)
-rep = collections.Counter((round(la, 5), round(lo, 5)) for b, la, lo, prec, *_ in filas if la is not None and prec != "centroide_municipio")
+rep = collections.Counter((round(la, 5), round(lo, 5)) for b, la, lo, prec, *_ in filas if la is not None and prec not in APROX)
 out = []
 for b, la, lo, prec, fu, url, met in filas:
-    sosp = la is not None and prec != "centroide_municipio" and rep[(round(la, 5), round(lo, 5))] >= 6
+    sosp = la is not None and prec not in APROX and rep[(round(la, 5), round(lo, 5))] >= 6
     out.append(dict(id=b["id"], codigo_entidad=b["codigo_entidad"], entidad=NOMBRE_ENT.get(b["codigo_entidad"], b["codigo_entidad"]), capa=b["capa"],
         tipo_institucion=b["tipo_institucion"], nombre=b["nombre"], departamento=b["departamento"], municipio=b["municipio"], codigo_dane=b["codigo_dane"],
         localidad=b["localidad"], direccion=b["direccion"], telefono=b["telefono"], correo=b["correo"], web=b["web"], horario=b["horario"],
         lat=f"{la:.6f}" if la is not None else "", lon=f"{lo:.6f}" if lo is not None else "", precision=prec, precision_texto=ETIQUETA.get(prec, "Sin coordenada"),
         sede_compartida="sí" if sosp else "no", validacion=met,
-        alerta=(f"El nombre sugiere otro municipio ({dudoso[b['id']]}): confirmar la sede" if b["id"] in dudoso and prec == "centroide_municipio" else ""), fuente_coordenada=fu, url_fuente_coordenada=url, fuente_registro=b["fuente_registro"],
+        alerta=(f"El nombre sugiere otro municipio ({dudoso[b['id']]}): confirmar la sede" if b["id"] in dudoso and prec in APROX
+               else "La fuente no dice en qué municipio está la sede" if not b["codigo_dane"]
+               else "Sede tomada de OpenStreetMap: no aparece en LegalApp; confirmar que sigue abierta" if b["id"].startswith("OSM-")
+               else f"El nombre menciona otro municipio ({otro_municipio(b)}): confirmar en cuál está la sede" if prec in APROX and otro_municipio(b) else ""), fuente_coordenada=fu, url_fuente_coordenada=url, fuente_registro=b["fuente_registro"],
         google_maps=gmaps(la, lo) if la is not None else "", google_maps_busqueda=gbusca(b["nombre"], b["direccion"], b["municipio"], b["departamento"], "Colombia")))
 
 # --- fusionar sedes repetidas (la base trae la misma sede desde LegalApp y desde sedes por localidad, y las fuentes se solapan):
@@ -244,7 +360,7 @@ for idxs in grupos.values():
             sim = len(ti & tj) / min(len(ti), len(tj))
             igual = jacc(tokens(out[i]["nombre"]), tokens(out[j]["nombre"])) >= 0.9
             otra_fuente = out[i]["fuente_registro"].split()[0] != out[j]["fuente_registro"].split()[0]
-            reales = "centroide_municipio" not in (out[i]["precision"], out[j]["precision"]) and out[i]["lat"] and out[j]["lat"]
+            reales = out[i]["precision"] not in APROX and out[j]["precision"] not in APROX and out[i]["lat"] and out[j]["lat"]
             cerca = reales and km(float(out[i]["lat"]), float(out[i]["lon"]), float(out[j]["lat"]), float(out[j]["lon"])) <= 0.15
             if igual or (otra_fuente and ((sim >= 0.8 and (out[i]["codigo_entidad"] != "FIS" or cerca)) or (sim >= 0.5 and cerca))):
                 for k in ("direccion", "telefono", "correo", "web", "horario", "localidad", "departamento"):
@@ -283,7 +399,8 @@ for capa in sorted({x["capa"] or "Otras" for x in con}):
         "properties": {k: x[k] for k in PROPS}} for x in xs]}, open(os.path.join(S, "geojson", re.sub(r"[^a-z0-9]+", "_", norm(capa).lower()).strip("_") + ".geojson"), "w", encoding="utf-8"),
         ensure_ascii=False, separators=(",", ":"))
 
-COLOR = {"sede_oficial": "ff2e8b57", "geocodificado_direccion": "ffd18b2e", "legalapp_sede": "ffb07a2e", "geocodificado_nombre": "ff2ea3d1", "centroide_municipio": "ff9e9e9e"}
+COLOR = {"sede_oficial": "ff2e8b57", "geocodificado_direccion": "ffd18b2e", "legalapp_sede": "ffb07a2e", "misma_direccion": "ffd18b2e", "geocodificado_nombre": "ff2ea3d1", "osm_nombre": "ff2ea3d1", "osm_unico_municipio": "ff2ea3d1",
+         "palacio_municipal": "ff2ea3d1", "centro_poblado": "ffbdbdbd", "cabecera_municipal": "ff9e9e9e", "centroide_municipio": "ff7a7a7a"}
 def desc(x):
     p = [f"<b>{escape(x['entidad'])}</b>", escape(x["direccion"]), escape(", ".join(v for v in (x["localidad"], x["municipio"], x["departamento"]) if v))]
     if x["telefono"]: p.append("Tel.: " + escape(x["telefono"]))
@@ -314,10 +431,49 @@ for capa, xs in por_capa.items():
             for x in xs[i:i + 2000]:
                 w.writerow([x["nombre"], x["entidad"], x["direccion"], x["municipio"], x["departamento"], x["telefono"], x["precision_texto"], x["lat"], x["lon"], x["google_maps_busqueda"]])
 
+# --- cobertura por municipio: ¿cada municipio tiene ubicadas las puertas que la ley obliga a tener en todos?
+OBLIGATORIAS = {"ALC": "Alcaldía", "PER": "Personería", "COM": "Comisaría de familia", "INS": "Inspección de policía",
+                "POL": "Policía Nacional", "JCM": "Juzgado civil o promiscuo municipal", "REG": "Registraduría"}
+OTRAS_PUERTAS = ["ICBF", "FIS", "CJ", "CC", "NOT"]
+TIPO_MUN = {}
+f = os.path.join(F, "divipola_centroides.csv")
+if os.path.exists(f):
+    for x in leer(f): TIPO_MUN[dane5(x["codigo_dane"])] = x.get("tipo_municipio", "")
+mejor = collections.defaultdict(dict)
+for x in out:
+    c, d = x["codigo_entidad"], x["codigo_dane"]
+    if not d: continue
+    r_ = RANGO.get(x["precision"], 10)
+    if r_ < mejor[d].get(c, (99,))[0]: mejor[d][c] = (r_, x["precision"])
+    mejor[d].setdefault("_n_" + c, 0); mejor[d]["_n_" + c] += 1
+cob, alertas_cob = [], []
+for d in sorted(NOM_MUN):
+    dep, mun = NOM_MUN[d]; nomun = "no municipalizada" in TIPO_MUN.get(d, "").lower()
+    fila = dict(codigo_dane=d, departamento=dep, municipio=mun, tipo=TIPO_MUN.get(d, ""), sedes_total=sum(v for k, v in mejor[d].items() if k.startswith("_n_")))
+    faltan, aprox = [], []
+    for c, nom in list(OBLIGATORIAS.items()) + [(c, NOMBRE_ENT[c]) for c in OTRAS_PUERTAS]:
+        n = mejor[d].get("_n_" + c, 0); pr = mejor[d].get(c, (99, ""))[1]
+        fila[f"{c}_sedes"] = n
+        fila[f"{c}_ubicacion"] = "sin sede en las fuentes" if not n else ("aproximada" if pr in APROX else "ubicada")
+        if c in OBLIGATORIAS and not nomun:
+            if not n: faltan.append(nom); alertas_cob.append(dict(codigo_dane=d, departamento=dep, municipio=mun, codigo_entidad=c, entidad=nom, alerta="sin sede en las fuentes"))
+            elif pr in APROX: aprox.append(nom); alertas_cob.append(dict(codigo_dane=d, departamento=dep, municipio=mun, codigo_entidad=c, entidad=nom, alerta="solo ubicación aproximada"))
+    fila["obligatorias_sin_sede"] = "; ".join(faltan); fila["obligatorias_solo_aproximadas"] = "; ".join(aprox)
+    fila["estado"] = ("área no municipalizada" if nomun else "sin sedes" if not fila["sedes_total"] else
+                      "completo" if not faltan and not aprox else "con faltantes" if faltan else "completo, con ubicaciones aproximadas")
+    cob.append(fila)
+with open(os.path.join(S, "cobertura_municipios.csv"), "w", encoding="utf-8", newline="") as fh:
+    w = csv.DictWriter(fh, fieldnames=list(cob[0].keys())); w.writeheader(); w.writerows(cob)
+with open(os.path.join(S, "alertas_cobertura.csv"), "w", encoding="utf-8", newline="") as fh:
+    w = csv.DictWriter(fh, fieldnames=["codigo_dane", "departamento", "municipio", "codigo_entidad", "entidad", "alerta"]); w.writeheader(); w.writerows(alertas_cob)
+cobertura = dict(municipios=len(cob), por_estado=dict(collections.Counter(x["estado"] for x in cob)),
+                 faltantes_por_entidad=dict(collections.Counter(a["entidad"] for a in alertas_cob if a["alerta"] == "sin sede en las fuentes")),
+                 aproximadas_por_entidad=dict(collections.Counter(a["entidad"] for a in alertas_cob if a["alerta"] == "solo ubicación aproximada")))
+
 def pct(v, q): return round(v[min(len(v) - 1, int(q * len(v)))], 3) if v else None
 control = dict(sedes_comparadas=len(dist_control), mediana_km=pct(dist_control, .5), p75_km=pct(dist_control, .75), p90_km=pct(dist_control, .9),
                a_menos_de_300m=sum(d <= .3 for d in dist_control), a_menos_de_1km=sum(d <= 1 for d in dist_control))
-res = dict(control_geocodificacion_vs_oficial=control, alertas_municipio=sum(1 for x in out if x["alerta"]), total=len(out), con_coordenada=len(con), por_precision=dict(collections.Counter(x["precision"] for x in out)),
+res = dict(cobertura=cobertura, afinado=dict(afinado), control_geocodificacion_vs_oficial=control, alertas_municipio=sum(1 for x in out if x["alerta"]), total=len(out), con_coordenada=len(con), por_precision=dict(collections.Counter(x["precision"] for x in out)),
     puntos_oficiales_leidos=len(oficiales), emparejados_con_base=len(asignado), oficiales_nuevos=len(nuevos), duplicados_quitados=duplicados_quitados, sedes_fusionadas=len(quitar), dane_asignado_por_poligono=dane_asignado, geocodificados_leidos=len(geo),
     municipios_con_poligono=len(poli), municipios_con_centroide=len(cent), descartes_por_validacion=dict(motivos),
     sede_compartida=sum(1 for x in out if x["sede_compartida"] == "sí"),
@@ -326,11 +482,11 @@ json.dump(res, open(os.path.join(S, "resumen.json"), "w", encoding="utf-8"), ens
 print(json.dumps({k: v for k, v in res.items() if k != "por_entidad"}, ensure_ascii=False, indent=1))
 
 # --- datos del visor web (visor/puntos.json): una fila por sede, columnas fijas para que pese poco
-PREC = ["sede_oficial", "geocodificado_direccion", "legalapp_sede", "geocodificado_nombre", "centroide_municipio"]
+PREC = sorted(RANGO, key=RANGO.get)
 CAPAS = sorted({x["capa"] or "Otras" for x in con})
 CODS = sorted({x["codigo_entidad"] for x in con})
 os.makedirs(os.path.join(AQUI, "visor"), exist_ok=True)
-json.dump({"proyecto": PROYECTO, "municipios": len({x["codigo_dane"] for x in con if x["codigo_dane"] in cent}), "precisiones": [ETIQUETA[p] for p in PREC], "capas": CAPAS,
+json.dump({"proyecto": PROYECTO, "aproximadas": [PREC.index(p) for p in PREC if p in APROX], "municipios": len({x["codigo_dane"] for x in con if x["codigo_dane"] in cent}), "precisiones": [ETIQUETA[p] for p in PREC], "capas": CAPAS,
            "entidades": [[c, NOMBRE_ENT.get(c, c), CAPAS.index(next(x["capa"] or "Otras" for x in con if x["codigo_entidad"] == c))] for c in CODS],
            "columnas": ["lat", "lon", "entidad", "precision", "nombre", "direccion", "municipio", "departamento", "telefono", "horario"],
            "filas": [[round(float(x["lat"]), 5), round(float(x["lon"]), 5), CODS.index(x["codigo_entidad"]), PREC.index(x["precision"]),

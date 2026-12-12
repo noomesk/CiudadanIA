@@ -6,17 +6,50 @@ Corte: 12 de diciembre de 2026.
 
 ## Cifras
 
-| | Sedes |
+| Ubicación | Sedes |
 |---|---|
-| Total en la matriz | 22.857 |
+| **Total en la matriz** | **23.069** |
 | Sede según una fuente oficial | 7.497 |
-| Cuadra de la dirección (cruce de sus vías) | 7.753 |
-| Ubicada por el nombre en OpenStreetMap | 237 |
+| Cuadra de la dirección (cruce de sus vías) | 8.025 |
+| Misma dirección que otra sede ya ubicada | 879 |
+| En el palacio municipal (punto de la alcaldía) | 405 |
+| Ubicada por el nombre en OpenStreetMap | 235 |
 | Sede según LegalApp | 104 |
-| Aproximada: centro del municipio | 7.161 |
-| Sin coordenada | 105 |
+| Edificio de OpenStreetMap (por nombre, o único de esa entidad en el municipio) | 83 |
+| Aproximada: centro poblado (corregimiento) de la sede | 119 |
+| Aproximada: casco urbano del municipio | 5.714 |
+| Aproximada: centro del municipio | 1 |
+| Sin coordenada | 7 |
 
-El 68 % de las sedes tiene un punto mejor que el centro del municipio. Los puntos están en 1.121 municipios. En las puertas de primer nivel, la cobertura es del 94 % o más en comisarías, personerías, Fiscalía y alcaldías, y del 82 % en Policía. El detalle está en `salida/VALIDACION.md`.
+El 75 % de las sedes (17.228) tiene un punto que lleva a la sede o a su edificio. Las demás quedan en el casco urbano o en el corregimiento, nunca en el centro geométrico del municipio, que puede caer en zona rural. Las 7 sin coordenada no traen municipio en la fuente.
+
+En las puertas de primer nivel, el punto lleva a la sede en el 96 % de las comisarías y de la Fiscalía, el 99 % de personerías y alcaldías, el 88 % de las inspecciones de policía y el 83 % de la Policía. El detalle está en `salida/VALIDACION.md`.
+
+## Cobertura por municipio
+
+Cada uno de los 1.122 municipios y áreas no municipalizadas del DANE se revisa contra las 7 puertas que todo municipio debe tener: alcaldía, personería, comisaría de familia, inspección de policía, Policía Nacional, juzgado civil o promiscuo municipal y Registraduría.
+
+| Estado | Municipios |
+|---|---|
+| Completo: las 7 puertas con su sede ubicada | 496 |
+| Completo, con alguna puerta en ubicación aproximada | 462 |
+| Con alguna puerta sin sede en ninguna fuente | 146 |
+| Área no municipalizada (la atiende el departamento) | 18 |
+
+| Puerta | Municipios sin sede en las fuentes | Municipios con sede solo aproximada |
+|---|---|---|
+| Alcaldía | 4 | 7 |
+| Personería | 5 | 8 |
+| Comisaría de familia | 9 | 36 |
+| Inspección de policía | 84 | 24 |
+| Policía Nacional | 79 | 137 |
+| Juzgado civil o promiscuo municipal | 90 | 323 |
+| Registraduría | 1 | 332 |
+
+- `salida/cobertura_municipios.csv`: una fila por municipio, con cuántas sedes tiene de cada puerta y si están ubicadas, aproximadas o faltan.
+- `salida/alertas_cobertura.csv`: una fila por puerta que falta o que solo tiene ubicación aproximada.
+
+Que un municipio salga "sin sede" no quiere decir que la entidad no exista allí. Quiere decir que ni LegalApp, ni las fuentes oficiales, ni OpenStreetMap la traen. Antes de recomendar esa puerta, se confirma con la entidad.
 
 ## Cómo verlo en Google Maps
 
@@ -35,12 +68,16 @@ El 68 % de las sedes tiene un punto mejor que el centro del municipio. Los punto
 | `salida/geojson/<capa>.geojson` | Puntos por capa en GeoJSON (WGS84) |
 | `salida/kml/<capa>.kml` | Capas para Google My Maps y Google Earth, con colores según la calidad de la ubicación |
 | `salida/mymaps/<capa>_<n>.csv` | CSV listos para importar en My Maps |
-| `salida/VALIDACION.md` | Chequeos automáticos, error de la geocodificación y cobertura por entidad |
+| `salida/VALIDACION.md` | Chequeos automáticos, error de la geocodificación, cobertura por entidad y por municipio |
+| `salida/cobertura_municipios.csv` | Una fila por municipio: sedes de cada puerta y su estado |
+| `salida/alertas_cobertura.csv` | Puertas que faltan o que solo tienen ubicación aproximada, por municipio |
 | `salida/muestra_revision.csv` | 40 puntos al azar para que una persona los revise en Google Maps |
 | `salida/fusiones.csv` | Sedes que se juntaron porque estaban repetidas entre fuentes |
 | `salida/resumen.json` | Conteos por calidad de la ubicación y por entidad |
 | `fuentes/nacional_*.csv`, `fuentes/territorial_*.csv` | Puntos oficiales normalizados, uno por fuente |
 | `fuentes/geocodificado.csv` | Direcciones convertidas en coordenadas |
+| `fuentes/registraduria_sedes.csv`, `fuentes/nacional_registraduria.csv` | Directorio oficial de sedes de la Registraduría (1.244) y su versión ubicada en el mapa |
+| `fuentes/osm_puntos_entidades.csv` | Alcaldías, estaciones de policía, palacios de justicia y otras sedes tomadas de OpenStreetMap |
 | `fuentes/divipola_centroides.csv`, `fuentes/limites_municipios/` | Centros y polígonos de los municipios (DANE) |
 | `fuentes/INVENTARIO_*.md`, `fuentes/GEOCODIFICACION.md` | URL, fecha, licencia y calidad de cada fuente, y el método de geocodificación |
 
@@ -50,11 +87,17 @@ El 68 % de las sedes tiene un punto mejor que el centro del municipio. Los punto
 
 La columna `precision` toma uno de estos valores, de mejor a peor:
 
-- `sede_oficial`
-- `geocodificado_direccion`
-- `legalapp_sede`
-- `geocodificado_nombre`
-- `centroide_municipio`
+1. `sede_oficial`: coordenada publicada por la entidad o un portal oficial.
+2. `geocodificado_direccion`: cruce de las dos vías de la dirección.
+3. `legalapp_sede`: coordenada propia de LegalApp.
+4. `osm_nombre`: edificio de OpenStreetMap con el nombre de la sede.
+5. `misma_direccion`: otra sede ya ubicada tiene la misma dirección en el mismo municipio.
+6. `geocodificado_nombre`: lugar de OpenStreetMap encontrado por el nombre.
+7. `osm_unico_municipio`: el único edificio de esa entidad en OpenStreetMap dentro del municipio, por ejemplo el único palacio de justicia.
+8. `palacio_municipal`: la dirección dice palacio municipal o alcaldía, y se usa el punto de la alcaldía.
+9. `centro_poblado`: aproximada; el corregimiento que nombra la sede, según el DANE.
+10. `cabecera_municipal`: aproximada; casco urbano del municipio.
+11. `centroide_municipio`: aproximada; centro geométrico del municipio. Solo queda en Tarapacá, que no tiene casco urbano en el DANE.
 
 ## Método
 
@@ -63,27 +106,39 @@ La columna `precision` toma uno de estos valores, de mejor a peor:
    - datos.gov.co: comisarías de MinJusticia, centros zonales del ICBF, directorio de entidades de MinTIC, INPEC y UNP.
    - Servicios de mapas de la Fiscalía.
    - Datos Abiertos de Bogotá, geoportal de la Alcaldía de Medellín e IDESC de Cali.
-   - OpenStreetMap, para juzgados, notarías y cárceles.
+   - Directorio oficial de sedes de la Registraduría (wapp.registraduria.gov.co): no trae coordenadas, así que sus direcciones se geocodifican.
+   - OpenStreetMap, para juzgados, notarías, cárceles, alcaldías y estaciones de policía.
 3. **Geocodificación:** cada dirección se ubica en el cruce de sus dos vías, calculado en local con el extracto de OpenStreetMap de Geofabrik. Se compararon 2.831 sedes que tienen a la vez punto oficial y punto geocodificado: la diferencia mediana es de 81 m, el 78 % queda a menos de 300 m y el 90 % a menos de 1 km.
 4. **Consolidación** (`consolidar.py`): se toma la mejor coordenada de cada sede, en el orden de `precision`. Cada punto se valida contra el polígono de su municipio y se descarta si cae afuera; así se descartaron 405. Luego se fusionan las sedes repetidas (una sede con número distinto nunca se fusiona) y, si no queda ningún punto válido, se usa el centro del municipio.
-5. **Validación** (`validar.py`).
+5. **Afinado de las sedes sin punto propio** (en `consolidar.py`), de la señal más fuerte a la más débil: edificio de OpenStreetMap, misma dirección que otra sede ya ubicada, palacio municipal, corregimiento nombrado y, al final, casco urbano. El único edificio de una entidad en el municipio solo se usa si su nombre corresponde a la entidad y si en el municipio hay pocas sedes de ese tipo.
+6. **Cobertura por municipio y alertas** (en `consolidar.py`).
+7. **Validación** (`validar.py`).
 
-Para regenerar todo: `python3 -I construir_base.py && python3 -I consolidar.py && python3 -I validar.py`.
+Para regenerar todo: `python3 -I construir_base.py && python3 -I consolidar.py && python3 -I validar.py`. Las fuentes que se descargan o se calculan aparte tienen su propio script en `scripts/`: `osm_puntos_entidades.py`, `registraduria_descargar.py` y `registraduria_geocodificar.py`.
 
 El nombre del proyecto que aparece en las capas está en la constante `PROYECTO` de `consolidar.py`.
 
 ## Alertas
 
-- **Ubicación aproximada:** los puntos por cruce de vías llevan a la cuadra, no a la puerta. Los del centro del municipio son solo una referencia. Antes de ir, conviene confirmar la dirección con la entidad.
-- **942 sedes de LegalApp con municipio dudoso:** el nombre apunta a otro municipio; por ejemplo, una oficina de registro "de Duitama" está registrada en otro municipio. Están marcadas en la columna `alerta`.
-- **Sedes compartidas:** 3.229 sedes comparten punto con otras cinco o más, por ejemplo en palacios de justicia o casas de justicia. Están marcadas en `sede_compartida`.
+La columna `alerta` marca 1.454 sedes:
+
+- **954 con municipio dudoso, según la geocodificación:** el nombre apunta a otro municipio; por ejemplo, una oficina de registro "de Duitama" registrada en otro municipio.
+- **471 cuyo nombre menciona otro municipio:** por ejemplo, "Estación de Policía San Alberto" registrada en Medellín. Son probables errores de LegalApp y quedan en ubicación aproximada.
+- **21 tomadas de OpenStreetMap:** no aparecen en LegalApp; hay que confirmar que siguen abiertas.
+- **8 sin municipio en la fuente.**
+
+Otras cosas que conviene saber:
+
+- **Ubicación aproximada:** los puntos por cruce de vías llevan a la cuadra, no a la puerta. Los del casco urbano o el corregimiento son solo una referencia. Antes de ir, conviene confirmar la dirección con la entidad.
+- **Sedes compartidas:** 3.642 sedes comparten punto con otras cinco o más, por ejemplo en palacios de justicia o casas de justicia. Están marcadas en `sede_compartida`.
 - **Datos para contrastar:**
   - Las sedes de la Personería de Bogotá son de 2019.
   - Las capas del plan de ordenamiento de Medellín y Cali son de 2014.
-- **Sin coordenadas oficiales:** Medicina Legal, Registraduría, notarías, Rama Judicial, Defensoría, Procuraduría, Unidad para las Víctimas y MinTrabajo. Sus puntos salen de la geocodificación o del centro del municipio.
+- **Sin coordenadas oficiales:** Medicina Legal, Registraduría, notarías, Rama Judicial, Defensoría, Procuraduría, Unidad para las Víctimas y MinTrabajo. Sus puntos salen de la geocodificación, de OpenStreetMap o del afinado.
 
 ## Licencias de las fuentes
 
 - datos.gov.co y portales de datos abiertos: CC BY-SA 4.0 o la licencia que indica cada conjunto (ver los inventarios).
 - OpenStreetMap: ODbL 1.0, © colaboradores de OpenStreetMap.
 - DANE: DIVIPOLA y Marco Geoestadístico Nacional 2023.
+- Registraduría: directorio público de su sitio oficial; no declara licencia, se usa con fines informativos y con atribución.
