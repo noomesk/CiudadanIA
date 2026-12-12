@@ -136,3 +136,14 @@ Archivos: taxonomia_ramas.csv, taxonomia_submaterias.csv, enfoques_diferenciales
 - SUIT: 53 de 71 submaterias con trámite oficial y enlace a gov.co (17 exactas).
 - Corte Constitucional: 599 sentencias T de 2025-2026; salud y pensión son el 28 %; 86 sentencias ancla.
 - Detalle en `cruce-croma-12dic.md`; los datos quedaron dentro de `taxonomia.json` (bloque `croma`) y `taxonomia_submaterias.csv`.
+
+## 9. Requisitos habilitantes ("Antes de ir")
+
+Detalle en `investigacion/requisitos-habilitantes-12dic.md`.
+
+- **Fichas:** las 71 submaterias tienen ficha de requisito previo, constancia, documentos, plazo, causas de devolución, abogado, excepciones y norma. También hay 8 requisitos transversales.
+- **Base:** documento de Ariel. Se le corrigieron 82 citas o afirmaciones y se le agregó lo que le faltaba.
+- **Validación en dos capas antes de publicar:**
+  1. Un verificador independiente por grupo, con Croma: 9 fichas bien, 59 corregidas, 3 retiradas y 22 errores graves resueltos.
+  2. Una revisión automática de lenguaje, coherencia y campos vacíos: 0 errores.
+- **Taxonomía:** se corrigieron 19 submaterias (conciliación, paso previo y notas), por ejemplo restitución de inmueble sin conciliar y querellas con conciliación obligatoria. El acierto con los 120 casos no cambió.
