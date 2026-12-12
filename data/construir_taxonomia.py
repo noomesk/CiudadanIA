@@ -410,6 +410,35 @@ for rid, nom, cubre, nocubre, kw, cat_la, dane in RAMAS:
         "legalapp_categoria": cat_la, "legalapp_n_rutas": la.get(rid, 0), "dane_categoria": dane,
     })
 
+# Correcciones de la validación de requisitos (12-dic, verificadas con Croma; ver requisitos/validacion_*.csv)
+# índices: 5 paso_previo, 6 primera, 7 otras, 9 conciliacion, 10 nota
+CORR = {
+ "FAM01": {6: "ICBF CC", 7: "COM CEQ CJU CJ FIS", 10: "Conciliar antes de demandar, salvo violencia intrafamiliar (la víctima puede ir directo al juez). La comisaría concilia alimentos solo donde no hay defensor de familia. Si hay incumplimiento, además se puede denunciar; la Fiscalía lo evalúa."},
+ "FAM02": {6: "ICBF CC", 7: "COM CEQ CJU CJ", 10: "Conciliar antes de demandar, salvo violencia intrafamiliar (la víctima puede ir directo al juez). La comisaría concilia solo donde no hay defensor de familia."},
+ "FAM04": {9: "depende", 10: "De mutuo acuerdo: notaría, sin conciliar. Sin acuerdo: la conciliación es requisito antes del juez, salvo violencia intrafamiliar."},
+ "FAM07": {9: "no se concilia", 10: "La filiación no se concilia; los alimentos del niño sí exigen conciliar (ver cuota de alimentos). El defensor de familia puede citar al presunto padre para que reconozca voluntariamente; si no, se demanda y el ICBF puede presentar la demanda."},
+ "CIV01": {9: "depende", 10: "Para que te devuelvan el inmueble arrendado (restitución) o para cobrar con un título ejecutivo no tienes que conciliar. Para otros reclamos del contrato (por ejemplo, el depósito) sí es requisito."},
+ "CIV02": {10: "Conciliar antes de demandar, salvo proceso ejecutivo (con título) y monitorio."},
+ "CIV06": {9: "depende", 10: "Pertenencia (prescripción) y divisorio: sin conciliación previa. Otros reclamos sobre el inmueble ante el juez: la conciliación es requisito."},
+ "CIV07": {9: "depende", 10: "Para impugnar actas o demandar ante el juez, la conciliación es requisito. El comité de convivencia es voluntario. Si es ruido o mascotas, va a POL01."},
+ "LAB04": {5: "Si no estás de acuerdo con la calificación de origen o de pérdida de capacidad, dilo por escrito dentro de los 10 días siguientes; además, reclamo escrito a la ARL"},
+ "SSO05": {5: "Decir por escrito que no estás de acuerdo con el dictamen dentro de los 10 días siguientes"},
+ "SSO04": {10: "La Supersalud recibe la queja contra la EPS (vigilancia), pero no decide como juez el pago de incapacidades. Si quien no paga es el empleador: Inspección de trabajo. Para obligar el pago: juez laboral."},
+ "ADM01": {9: "depende", 10: "Sin respuesta a tiempo: tutela ante el juez municipal (sin conciliar). Si vas a demandar la decisión ante el juez administrativo, la conciliación ante la Procuraduría es requisito."},
+ "PEN01": {9: "requisito", 10: "Hurto simple o estafa de hasta 150 salarios mínimos: querella dentro de 6 meses y conciliación obligatoria; si no vas, se entiende que desistes. Hurto calificado (con violencia): denuncia directa, sin conciliación."},
+ "PEN02": {10: "Lesiones leves: querella dentro de 6 meses y conciliación obligatoria; si no vas, se entiende que desistes. Amenazas: denuncia directa, sin conciliación."},
+ "PEN04": {10: "Presenta la querella dentro de 6 meses y pasa por la conciliación obligatoria (fiscal, centro de conciliación o conciliador en equidad). Para retirar una publicación: pide primero la rectificación a quien publicó y, si no responde, tutela."},
+ "PEN05": {9: "depende", 10: "Estafa o suplantación para engañar: querella dentro de 6 meses y conciliación. Acceso abusivo o robo de datos: denuncia directa, en línea o en el CAI Virtual de la Policía."},
+ "PEN07": {10: "Lesiones culposas: querella dentro de 6 meses y conciliación obligatoria; si no vas, se entiende que desistes. Homicidio culposo: denuncia directa."},
+ "AGR03": {10: "Perturbación: inspección de policía, sin conciliación previa obligatoria. Para que el juez reconozca la servidumbre, la conciliación es requisito."},
+ "AMB01": {5: "Para la acción popular: solicitud escrita previa a la autoridad (15 días), salvo peligro inminente"},
+}
+for _n, _t in enumerate(S):
+    if _t[0] in CORR:
+        _l = list(_t)
+        for _k, _v in CORR[_t[0]].items(): _l[_k] = _v
+        S[_n] = tuple(_l)
+
 subs_out = []
 for (sid, rid, nom, ej, ruta, previo, prim, otras, juez, conc, nconc, norma, remitir, estado) in S:
     subs_out.append({
@@ -446,6 +475,29 @@ croma_json = {so["id_submateria"]: {
     "sentencias_ancla": [{k: x[k] for k in ("sentencia", "fecha", "que_dice_util", "url")} for x in anc.get(so["id_submateria"], [])],
 } for so in subs_out}
 
+# Requisitos habilitantes por submateria (12-dic, a partir del documento de Ariel, verificados con Croma)
+RQ_CAMPOS = ["requisito_previo", "constancia_que_prueba", "documentos_para_llevar", "plazo", "causas_de_inadmision", "abogado", "excepciones", "norma_requisito", "fuente", "verificado", "validacion"]
+rq = {}
+for g in "ABC":
+    # se usa la versión validada (segunda revisión independiente con Croma); si no existe, la original
+    f = os.path.join(AQUI, "requisitos", f"requisitos_{g}_validado.csv")
+    if not os.path.exists(f): f = os.path.join(AQUI, "requisitos", f"requisitos_{g}.csv")
+    if os.path.exists(f):
+        for x in csv.DictReader(open(f, encoding="utf-8")): rq[x["id_submateria"].strip()] = x
+for so in subs_out:
+    x = rq.get(so["id_submateria"], {})
+    for k in RQ_CAMPOS: so["req_" + k] = (x.get(k) or "").strip()
+REQ_TRANSVERSALES = [
+    ("Autoridad correcta", "Acudir a la puerta que corresponde por tema, lugar y cuantía; si no, la devuelven o la remiten y se pierde tiempo."),
+    ("Paso previo cumplido", "Conciliación, reclamación directa, reclamación administrativa, querella o recurso, cuando la ley lo pide, con la constancia que lo prueba."),
+    ("Plazo vivo", "Revisar que no se haya vencido el término (caducidad, prescripción, querella, recurso, reclamo de factura)."),
+    ("Quién reclama y contra quién", "La persona afectada o quien la representa, y el nombre de la persona o entidad responsable."),
+    ("Qué pide", "Una petición clara y concreta, coherente con lo que reclamó antes."),
+    ("Hechos y pruebas", "Relato ordenado con fechas y los documentos que lo respaldan."),
+    ("Canal digital y copia", "En demandas: indicar correo o canal digital de las partes y enviar copia al demandado al mismo tiempo (Ley 2213 de 2022 art. 6), salvo que se pidan medidas cautelares."),
+    ("Abogado o no", "Saber si el trámite exige abogado; si sí, buscar asesoría gratuita en consultorio jurídico, Defensoría o personería."),
+]
+
 def escribir(nombre, filas):
     with open(os.path.join(AQUI, nombre), "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0].keys())); w.writeheader(); w.writerows(filas)
@@ -464,6 +516,8 @@ json.dump({
     "enfoques": [dict(id=a, enfoque=b, linea=c, puertas=codigos(d), norma=e, nota=f) for a,b,c,d,e,f in ENFOQUES],
     "asesoria_gratuita": [{"codigo": c, "nombre": ENT[c][0]} for c in ASESORIA],
     "desempate": [dict(si_el_relato_dice=a, pregunta=b, segun_respuesta=c) for a,b,c in DESEMPATE],
+    "requisitos_transversales": [{"requisito": a, "que_revisar": b} for a, b in REQ_TRANSVERSALES],
+    "requisitos_criterio": "Lo que la autoridad suele pedir para no devolver el trámite. Orienta; no es asesoría legal ni califica si algo es legal o ilegal.",
     "croma": {"fuente": "Croma (API de datos de gobierno): SUIT de Función Pública, relatoría de la Corte Constitucional, SIDN y Función Pública para normas; consultado el 12-dic-2026",
               "por_submateria": croma_json},
 }, open(os.path.join(AQUI, "json", "taxonomia.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

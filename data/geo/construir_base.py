@@ -1,0 +1,87 @@
+"""Base de entidades a georreferenciar (CiudadanIA, 12-dic-2026).
+Une LegalApp (MinJusticia) y sedes_por_localidad, asigna el código de entidad de la
+taxonomía y el código DANE, y marca si la coordenada de LegalApp es un centroide municipal."""
+import csv, collections, os, unicodedata, re
+AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI)
+def norm(s):
+    s = unicodedata.normalize("NFD", (s or "").upper()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = re.sub(r"\(.*?\)", "", s); s = re.sub(r"[^A-Z0-9 ]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+MAPA = [  # (contiene, código, capa)
+    ("COMISARIA DE FAMILIA", "COM", "Familia"), ("DEFENSORIA DE FAMILIA", "ICBF", "Familia"), ("INSTITUTO COLOMBIANO DE BIENESTAR", "ICBF", "Familia"),
+    ("INSPECCION DE POLICIA", "INS", "Convivencia y policía"), ("CENTRO DE CONVIVENCIA", "CJ", "Acceso a la justicia"), ("CASA DE JUSTICIA", "CJ", "Acceso a la justicia"),
+    ("PERSONERIA", "PER", "Ministerio Público"), ("PROCURADURIA", "PRO", "Ministerio Público"), ("DEFENSORIA DEL PUEBLO", "DEF", "Ministerio Público"),
+    ("CENTRO DE CONCILIACION", "CC", "Acceso a la justicia"), ("CONSULTORIO JURIDICO", "CJU", "Acceso a la justicia"), ("CENTROS DE ARBITRAJE", "CC", "Acceso a la justicia"),
+    ("NOTARIA", "NOT", "Registro y notariado"), ("REGISTRADURIA", "REG", "Registro y notariado"), ("OFICINAS DE REGISTRO DE INSTRUMENTOS", "ORIP", "Registro y notariado"),
+    ("JUZGADO DE FAMILIA", "JFA", "Juzgados"), ("JUZGADO DE MENORES", "JFA", "Juzgados"), ("JUZGADO PROMISCUO MUNICIPAL", "JCM", "Juzgados"), ("JUZGADO CIVIL", "JCM", "Juzgados"),
+    ("JUZGADO DE PEQUENAS CAUSAS", "JCM", "Juzgados"), ("JUZGADO LABORAL", "JLA", "Juzgados"), ("JUZGADO ADMINISTRATIVO", "JAD", "Juzgados"),
+    ("JUZGADO DE EJECUCION DE PENAS", "JEP", "Juzgados"), ("JUZGADO PENAL PARA ADOLESCENTES", "JPA", "Juzgados"), ("JUZGADO PENAL", "JPE", "Juzgados"),
+    ("JUZGADO PROMISCUO DEL CIRCUITO", "JPC", "Juzgados"), ("JUEZ DE RESTITUCION", "JRT", "Juzgados"), ("CENTROS DE SERVICIOS ADMINISTRATIVOS", "CSJ", "Juzgados"),
+    ("INSPECCION DE TRABAJO", "ITR", "Trabajo y seguridad social"), ("COLPENSIONES", "COLP", "Trabajo y seguridad social"), ("BEPS", "COLP", "Trabajo y seguridad social"),
+    ("FISCALIA", "FIS", "Penal y víctimas"), ("MEDICINA LEGAL", "MED", "Penal y víctimas"), ("POLICIA NACIONAL", "POL", "Convivencia y policía"),
+    ("INSTITUTO NACIONAL PENITENCIARIO", "INPEC", "Penal y víctimas"), ("UNIDAD ADMINISTRATIVA ESPECIAL PARA LA ATENCI", "UV", "Penal y víctimas"),
+    ("UNIDAD DE RESTITUCION", "URT", "Tierras y ambiente"), ("AGENCIA NACIONAL DE TIERRAS", "ANT", "Tierras y ambiente"), ("CORPORACION AUTONOMA", "CAR", "Tierras y ambiente"),
+    ("UNIDAD NACIONAL DE PROTECCION", "UNP", "Penal y víctimas"), ("MIGRACION COLOMBIA", "MIG", "Trámites del Estado"),
+    ("ALCALDIA", "ALC", "Trámites del Estado"), ("SECRETARIA DE TRANSITO", "TTO", "Trámites del Estado"), ("OFICINA DE TRANSITO", "TTO", "Trámites del Estado"),
+    ("SECRETARIA DE SALUD", "SSM", "Trámites del Estado"), ("SECRETARIA DE EDUCACION", "SED", "Trámites del Estado"),
+    ("SUPERINTENDENCIA DE SERVICIOS PUBLICOS", "SSP", "Superintendencias"), ("SUPERINTENDENCIA DE INDUSTRIA", "SIC", "Superintendencias"),
+    ("SUPERINTENDENCIA FINANCIERA", "SFC", "Superintendencias"), ("DEFENSOR DEL CONSUMIDOR FINANCIERO", "SFC", "Superintendencias"),
+    ("SUPERINTENDENCIA NACIONAL DE SALUD", "SNS", "Superintendencias"), ("SUPERINTENDENCIA DE SOCIEDADES", "SSO", "Superintendencias"),
+    ("JEP", "JEPAZ", "Penal y víctimas"),
+]
+def codigo(tipo):
+    t = norm(tipo)
+    for k, c, capa in MAPA:
+        if k in t: return c, capa
+    return "", ""
+# DANE por (departamento, municipio)
+dane = {}
+for x in csv.DictReader(open(os.path.join(RAIZ, "directorio_puertas.csv"), encoding="utf-8")):
+    dane[(norm(x["departamento"]), norm(x["municipio"]))] = x["codigo_dane"]
+    dane.setdefault(("*", norm(x["municipio"])), []).append(x["codigo_dane"]) if False else None
+mun_unico = collections.defaultdict(set)
+for (d, m), c in dane.items(): mun_unico[m].add(c)
+ALIAS_D = {"BOGOTA D C": "BOGOTA D C", "BOGOTA": "BOGOTA D C", "SAN ANDRES": "ARCHIPIELAGO DE SAN ANDRES PROVIDENCIA Y SANTA CATALINA", "VALLE": "VALLE DEL CAUCA", "NORTE SANTANDER": "NORTE DE SANTANDER"}
+ALIAS_M = {"CHIBOLO": "CHIVOLO", "MOMPOS": "MOMPOX", "CALI": "SANTIAGO DE CALI", "CUCUTA": "SAN JOSE DE CUCUTA", "SANTAFE DE ANTIOQUIA": "SANTA FE DE ANTIOQUIA",
+           "DON MATIAS": "DONMATIAS", "SAN JUAN DE RIO SECO": "SAN JUAN DE RIOSECO", "LEGUIZAMO": "PUERTO LEGUIZAMO", "SAN PEDRO": "SAN PEDRO DE LOS MILAGROS",
+           "SAN VICENTE": "SAN VICENTE FERRER", "CERRO SAN ANTONIO": "CERRO DE SAN ANTONIO", "SAN ANDRES SOTAVENTO": "SAN ANDRES DE SOTAVENTO", "SINCE": "SAN LUIS DE SINCE", "PALMITO": "SAN ANTONIO DE PALMITO", "TOLU VIEJO": "SAN JOSE DE TOLUVIEJO"}
+def cod_dane(dep, mun):
+    d, m = norm(dep), norm(mun)
+    d = ALIAS_D.get(d, d)
+    if (d, m) in dane: return dane[(d, m)]
+    for (dd, mm), c in dane.items():
+        if mm == m and (dd.startswith(d[:5]) or d.startswith(dd[:5])): return c
+    m = ALIAS_M.get(m, m)
+    if len(mun_unico.get(m, ())) == 1: return next(iter(mun_unico[m]))
+    cand = [c for (dd, mm), c in dane.items() if (dd.startswith(d[:5]) or d.startswith(dd[:5])) and m and (set(m.split()) <= set(mm.split()) or m in mm or mm in m)]
+    if len(cand) == 1: return cand[0]
+    if m.startswith("BOGOTA"): return "11001"
+    return ""
+filas = []
+la = list(csv.DictReader(open(os.path.join(RAIZ, "legalapp_instituciones.csv"), encoding="utf-8")))
+pc = collections.Counter((x["latitud"], x["longitud"]) for x in la if x["latitud"])
+for x in la:
+    if x["tipo_institucion"] in ("CONCILIADOR EN EQUIDAD",): continue
+    c, capa = codigo(x["tipo_institucion"])
+    if not c: continue
+    try: lat, lon = float(x["latitud"]), float(x["longitud"])
+    except ValueError: lat = lon = None
+    centroide = bool(lat is not None and pc[(x["latitud"], x["longitud"])] >= 3)
+    filas.append(dict(id=f"LA{x['id']}", fuente_registro="LegalApp (MinJusticia)", codigo_entidad=c, capa=capa, tipo_institucion=x["tipo_institucion"].strip(),
+        nombre=x["nombre"].strip(), departamento=x["departamento"].strip(), municipio=x["municipio"].strip(), codigo_dane=cod_dane(x["departamento"], x["municipio"]),
+        localidad=x["localidad"].strip(), direccion=x["direccion"].strip(), telefono=x["telefono"].strip(), correo=x["correo"].strip(), web=(x["web"] or x["portal_web"]).strip(),
+        horario=x["horario"].strip(), lat_legalapp=x["latitud"] if lat is not None and lat != 0 else "", lon_legalapp=x["longitud"] if lat is not None and lat != 0 else "",
+        legalapp_es_centroide="sí" if centroide else ("sin dato" if not lat else "no")))
+TIPO_SL = {"inspeccion_policia": ("INS", "Convivencia y policía", "INSPECCIÓN DE POLICÍA"), "comisaria_familia": ("COM", "Familia", "COMISARÍA DE FAMILIA"),
+           "personeria_local": ("PER", "Ministerio Público", "PERSONERÍA LOCAL"), "casa_justicia": ("CJ", "Acceso a la justicia", "CASA DE JUSTICIA")}
+for i, x in enumerate(csv.DictReader(open(os.path.join(RAIZ, "sedes_por_localidad.csv"), encoding="utf-8")), 1):
+    c, capa, t = TIPO_SL[x["tipo"]]
+    filas.append(dict(id=f"SL{i}", fuente_registro="Sedes por localidad (equipo, " + x["fecha_dato"] + ")", codigo_entidad=c, capa=capa, tipo_institucion=t,
+        nombre=x["nombre"], departamento="", municipio=x["ciudad"], codigo_dane=x["codigo_dane"], localidad=x["localidad_o_comuna"], direccion=x["direccion"],
+        telefono=x["telefono"], correo=x["correo"], web=x["fuente_url"], horario=x["horario"], lat_legalapp="", lon_legalapp="", legalapp_es_centroide="sin dato"))
+cols = list(filas[0].keys())
+with open(os.path.join(AQUI, "base_entidades.csv"), "w", encoding="utf-8", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(filas)
+print(len(filas), "entidades;", sum(1 for x in filas if not x["codigo_dane"]), "sin DANE;",
+      collections.Counter(x["legalapp_es_centroide"] for x in filas))
+print(collections.Counter(x["codigo_entidad"] for x in filas).most_common())
