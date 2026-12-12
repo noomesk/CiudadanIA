@@ -118,3 +118,14 @@ Primer filtro por rama del derecho, alineado con las categorías de LegalApp (Mi
 - Los 120 casos de prueba quedan con rama y submaterias válidas (casos_taxonomia.csv), para medir acierto en dos niveles.
 
 Archivos: taxonomia_ramas.csv, taxonomia_submaterias.csv, enfoques_diferenciales.csv, reglas_desempate.csv, casos_taxonomia.csv y json/taxonomia.json (construir_taxonomia.py los regenera).
+
+## 7. Prueba de acierto (120 casos)
+
+`prueba_acierto.py` califica cualquier versión del agente en tres niveles: rama, submateria y puerta (primera puerta o paso previo; "aceptable" si la esperada está entre sus otras puertas).
+
+- Línea base sin IA (palabras clave de la taxonomía): rama 72,5 %, submateria 52,5 %, puerta aceptable 90 %. Es el piso: el agente debe superarlo.
+- Techo (si elige siempre la submateria correcta): puerta aceptable 100 %. Confirma que la taxonomía y los casos están alineados.
+- Para medir al agente: correr `prompt_clasificador.md` sobre `predicciones_plantilla.csv`, llenar la columna `submateria` y ejecutar `python3 prueba_acierto.py --predicciones predicciones_plantilla.csv`.
+- Salida: `resultados_acierto.csv` (caso por caso) y `json/resultados_acierto.json`.
+- **Prueba a ciegas con un agente (Claude Sonnet, solo con el prompt y los relatos, sin ver las respuestas):** rama 97,5 %, submateria 89,2 %, puerta exacta 87,5 %, puerta aceptable 100 %. En ninguno de los 120 casos mandó a la persona a una puerta equivocada. Predicciones en `predicciones_agente_sonnet.csv`; `resultados_acierto.csv` muestra esta corrida.
+- De los 13 fallos de submateria, 10 son casos donde el agente eligió una submateria nueva más precisa que la etiqueta original (C79, C80, C84, C88, C98, C105, C107, C108, y C16 y C72 en tierra rural). No se cambió la etiqueta: queda para que Sharon decida si se aceptan.
