@@ -1,0 +1,57 @@
+# Reglas de arriendo (submateria CIV01 de data/json/taxonomia.json).
+# Base: CIV01 -> primera puerta CC CEQ CJU, conciliación "requisito", si no hay acuerdo juez civil.
+
+# TODO: validar con abogado
+- id: arriendo_restitucion
+  description: >
+    El arrendador quiere que le entreguen el inmueble. La taxonomía dice "requisito",
+    pero la verificación jurídica R04 corrigió que en la restitución la conciliación NO es obligatoria.
+  source: >
+    data/docs/ESTADO-VERIFICACION-12dic.md (R04, Ley 2220 de 2022 art. 68 inc. 2; CGP art. 384);
+    data/guia_respuesta.md; data/json/legalapp_rutas.json id 175
+  validated: false
+  priority: 10
+  when:
+    submateria_in: [CIV01]
+    text_any:
+      - "no me paga el arriendo"
+      - "no paga el arriendo"
+      - "inquilino no paga"
+      - "no se va"
+      - "que me entregue"
+      - "que desocupe"
+      - "recuperar el inmueble"
+      - "recuperar la casa"
+      - "sacar al inquilino"
+      - "restitucion"
+  then:
+    set_conciliation: "No es obligatoria para la restitución del inmueble (Ley 2220 de 2022 art. 68 inc. 2). Conciliar es opcional."
+    primary_doors: "JCM CC"
+    add_note: "Para que el inquilino entregue el inmueble, la vía es el proceso de restitución ante el juez civil. No hace falta conciliar antes."
+    add_norms: ["Ley 2220 de 2022 art. 68 inc. 2", "Ley 1564 de 2012 art. 384"]
+
+# TODO: validar con abogado
+- id: arriendo_deposito
+  description: >
+    El inquilino reclama la devolución del depósito o de una plata pagada al arrendador.
+    Se mantiene la base CIV01 (conciliación como requisito para cobrar).
+  source: data/json/taxonomia.json#CIV01 (nota "Conciliar antes de demandar la restitución o el pago")
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [CIV01]
+    text_any: ["deposito", "no me devuelve", "devolver la plata", "me devuelva"]
+  then:
+    add_note: "Para cobrar el depósito, el primer paso gratuito es una conciliación."
+
+# TODO: validar con abogado
+- id: arriendo_que_quiere
+  description: Si no está claro si quiere el inmueble o la plata, se pregunta (cambia la puerta).
+  source: data/docs/ENTREGA-EQUIPO-12dic.md ("en el arriendo, ¿quiere el inmueble o la plata?"); data/guia_respuesta.md
+  validated: false
+  priority: 90
+  when:
+    submateria_in: [CIV01]
+    confidence_below: 0.6
+  then:
+    add_question: "¿Quiere recuperar el inmueble o que le paguen una plata?"

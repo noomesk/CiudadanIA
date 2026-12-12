@@ -1,0 +1,40 @@
+# Cuándo remitir a una persona en vez de dar la ruta (aplica a cualquier submateria).
+
+# TODO: validar con abogado
+- id: proceso_en_curso
+  description: Ya hay un proceso abierto. La herramienta no orienta dentro de un proceso.
+  source: 'data/guia_respuesta.md ("Cuándo remitir a una persona": audiencia, me notificaron, radicado, me demandaron)'
+  validated: false
+  priority: 5
+  when:
+    text_any: ["audiencia", "me notificaron", "radicado", "me demandaron", "me llego una demanda"]
+  then:
+    refer:
+      motivo: "Ya hay un proceso en curso: lo debe revisar una persona."
+      a_quien: "Consultorio jurídico, Defensoría del Pueblo o personería"
+
+# TODO: validar con abogado
+- id: exterior
+  description: La persona o la otra parte vive en el exterior.
+  source: data/guia_respuesta.md ("La persona o la otra parte vive en el exterior")
+  validated: false
+  priority: 6
+  when:
+    text_any: ["vive en el exterior", "vive afuera", "en estados unidos", "en espana", "en venezuela", "en otro pais"]
+  then:
+    refer:
+      motivo: "Una de las partes vive fuera de Colombia: lo debe revisar una persona."
+      a_quien: "Consultorio jurídico, Defensoría del Pueblo o personería"
+
+# TODO: validar con abogado
+- id: pide_demanda_o_estrategia
+  description: La persona pide redactar una demanda o una estrategia (asesoría, no orientación).
+  source: data/guia_respuesta.md ("La persona pide redactar una demanda o una estrategia")
+  validated: false
+  priority: 7
+  when:
+    text_any: ["redacteme", "escribame la demanda", "hagame la demanda", "que estrategia", "como le gano"]
+  then:
+    refer:
+      motivo: "Redactar una demanda o una estrategia es asesoría legal: lo hace un abogado."
+      a_quien: "Consultorio jurídico (gratis), Defensoría del Pueblo o personería"

@@ -1,0 +1,26 @@
+# Ruido y convivencia (POL01 de data/json/taxonomia.json).
+# Base: primera puerta INS, paso previo "Hablar con el vecino o el comité de convivencia".
+
+# TODO: validar con abogado
+- id: ruido_en_conjunto
+  description: Si el conflicto es dentro de un conjunto o edificio, se suma el comité de convivencia (Ley 675 de 2001).
+  source: data/json/legalapp_rutas.json ids 141 y 894 (Ley 675 de 2001 art. 58); data/json/taxonomia.json#desempate ("el vecino")
+  validated: false
+  priority: 50
+  when:
+    submateria_in: [POL01]
+    text_any: ["conjunto", "edificio", "apartamento de arriba", "administracion", "propiedad horizontal"]
+  then:
+    add_note: "Si viven en conjunto o edificio, también puede acudir al comité de convivencia del conjunto."
+    add_norms: ["Ley 675 de 2001 art. 58"]
+
+# TODO: validar con abogado
+- id: ruido_base_legal
+  description: El ruido es un comportamiento de convivencia del Código de Policía.
+  source: data/json/legalapp_rutas.json id 1071 (Ley 1801 de 2016; Ley 2450 de 2025); data/json/casos_limite.json L01
+  validated: false
+  priority: 60
+  when:
+    submateria_in: [POL01]
+  then:
+    add_norms: ["Ley 1801 de 2016"]
