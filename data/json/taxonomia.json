@@ -1211,7 +1211,7 @@
    "otras_puertas_codigos": "POL CJ PER CJU",
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "depende",
-   "nota": "En algunos casos (hurto o estafa de menor cuantía) la Fiscalía cita primero a conciliar. La Fiscalía indica cuál aplica.",
+   "nota": "Hurto simple o estafa de menor cuantía: la Fiscalía puede citar primero a conciliar. Hurto calificado (con violencia): va directo a denuncia, sin conciliación.",
    "norma_base": "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022",
    "remitir_a_persona_si": "",
    "estado": "verificada",

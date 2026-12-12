@@ -1,0 +1,982 @@
+[
+ {
+  "id": "1",
+  "titulo": "SOLICITUD DERECHO DE RETRACTO",
+  "tema": "Capitulaciones",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Formato de Reclamación Directa - derecho de retracto - Consumo.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Formato de Reclamación Directa - derecho de retracto - Consumo.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/001_Formato de Reclamación Directa - derecho de retracto - Consumo.doc",
+  "bytes": "53248"
+ },
+ {
+  "id": "3",
+  "titulo": "ACCIÓN DE PROTECCIÓN AL CONSUMIDOR",
+  "tema": "Violación a los derechos del consumidor de bienes y servicios",
+  "descripcion": "Minuta de la demanda para el uso de datos ante la SIC. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Acción de protección al consumidor - Consumidor.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Acción de protección al consumidor - Consumidor.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/003_Acción de protección al consumidor - Consumidor.docx",
+  "bytes": "32872"
+ },
+ {
+  "id": "6",
+  "titulo": "PERMISO SALIDA DE MENOR DE EDAD DEL PAÍS",
+  "tema": "Permiso para salida del país",
+  "descripcion": "Minuta de permiso para la salida de un menor de edad del país. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Permiso salida menor_Familiar.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Permiso salida menor_Familiar.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/006_Permiso salida menor_Familiar.docx",
+  "bytes": "28019"
+ },
+ {
+  "id": "7",
+  "titulo": "FORMATO SALIDA MENORES DE EDAD DEL PAÍS POR MIGRACIÓN",
+  "tema": "Permiso para salida del país",
+  "descripcion": "Minuta de permiso para la salida de un menor de edad del país propuesto por Migración Colombia . El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Formato migración salida del menor - Familia.pdf",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Formato migración salida del menor - Familia.pdf",
+  "archivo_local": "datos/externos/legalapp/minutas/007_Formato migración salida del menor - Familia.pdf",
+  "bytes": "142948"
+ },
+ {
+  "id": "9",
+  "titulo": "SOLICITUD DE ELIMINACIÓN DE MATERIAL CON DATOS SENSIBLES",
+  "tema": "Protección de datos personales",
+  "descripcion": "Minuta de para realizar una Solicitud eliminación de material sensible. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud de eliminación de material con datos personales ante la SIC  - Consumidor.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud de eliminación de material con datos personales ante la SIC  - Consumidor.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/009_Solicitud de eliminación de material con datos personales ante la SIC  - Consumidor.docx",
+  "bytes": "30962"
+ },
+ {
+  "id": "11",
+  "titulo": "QUEJA CONTRA ABOGADO",
+  "tema": "Régimen disciplinario de los abogados",
+  "descripcion": "Minuta para presentar queja contra abogado ante el Consejo Superior de la Judicatura. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Queja en contra de abogado titulado - Disciplinario.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Queja en contra de abogado titulado - Disciplinario.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/011_Queja en contra de abogado titulado - Disciplinario.docx",
+  "bytes": "31845"
+ },
+ {
+  "id": "12",
+  "titulo": "SOLICITUD DISOLUCIÓN PATRIMONIAL",
+  "tema": "Sociedad Patrimonial: Declaración de Disolución.",
+  "descripcion": "Minuta para solicitar la disolución y liquidación de la sociedad patrimonial ante Notario. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud de disolución de sociedad patrimonial - Familiar.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud de disolución de sociedad patrimonial - Familiar.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/012_Solicitud de disolución de sociedad patrimonial - Familiar.docx",
+  "bytes": "33609"
+ },
+ {
+  "id": "13",
+  "titulo": "SOLICITUD CONCILIACIÓN PARA FIJAR ALIMENTOS DE MENOR DE EDAD",
+  "tema": "Acordar o fijar alimentos de mayores",
+  "descripcion": "Minuta para solicitar conciliación con el fin de fijar cuota alimentaria. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud de conciliación de cuota de alimentos - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud de conciliación de cuota de alimentos - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/013_Solicitud de conciliación de cuota de alimentos - Familia.docx",
+  "bytes": "32674"
+ },
+ {
+  "id": "14",
+  "titulo": "PAGARÉ",
+  "tema": "Hipoteca",
+  "descripcion": "Minuta para realizar un pagare. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "FormatoPagare_comercial.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/FormatoPagare_comercial.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/014_FormatoPagare_comercial.doc",
+  "bytes": "54784"
+ },
+ {
+  "id": "15",
+  "titulo": "QUEJA MALA PRESTACIÓN SERVICIOS PÚBLICOS DOMICILIARIOS",
+  "tema": "Quejas contra empresas de servicios públicos domiciliarios",
+  "descripcion": "Minuta para presentar queja por mala prestación de los servicios públicos ante la Superintendencia de Servicios Públicos Domiciliarios. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Queja por mala prestación de los servicios públicos domiciliarios - Administrativo.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Queja por mala prestación de los servicios públicos domiciliarios - Administrativo.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/015_Queja por mala prestación de los servicios públicos domiciliarios - Administrativo.docx",
+  "bytes": "29675"
+ },
+ {
+  "id": "16",
+  "titulo": "QUEJA POR INCONFORMIDAD CON EL SISTEMA FINANCIERO",
+  "tema": "Quejas contra el sistema financiero",
+  "descripcion": "Minuta para presentar queja por inconformidad con el sistema financiero ante la Superintendencia Financiera de Colombia. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Queja por inconformidad con el servicio financiero - Consumidor.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Queja por inconformidad con el servicio financiero - Consumidor.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/016_Queja por inconformidad con el servicio financiero - Consumidor.docx",
+  "bytes": "31612"
+ },
+ {
+  "id": "18",
+  "titulo": "RECLAMACIÓN POR MAL USO DE DATOS PERSONALES",
+  "tema": "Protección de datos personales",
+  "descripcion": "Minuta para presentar reclamación directa por mal manejo de la información personal ante la empresa responsable. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Manejo Información Personal - Constitucional.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Manejo Información Personal - Constitucional.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/018_Manejo Información Personal - Constitucional.docx",
+  "bytes": "34325"
+ },
+ {
+  "id": "21",
+  "titulo": "SOLICITUD SEPARACIÓN DE CUERPOS POR MUTUO ACUERDO",
+  "tema": "Separación de cuerpos de común acuerdo",
+  "descripcion": "Minuta para solicitar separación de cuerpos por mutuo acuerdo ante la notaria más cercana a su municipio. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud ante notaría de separación de cuerpos por mutuo acuerdo - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud ante notaría de separación de cuerpos por mutuo acuerdo - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/021_Solicitud ante notaría de separación de cuerpos por mutuo acuerdo - Familia.docx",
+  "bytes": "34415"
+ },
+ {
+  "id": "22",
+  "titulo": "AUTORIZACIÓN PARA VENDER BIENES DE UN NIÑO O INCAPAZ.doc",
+  "tema": "Autorización para vender bienes de un menor de edad",
+  "descripcion": "Minuta solicitud autorización para venta de bienes de menor o incapaz ante la notaria más cercana a su municipio. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud por notaría de autorización de venta de propiedad de menor incapaz - Familia.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud por notaría de autorización de venta de propiedad de menor incapaz - Familia.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/022_Solicitud por notaría de autorización de venta de propiedad de menor incapaz - Familia.doc",
+  "bytes": "58880"
+ },
+ {
+  "id": "23",
+  "titulo": "SOLICITUD  CANCELACIÓN AFECTACIÓN VIVIENDA FAMILIAR",
+  "tema": "Afectación a vivienda familiar",
+  "descripcion": "Minuta para solicitar la afectación de vivienda familiar ante Notario. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Afectación Vivienda - Familiar.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Afectación Vivienda - Familiar.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/023_Afectación Vivienda - Familiar.docx",
+  "bytes": "33287"
+ },
+ {
+  "id": "25",
+  "titulo": "REVOCATORIA DE PODER",
+  "tema": "Régimen disciplinario de los abogados",
+  "descripcion": "Minuta para revocar el poder al abogado que actualmente lo representa en su proceso judicial y designación de nuevo abogado. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho",
+  "archivo": "Revocatoria de poder - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Revocatoria de poder - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/025_Revocatoria de poder - Civil.docx",
+  "bytes": "30657"
+ },
+ {
+  "id": "26",
+  "titulo": "SOLICITUD DE SEPARACIÓN DE BIENES POR MUTUO ACUERDO",
+  "tema": "Separación de bienes de mutuo acuerdo",
+  "descripcion": "Minuta para solicitar la separación de bienes ante Notario. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho",
+  "archivo": "Solicitud de separación de bienes de mutuo acuerdo - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud de separación de bienes de mutuo acuerdo - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/026_Solicitud de separación de bienes de mutuo acuerdo - Civil.docx",
+  "bytes": "34304"
+ },
+ {
+  "id": "27",
+  "titulo": "CONTRATO DE PRESTACIÓN DE SERVICIOS",
+  "tema": "Contrato de prestación de servicios",
+  "descripcion": "Minuta de para realizar un contrato de prestación de servicios. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Contrato de prestación de servicios - Contractual.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Contrato de prestación de servicios - Contractual.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/027_Contrato de prestación de servicios - Contractual.docx",
+  "bytes": "30546"
+ },
+ {
+  "id": "28",
+  "titulo": "RECURSO DE REPOSICIÓN Y EN SUBSIDIO DE APELACIÓN EN UN PROCESO POR  TELECOMUNICACIÓN",
+  "tema": "Quejas contra el sistema financiero",
+  "descripcion": "Minuta para presentar un recurso de reposición y en subsidio el recurso de apelación ante entidad pública o privada. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Recurso de reposición y en subsidio de apelación contra un proceso por servicios de telecomunicación - Administrativo.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Recurso de reposición y en subsidio de apelación contra un proceso por servicios de telecomunicación - Administrativo.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/028_Recurso de reposición y en subsidio de apelación contra un proceso por servicios de telecomunicación - Administrativo.docx",
+  "bytes": "30933"
+ },
+ {
+  "id": "29",
+  "titulo": "CONTRATO DE TRABAJO A TÉRMINO FIJO",
+  "tema": "Contrato laboral a término fijo",
+  "descripcion": "Minuta contrato laboral a término fijo. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Contrato de trabajo a término fijo  - Laboral.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Contrato de trabajo a término fijo  - Laboral.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/029_Contrato de trabajo a término fijo  - Laboral.docx",
+  "bytes": "37875"
+ },
+ {
+  "id": "30",
+  "titulo": "CONTRATO DE TRABAJO A TÉRMINO INDEFINIDO",
+  "tema": "Contrato laboral a término indefinido",
+  "descripcion": "Minuta contrato laboral término indefinido. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Contrato de trabajo a término indefinido - Laboral.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Contrato de trabajo a término indefinido - Laboral.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/030_Contrato de trabajo a término indefinido - Laboral.docx",
+  "bytes": "37199"
+ },
+ {
+  "id": "31",
+  "titulo": "CONTRATO DE TRABAJO PARA SERVICIO DOMÉSTICO",
+  "tema": "Empleados del hogar: servicio doméstico",
+  "descripcion": "Minuta contrato laboral empleada doméstica. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Contrato de trabajo para empleada doméstica - Laboral.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Contrato de trabajo para empleada doméstica - Laboral.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/031_Contrato de trabajo para empleada doméstica - Laboral.docx",
+  "bytes": "29858"
+ },
+ {
+  "id": "32",
+  "titulo": "SOLICITUD LEVANTAMIENTO DE MEDIDAS CAUTELARES",
+  "tema": "Embargo",
+  "descripcion": "Minuta para levantamiento de un embargo. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Levantamiento de medidas cautelares - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Levantamiento de medidas cautelares - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/032_Levantamiento de medidas cautelares - Civil.docx",
+  "bytes": "28936"
+ },
+ {
+  "id": "33",
+  "titulo": "PERMISO DE TRABAJO DE MENOR DE EDAD",
+  "tema": "Autorización a menores para trabajar",
+  "descripcion": "Minuta de permiso de trabajo de un menor de edad propuesto por el Ministerio de Trabajo. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho",
+  "archivo": "permiso de trabajo menor de edad - Familiar.pdf",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/permiso de trabajo menor de edad - Familiar.pdf",
+  "archivo_local": "datos/externos/legalapp/minutas/033_permiso de trabajo menor de edad - Familiar.pdf",
+  "bytes": "228026"
+ },
+ {
+  "id": "34",
+  "titulo": "SOLICITUD TRÁMITE DE NEGOCIACIÓN DE DEUDAS (INSOLVENCIA)",
+  "tema": "Insolvencia de persona natural no comerciante",
+  "descripcion": "Minuta solicitud de insolvencia persona natural no comerciante. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Proceso de insolvencia económica de persona natural no comerciante - Procesal.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Proceso de insolvencia económica de persona natural no comerciante - Procesal.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/034_Proceso de insolvencia económica de persona natural no comerciante - Procesal.docx",
+  "bytes": "47796"
+ },
+ {
+  "id": "35",
+  "titulo": "ESCRITURA PÚBLICA AFECTACIÓN VIVIENDA FAMILIAR",
+  "tema": "Afectación a vivienda familiar",
+  "descripcion": "Minuta para solicitar ante notario la cancelación de la afectación de vivienda familiar que recae sobre el inmueble. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Escritura pública para afectación a vivienda familiar - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Escritura pública para afectación a vivienda familiar - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/035_Escritura pública para afectación a vivienda familiar - Familia.docx",
+  "bytes": "28287"
+ },
+ {
+  "id": "36",
+  "titulo": "COMUNICACIÓN AL TRABAJDOR DE TERMINACIÓN CONTRATO LABORAL POR JUSTA CAUSA",
+  "tema": "Despido con justa causa",
+  "descripcion": "Minuta para solicitar la terminación del contrato laboral por parte del empleador o del trabajador. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Terminación Contrato Laboral Justa Causa - Laboral.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Terminación Contrato Laboral Justa Causa - Laboral.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/036_Terminación Contrato Laboral Justa Causa - Laboral.docx",
+  "bytes": "28542"
+ },
+ {
+  "id": "39",
+  "titulo": "SOLICITUD MEDIDAS CAUTELARES PROCESO DE ALIMENTOS",
+  "tema": "Cuota alimentaria a niños, niñas y adolescentes",
+  "descripcion": "Minuta para la solicitud de medidas cautelares en proceso de alimentos . El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud de medidas cautelares en el  proceso ejecutivo de alimentos - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud de medidas cautelares en el  proceso ejecutivo de alimentos - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/039_Solicitud de medidas cautelares en el  proceso ejecutivo de alimentos - Familia.docx",
+  "bytes": "29159"
+ },
+ {
+  "id": "40",
+  "titulo": "CONTRATO SERVIDUMBRE",
+  "tema": "Molestias a la posesión",
+  "descripcion": "Minuta para solicitar ante notario la protocolización de un acuerdo de servidumbre de paso, tránsito, aguas o de otra clase. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Acuerdo de servidumbre - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Acuerdo de servidumbre - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/040_Acuerdo de servidumbre - Civil.docx",
+  "bytes": "30971"
+ },
+ {
+  "id": "41",
+  "titulo": "CARTA PREAVISO TERMINACIÓN DEL CONTRATO POR EL ARRENDADOR CON INDEMNIZACIÓN",
+  "tema": "Restitución de inmueble arrendado: Incumplimiento del arrendatario.",
+  "descripcion": "Minuta para pre-avisar al arrendatario de la terminación del contrato de arrendamiento. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Carta Preaviso Arrendador - Civil.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Carta Preaviso Arrendador - Civil.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/041_Carta Preaviso Arrendador - Civil.doc",
+  "bytes": "50688"
+ },
+ {
+  "id": "43",
+  "titulo": "TUTELA DERECHO A LA EDUCACIÓN",
+  "tema": "Acción de Tutela",
+  "descripcion": "Minuta para interponer acción de tutela solicitando el amparo del derecho a la educación con enfoque en estudiantes embarazadas. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Acción de tutela - educación - Constitucional.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Acción de tutela - educación - Constitucional.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/043_Acción de tutela - educación - Constitucional.doc",
+  "bytes": "29171"
+ },
+ {
+  "id": "44",
+  "titulo": "TUTELA DERECHO A LA SALUD",
+  "tema": "Acción de Tutela",
+  "descripcion": "Minuta para interponer acción de tutela solicitando el amparo del derecho a la salud. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Acción de tutela - salud - Constitucional.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Acción de tutela - salud - Constitucional.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/044_Acción de tutela - salud - Constitucional.doc",
+  "bytes": "66048"
+ },
+ {
+  "id": "45",
+  "titulo": "TUTELA DERECHO DE PETICIÓN",
+  "tema": "Acción de Tutela",
+  "descripcion": "Minuta para interponer acción de tutela solicitando el amparo de un derecho de petición. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Acción de tutela - petición - Constitucional.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Acción de tutela - petición - Constitucional.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/045_Acción de tutela - petición - Constitucional.doc",
+  "bytes": "67072"
+ },
+ {
+  "id": "47",
+  "titulo": "SOLICITUD ELIMINACIÓN DE REPORTE NEGATIVO A LAS CENTRALES DE RIESGO",
+  "tema": "Habeas Data: Protección de datos personales",
+  "descripcion": "Minuta de Derecho de petición para eliminar reporte negativo en centrales de riesgo. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "SOLICITUD ELIMINACIÓN DE REPORTE NEGATIVO A LAS CENTRALES DE RIESGO - Constitucional.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/SOLICITUD ELIMINACIÓN DE REPORTE NEGATIVO A LAS CENTRALES DE RIESGO - Constitucional.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/047_SOLICITUD ELIMINACIÓN DE REPORTE NEGATIVO A LAS CENTRALES DE RIESGO - Constitucional.docx",
+  "bytes": "33420"
+ },
+ {
+  "id": "48",
+  "titulo": "DERECHO DE PETICIÓN DE CARÁCTER GENERAL",
+  "tema": "Derecho de Petición",
+  "descripcion": "Minuta para presentar un derecho de petición ante entidad pública o privada. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Derecho de petición general - Constitucional.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Derecho de petición general - Constitucional.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/048_Derecho de petición general - Constitucional.docx",
+  "bytes": "29502"
+ },
+ {
+  "id": "52",
+  "titulo": "DECLARACIÓN DE UNIÓN MATERIAL DE HECHO",
+  "tema": "Unión marital de hecho: Declaración de existencia",
+  "descripcion": "Minuta para solicitar ante notario la declaración de la existencia de la unión marital de hecho, mediante escritura pública El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Declaración de existencia de unión marital de hecho - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Declaración de existencia de unión marital de hecho - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/052_Declaración de existencia de unión marital de hecho - Familia.docx",
+  "bytes": "29343"
+ },
+ {
+  "id": "53",
+  "titulo": "CESACIÓN DE EFECTOS CIVILES EN EL MATRIMONIO",
+  "tema": "Unión marital de hecho: Declaración de cesación de efectos civiles.",
+  "descripcion": "",
+  "archivo": "Cesación de efectos civiles de matrimonio - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Cesación de efectos civiles de matrimonio - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/053_Cesación de efectos civiles de matrimonio - Familia.docx",
+  "bytes": "36544"
+ },
+ {
+  "id": "55",
+  "titulo": "LETRA DE CAMBIO",
+  "tema": "Proceso ejecutivo: Hacer cumplir una deuda",
+  "descripcion": "Minuta para realizar letra de cambio. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "´Letra de cambio - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/´Letra de cambio - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/055_´Letra de cambio - Civil.docx",
+  "bytes": "34026"
+ },
+ {
+  "id": "56",
+  "titulo": "PETICIÓN DE RELIQUIDACIÓN DE LA PENSIÓN DE VEJEZ",
+  "tema": "Pensión de vejez (Laboral)",
+  "descripcion": "Minuta para la solicitud de reliquidación de la pensión reconocida por Fondo Privado de pensiones. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Petición de reliquidación de pensión de vejez  - Fondos privados - Laboral.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Petición de reliquidación de pensión de vejez  - Fondos privados - Laboral.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/056_Petición de reliquidación de pensión de vejez  - Fondos privados - Laboral.docx",
+  "bytes": "30423"
+ },
+ {
+  "id": "58",
+  "titulo": "SOLICITUD CORRECCIÓN COMPONENTE SEXO EN EL REGISTRO CIVIL",
+  "tema": "Corrección del componente sexo en el registro civil",
+  "descripcion": "Minuta para solicitar el cambio del componente sexo en el Registro Civil de Nacimiento. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud cambio del componente de sexo en el registro civil de nacimiento - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud cambio del componente de sexo en el registro civil de nacimiento - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/058_Solicitud cambio del componente de sexo en el registro civil de nacimiento - Civil.docx",
+  "bytes": "34117"
+ },
+ {
+  "id": "59",
+  "titulo": "CONTRATO DE ARRENDAMIENTO LOCAL COMERCIAL",
+  "tema": "Arrendamiento comercial",
+  "descripcion": "Minuta para realizar el contrato de arrendamiento de un local comercial. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Contrato de arrendamiento de local comercial - Comercial.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Contrato de arrendamiento de local comercial - Comercial.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/059_Contrato de arrendamiento de local comercial - Comercial.docx",
+  "bytes": "34340"
+ },
+ {
+  "id": "60",
+  "titulo": "CARTA PREAVISO TERMINACIÓN ARRENDAMIENTO COMERCIAL",
+  "tema": "Arrendamiento comercial",
+  "descripcion": "Minuta para solicitar la terminación del contrato de arrendamiento de local comercial. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Terminación de contrato de arrendamiento del inmueble - Comercial.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Terminación de contrato de arrendamiento del inmueble - Comercial.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/060_Terminación de contrato de arrendamiento del inmueble - Comercial.docx",
+  "bytes": "27425"
+ },
+ {
+  "id": "61",
+  "titulo": "CONTRATO DE DEPÓSITO",
+  "tema": "Arrendamiento comercial",
+  "descripcion": "Minuta para realizar contrato de depósito. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Contrato de deposito - Contractual.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Contrato de deposito - Contractual.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/061_Contrato de deposito - Contractual.doc",
+  "bytes": "56320"
+ },
+ {
+  "id": "62",
+  "titulo": "CONTRATO DE PROMESA",
+  "tema": "Contrato de promesa",
+  "descripcion": "Minuta de promesa de compraventa por el cual las partes se obligan mutuamente a celebrar posteriormente.El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Compraventa de bien inmueble - Contractual.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Compraventa de bien inmueble - Contractual.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/062_Compraventa de bien inmueble - Contractual.doc",
+  "bytes": "65024"
+ },
+ {
+  "id": "63",
+  "titulo": "SOLICITUD MEDIDAS CAUTELARES",
+  "tema": "Embargo",
+  "descripcion": "Minuta para la solicitud de medidas cautelares en proceso civil. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud de medidas cautelares en proceso ejecutivo - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud de medidas cautelares en proceso ejecutivo - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/063_Solicitud de medidas cautelares en proceso ejecutivo - Civil.docx",
+  "bytes": "31700"
+ },
+ {
+  "id": "64",
+  "titulo": "CONTRATO DE COMPRAVENTA DE VEHÍCULO AUTOMOTOR",
+  "tema": "Traspaso de vehículos",
+  "descripcion": "Minuta de cómo realizar un contrato de compraventa para vehículo o moto. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Contrato de compra venta de vehículo - Contractual.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Contrato de compra venta de vehículo - Contractual.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/064_Contrato de compra venta de vehículo - Contractual.doc",
+  "bytes": "72704"
+ },
+ {
+  "id": "67",
+  "titulo": "TESTAMENTO ABIERTO CON HEREDEROS FORZOSOS",
+  "tema": "Reforma del testamento",
+  "descripcion": "Minuta para solicitar ante notario la protocolización del testamento cuando existen herederos forzosos. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Testamento abierto con herederos forzosos - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Testamento abierto con herederos forzosos - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/067_Testamento abierto con herederos forzosos - Familia.docx",
+  "bytes": "32024"
+ },
+ {
+  "id": "68",
+  "titulo": "CARTA PREAVISO TERMINACIÓN DEL CONTRATO POR EL ARRENDATARIO",
+  "tema": "Terminación del contrato por parte del arrendatario mediante previo aviso con indemnización",
+  "descripcion": "Minuta para pre-avisar al arrendador de la terminación del contrato de arrendamiento. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Carta preaviso a arrendatario  - Civil.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Carta preaviso a arrendatario  - Civil.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/068_Carta preaviso a arrendatario  - Civil.doc",
+  "bytes": "50688"
+ },
+ {
+  "id": "71",
+  "titulo": "PROTOCOLIZACIÓN EN COLOMBIA DE MATRIMONIO CELEBRADO EN EL EXTRANJERO",
+  "tema": "Validación matrimonio extranjero en Colombia",
+  "descripcion": "Minuta para la protocolización en Colombia de matrimonio celebrado en el extranjero. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho",
+  "archivo": "Protocolización en Colombia de matrimonio celebrado en el extranjero - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Protocolización en Colombia de matrimonio celebrado en el extranjero - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/071_Protocolización en Colombia de matrimonio celebrado en el extranjero - Familia.docx",
+  "bytes": "28411"
+ },
+ {
+  "id": "72",
+  "titulo": "ACCIÓN DE NULIDAD",
+  "tema": "Denuncia",
+  "descripcion": "Minuta para realizar Acción de nulidad. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Acción de nulidad - Administrativo.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Acción de nulidad - Administrativo.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/072_Acción de nulidad - Administrativo.doc",
+  "bytes": "51712"
+ },
+ {
+  "id": "73",
+  "titulo": "ACCIÓN DE NULIDAD Y RESTABLECIMIENTO DEL DERECHO",
+  "tema": "Denuncia",
+  "descripcion": "Minuta de Demanda de nulidad y restablecimiento del derecho. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Demanda de nulidad y restablecimiento del derecho - Administrativo.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Demanda de nulidad y restablecimiento del derecho - Administrativo.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/073_Demanda de nulidad y restablecimiento del derecho - Administrativo.docx",
+  "bytes": "37580"
+ },
+ {
+  "id": "74",
+  "titulo": "CONTRATO FIDUCIA MERCANTIL",
+  "tema": "Denuncia",
+  "descripcion": "Minuta para realizar Contrato de Fiducia Mercantil. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Contrato de fiducia mercantil - Contractual.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Contrato de fiducia mercantil - Contractual.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/074_Contrato de fiducia mercantil - Contractual.docx",
+  "bytes": "36066"
+ },
+ {
+  "id": "75",
+  "titulo": "FORMULARIO TRASPASO VEHÍCULOS AUTOMOTORES",
+  "tema": "Traspaso de vehículos",
+  "descripcion": "Minuta de permiso de trabajo de un menor de edad propuesto por el Ministerio de Trabajo. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Formulario traspaso de vehiculos.pdf",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Formulario traspaso de vehiculos.pdf",
+  "archivo_local": "datos/externos/legalapp/minutas/075_Formulario traspaso de vehiculos.pdf",
+  "bytes": "79028"
+ },
+ {
+  "id": "78",
+  "titulo": "TESTAMENTO ABIERTO",
+  "tema": "Testamento",
+  "descripcion": "Testamento Abierto",
+  "archivo": "Testamento Abierto - Familia.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Testamento Abierto - Familia.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/078_Testamento Abierto - Familia.doc",
+  "bytes": "58880"
+ },
+ {
+  "id": "79",
+  "titulo": "CONTRATO DE TRABAJO POR OBRA LABOR",
+  "tema": "Contrato de obra",
+  "descripcion": "Minuta de Contrato Obra Labor",
+  "archivo": "Contrato Obra Labor - Laboral.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Contrato Obra Labor - Laboral.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/079_Contrato Obra Labor - Laboral.doc",
+  "bytes": "58368"
+ },
+ {
+  "id": "83",
+  "titulo": "LIQUIDACIÓN CONYUGAL SIN DIVORCIO",
+  "tema": "Disolución y liquidación de una sociedad",
+  "descripcion": "Liquidación Conyugal Sin Divorcio",
+  "archivo": "Liquidación Conyugal Sin Divorcio - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Liquidación Conyugal Sin Divorcio - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/083_Liquidación Conyugal Sin Divorcio - Familia.docx",
+  "bytes": "29719"
+ },
+ {
+  "id": "84",
+  "titulo": "TESTAMENTO CERRADO",
+  "tema": "Testamento",
+  "descripcion": "Constitución de Testamento Cerrado",
+  "archivo": "Constitución Testamento Cerrado - Familia.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Constitución Testamento Cerrado - Familia.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/084_Constitución Testamento Cerrado - Familia.doc",
+  "bytes": "56320"
+ },
+ {
+  "id": "85",
+  "titulo": "PROCESO DIVISORIO SIN DIVISIÓN MATERIAL",
+  "tema": "Proceso divisorio",
+  "descripcion": "Proceso Divisorio Sin División Material",
+  "archivo": "Proceso Divisorio Sin División Material - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Proceso Divisorio Sin División Material - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/085_Proceso Divisorio Sin División Material - Civil.docx",
+  "bytes": "38246"
+ },
+ {
+  "id": "86",
+  "titulo": "PODER ESPECIAL PARA COMPRAVENTA DE INMUEBLE",
+  "tema": "Compraventa de vivienda",
+  "descripcion": "",
+  "archivo": "Poder especial para venta de inmueble - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Poder especial para venta de inmueble - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/086_Poder especial para venta de inmueble - Civil.docx",
+  "bytes": "33040"
+ },
+ {
+  "id": "87",
+  "titulo": "EXONERACIÓN PAGO DE CUOTA DE ALIMENTOS",
+  "tema": "Cuota alimentaria a niños",
+  "descripcion": "Exoneración De Cuota Alimentaria",
+  "archivo": "Exoneración De Cuota Alimentaria - Familia.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Exoneración De Cuota Alimentaria - Familia.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/087_Exoneración De Cuota Alimentaria - Familia.doc",
+  "bytes": "79872"
+ },
+ {
+  "id": "88",
+  "titulo": "PODER PARA CONTRAER MATRIMONIO",
+  "tema": "Sociedad patrimonial: Declaración de constitución de sociedad patrimonial entre compañeros permanentes.",
+  "descripcion": "",
+  "archivo": "PODER CONTRAER MATRIMONIO CIVIL.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/PODER CONTRAER MATRIMONIO CIVIL.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/088_PODER CONTRAER MATRIMONIO CIVIL.docx",
+  "bytes": "27390"
+ },
+ {
+  "id": "89",
+  "titulo": "SUCESIÓN INTESTADA DE COMÚN ACUERDO ANTE NOTARIO",
+  "tema": "Sucesión de común acuerdo",
+  "descripcion": "Poder sucesión Intestada Ante Notaria",
+  "archivo": "Poder sucesión Intestada Ante Notaria - Familia.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Poder sucesión Intestada Ante Notaria - Familia.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/089_Poder sucesión Intestada Ante Notaria - Familia.doc",
+  "bytes": "54784"
+ },
+ {
+  "id": "107",
+  "titulo": "EXCEPCIONES MANDAMIENTO DE PAGO",
+  "tema": "Restitución de inmueble arrendado: Incumplimiento del arrendatario.",
+  "descripcion": "Minuta para pre-avisar al arrendatario de la terminación del contrato de arrendamiento. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Excepciones Mandamiento de Pago - Civil.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Excepciones Mandamiento de Pago - Civil.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/107_Excepciones Mandamiento de Pago - Civil.doc",
+  "bytes": "65536"
+ },
+ {
+  "id": "114",
+  "titulo": "SOLICITUD PAGO TÍTULO DE DEPÓSITO JUDICIAL",
+  "tema": "Solicitud de conciliación",
+  "descripcion": "Esta minuta corresponde a la solicitud de entrega de títulos judiciales dentro de un proceso judicial",
+  "archivo": "Minuta Solicitud títulos judiciales - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Minuta Solicitud títulos judiciales - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/114_Minuta Solicitud títulos judiciales - Civil.docx",
+  "bytes": "26906"
+ },
+ {
+  "id": "115",
+  "titulo": "SOLICITUD MEDIDAS DE PROTECCIÓN",
+  "tema": "Violencia Intrafamiliar",
+  "descripcion": "Esta minuta corresponde a la solicitud de medidas de protección ante comisaría de familia por violencia en el contexto de la familia.",
+  "archivo": "Minuta solicitud medidas de protección - Familiar.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Minuta solicitud medidas de protección - Familiar.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/115_Minuta solicitud medidas de protección - Familiar.docx",
+  "bytes": "30294"
+ },
+ {
+  "id": "116",
+  "titulo": "ACCIÓN DE CUMPLIMIENTO",
+  "tema": "Acción de cumplimiento",
+  "descripcion": "solicitud de acción de cumplimiento frente a una ley",
+  "archivo": "Acción de Cumplimiento - Civil.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Acción de Cumplimiento - Civil.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/116_Acción de Cumplimiento - Civil.docx",
+  "bytes": "32629"
+ },
+ {
+  "id": "118",
+  "titulo": "CAPITULACIONES MATRIMONIALES ",
+  "tema": "Hipoteca",
+  "descripcion": "Minuta para realizar un pagare. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Capitulaciones matrimoniales - Familia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Capitulaciones matrimoniales - Familia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/118_Capitulaciones matrimoniales - Familia.docx",
+  "bytes": "33850"
+ },
+ {
+  "id": "121",
+  "titulo": "DEMANDA PROCESO ORDINARIO LABORAL DE ÚNICA INSTANCIA",
+  "tema": "Pensión de vejez (Laboral)",
+  "descripcion": "Esta minuta corresponde a la solicitud de reconocimiento y pago de las mesadas pensionales que no fueron pagadas desde que cumplió los requisitos para obtener la pensión hasta la fecha en que se reconoció la pensión. Esta solicitud la puede presentar a nombre propio cuando este valor no supere los 20 salarios mínimos legales mensuales vigentes.",
+  "archivo": "Minuta retroactivo pensional (ordinario laboral).docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Minuta retroactivo pensional (ordinario laboral).docx",
+  "archivo_local": "datos/externos/legalapp/minutas/121_Minuta retroactivo pensional (ordinario laboral).docx",
+  "bytes": "32587"
+ },
+ {
+  "id": "122",
+  "titulo": "REVOCATORIA DE PODER",
+  "tema": "Régimen disciplinario de los abogados",
+  "descripcion": "Minuta para revocar el poder al abogado que actualmente lo representa en su proceso judicial y designación de nuevo abogado. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho",
+  "archivo": "Revocatoria de poder abogado.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Revocatoria de poder abogado.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/122_Revocatoria de poder abogado.docx",
+  "bytes": "28695"
+ },
+ {
+  "id": "123",
+  "titulo": "SOLICITUD SUSCRIPCIÓN ACUERDO DE APOYO",
+  "tema": "Discapacidad",
+  "descripcion": "Esta minuta corresponde a una solicitud de suscripción de acuerdo de apoyos de una persona con discapacidad. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud suscripción acuerdo de apoyos.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud suscripción acuerdo de apoyos.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/123_Solicitud suscripción acuerdo de apoyos.doc",
+  "bytes": "74752"
+ },
+ {
+  "id": "124",
+  "titulo": "MODELO DENUNCIA POR ACOSO LABORAL.",
+  "tema": "Acoso Laboral",
+  "descripcion": "Esta minuta corresponde a una denuncia por hechos de acoso laboral ante el Ministerio de Trabajo. Recuerde que en caso de no ser ciertos los hechos de la denuncia puede ser sancionado entre medio y 3 salarios mínimos legales mensuales vigentes.",
+  "archivo": "Denuncia acoso laboral Ministerio.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Denuncia acoso laboral Ministerio.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/124_Denuncia acoso laboral Ministerio.docx",
+  "bytes": "31404"
+ },
+ {
+  "id": "125",
+  "titulo": "DEMANDA POR ACOSO LABORAL",
+  "tema": "Acoso Laboral",
+  "descripcion": "Esta minuta corresponde a un formato para presentar una demanda laboral por acoso laboral.",
+  "archivo": "Demanda laboral acoso.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Demanda laboral acoso.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/125_Demanda laboral acoso.docx",
+  "bytes": "32017"
+ },
+ {
+  "id": "126",
+  "titulo": "DESCARGOS PROCESO AMBIENTAL",
+  "tema": "Contaminación Ambiental",
+  "descripcion": "Esta minuta corresponde a un formato para presentar sus objeciones cuando inician en su contra un proceso sancionatorio en materia ambiental",
+  "archivo": "Descargos proceso sancionatorio.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Descargos proceso sancionatorio.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/126_Descargos proceso sancionatorio.docx",
+  "bytes": "28957"
+ },
+ {
+  "id": "127",
+  "titulo": "MINUTA DEMANDA DE CUSTODIA Y CUIDADO PERSONAL.docx",
+  "tema": "Custodia",
+  "descripcion": "",
+  "archivo": "Demanda custodia.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Demanda custodia.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/127_Demanda custodia.docx",
+  "bytes": "35405"
+ },
+ {
+  "id": "128",
+  "titulo": "MINUTA DEMANDA DE AUMENTO DE CUOTA DE ALIMENTOS.docx",
+  "tema": "Cuota alimentaria a niños",
+  "descripcion": "",
+  "archivo": "Demanda aumento cuota alimentos.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Demanda aumento cuota alimentos.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/128_Demanda aumento cuota alimentos.docx",
+  "bytes": "33846"
+ },
+ {
+  "id": "129",
+  "titulo": "MINUTA DEMANDA DE ADJUDICACIÓN DE APOYOS.docx",
+  "tema": "Abandono de adulto mayor",
+  "descripcion": "",
+  "archivo": "Demanda adjudicación de apoyos.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Demanda adjudicación de apoyos.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/129_Demanda adjudicación de apoyos.docx",
+  "bytes": "35156"
+ },
+ {
+  "id": "130",
+  "titulo": "MINUTA SOLICITUD DE PERMISO PARA TRABAJAR CON FINES DE REDENCIÓN DE LA PENA.docx",
+  "tema": "Solicitud de conciliación",
+  "descripcion": "",
+  "archivo": "Solicitud redención de la pena.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud redención de la pena.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/130_Solicitud redención de la pena.docx",
+  "bytes": "35348"
+ },
+ {
+  "id": "131",
+  "titulo": "MINUTA DE ACCIÓN DE TUTELA EN PROTECCIÓN DE LA REHABILITACIÓN INTEGRAL A PACIENTES CON CÁNCER",
+  "tema": "Acción de Tutela",
+  "descripcion": "",
+  "archivo": "Tutela protección integral.docx",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Tutela protección integral.docx",
+  "archivo_local": "datos/externos/legalapp/minutas/131_Tutela protección integral.docx",
+  "bytes": "36811"
+ },
+ {
+  "id": "132",
+  "titulo": "SOLICITUD DE CONCILIACIÓN EN EQUIDAD",
+  "tema": "Conciliación en materia penal",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud conciliación en equidad.docx.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud conciliación en equidad.docx.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/132_Solicitud conciliación en equidad.docx.doc",
+  "bytes": "88064"
+ },
+ {
+  "id": "133",
+  "titulo": "DEMANDA DE PERMISO DE SALIDA DEL PAÍS",
+  "tema": "Permiso para salida del país",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Demanda salida del país menor de edad.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Demanda salida del país menor de edad.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/133_Demanda salida del país menor de edad.doc",
+  "bytes": "91136"
+ },
+ {
+  "id": "134",
+  "titulo": "DEMANDA DE FIJACIÓN DE VISITAS",
+  "tema": "niñas y adolescentes",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Demanda fijación de visitas.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Demanda fijación de visitas.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/134_Demanda fijación de visitas.doc",
+  "bytes": "94208"
+ },
+ {
+  "id": "135",
+  "titulo": "DEMANDA PARA LA DECLARACIÓN DE INDIGNIDAD SUCESORAL",
+  "tema": "Indignidad sucesoral",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Indignidad sucesoral.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Indignidad sucesoral.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/135_Indignidad sucesoral.doc",
+  "bytes": "97792"
+ },
+ {
+  "id": "136",
+  "titulo": "DEMANDA DE DISMINUCIÓN CUOTA DE ALIMENTOS",
+  "tema": "Cuota alimentaria a niños",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Disminución cuota de alimentos.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Disminución cuota de alimentos.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/136_Disminución cuota de alimentos.doc",
+  "bytes": "98304"
+ },
+ {
+  "id": "137",
+  "titulo": "DEMANDA SUCESIÓN INTESTADA",
+  "tema": "Sucesión de común acuerdo",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Demanda sucesión intestada.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Demanda sucesión intestada.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/137_Demanda sucesión intestada.doc",
+  "bytes": "112640"
+ },
+ {
+  "id": "138",
+  "titulo": "QUEJA POR VULNERACIÓN A LA DESCONEXIÓN LABORAL",
+  "tema": "Acoso Laboral",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Queja desconexión laboral.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Queja desconexión laboral.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/138_Queja desconexión laboral.doc",
+  "bytes": "96256"
+ },
+ {
+  "id": "139",
+  "titulo": "ACCIÓN DE TUTELA EN AMPARO DE LA LICENCIA DE MATERNIDAD",
+  "tema": "Licencia de maternidad",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Tutela licencia de maternidad.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Tutela licencia de maternidad.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/139_Tutela licencia de maternidad.doc",
+  "bytes": "91648"
+ },
+ {
+  "id": "146",
+  "titulo": "SOLICITUD REVALUACIÓN MEDIDAS DE PROTECCIÓN",
+  "tema": "Capitulaciones",
+  "descripcion": "El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud revaluación medidas de protección UNP.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud revaluación medidas de protección UNP.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/146_Solicitud revaluación medidas de protección UNP.doc",
+  "bytes": "74752"
+ },
+ {
+  "id": "147",
+  "titulo": "INVENTARIO SOLEMNE DE BIENES DE MENORES",
+  "tema": "Inventario solemne de bienes",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.\n\nEsta minuta corresponde a un modelo del inventario solemne de bienes de menores de edad.",
+  "archivo": "Inventario Solemne Bienes Menores.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Inventario Solemne Bienes Menores.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/147_Inventario Solemne Bienes Menores.doc",
+  "bytes": "83456"
+ },
+ {
+  "id": "148",
+  "titulo": "MEMORIAL PRESENTACIÓN DE INVENTARIOS Y AVAL",
+  "tema": "Inventario solemne de bienes",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.\n\nEsta minuta corresponde a un modelo para presentar el inventario de los bienes que se tienen y su valor dentro de un proceso judicial.",
+  "archivo": "Memorial Inventarios y Avalúis.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Memorial Inventarios y Avalúis.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/148_Memorial Inventarios y Avalúis.doc",
+  "bytes": "86528"
+ },
+ {
+  "id": "149",
+  "titulo": "MEMORIAL SOLICITUD TERMINACIÓN PROCESO POR PAGO DE LA OBLIGACIÓN",
+  "tema": "Proceso ejecutivo: Hacer cumplir una deuda",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.\n\nEsta minuta corresponde a un modelo de memorial para solicitar la terminación del proceso anticipadamente.",
+  "archivo": "Memorial terminación proceso por pago.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Memorial terminación proceso por pago.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/149_Memorial terminación proceso por pago.doc",
+  "bytes": "77824"
+ },
+ {
+  "id": "150",
+  "titulo": "MEMORIAL SOLICITUD TERMINACIÓN PROCESO POR CONTRATO DE TRANSACCIÓN",
+  "tema": "Proceso ejecutivo: Hacer cumplir una deuda",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.\n\nEsta minuta corresponde a un modelo de memorial para solicitar la terminación del proceso anticipadamente.",
+  "archivo": "Memorial terminación proceso por transacción.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Memorial terminación proceso por transacción.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/150_Memorial terminación proceso por transacción.doc",
+  "bytes": "83456"
+ },
+ {
+  "id": "151",
+  "titulo": "MINUTA SOLICITUD DISOLUCIÓN SOCIEDAD CONYUGAL SIN BIENES",
+  "tema": "Disolución y liquidación de una sociedad",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.\n\nEsta minuta corresponde a un modelo para solicitar la disolución de una sociedad conyugal en la cual no se tienen bienes.",
+  "archivo": "Solicitud disolución sociedad conyugal sin bienes.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud disolución sociedad conyugal sin bienes.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/151_Solicitud disolución sociedad conyugal sin bienes.doc",
+  "bytes": "81408"
+ },
+ {
+  "id": "152",
+  "titulo": "DEMANDA DECLARACIÓN MUERTE PRESUNTA",
+  "tema": "Declaración de muerte presunta",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.\n\nEsta minuta corresponde a un modelo de demanda para declarar la muerte presunta.",
+  "archivo": "Demanda declaración muerte presunta.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Demanda declaración muerte presunta.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/152_Demanda declaración muerte presunta.doc",
+  "bytes": "87552"
+ },
+ {
+  "id": "153",
+  "titulo": "SOLICITUD LICENCIA REMUNERADA",
+  "tema": "Derecho de Petición",
+  "descripcion": "Esta minuta corresponde a un modelo de derecho de petición para presentar una consulta. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Solicitud licencia remunerada.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Solicitud licencia remunerada.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/153_Solicitud licencia remunerada.doc",
+  "bytes": "79360"
+ },
+ {
+  "id": "154",
+  "titulo": "RECURSO DE QUEJA",
+  "tema": "Capitulaciones",
+  "descripcion": "Esta minuta corresponde a un modelo para presentar un recurso de queja dentro de un proceso judicial. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Recurso de queja.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Recurso de queja.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/154_Recurso de queja.doc",
+  "bytes": "82944"
+ },
+ {
+  "id": "157",
+  "titulo": "QUEJA CONTRA UN JUEZ DE PAZ",
+  "tema": "Capitulaciones",
+  "descripcion": "Esta minuta corresponde a un modelo para presentar un recurso de frente a la actuación irregular de un juez de paz",
+  "archivo": "Queja contra un juez de paz.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Queja contra un juez de paz.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/157_Queja contra un juez de paz.doc",
+  "bytes": "83968"
+ },
+ {
+  "id": "158",
+  "titulo": "SOLICITUD LICENCIA PARENTAL COMPARTIDA",
+  "tema": "Capitulaciones",
+  "descripcion": "Esta minuta corresponde a un modelo para solicitar la licencia parental compartida",
+  "archivo": "Licencia parental compartida.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Licencia parental compartida.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/158_Licencia parental compartida.doc",
+  "bytes": "79872"
+ },
+ {
+  "id": "159",
+  "titulo": "SOLICITUD LICENCIA PARENTAL FLEXIBLE DE TIEMPO PARCIAL",
+  "tema": "Capitulaciones",
+  "descripcion": "Minuta de para realizar una Reclamación directa. El presente documento es sugerido, no es de obligatorio cumplimiento y no compromete responsabilidad alguna por parte del Ministerio de Justicia y del Derecho.",
+  "archivo": "Licencia parental flexible.doc",
+  "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Minutas/Licencia parental flexible.doc",
+  "archivo_local": "datos/externos/legalapp/minutas/159_Licencia parental flexible.doc",
+  "bytes": "80896"
+ }
+]
