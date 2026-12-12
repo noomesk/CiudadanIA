@@ -221,7 +221,7 @@ sub("COM06","COM","Negocio propio","Problema con mi socio; me pagaron con un che
 
 # PENAL
 sub("PEN01","PEN","Robo y estafa","Me robaron; me atracaron; me estafaron","R15","",
-    "FIS","POL CJ PER CJU","","depende","En algunos casos (hurto o estafa de menor cuantía) la Fiscalía cita primero a conciliar. La Fiscalía indica cuál aplica.",
+    "FIS","POL CJ PER CJU","","depende","Hurto simple o estafa de menor cuantía: la Fiscalía puede citar primero a conciliar. Hurto calificado (con violencia): va directo a denuncia, sin conciliación.",
     "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022","","verificada")
 sub("PEN02","PEN","Amenazas y lesiones","Me amenazaron; me golpearon en la calle","R15","Línea 123 si hay peligro",
     "FIS","POL CJ PER DEF","","depende","Lesiones leves: puede haber conciliación previa en la Fiscalía; amenazas van directo a denuncia.",
