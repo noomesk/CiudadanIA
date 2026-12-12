@@ -1,0 +1,12 @@
+si_el_relato_dice,pregunta,segun_respuesta
+me echaron / me sacaron,¿Del trabajo o de la casa?,trabajo → LAB01; casa arrendada → CIV01; de la casa por la pareja → FAM03
+el vecino,"¿Ruido o mascotas, el lote, un daño o el conjunto?",ruido → POL01; lote o cerca → POL02; humedad o daño → CIV05; conjunto → CIV07; construcción → POL04
+me pegan / me golpearon,"¿Quién: pareja o familiar, o alguien de fuera?",familia → FAM03; desconocido → PEN02; en el trabajo → LAB02 y PEN02
+me sacaron plata,"¿De la cuenta o la tarjeta, o se la llevaron en persona?",cuenta → COM05; en persona → PEN01
+no me pagan,"¿Un sueldo, una deuda, la cuota de los hijos o una incapacidad?",sueldo → LAB01; deuda → CIV02; cuota → FAM01; incapacidad → SSO04; pensión → SSO03
+me cortaron,"¿Agua, luz o gas, o celular e internet?",domiciliario → SPD02; telecomunicaciones → COM03
+compré,"¿A una tienda o empresa, o a otra persona?",comerciante → COM01; particular → CIV04
+la tierra / el lote,¿Rural o urbano? ¿Hubo conflicto armado?,conflicto → AGR01; rural sin papeles → AGR02; urbano → POL02 o CIV06
+me están difamando,¿Quiere que retiren algo o que haya una sanción?,retirar publicación → tutela (CON02); querella → PEN04
+accidente,¿En el trabajo o de tránsito? ¿Hubo heridos?,trabajo → LAB04; tránsito con heridos → PEN07; solo daños → CIV05
+salud,"¿Servicio negado, afiliación, incapacidad o pensión?",SSO01 / SSO02 / SSO04 / SSO03
