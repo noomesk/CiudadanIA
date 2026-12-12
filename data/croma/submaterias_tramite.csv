@@ -1,0 +1,72 @@
+id_submateria,submateria,paso_previo,primera_puerta,ejemplos
+FAM01,Cuota de alimentos,,Comisaría de familia; Defensoría de familia (ICBF),El papá no paga la cuota; quiero que le suban la cuota; fijar cuota
+FAM02,Custodia y visitas,,Comisaría de familia; Defensoría de familia (ICBF),No me dejan ver a mis hijos; quién se queda con los niños
+FAM03,Violencia en la familia,"Línea 155 (mujeres), 141 (niños), 123 (urgencia)",Comisaría de familia; Fiscalía,"Mi pareja me pega, me amenaza o me humilla; un familiar me maltrata"
+FAM04,Separación y divorcio,,Notaría,Nos queremos separar o divorciar; repartir lo del matrimonio
+FAM05,Unión marital de hecho,,Notaría; Centro de conciliación,Vivimos juntos años y nos separamos; quiero que reconozcan la unión libre; repartir lo que compramos
+FAM06,Herencias y sucesiones,,Notaría,Murió mi papá y hay que repartir; los hermanos no se ponen de acuerdo con la casa
+FAM07,Paternidad y filiación,,Defensoría de familia (ICBF),El papá no quiere reconocer al niño; prueba de ADN; no es mi hijo
+FAM08,Niños en riesgo,Línea 141 del ICBF,Defensoría de familia (ICBF),Un niño está abandonado; le pegan a un niño del barrio; un niño trabaja en la calle
+FAM09,Persona mayor en abandono o maltrato,,Comisaría de familia,Mi mamá mayor está abandonada; los hijos no responden por el abuelo
+FAM10,Apoyos para persona con discapacidad,,Notaría; Centro de conciliación,Mi hijo con discapacidad cumplió 18 y necesita ayuda para firmar; interdicción
+LAB01,"Despido, liquidación y sueldo",Pedir por escrito al empleador,Inspección de trabajo (MinTrabajo),Me echaron y no me pagaron la liquidación; no me pagan el sueldo; prima y vacaciones
+LAB02,Acoso laboral,Queja al comité de convivencia laboral,Comité de convivencia (empresa o conjunto); Inspección de trabajo (MinTrabajo),Mi jefe me humilla; me cargan de trabajo para que renuncie
+LAB03,Contrato y afiliación del trabajador,,Inspección de trabajo (MinTrabajo),Trabajo sin contrato; no me afilian a salud ni pensión; no me pagan horas extra
+LAB04,Accidente o enfermedad de trabajo,Reclamo escrito a la ARL,Inspección de trabajo (MinTrabajo),Me accidenté trabajando; la ARL no me responde; enfermedad por el trabajo
+LAB05,Estabilidad reforzada,,Inspección de trabajo (MinTrabajo),Me echaron estando embarazada; me echaron por estar enfermo; por estar en el sindicato
+SSO01,Servicios de salud negados o demorados,Petición escrita a la EPS,Superintendencia de Salud,"La EPS no me autoriza un medicamento, una cita o una cirugía"
+SSO02,Afiliación y Sisbén,,Oficina del Sisbén; Secretaría de salud,No tengo EPS; me desafiliaron; me sacaron del Sisbén o el puntaje está mal
+SSO03,Pensión,Petición escrita al fondo o a Colpensiones,Superfinanciera y defensor del consumidor financiero,Me negaron la pensión; Colpensiones no responde; pensión de sobreviviente
+SSO04,Incapacidades,Reclamo a la EPS (o a la ARL si es de origen laboral),Superintendencia de Salud,No me pagan las incapacidades
+SSO05,Calificación de invalidez,,Junta de calificación de invalidez,No estoy de acuerdo con mi porcentaje de pérdida de capacidad
+CIV01,Arriendo,,Centro de conciliación; Conciliador en equidad; Consultorio jurídico,El arrendador no me devuelve el depósito; el inquilino no paga; me quieren sacar de la casa
+CIV02,Me deben plata,Cobro por escrito,Centro de conciliación; Conciliador en equidad; Consultorio jurídico,Me deben plata y no me pagan; préstamo; trabajo hecho y no pagado
+CIV03,No puedo pagar mis deudas,,Centro de conciliación; Notaría,Debo mucho y ya no puedo pagar a nadie
+CIV04,Contratos y servicios entre particulares,Reclamo por escrito,Centro de conciliación; Conciliador en equidad; Consultorio jurídico,El maestro de obra me dejó la obra mal; le compré un carro a un particular; no cumplió lo pactado
+CIV05,Daños causados por otro,,Centro de conciliación; Conciliador en equidad; Consultorio jurídico,Me chocaron y solo hubo daños; el vecino me dañó la pared con humedad
+CIV06,Propiedad de un inmueble urbano,,Consultorio jurídico; Notaría,No tengo escritura de la casa; quiero la casa por prescripción; dividir una casa entre dueños
+CIV07,Propiedad horizontal,Petición escrita a la administración,Comité de convivencia (empresa o conjunto); Centro de conciliación,Problemas con la administración del conjunto; no pago administración; el consejo no rinde cuentas
+COM01,Garantía y compras,Reclamo directo y por escrito al vendedor,Superintendencia de Industria y Comercio,Compré algo que salió malo; no me responden la garantía; compra por internet; me arrepentí
+COM02,"Bancos, créditos y seguros",Reclamo al banco,Superfinanciera y defensor del consumidor financiero,El banco me cobró de más; problema con un crédito o un seguro
+COM03,"Celular, internet y televisión",PQR al operador,Superintendencia de Industria y Comercio,La empresa de celular me cobra algo que no pedí; me cortaron el internet
+COM04,Datos personales y centrales de riesgo,Reclamo escrito a quien reportó o a la central,Superintendencia de Industria y Comercio,Me reportaron en Datacrédito sin avisarme; usan mis datos sin permiso
+COM05,Fraude en cuenta o tarjeta,Llamar al banco para bloquear y reclamar por escrito,Superfinanciera y defensor del consumidor financiero; Fiscalía,Me sacaron plata de la cuenta por internet; aparece una compra que no hice
+COM06,Negocio propio,,Centro de conciliación,Problema con mi socio; me pagaron con un cheque sin fondos; un cliente no me paga una factura
+PEN01,Robo y estafa,,Fiscalía,Me robaron; me atracaron; me estafaron
+PEN02,Amenazas y lesiones,Línea 123 si hay peligro,Fiscalía,Me amenazaron; me golpearon en la calle
+PEN03,Violencia sexual,Urgencias de salud (atención gratuita) y Línea 155 o 141,Fiscalía,Abusaron de mí; abusaron de un niño
+PEN04,Injuria y calumnia,,Centro de conciliación; Conciliador en equidad; Fiscalía,Me están difamando en el barrio o en redes; dicen mentiras de mí
+PEN05,Delitos informáticos y suplantación,,"Fiscalía; Policía Nacional (Línea 123, CAI, CAI Virtual)",Me hackearon la cuenta; abrieron un crédito a mi nombre; me suplantan en redes
+PEN06,Me investigan o me capturaron,,Defensoría del Pueblo,Me citó la Fiscalía; capturaron a mi hijo; me llegó una citación como indiciado
+PEN07,Choque con heridos,Línea 123; reclamar el SOAT en el hospital,Fiscalía,Me atropellaron; choque con heridos
+POL01,"Ruido, mascotas y basuras",Hablar con el vecino o el comité de convivencia,Inspección de policía,El vecino pone música a todo volumen; el perro del vecino; basuras
+POL02,Perturbación de la posesión,,Inspección de policía,El vecino se metió en mi lote; me corrió la cerca; me tapó el paso
+POL03,Espacio público y obras,Petición escrita a la alcaldía,Inspección de policía; Alcaldía (secretaría que corresponda),Invadieron el andén o el parque; un hueco; una obra que me afectó
+POL04,Construcciones del vecino,,Inspección de policía; Alcaldía (secretaría que corresponda),El vecino construye sin licencia; la obra me tapó la luz o me dañó la casa
+POL05,Animales,,"Inspección de policía; Policía Nacional (Línea 123, CAI, CAI Virtual)",Maltratan a un animal; perro peligroso sin bozal
+POL06,Riñas y seguridad del barrio,Línea 123 si hay peligro,"Policía Nacional (Línea 123, CAI, CAI Virtual); Inspección de policía",Peleas en la cuadra; consumo en el parque; problemas de convivencia
+ADM01,Entidad que no responde o negó algo,Derecho de petición (15 días hábiles),Personería,Una entidad pública no me responde o me negó algo
+ADM02,"Comparendos, multas e impuestos",Comparendo: audiencia en tránsito; impuesto: petición a hacienda,Secretaría u organismo de tránsito; Alcaldía (secretaría que corresponda),Me llegó una fotomulta injusta; me cobran un impuesto que no debo
+ADM03,Identidad y registro civil,,Registraduría; Notaría,Mi registro civil o mi cédula tienen un error; no tengo papeles
+ADM04,Migrantes,,Migración Colombia,Soy venezolano y no tengo papeles; PPT; quiero la nacionalidad para mi hijo
+ADM05,Queja contra un servidor público,,Personería; Procuraduría,Un funcionario me trató mal; un policía abusó; un funcionario pidió plata
+ADM06,Daño causado por el Estado,,Procuraduría,Una obra pública me dañó la casa; un error de una entidad me causó un perjuicio
+ADM07,Subsidios y programas sociales,Petición a la entidad que lo maneja,Alcaldía (secretaría que corresponda),Me sacaron de Renta Ciudadana; no me llega Colombia Mayor
+SPD01,Factura alta,Reclamo a la empresa dentro de los 5 meses,Superintendencia de Servicios Públicos,"Me llegó la factura del agua, la luz o el gas muy cara"
+SPD02,Corte o mala calidad,Reclamo escrito pidiendo reconexión o descuento,Superintendencia de Servicios Públicos,Me cortaron el agua; la luz se va a cada rato
+SPD03,Estrato y conexión,Estrato: reclamo ante la alcaldía,Alcaldía (secretaría que corresponda); Superintendencia de Servicios Públicos,Me subieron el estrato; no me quieren conectar el servicio
+CON01,Discriminación,,Fiscalía,"Me discriminaron por mi color, mi origen, mi orientación o mi discapacidad"
+CON02,Derecho fundamental en riesgo,,Personería,Me están violando un derecho y es urgente; nadie me responde y es grave
+CON03,Derechos colectivos del barrio,,Personería; Defensoría del Pueblo,Contaminan el barrio; el parque está abandonado; riesgo para todos
+VIC01,Registro como víctima,,Personería; Defensoría del Pueblo; Procuraduría,Soy víctima del conflicto armado y no sé cómo registrarme
+VIC02,"Ayuda, reparación e indemnización",Petición a la Unidad para las Víctimas,Unidad para las Víctimas,Estoy en el RUV y no me han pagado; ayuda humanitaria
+VIC03,Desaparición,,Fiscalía; Unidad de Búsqueda de Personas dadas por Desaparecidas,Mi familiar está desaparecido
+VIC04,Amenazas a líderes,Línea 123,Fiscalía; Unidad Nacional de Protección,Soy líder social y me amenazaron
+AGR01,Despojo y restitución,,Unidad de Restitución de Tierras,Me quitaron la tierra por el conflicto
+AGR02,Títulos y baldíos,,Agencia Nacional de Tierras,No tengo papeles de mi finca; quiero que me adjudiquen el baldío
+AGR03,Linderos y servidumbres rurales,,Inspección de policía; Conciliador en equidad,El vecino de la finca me cerró el camino o el agua
+AMB01,Daño ambiental,,Corporación autónoma regional o autoridad ambiental; Alcaldía (secretaría que corresponda),Están talando; contaminan el río; minería o quemas cerca
+PNT01,Derechos de la persona presa,,Defensoría del Pueblo; Personería,Mi familiar en la cárcel no recibe atención; libertad condicional
+CIV08,Me llegó una demanda,No dejar pasar el plazo que dice la notificación,Consultorio jurídico,Me llegó una notificación de un juzgado; me están demandando por una deuda
+SSO06,Daño en la atención en salud,Pedir copia de la historia clínica,Consultorio jurídico,Operaron mal a mi papá; un error médico
+ADM08,Colegio y matoneo,Queja escrita al colegio (comité de convivencia escolar),Secretaría de educación,A mi hijo le hacen matoneo en el colegio; el rector no hace nada; no me dan cupo
