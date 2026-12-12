@@ -1,0 +1,3096 @@
+codigo_entidad,nombre,clase_osm,lat,lon
+ALC,Alcaldía Local de Usaquén,town_hall,4.695175,-74.031376
+POL,Cai santa barbara,police,4.693128,-74.031357
+POL,Edificio punto 99,police,4.681928,-74.044538
+POL,CAI Rosales,police,4.656134,-74.049099
+POL,CAI La Calera,police,4.675978,-74.026751
+POL,DATT,police,10.435832,-75.537360
+JUD,Tribunal Superior de Bolívar,courthouse,10.424390,-75.548052
+POL,Punto Policial,police,10.422802,-75.543667
+POL,,police,10.417422,-75.543053
+POL,,police,10.435091,-75.528200
+POL,,police,10.426203,-75.519302
+POL,,police,10.412207,-75.522427
+FIS,Fiscalía General de la Nación,courthouse,10.446346,-75.520157
+POL,Policia - Sala de denuncias,police,10.422644,-75.541356
+POL,CAI Lemetre,police,10.437639,-75.521464
+POL,Gaula de la Policia,police,10.409828,-75.536218
+POL,Policia Metropolitana de Cartagena de Indias,police,10.409005,-75.536814
+POL,CAI María Auxiliadora,police,10.408740,-75.515679
+CJ,Casa de Justicia,courthouse,10.440641,-75.526229
+POL,CAI de Crespo,police,10.442786,-75.524272
+POL,Entrega qu Medicamentos Policia Nacional,police,10.410825,-75.538280
+INPEC,Cárcel de San Diego,prison,10.428404,-75.546561
+POL,,police,10.426881,-75.542453
+ALC,,town_hall,10.424820,-75.545694
+POL,CAI de La Esperanza,police,10.417021,-75.519577
+POL,CAI Crespo,police,10.442797,-75.523900
+POL,CAI San Francisco,police,10.435515,-75.515590
+POL,Reublica de Columbia Policia Nacional,police,10.431630,-75.527870
+INS,Inspeccion De Policia,police,10.416464,-75.519615
+POL,CAI - Piedra de Bolívar,police,10.405206,-75.507339
+POL,Museo Histórico Policia,museum,4.597695,-74.078472
+POL,,police,4.569777,-74.085849
+ALC,Alcaldía Mayor de Bogotá,town_hall,4.598426,-74.076555
+ALC,Alcaldía Local de San Cristobal,town_hall,4.569824,-74.086424
+POL,CAI Distrital,police,4.585636,-74.084600
+POL,CAI El Dorado,police,4.580587,-74.072303
+POL,Estación de Policía San Cristóbal,police,4.569908,-74.085896
+POL,CAI Santa Isabel,police,4.598906,-74.099983
+POL,ESMAD,police,4.598392,-74.092588
+POL,CAI Lourdes,police,4.589244,-74.071583
+INPEC,Carcel Distrital,prison,4.585592,-74.085150
+POL,Direccion Nacional De Escuelas,police,4.590462,-74.091441
+INPEC,Carcel Distrital Sección Femenina,prison,4.585026,-74.084641
+JUD,Palacio de Justicia,courthouse,4.598932,-74.075671
+POL,CAI Restrepo,police,4.586841,-74.097894
+POL,Estación Policía La Candelaria,police,4.591378,-74.078847
+POL,CAI Ciudad Berna,police,4.582115,-74.090311
+POL,CAI Bolivia,police,4.595651,-74.080325
+POL,Centro Automático de Despacho MEBOG,police,4.593893,-74.080638
+POL,CAI Cruces,police,4.589528,-74.081477
+POL,CAI 20 de Julio,police,4.572605,-74.092533
+POL,Estación de Auxiliares Bachilleres MEBOG,police,4.570328,-74.077920
+POL,CAI Ramajal,police,4.558085,-74.083148
+POL,CAI Girardot,police,4.587188,-74.075339
+POL,CAI Bello Horizonte,police,4.559251,-74.091553
+POL,CAI Laches,police,4.585302,-74.067759
+POL,CAI Guacamayas,police,4.555454,-74.097357
+POL,Cai Mirador,police,4.591609,-74.064518
+POL,,police,4.435750,-75.195457
+POL,CAI La Gaviota,police,4.447430,-75.181346
+INPEC,Cárcel de Picaleña (COIBA Ibagué),prison,4.405995,-75.151182
+POL,CAI Exito,police,4.439672,-75.187712
+POL,Estación de Policía Centro,police,4.440032,-75.192811
+POL,CAI Mirolindo,police,4.421576,-75.185326
+INPEC,Carcel de Picaleña,prison,4.406095,-75.150563
+POL,CAI La Leonora,police,5.064422,-75.495189
+POL,Clínica de la Policía,hospital,5.057207,-75.479320
+POL,Clinica de la policia,clinic,5.058067,-75.479647
+POL,Escuela de Carabineros Alejandro Gutierrez,police,5.059816,-75.479360
+POL,CAI Fatima,police,5.052025,-75.498865
+POL,CAI La Sultana,police,5.060142,-75.473504
+POL,CAI BOSQUES DEL NORTE,police,5.082458,-75.489898
+POL,CAI El Cable,police,5.056851,-75.486405
+POL,Estación De Policia Ciudadela Del Norte,police,5.073495,-75.492103
+JUD,Juzgados,courthouse,4.923002,-75.060307
+ICBF,Instituto Colombiano de Bienestar Familiar ICBF,school,4.925108,-75.068377
+ALC,Alcaldía Municipal,town_hall,4.923632,-75.064571
+POL,Estacion de policia,police,4.921861,-75.061103
+POL,CAI Altico,police,2.927750,-75.280095
+POL,Batallon Tenerife,police,2.943750,-75.282209
+POL,Novena Brigada,police,2.940600,-75.281480
+POL,OFICINAS,police,2.938914,-75.279836
+POL,Comando Policía,police,2.907323,-75.280725
+POL,Cai timanco,police,2.912670,-75.274417
+POL,CAI Los Guaduales,police,2.942035,-75.261136
+POL,Policía Metropolitana de Neiva,police,2.939080,-75.283888
+JUD,Palacio de Justicia de Neiva,courthouse,2.925270,-75.289617
+ALC,Alcaldía de Neiva,town_hall,2.928821,-75.289332
+ALC,Alcaldia,town_hall,5.633937,-73.522688
+REG,Registraduría,public_building,5.633291,-73.524952
+POL,Commando de policía nacional,police,5.632599,-73.525658
+POL,,police,5.633122,-73.524960
+POL,CAI El Virrey,police,4.673155,-74.053942
+POL,CAI,police,4.684602,-74.072033
+POL,CAI,police,4.693599,-74.096619
+POL,Region de Policia No.1,police,4.681565,-74.060269
+JUD,URI Engativa,courthouse,4.698238,-74.096717
+ALC,Alcaldía Local de Engativá,town_hall,4.687453,-74.097993
+ALC,Alcaldía Local de Barrios Unidos,town_hall,4.676217,-74.080321
+POL,,police,4.673857,-74.081819
+POL,CAI Estadero,police,4.670358,-74.050082
+POL,CAI,police,4.661861,-74.055786
+INPEC,Cárcel del Buen Pastor,prison,4.682914,-74.073218
+POL,Estación de policía Barrios Unidos,police,4.673814,-74.081867
+POL,CAI Navarra,police,4.695554,-74.055243
+POL,Policia Ambiental,police,4.665967,-74.088870
+POL,Fondo Rotatorio Policía Nacional,police,4.652690,-74.098976
+POL,CAI Chile,police,4.655241,-74.055948
+POL,CAI Andes,police,4.692106,-74.066191
+POL,CAI Polo Club,police,4.675012,-74.062828
+ICBF,ICBF,kindergarten,4.688388,-74.097938
+POL,CAI Alcázares,police,4.661774,-74.068245
+POL,CAI,police,4.658242,-74.077068
+POL,Dirección Anti-extorción,police,4.684248,-74.056682
+POL,,police,4.654047,-74.063097
+POL,CAI,police,4.667912,-74.079540
+POL,CAI Las Ferias,police,4.682969,-74.090387
+POL,Policia,police,5.449574,-73.428899
+POL,CAI Venecia,police,4.589962,-74.138395
+POL,,police,4.571512,-74.138830
+JUD,URI Ciudad Bolivar,courthouse,4.557313,-74.121714
+ALC,Alcaldía Local de Tunjuelito,town_hall,4.556124,-74.121834
+ALC,Alcaldía Local de Antonio Nariño,town_hall,4.585797,-74.101158
+ALC,Alcaldía Local de Ciudad Bolivar,town_hall,4.566286,-74.143751
+POL,Estacion de Policía Restrepo,police,4.585645,-74.103174
+POL,CAI Claret,police,4.583314,-74.127299
+POL,CAI Tunal,police,4.576639,-74.130474
+POL,CAI Alquería,police,4.596199,-74.135446
+POL,CAI Centenario,police,4.584530,-74.107231
+POL,CAI Valvanera,police,4.589398,-74.104753
+ALC,Alcaldía Local Rafaél Uribe Uribe,town_hall,4.581283,-74.114732
+POL,CAI San Carlos,police,4.567324,-74.129709
+POL,Escuela General de Policía General Santander,university,4.589995,-74.130710
+POL,Estacion Sexta de Policía Tunjuelito,police,4.585988,-74.133471
+POL,Estación 18 de Policía Rafael Uribe Uribe,police,4.585374,-74.110572
+POL,Fondo Rotatorio Policía Nacional Talleres Muzu,police,4.592849,-74.134158
+POL,Estación Policía Quiroga,police,4.582234,-74.113078
+POL,CAI Las Delicias,police,4.599109,-74.145170
+POL,CAI Villa Mayor,police,4.592105,-74.120597
+CJ,Plaza Casa de Justicia,park,4.566507,-74.143781
+POL,,police,4.562836,-74.149121
+POL,CAI Gustavo Restrepo,police,4.576556,-74.110296
+POL,CAI San Jorge,police,4.569511,-74.121802
+POL,CAI Marruecos,police,4.555046,-74.117653
+POL,CAI Lomas,police,4.564129,-74.107238
+POL,CAI Compartir,police,4.557251,-74.146469
+POL,Cai Lucero,police,4.553882,-74.140838
+POL,Escuela de Cadetes de Policía General Santander,police,4.589986,-74.130688
+ALC,,town_hall,4.581414,-74.114593
+POL,CAI Colina,police,4.721343,-74.067665
+ICBF,Jardin del Bienestar Familiar,school,4.733149,-74.089972
+NOT,Notaria 63,tourist_info,4.714431,-74.070004
+CJ,Casa de Justicia Ciudad Jardín Norte,courthouse,4.723267,-74.069753
+CJ,Casa de Justicia Suba,courthouse,4.745889,-74.096068
+JUD,Contadores publicos,courthouse,4.709844,-74.057830
+POL,CAI Tierra Linda,police,4.711676,-74.057368
+POL,Cai Aures,police,4.734301,-74.096122
+POL,CAI El Pinar,police,4.749720,-74.083092
+POL,CAI Serena,police,4.710045,-74.094270
+POL,CAI Alhambra,police,4.701049,-74.065336
+POL,CAI EL RIncón,police,4.723525,-74.091616
+POL,Centro de Estudios Superiores Policiales CESPO,police,4.734778,-74.071178
+POL,San Luis - Policía Nacional,school,4.732908,-74.068998
+ALC,Alcaldía Local de Suba,town_hall,4.740505,-74.084160
+POL,CAI Mazurén,police,4.746367,-74.054073
+POL,Estación de Policía de Suba,police,4.741488,-74.085417
+CJ,Casa de Justicia de Suba,courthouse,4.741298,-74.085646
+ICBF,ICBF,public_building,5.406218,-75.488179
+NOT,Notaría,public_building,5.406960,-75.488163
+NOT,Superintendencia de Notariado y Registro,public_building,5.406255,-75.486846
+ICBF,ICBF,public_building,5.410040,-75.484577
+ALC,Alcaldía de Salamina,town_hall,5.407581,-75.488515
+CJ,Casa de Justicia,courthouse,5.408329,-75.487572
+POL,CAI Parque Caldas,police,5.068736,-75.512675
+POL,CAI Parque Olaya,police,5.067279,-75.524446
+ALC,Centro Administrativo Municipal,town_hall,5.068127,-75.519993
+ALC,Gobernación de Caldas,town_hall,5.068709,-75.517564
+POL,Policía Metropolitana de Manizales,police,5.065898,-75.510677
+POL,CAI El Campín,police,5.060754,-75.502516
+POL,,police,5.074536,-75.515604
+POL,CAI Chipre,police,5.073536,-75.526179
+POL,CAI Liborio,police,5.074041,-75.518982
+POL,CAI Plaza Alfonso López,police,5.069999,-75.518348
+ALC,Alcaldía de Manizales,town_hall,5.067812,-75.520043
+JUD,Palacio de Justicia,courthouse,5.066731,-75.517981
+ALC,Alcaldia,attraction,7.832444,-72.470478
+POL,Migracion Colombia - Puesto Terrestre CENAF Villa del Rosario,police,7.818932,-72.453125
+POL,Estacion de Policia Villa del Rosario,police,7.833133,-72.471231
+POL,Defensa Civil,police,7.821492,-72.474720
+POL,Cai Villa Luz,police,4.681315,-74.107592
+POL,CAI Florida,police,4.693643,-74.111007
+POL,CAI Hayuelos,police,4.661895,-74.127202
+ICBF,Jardin Mi Segundo Hogar ICBF,school,4.689793,-74.147416
+CJ,Casa de Justicia Fontibon,courthouse,4.674330,-74.143770
+ALC,Alcaldía Local de Fontibón,town_hall,4.674338,-74.143172
+POL,,police,4.697819,-74.140285
+POL,Estación De Policía De SantaHelenita,police,4.690028,-74.102568
+POL,Estación de Policia de Fontibón,police,4.667612,-74.148766
+JUD,,courthouse,4.673900,-74.144512
+POL,Policía Nacional - Dirección de Investigación Criminal,police,4.671158,-74.115813
+ALC,Alcaldia Local de Fontibón,town_hall,4.673483,-74.144134
+POL,,police,4.688242,-74.128135
+POL,CAI Alamos,police,4.690171,-74.117257
+POL,CAI Modelia,police,4.669813,-74.119288
+POL,Club de Agentes de la Policía,police,4.657691,-74.102488
+POL,CAI Normandia,police,4.670244,-74.107515
+POL,Club de la Policía Nacional,police,4.678329,-74.109027
+POL,CAI Versalles,police,4.685053,-74.143510
+POL,CAI Santander,police,4.671116,-74.138143
+POL,CAI Canal Boyacá,police,4.665042,-74.118388
+POL,CAI San Carlos,police,5.508431,-73.373283
+POL,Comando Central Policia,police,5.533213,-73.363030
+POL,CAI (El Carmen),police,5.537604,-73.367649
+POL,CAI La Fuente,police,5.547001,-73.365989
+POL,Colegio De La Policía Nuestra Señora De Fatima,school,5.529778,-73.368875
+FIS,URI - Fiscalía General de la Nación,courthouse,5.540385,-73.359819
+POL,Migración colombia,police,5.542430,-73.358027
+JUD,Palacio de Justicia,courthouse,5.533330,-73.360566
+MED,Medicina Legal Sede Boyacá,hospital,5.534573,-73.356179
+POL,CAI,police,5.526206,-73.356493
+POL,CAI Barrio San Francisco,police,5.509039,-73.368157
+POL,CAI Villas de Granada,police,4.717056,-74.122636
+POL,CAI Ciudadela Colsubsidio,police,4.724287,-74.112559
+POL,CAI Calle 80,police,4.724346,-74.122975
+POL,CAI engativá,police,4.715766,-74.141769
+POL,Cai La Gaitana,police,4.745365,-74.107988
+POL,CAI Bachué,police,4.716035,-74.102369
+POL,CAI Jaboque,police,4.703498,-74.129153
+POL,CAI Quirigua,police,4.706279,-74.107214
+INS,Inspección de Policía,town_hall,4.762176,-75.129334
+POL,Central de Policia,police,11.544151,-72.906358
+POL,Estacion de policía,police,11.532736,-72.917657
+POL,Puesto de Contro de Policía,police,11.548300,-72.919299
+POL,Policía Nacional,police,11.544470,-72.906524
+JUD,Palacio de Justicia,public_building,11.549365,-72.915119
+TTO,Instituto Dptal. de Transito,public_building,11.547593,-72.905925
+JUD,consejo De judicatura,courthouse,11.540501,-72.916484
+ALC,Alcaldía Municipal de Nariño,town_hall,1.289703,-77.358501
+POL,Estación de Policía Bello,police,6.335540,-75.550333
+POL,CAI El Playón,police,6.307445,-75.555407
+INS,inspección sexta de policía,police,6.315439,-75.567959
+POL,,police,6.304593,-75.582654
+COM,Comisaria Dee Familia,police,6.303025,-75.577272
+POL,Estacion De Policia Barrio Santander,police,6.309863,-75.574700
+POL,Cai de Paris,police,6.311423,-75.579570
+POL,CAI Doce de Octubre,police,6.303165,-75.578875
+POL,Estación de Policía Castilla,police,6.304771,-75.562318
+POL,CAI Periférico Picacho,police,6.306514,-75.582470
+POL,estacion de policia cabaña,police,6.317190,-75.563535
+POL,Escuela de Policía Carlos Holguín Mallarino,police,6.305959,-75.561746
+ALC,Concejo Municipal de Bello,town_hall,6.336740,-75.558935
+POL,CAI Valadares,police,6.343074,-75.569857
+POL,CAI Solla,police,6.311022,-75.558598
+POL,Estación de Policía,police,1.162684,-77.155074
+POL,Comando Pamplona,police,7.374306,-72.642887
+ALC,Alcaldia de Pamplona,monument,7.374371,-72.647917
+POL,Comando de Policía Pamplona,police,7.374767,-72.643069
+JUD,Palacio de Justicia,courthouse,7.377354,-72.646191
+POL,CAI Pantano de Vargas,police,5.738492,-73.071173
+POL,CAI,police,5.738457,-73.071209
+POL,Policia Chinacota,police,7.608766,-72.598680
+POL,,police,5.562645,-72.984574
+POL,,police,5.582000,-72.966023
+ALC,Alcaldía Municipal de Cuitiva,town_hall,5.581061,-72.966588
+ALC,Alcaldía Municipal de Tota,town_hall,5.560665,-72.986360
+ALC,Palacio Municipal de Iza,town_hall,5.611782,-72.979314
+POL,,police,5.611861,-72.978949
+POL,Policía,police,6.408819,-72.444390
+POL,,police,6.329135,-72.585863
+ALC,Alcaldía,town_hall,6.330563,-72.585626
+ALC,Alcaldía Municipal,town_hall,6.317975,-72.560911
+POL,,police,6.401945,-72.556490
+ALC,ALCALDIA  MUNICIPAL,town_hall,6.401658,-72.556403
+POL,,police,5.956060,-72.949000
+CJ,Casa de Justicia Martires,courthouse,4.609949,-74.085896
+POL,CAI La Esmeralda,police,4.646203,-74.090585
+POL,CAI Teusaquillo,police,4.623545,-74.071400
+POL,CAI San Luís,police,4.648042,-74.068758
+POL,Estación de Policia de Chapinero,police,4.641573,-74.058500
+POL,CAI Galerías,police,4.641706,-74.074557
+POL,Estacion Policia de Turismo,police,4.605844,-74.054961
+POL,CAI La Soledad,police,4.630606,-74.074884
+POL,DIPON,police,4.646741,-74.097722
+CJ,Casa de Justicia Chapinero,courthouse,4.641746,-74.064578
+CJ,Casa de Justicia Los Martires,courthouse,4.610576,-74.085315
+JUD,URI Usaquén,courthouse,4.617498,-74.088117
+POL,Departamento de Policía de Bogotá,police,4.628730,-74.096025
+POL,Departamento de Policía de Bogotá,police,4.628669,-74.095821
+POL,CAI Samper Mendoza,police,4.618428,-74.078492
+POL,,police,4.600626,-74.071525
+COM,Comisaria De Familia Localidad Santafe,museum,4.605217,-74.078460
+ALC,Alcaldía Local de Chapinero,town_hall,4.641789,-74.064646
+ALC,Alcaldía Local de Candelaría,town_hall,4.600010,-74.071499
+ALC,Alcaldía Local de Santa Fé,town_hall,4.606576,-74.070109
+ALC,Alcaldía Local de Mártires,town_hall,4.618625,-74.085864
+JUD,Edificio Nemqueteba,courthouse,4.601278,-74.073684
+POL,CAI La Soledad,police,4.630604,-74.074844
+POL,CAI Telecom,police,4.618556,-74.069235
+POL,CAÍ Solidad,police,4.631368,-74.074857
+JUD,Complejo Judicial de Paloquemao,courthouse,4.617039,-74.088002
+JUD,Consejo Superior de la Judicatura,courthouse,4.647196,-74.094166
+JUD,Tribunal Nacional,courthouse,4.617582,-74.067829
+JUD,Sede Judicial Hernando Morales Molina,courthouse,4.602988,-74.076684
+POL,CAI Granada,police,4.646986,-74.056728
+POL,CAI Chapinero,police,4.645823,-74.062232
+POL,Estacion de Carabineros Parque Nacional,police,4.621006,-74.060279
+POL,CAI San Diego,police,4.612041,-74.069869
+POL,Monumento a los Militares y Policías Caídos,memorial,4.645785,-74.097560
+POL,Estación de Policía Teusaquillo,police,4.627401,-74.066791
+POL,CAI La Soledad,police,4.631366,-74.074979
+POL,CAI,police,4.649792,-74.061945
+POL,,police,4.627362,-74.066260
+JUD,Tribunal Nacional,courthouse,4.617348,-74.067936
+JUD,Zona Judicial de Paloquemao,courthouse,4.615815,-74.086853
+DEF,Escuela de defensoria roberto camacho,school,4.628677,-74.069878
+POL,CAI Germania,police,4.606171,-74.066795
+POL,Policia Internacional De Colombia,police,4.616507,-74.098465
+JUD,Tribunales de Bogotá y Cundinamarca,courthouse,4.640521,-74.098936
+POL,CAI San Victorino,police,4.601438,-74.081215
+POL,CAI Monserrate,police,4.604065,-74.061906
+POL,CAI Nicolás de Federmán,police,4.649391,-74.083136
+POL,Estación III de Policia de Santa Fe,police,4.615349,-74.066382
+INPEC,Cárcel de Bellavista,prison,6.330035,-75.543151
+POL,,police,6.345795,-75.508519
+CJ,Casa de justicia,courthouse,6.346141,-75.549968
+ALC,Alcaldía Copacabana,town_hall,6.346649,-75.508163
+INS,Inspeccion de Policia Las Raices,police,10.557090,-73.180805
+INS,Inspección de Policía Piragua (Gualpi),police,1.872336,-78.232832
+POL,Estación de Policía La Belleza,police,5.858307,-73.966146
+ALC,Alcaldía La Belleza,town_hall,5.858852,-73.965358
+REG,Registraduria,public_building,2.663652,-75.516520
+ALC,Palacio Municipal,public_building,2.663417,-75.516423
+NOT,Notaria,public_building,2.663914,-75.517004
+INPEC,carcel,prison,2.797640,-75.306090
+INPEC,Carcel de Rivera (EPMSC Neiva),prison,2.797618,-75.306310
+ICBF,ICBF,kindergarten,4.948366,-74.993385
+POL,Subestacion de policia,police,4.949666,-74.994749
+POL,ESTACIÓN DE POLICÍA DE SAN FRANCISCO,police,3.464394,-76.515944
+POL,CAI Los Alamos,police,3.481492,-76.509389
+POL,CAI,police,3.463297,-76.500747
+NOT,Notaria Primera,town_hall,3.452698,-76.538599
+NOT,Notaria Segunda,town_hall,3.452182,-76.536714
+FIS,CTI Fiscalía General de la Nación,courthouse,3.467484,-76.531260
+JUD,Tribunal Superior de Cali,courthouse,3.452277,-76.532093
+POL,Complejo de Policia MECAL,police,3.458071,-76.527355
+POL,Estacion de policia La Flora,police,3.482361,-76.522479
+POL,CAI,police,3.477872,-76.516860
+POL,Estación La Flora,police,3.464780,-76.524875
+POL,CAI Chipichape,police,3.472539,-76.526397
+ICBF,ICBF Regional Valle,community_centre,3.468771,-76.518692
+POL,Policía Nacional Direccion de Sanidad USP Seccional Valle,hospital,3.461902,-76.534623
+ALC,Alcaldía,public_building,4.525392,-75.310553
+POL,Estación de policía,police,4.489634,-75.285864
+POL,Estación de Policía de Cachipay,police,4.730975,-74.437249
+ALC,Alcadia Municipal de Cachipay,town_hall,4.730919,-74.437236
+ICBF,Jardin ICBF,kindergarten,4.384016,-75.183490
+POL,Comando San Mateo,police,7.882202,-72.486002
+POL,CAI Quinta Bosch,police,7.896844,-72.496676
+POL,,police,7.888159,-72.489253
+POL,Colegio de la Policía,school,7.893612,-72.492868
+ICBF,Bienestar Familiar,hospital,7.888473,-72.499746
+JUD,Contraloria gnral,courthouse,7.890651,-72.489143
+FIS,Fiscalía,courthouse,7.888719,-72.497694
+POL,,police,7.896247,-72.490368
+POL,Estación de Polícía La Libertad,police,7.887103,-72.475536
+POL,COMANDO MECUC Policía Nacional De Colombia,police,7.882066,-72.486203
+POL,ESTACION DE POLICIA QUINTA ORIENTAL,police,7.899099,-72.492708
+POL,CTI,police,7.890901,-72.495350
+POL,COOPVIGSAN,police,7.889161,-72.499625
+FIS,Fiscalía General de la Nación,courthouse,7.893253,-72.492097
+INPEC,La carcel - Café Bar,cafe,7.897392,-72.490241
+INPEC,Antiguo Centro Carcelario Para Mujeres,prison,7.895426,-72.490631
+POL,CAI Parque Colon,police,7.884740,-72.501158
+ICBF,Bienestar Familiar,hospital,7.890304,-72.500096
+POL,FARMACIA DE LOS POLICÍAS,chemist,7.886452,-72.500017
+ALC,Alcaldia Municipal de Cúcuta,town_hall,7.885562,-72.504244
+POL,cai movil 3,police,7.893548,-72.507126
+POL,CAI Nacional,police,7.888693,-72.502088
+POL,Cai Mercedes,police,7.888208,-72.507627
+POL,policia,police,7.873230,-72.527526
+FIS,Fiscalia,courthouse,7.893980,-72.503351
+TTO,Maria Transito Diaz Duarte,convenience,7.883811,-72.525726
+POL,,police,7.880229,-72.500891
+POL,,police,7.873145,-72.501426
+DEF,Defensoria del Pueblo,police,7.881042,-72.500831
+POL,Defensa Civil,police,7.880217,-72.500894
+POL,Parque CAI Magdalena,park,7.875904,-72.520397
+POL,Estación de Policía San Fernando del Rodeo,police,7.893320,-72.546361
+POL,,police,6.158597,-75.642732
+INPEC,Cárcel de Máxima Seguridad de Itagüí,police,6.170109,-75.644215
+POL,C.A.I. San José,police,6.167733,-75.614959
+POL,C.a.i del Sur,police,6.165312,-75.621586
+POL,Estacion de policia itagui,police,6.168992,-75.607923
+POL,C.a.i Ditaires,police,6.170618,-75.627739
+INPEC,Carcel de yarumito,police,6.162052,-75.623198
+POL,C.A.I. del sur,police,6.164917,-75.621712
+POL,CAI de san francisco,police,6.171926,-75.641102
+ALC,Centro Administrativo Municipal La Estrella,town_hall,6.157900,-75.641715
+INPEC,Carcel de Máxima Seguridad de Itagüí (EPC La Paz),prison,6.170112,-75.644457
+POL,CAI Policia,police,6.179410,-75.604551
+POL,Estación de Policía de La Estrella,police,6.154803,-75.644087
+ICBF,ICBF,kindergarten,5.833883,-73.035712
+ALC,Alcaldía de Duitama,town_hall,5.828033,-73.034475
+POL,Policía de Duitama,police,5.825406,-73.037502
+INPEC,Carcel de Duitama (EPMSC Duitama),prison,5.824245,-73.040408
+ICBF,ICBF,kindergarten,5.829186,-73.039908
+ICBF,Bienestar Familiar,school,5.826848,-73.028515
+POL,Policía de Villamaría,police,5.045241,-75.511715
+INS,Inspección de Policía,police,4.916495,-74.099456
+POL,,police,4.925973,-74.067621
+POL,,police,4.926129,-74.067609
+ALC,Alcaldía,town_hall,4.916494,-74.099536
+ALC,Alcaldía Municipal,town_hall,4.916796,-74.098617
+POL,CAI Macarena,police,4.681668,-74.154437
+POL,Instituto Nacional de Vias,police,4.691743,-74.163768
+POL,,police,4.692909,-74.166743
+POL,CAI Sabana grande,police,4.670731,-74.156499
+POL,CAI Porvenir Río,police,4.695922,-74.172856
+POL,Policía Nacional,police,1.808471,-78.766615
+CJ,Casa de la Justicia,courthouse,1.814481,-78.764168
+MED,Medicina Legal,hospital,1.810270,-78.770034
+JUD,,courthouse,1.807719,-78.765982
+ALC,Alcaldía de Tumaco,park,1.807665,-78.765834
+ALC,Alcaldía municipal,town_hall,1.807474,-78.765820
+ALC,Alcaldía Municipal,town_hall,1.807558,-78.765874
+POL,comando DISTRITO ESPECIAL TUMACO,police,1.808508,-78.766636
+POL,CAI Fontanar,police,4.753873,-74.110283
+FIS,Fiscalia Bar,bar,4.750700,-74.101325
+POL,CAI Redoma Aeropuerto,police,7.921737,-72.501275
+POL,Puesto Policia Ospina P,police,7.922873,-72.522744
+POL,,police,7.922972,-72.522998
+POL,Estación de Policía de Atalaya,police,7.908983,-72.523681
+ALC,Alcaldía Municipal del Espinal,town_hall,4.150871,-74.883752
+POL,CAI salida a Giradot,police,4.153792,-74.882237
+POL,CAI Yuldaima,police,4.435019,-75.240287
+POL,CAI La Variante,police,4.430281,-75.229793
+POL,CAI Estadio,police,4.431341,-75.220087
+POL,CAI Guavinal,police,4.446004,-75.231897
+POL,CAI La Estación,police,4.442833,-75.214230
+NOT,Notaria 5,courthouse,4.438548,-75.219579
+NOT,Notaria 8,courthouse,4.439581,-75.220154
+JUD,Curaduria N 2,courthouse,4.439951,-75.220152
+JUD,Consejo Superior de la Judicatura,courthouse,4.442867,-75.241552
+FIS,Fiscalía Seccional Ibagué,public_building,4.426695,-75.206051
+POL,CAI,police,4.445981,-75.231973
+POL,Policia Metropolitana de Ibagué,police,4.437390,-75.232380
+POL,Dirección de Sanidad Policial,clinic,4.443131,-75.238341
+JUD,Palacio de Justicia,courthouse,4.444373,-75.244262
+ICBF,Jardín Infantil José Antonio Galán ICBF,kindergarten,4.434804,-75.242427
+ALC,Alcaldía de Ibagué,town_hall,4.445235,-75.243628
+POL,CAI Centenario,police,4.447936,-75.244676
+POL,Comando Estacion de Policia Espinal,police,4.147575,-74.883409
+INPEC,CPMSESP - Carcel y Penitenciaria de Media Seguridad,prison,4.145930,-74.878063
+POL,"Escuela de Policía ""Gabriel González"" - ESGON",police,4.142902,-74.878863
+POL,CAI,police,4.143564,-74.887034
+POL,,police,6.294737,-75.552658
+POL,CAI,police,6.283857,-75.583906
+POL,Estación de Policia Candelaria,police,6.250014,-75.573373
+POL,CAI,police,6.267883,-75.591627
+POL,policia metropolitana - laureles,police,6.256212,-75.589361
+POL,Policía,police,6.270152,-75.576859
+ICBF,Instituto De Bienestar Familiar,tourist_info,6.251284,-75.598203
+POL,Cai Kennedy,police,6.290938,-75.580661
+POL,Unidad de Policía Transporte Masivo Metro,police,6.250761,-75.567799
+ALC,Centro de la familia Alcaldia Medellin atencion a la comunidad,community_centre,6.291928,-75.583038
+POL,Laboratorio de Policía Científica y Criminalística,police,6.270150,-75.572439
+POL,CAI Pedregal,police,6.299386,-75.572591
+TTO,Escuela Nacional del Agente de Tránsito,school,6.256415,-75.564034
+INS,Inspeccion de policia de aranjuez,police,6.283211,-75.558513
+POL,,police,6.264860,-75.574142
+INS,Inspección de Policia Robledo No. 7A,police,6.275398,-75.596440
+COM,Comisaría de Familia- Inspección de Policia urbana.,police,6.250829,-75.595638
+POL,CAI Aures,police,6.291086,-75.592514
+POL,Comando Policia MEVAL,police,6.251221,-75.577778
+POL,CAI Caribe,police,6.278134,-75.572514
+POL,Comando de Policía de Antioquia,police,6.271131,-75.576102
+POL,Movilidad de Medellín,police,6.264942,-75.574295
+POL,CAI La Minorista,police,6.258261,-75.572066
+ALC,SE construira Parque el Recreo por la Alcaldia,pitch,6.292919,-75.585946
+POL,Estación de Paipa,police,5.764909,-73.110526
+ALC,Alcaldia Municipal,town_hall,5.781498,-73.117074
+POL,Batallón Infantería Número 1,police,5.675984,-72.958924
+POL,Estación De Policia,police,5.668613,-72.993367
+POL,,police,4.606202,-74.105206
+POL,CAI Marsella,police,4.635414,-74.129464
+POL,DIPRO,police,4.634805,-74.112824
+POL,Unidad Permanente de Justicia,police,4.616640,-74.101687
+JUD,URI Kennedy,courthouse,4.610307,-74.138131
+JUD,URI Puente Aranda,courthouse,4.618175,-74.102668
+FIS,Fiscalia Montevideo,courthouse,4.644541,-74.120591
+POL,CAI Santa Matilde,police,4.601379,-74.110500
+POL,CAI Tejar,police,4.609098,-74.128182
+POL,CAI Plaza de las Américas,police,4.619138,-74.139028
+POL,CAI Techo,police,4.626109,-74.147332
+POL,CAI Oneida,police,4.619058,-74.145160
+POL,CAI Castilla,police,4.642382,-74.141181
+INPEC,Cárcel  La Modelo,prison,4.635235,-74.107309
+ALC,Alcaldía Local de Puente Aranda,town_hall,4.606009,-74.103209
+FIS,Fiscalía Montevideo,courthouse,4.647394,-74.121447
+POL,Comando Departamental de Policía de Cundinamarca,police,4.629229,-74.113245
+POL,CAI GALAN,police,4.620231,-74.119018
+POL,,police,4.640139,-74.103433
+POL,CAI Gorgonzola,police,4.619150,-74.106311
+POL,Anolaima,police,4.762219,-74.465221
+ALC,Palacio Municipal,town_hall,4.762171,-74.465302
+ICBF,Hogar Infantil el Consuelo ICBF,kindergarten,4.761183,-74.463835
+POL,,police,3.068886,-75.138321
+POL,,police,3.035548,-75.251515
+POL,,police,3.030240,-75.246693
+POL,Estacion La Playa,police,8.213239,-73.238215
+POL,,police,8.076681,-72.839166
+POL,La Garita,police,7.742954,-72.544837
+POL,Estacion de Policía Recta Corozal,police,7.721554,-72.571408
+POL,Estación de Policía,police,10.460690,-73.243450
+ALC,Parque de la Alcaldía,park,10.477990,-73.243145
+POL,Estación de Policía,police,10.329991,-73.184292
+ALC,Alcaldía Municipal de Saan Diego,town_hall,10.334181,-73.181212
+POL,Estación de Policía,police,10.329820,-73.184389
+ALC,Concejo Municipal San Diego,town_hall,10.334120,-73.181005
+POL,Puesto de control,police,8.365045,-72.404482
+POL,Guardia Nacional,police,8.365762,-72.403002
+POL,Estación de Policia,police,8.363844,-72.407429
+POL,Guardia Nacional,police,8.364075,-72.397538
+POL,Puesto policial,police,8.364436,-72.398061
+ALC,Alcaldía Municipal de Soacha,town_hall,4.582176,-74.218899
+ALC,Concejo Municipal de Soacha,town_hall,4.582110,-74.219207
+INS,Inspección Segunda de Policía,town_hall,4.585820,-74.217113
+ALC,Secretaría de Gobierno Municipal,town_hall,4.581812,-74.219115
+ALC,Palacio Municipal de Soacha,town_hall,4.582158,-74.219034
+POL,Policia Metropolitana de Soacha,police,4.564134,-74.227871
+INPEC,Antigua Carcel Municipal Zaragoza,prison,4.550226,-74.208424
+POL,Estación de Policía de Compartir,police,4.565313,-74.237475
+CJ,Casa de Justicia de la Comuna 1,courthouse,4.565496,-74.237843
+POL,CAI HogarES Soacha,police,4.590800,-74.226359
+JUD,Unidad de Responsabilidad Penal Para Adolescentes,courthouse,4.582816,-74.220424
+POL,CAI San Mateo,police,4.580003,-74.201387
+FIS,Fiscalia General de la Nación sede Soacha,courthouse,4.579471,-74.218554
+POL,Comando SIES Policía,police,4.585494,-74.213304
+POL,Estación de Policía Quintas de la Laguna,police,4.574566,-74.226137
+POL,CAI Chicó Sur,police,4.575113,-74.213870
+POL,Estacion de Policia,police,2.024345,-75.756252
+POL,Estación de Policia,police,3.751293,-74.930205
+POL,,police,4.904376,-73.941385
+POL,Estación de Policia de Sopó,police,4.905490,-73.941392
+ALC,Alcaldía Municipal de Sopó,town_hall,4.908096,-73.940990
+POL,Estación de Moniquirá,police,5.877736,-73.574820
+ALC,Alcaldía municipal,town_hall,5.877346,-73.571129
+JUD,Palacio de Justicia de Moniquirá,courthouse,5.877612,-73.572069
+POL,Policía Nacional Estación Páramo,police,6.416041,-73.169179
+REG,Registraduría Municipal,town_hall,6.415472,-73.169782
+ALC,Alcaldía de Páramo,town_hall,6.416370,-73.168979
+POL,Puesto fluvial de Policia,police,3.867210,-67.931955
+ALC,Gobernación de Guainía,town_hall,3.866212,-67.925812
+POL,Comando de Policía Guainía,police,3.868418,-67.919313
+ALC,Alcaldía de Inírida,town_hall,3.865394,-67.926754
+ALC,,town_hall,8.793514,-74.163962
+POL,Policia,police,8.793476,-74.163435
+POL,Estación de Policía La Violeta,police,4.998851,-75.572305
+ALC,,town_hall,7.346049,-73.903704
+ALC,Alcaldia Municipal,town_hall,7.345449,-73.903398
+POL,Estacion Policia Municipal,police,7.345098,-73.904592
+POL,CAI,police,3.761727,-76.664536
+POL,Subestación Loboguerrero,police,3.760184,-76.664889
+POL,,police,5.985681,-72.749152
+ALC,Alcaldía Municipal,town_hall,5.985746,-72.749407
+POL,Clínica de la Policía,hospital,6.162071,-75.598778
+ALC,Alcaldía de Envigado,town_hall,6.169842,-75.588200
+POL,Estación de Policia,police,6.169708,-75.587440
+POL,CAI Las Cometas,police,6.169988,-75.577558
+ALC,Alcaldia de Envigado,town_hall,6.169835,-75.588259
+POL,,police,6.169845,-75.587365
+POL,CAI Simón Bolivar,police,6.178108,-75.599042
+POL,Estación de Policía,police,6.216830,-75.243046
+POL,Puesto de Policia,police,5.066208,-67.812456
+POL,,police,3.446843,-76.546216
+POL,,police,3.400926,-76.514808
+JUD,Tribunal Eclesiástico,courthouse,3.447968,-76.538743
+POL,Estación policia el Diamante,police,3.419360,-76.502520
+POL,Estacion de Policia Limonar,police,3.402467,-76.534665
+POL,Estación Policía El Guabal,police,3.413579,-76.529343
+POL,estacion policía aguablanca,police,3.431871,-76.518521
+POL,Cai Villa del Sur,police,3.407893,-76.519575
+FIS,Fiscalia General de la Nación,police,3.423395,-76.541495
+POL,Estación de policía de El Vallado,police,3.406510,-76.502895
+FIS,Fiscalía General de la Nación,courthouse,3.449731,-76.533024
+POL,Estación de Policia Junín,police,3.431854,-76.529650
+POL,CAI San Antonio,police,3.446871,-76.541828
+POL,CAI,police,3.431268,-76.543143
+JUD,Gobernacion del Valle del Cauca,courthouse,3.449005,-76.533456
+POL,CAI,police,3.401586,-76.523792
+POL,Policia Metropolitana,police,3.438296,-76.500633
+POL,Policia Nacional Estacion el Guabal,police,3.412961,-76.527188
+INPEC,Cárcel de Villanueva (EPMSC Cali),prison,3.430819,-76.512175
+POL,Estación de Policía Fray Damián,police,3.444325,-76.527720
+JUD,Palacio de Justicia Pedro Elías Serrano Abadía,courthouse,3.448093,-76.530501
+POL,Sijin,police,3.414877,-76.514038
+POL,Cai villa del sur,police,3.409577,-76.518803
+ALC,,town_hall,3.448837,-76.533532
+POL,CAI Chillicote,police,4.077831,-76.202358
+POL,CAI Nariño,police,4.089898,-76.229290
+ICBF,Jardín Social ICBF Tuluá,kindergarten,4.096741,-76.207435
+CJ,Casa de la Justicia de Tuluá,courthouse,4.092234,-76.207676
+POL,CAI La Paz,police,2.478254,-76.560334
+POL,Comando de Policia Bello Horizonte,police,2.484357,-76.568102
+POL,CAI Catay,police,2.455736,-76.597636
+POL,Cai,police,2.452977,-76.594655
+POL,Cai,police,2.452957,-76.594804
+POL,Cai,police,2.452974,-76.594647
+ALC,Alcaldia Municipal,town_hall,3.171218,-76.457197
+POL,,police,3.150803,-76.459452
+POL,,police,3.173323,-76.459477
+CJ,Casa de la Justicia,courthouse,7.581048,-75.400403
+ALC,Palacio Municipal Reinaldo Angel Posso,town_hall,7.580734,-75.400335
+INS,Inspección de Policía,public_building,7.641256,-75.522841
+POL,Casa de la Cultura ocupado por la Policía,public_building,7.638922,-75.522259
+POL,Puesto militar,police,5.902067,-74.855336
+POL,,police,7.071848,-73.853424
+POL,Estacion El Muelle,police,7.060916,-73.875337
+POL,Estación de Policía Barranca,police,7.061010,-73.875329
+POL,Comando de Policía Demam,police,7.071838,-73.853363
+POL,Cosec Policía Demam,police,7.072809,-73.853105
+POL,,police,7.060929,-73.875302
+INPEC,Cárcel de Barrancabermeja - EPMSC,prison,7.060461,-73.872527
+ALC,Alcaldía Distrital de Barrancabermeja,town_hall,7.060613,-73.872547
+POL,Estación de Policía,police,10.378134,-74.883189
+POL,DEGUV,police,2.570127,-72.643842
+ALC,Centro Administrativo Departamental,town_hall,2.573166,-72.642230
+ICBF,Hogar Multiple ICBF,kindergarten,2.568347,-72.640314
+POL,base antinarcóticos policía nacional,police,2.572399,-72.636017
+POL,Retén,police,2.550428,-72.646174
+ALC,Alcaldía de San José del Guaviare,town_hall,2.572689,-72.642819
+POL,,police,4.725134,-75.794390
+POL,,police,4.723609,-75.761785
+POL,Comando de Atención Inmediata - CAI Fundadores,police,4.547663,-75.661403
+POL,Comando de Atención Inmediata - CAI Parque La Constitución,police,4.531941,-75.671388
+POL,Comando de Atención Inmediata - CAI El Bosque,police,4.536582,-75.679230
+POL,Comando de Atención Inmediata - CAI Santander,police,4.527031,-75.684741
+POL,Comando de Atención Inmediata - CAI La Unión,police,4.534741,-75.691707
+POL,Comando de Atención Inmediata - CAI San Diego,police,4.531994,-75.691657
+POL,Comando de Atención Inmediata - CAI San José,police,4.540252,-75.684333
+NOT,Notaría Segunda,public_building,4.532135,-75.673287
+POL,Comando de Atención Inmediata - CAI Los Naranjos,police,4.520087,-75.698790
+POL,Comando de Atención Inmediata - CAI Tres Esquinas,police,4.517653,-75.690287
+POL,Estación de Policía Armenia,police,4.519086,-75.691677
+JUD,Palacio de Justicia - Fabio Calderón Botero,courthouse,4.531374,-75.672069
+JUD,,courthouse,4.548824,-75.660979
+ALC,Centro Administrativo Departamental Ancizar López López,town_hall,4.532824,-75.672621
+POL,,police,4.531930,-75.671403
+INPEC,Centro Penitenciario San Bernardo,prison,4.520583,-75.691980
+INPEC,Penitenciaria Nacional Peñas Blancas (EPMSC Calarca),prison,4.515542,-75.651184
+JUD,Juzgado Segundo Penal Municipal para Adolescentes,courthouse,4.543463,-75.670716
+POL,CAI Granada,police,4.542633,-75.672297
+POL,Departamento de Policía Quindío,police,4.544990,-75.658035
+POL,,police,4.545324,-75.658060
+POL,Fuerte de Carabineros de Armenia,police,4.501696,-75.694681
+ICBF,ICBF,community_centre,10.452569,-74.957341
+ICBF,Carpa ICBF,community_centre,10.452735,-74.956773
+NOT,Notaría Única,courthouse,10.447407,-74.958446
+REG,Registraduría Municipal,public_building,10.446712,-74.959236
+POL,Estación de Policía Manatí,police,10.447789,-74.959591
+ALC,,town_hall,10.445299,-74.959774
+POL,Subestacion de Policia de El Centro,police,6.942606,-73.762982
+POL,Estación de Policía,police,1.269067,-77.336764
+POL,Cai Niza,police,7.914704,-72.488180
+POL,Estacion Escobal,police,7.912986,-72.464076
+POL,Comando Policia DENOR,police,7.920875,-72.494095
+POL,,police,7.920939,-72.494272
+POL,DPNS,police,7.920820,-72.493975
+INPEC,INPEC Complejo Carcelario y Penitenciario de Cúcuta,prison,7.940327,-72.490017
+POL,,police,7.915009,-72.463946
+POL,Estacion de Policia Guaimaral,police,7.909390,-72.494162
+POL,,police,5.982041,-74.971960
+POL,Santa Elena,police,6.211265,-75.499740
+ALC,Centro Administrativo Municipal,town_hall,4.344262,-74.361792
+COM,Comisaría de Familia,courthouse,4.340472,-74.365598
+FIS,Fiscalía,courthouse,4.338617,-74.363909
+JUD,Juzgados,courthouse,4.338160,-74.363681
+ALC,Alcaldía Municipal de Fusagasugá,town_hall,4.344298,-74.361944
+POL,Cai de Policia la macarena,police,4.324993,-74.364244
+ALC,,town_hall,4.344339,-74.361982
+POL,Estación de Policía de Fusagasugá,police,4.343541,-74.363599
+POL,Est. Policía,police,8.175443,-76.061221
+POL,Estación de Policía,police,10.399861,-75.153042
+ALC,,town_hall,3.300821,-76.519568
+ALC,,town_hall,3.308008,-76.517336
+ALC,,town_hall,3.306005,-76.516746
+ALC,,town_hall,3.300307,-76.520051
+POL,Estación De Policía La María,police,3.339196,-76.525468
+POL,,police,3.339202,-76.525497
+ALC,,town_hall,3.322222,-76.497359
+ALC,,town_hall,3.324321,-76.473884
+ALC,,town_hall,3.342615,-76.492295
+ALC,,town_hall,3.341555,-76.492746
+ALC,,town_hall,3.339616,-76.493926
+ALC,,town_hall,3.341726,-76.493625
+ALC,,town_hall,3.365535,-76.484978
+ALC,,town_hall,3.366316,-76.485572
+ALC,,town_hall,3.299408,-76.519128
+ALC,,town_hall,3.280850,-76.503407
+POL,Estación de policía,police,3.266594,-76.536986
+ALC,Alcaldía de Jamundí,town_hall,3.261046,-76.540824
+INPEC,INPEC Complejo Carcelario y Penitenciario de Jamundí - COJAM Jamundi,prison,3.254133,-76.504436
+POL,Estación de Policía,police,3.266604,-76.537041
+ALC,Alcaldia,town_hall,3.408827,-76.347745
+POL,Estacion de Policia Ciudadela del Cafe,police,4.822379,-75.731994
+INPEC,INPEC Establecimiento Penitenciario de Mediana Seguridad Carcelario (EPMSC) de Pereira,prison,4.815870,-75.713454
+POL,CAI Poblado,police,4.802268,-75.704012
+POL,Comando de Policia Risaralda,police,4.805861,-75.717934
+FIS,Fiscalia,courthouse,4.816470,-75.713884
+JUD,Palacio de Justicia,courthouse,4.816550,-75.713196
+POL,Estación de Policia Cuba,police,4.806110,-75.740093
+JUD,Rama Judicial,courthouse,4.816483,-75.714423
+POL,,police,9.294562,-76.108021
+TTO,Policía Tránsito y Transporte,police,5.334792,-72.390510
+POL,CAI Los Progresos,police,5.315098,-72.398581
+FIS,Parqueadero de Fiscalia,police,5.335917,-72.388512
+POL,Comando de Policia Metropolitana de Yopal,police,5.349846,-72.384247
+POL,CAI Intra,police,5.333842,-72.391993
+POL,CAI El Hobo,police,5.345222,-72.392038
+POL,Cai Villavenilda,police,5.336379,-72.381774
+POL,CAI La Milagrosa,police,6.235412,-75.555588
+POL,CAI Guayabal,police,6.203548,-75.587305
+POL,Estacion Policia de Turismo,police,6.245183,-75.575937
+INS,Inspeccion de Policia 16a,police,6.232855,-75.595960
+POL,,police,6.210205,-75.570974
+POL,Policía del turismo,police,6.243310,-75.579608
+ALC,Gobernación de Antioquia,town_hall,6.244039,-75.573478
+ALC,Alcaldía de Medellín,town_hall,6.244681,-75.573769
+JUD,Palacio de Justicia José Feliz de Restrepo,courthouse,6.244559,-75.572580
+POL,Estación de Policía Belén,police,6.221658,-75.596095
+INS,Inspección de Policia San Joaquin,police,6.244844,-75.587197
+POL,Comando de Policia Antioquia,police,6.246768,-75.565719
+JUD,Edificio Atlas-Juzgados Administrativos,courthouse,6.242022,-75.570503
+POL,Estación de Policía de Laureles,police,6.247998,-75.595029
+POL,CAI La Macarena,police,6.249703,-75.581169
+POL,Ejercito Nacional - Brigada No. 12,police,11.229192,-74.215570
+FIS,Fiscalía Santa Marta,courthouse,11.240027,-74.211353
+POL,Estacion de Policia Rodadero,police,11.205041,-74.225786
+JUD,Palacio del justicia de Santa Marta,courthouse,11.241777,-74.213463
+JUD,,courthouse,11.239266,-74.210609
+POL,,police,11.240795,-74.214959
+FIS,URI FIscalía,courthouse,11.238285,-74.203811
+CJ,Casa de Justicia,courthouse,11.225469,-74.204989
+POL,Jefatura Antinarcoticos,police,0.818570,-77.678534
+POL,Policía Comunitaria,police,0.804256,-77.675297
+POL,Migración y Aduana,police,0.814087,-77.665026
+POL,Policia Nacional,police,11.143682,-74.117522
+POL,Puesto de control zona de derrumbes,police,5.031357,-75.407704
+POL,Estación de Policía Malteria,police,5.036465,-75.430934
+POL,,police,5.036095,-75.431326
+POL,Subestacion de policia,police,5.133016,-75.144018
+POL,Puesto de control zona de derrumbes,police,5.027092,-75.374463
+POL,Estación de Policía Alto de Letras,police,5.050183,-75.328140
+POL,subestacion de Policia,police,5.050163,-75.328151
+POL,Seguridad del Sur,police,1.221677,-77.279359
+ALC,Alcaldía de Pasto,town_hall,1.210711,-77.299686
+ICBF,Guarderia Bienestar familiar,kindergarten,1.203985,-77.263057
+POL,CAI Barrio El Dorado,police,1.224705,-77.286934
+CJ,Casa de Justicia,town_hall,1.217194,-77.284076
+ALC,Alcaldía Municipal de Pasto,town_hall,1.215319,-77.278250
+POL,Comando de Policía Centro,police,1.217138,-77.277485
+ALC,,town_hall,1.210960,-77.299099
+ALC,,town_hall,1.210671,-77.299727
+ALC,,town_hall,1.210571,-77.299238
+POL,CAI Anganoy,police,1.214269,-77.299184
+POL,Parque CAI Morasurco,park,1.232939,-77.285450
+POL,,police,1.217142,-77.277745
+POL,,police,1.217252,-77.277315
+POL,,police,1.217322,-77.277609
+POL,CAI Santa Mónica,police,1.203365,-77.256607
+POL,Estación de Policía Pasto Torobajo,police,1.230191,-77.291369
+POL,CAI Barrio Simón Bolívar,police,1.217113,-77.265605
+POL,CAI Barrio Obrero,police,1.207349,-77.285877
+ALC,,town_hall,1.210141,-77.299985
+ALC,,town_hall,1.209932,-77.299990
+TTO,"Secretaría de Tránsito Sede Norte, Alcaldía de Pasto",town_hall,1.211608,-77.291809
+POL,CAI San Agustín,police,1.213470,-77.279389
+POL,Estación de Policía Norte,police,1.222121,-77.274258
+POL,CAI Barrio Tamasagra,police,1.203757,-77.292733
+POL,CAI Barrio Morasurco,police,1.232290,-77.285180
+POL,CAI Barrio Corazón de Jesús,police,1.223020,-77.269219
+POL,CAI Bomboná,police,1.216845,-77.283607
+POL,CAI Plaza del Carnaval,police,1.210110,-77.276024
+POL,Servicios Especiales Policía,police,1.230095,-77.286682
+POL,CAI Guatiquia,police,4.156319,-73.630951
+NOT,Notaria Cuarta,bank,4.152596,-73.638324
+POL,Cai Caudal,police,4.165238,-73.641061
+POL,CAI Centro,police,4.153014,-73.631304
+POL,CAI vanguardia,police,4.167248,-73.623675
+ALC,Alcaldía de Villavicencio,town_hall,4.152309,-73.639828
+POL,Estación de Policía Palestina,police,5.020685,-75.620647
+ALC,Alcaldia Municipal de Palestina,town_hall,5.020330,-75.622739
+POL,,police,5.020696,-75.620635
+POL,,police,5.020525,-75.620616
+POL,Policía Nacional Subestación La Plata,police,5.037751,-75.678740
+POL,Subestación de Arauca,police,5.110456,-75.702255
+ALC,Alcaldia Municipal de Timbiquí,town_hall,2.770967,-77.664244
+POL,Policía,police,2.772250,-77.665603
+ALC,,town_hall,2.770878,-77.664295
+POL,,police,2.772438,-77.665478
+POL,Policia Nacional,police,7.113905,-73.216277
+ALC,Alcaldia de lebrija,town_hall,7.113358,-73.217682
+JUD,Juzgado promiscuo municipal,courthouse,5.472227,-75.588788
+ICBF,Hogar Comunitario ICBF - Mundo Infantil Gotitas de Oro,kindergarten,5.472189,-75.586790
+POL,Estación de Policia Marmato,police,5.470267,-75.587351
+ALC,Alcaldia de Argelia,town_hall,2.255339,-77.248409
+POL,Estación de Plicia Argelia,police,2.256545,-77.249256
+JUD,Juzgado Argelia,courthouse,2.255921,-77.249011
+ALC,Administración municipal,town_hall,6.962764,-75.417486
+POL,Estación de Policía,police,6.961564,-75.417762
+CJ,Casa de Justicia,courthouse,6.961481,-75.417634
+INPEC,Carcel Municipal,prison,1.832668,-76.968439
+POL,Estación de Policia Municipal,police,1.835137,-76.967107
+DEF,"Centro de Investigaciones ""Defensores del Macizo""",community_centre,1.836418,-76.965716
+ALC,Alcaldia de Bolivar,town_hall,1.834513,-76.967827
+POL,,police,9.320438,-74.572502
+POL,El Trebol,police,4.981630,-75.699365
+POL,Subestacion de Policía de Varsovia,police,9.405824,-75.494737
+POL,Estación de Policía de Saravena,police,6.956828,-71.875844
+ALC,Alcaldía De Saravena,town_hall,6.956326,-71.876591
+POL,Estacion de Policia Morroa,police,9.333027,-75.303872
+JUD,Juzgado Promiscuo Municipal,courthouse,9.332100,-75.306042
+POL,Estación de Policía Consacá,police,1.206998,-77.466232
+ALC,Alcaldía Municipal,town_hall,1.207049,-77.466753
+POL,Estacion de Policia de Linares,police,1.351557,-77.524343
+ALC,Alcaldia,town_hall,1.350959,-77.523756
+POL,,police,10.025270,-74.610396
+POL,Comando de Atención Inmediata - CAI Las Américas,police,4.527916,-75.643535
+FIS,Fiscalía General de la Nación,courthouse,4.530019,-75.640264
+TTO,Secretaría de Tránsito y Transporte,public_building,4.531433,-75.638621
+ALC,Alcaldía de Calarcá,town_hall,4.529966,-75.640576
+ALC,Concejo municipal,town_hall,4.530950,-75.640222
+POL,Club de Suboficiales - Sede Alto del Río,police,4.540916,-75.648344
+JUD,Palacio de Justicia Rafael Uribe Uribe,courthouse,4.530144,-75.639348
+INS,Inspección de Policía de Calarcá,police,4.530111,-75.643649
+POL,Comando de Policía,police,4.530840,-75.636855
+MED,Instituto Nacional de Medicina Legal y Ciencias Forenses,doctors,4.533364,-75.641544
+POL,Comando de Atención Inmediata - Pueblo Tapao,police,4.515055,-75.784541
+POL,Subestación Pueblo Tapao,police,4.514647,-75.784598
+POL,Estacion de Policia,police,5.619629,-73.620788
+ALC,Alcaldia Municipal,town_hall,5.619964,-73.620624
+ALC,Concejo Municipal,town_hall,5.620776,-73.620059
+POL,,police,5.619637,-73.620814
+POL,CAI,police,11.006770,-74.916684
+POL,Unidad Permanente de Justicia,police,5.022656,-73.983369
+JUD,Juzgado Primero de Familia y Segundo Civil Municipal,courthouse,5.019582,-73.998701
+JUD,Juzgado Penal del Circuito de Zipaquirá,courthouse,5.019728,-73.998535
+POL,CAI Centro de Atención Inmediata - Barandillas,police,5.019738,-73.970344
+JUD,Juzgado Primero Civil Municipal,courthouse,5.018729,-73.997567
+POL,Policia Padilla,police,3.224759,-76.314260
+ALC,CAM Municipal,town_hall,3.225738,-76.313317
+POL,Policia Municipal Padilla,police,3.224638,-76.314289
+POL,estacion de Policia,police,4.132750,-75.094291
+ALC,Alcaldía Municipal san Luis tolima,public_building,4.134088,-75.094061
+POL,"CAI, Centro de Alimentación Inmediata",restaurant,3.375582,-76.533221
+POL,CAI,police,3.395946,-76.523899
+POL,,police,3.365536,-76.531213
+POL,CAI,police,3.366796,-76.526805
+POL,CAI Policía de Llano Verde,police,3.392408,-76.506979
+POL,Estación de Policía El Caney,police,3.387595,-76.516699
+POL,Estacion de Policía Melendez,police,3.375960,-76.547377
+POL,V Distrito de Policia / Estación de Policía Chaparral,police,3.725743,-75.483576
+INPEC,Establecimiento Penitenciario y Carcelario de Chaparral (EPMSC Chaparral),prison,3.721769,-75.473038
+POL,,police,3.725681,-75.483474
+POL,Reten Policía Nacional,police,7.695399,-72.594330
+POL,Estación de Policía,police,5.010236,-74.471108
+ALC,Alcaldía Municipal de Villeta,town_hall,5.010750,-74.470176
+INPEC,Cárcel EPMSC Vélez,prison,6.018687,-73.671044
+JUD,Palacio Justicia Vélez,courthouse,6.011826,-73.671346
+POL,Policía Vélez,police,6.011019,-73.672850
+ALC,Alcaldía Vélez,town_hall,6.011949,-73.672012
+POL,,police,7.612690,-72.646392
+ALC,Alcaldía Municipal de Bochalema,town_hall,7.612518,-72.646506
+POL,,police,6.154977,-75.537488
+POL,CAI,police,6.177113,-75.545160
+POL,Estación de Policía Buenos Aires,police,6.231327,-75.539923
+POL,,police,6.235668,-75.525348
+ICBF,Bienestar Familiar Pan Miraflores,school,6.235186,-75.544014
+POL,CAI de Villatina,police,6.237437,-75.541286
+ALC,Alcaldía,town_hall,6.144201,-75.183992
+ALC,Administración municipal,town_hall,6.144200,-75.183997
+POL,Estación de Policia de Toledo,police,7.310314,-72.484529
+ALC,Alcaldía Municipal de Labateca,town_hall,7.300479,-72.495109
+POL,CAI Las Américas,police,3.562905,-76.493264
+TTO,Secretaria de Transito,town_hall,3.587599,-76.483210
+PER,Personería Municipal De Yumbo,town_hall,3.584039,-76.496235
+NOT,Notaria Primera del Circulo de Yumbo,town_hall,3.584888,-76.496021
+REG,Registraduria Municipal de Yumbo,town_hall,3.583102,-76.497041
+POL,Estacion de Policia Yumbo,police,3.576726,-76.486708
+POL,CAI Mulaló,police,3.629552,-76.470903
+POL,Policia,police,3.004402,-76.483499
+ALC,Alcaldía,town_hall,3.005419,-76.483259
+CJ,Casa de Justicia,courthouse,3.004902,-76.481840
+PRO,Procuraduria,public_building,3.006150,-76.481498
+POL,Policia,police,3.014206,-76.483740
+ALC,BIBLIOTECA MUNICIPAL,town_hall,3.006402,-76.482716
+POL,Estación de policia,police,3.004540,-76.483524
+ICBF,CDI SEMILLITAS DEL SAMAN ICBF,kindergarten,3.008930,-76.489029
+ALC,ALCALDIA MUNICIPAL - SANTANDER DE QUILICHAO,college,3.005162,-76.483562
+POL,Policia de Carreteras,police,9.271275,-75.409720
+POL,,police,8.138005,-72.570981
+POL,Barrio Bolivar,police,2.445422,-76.603301
+POL,Estación de Policía Cauca,police,2.449278,-76.612396
+POL,Cai Alfonso Lopez,police,2.432990,-76.607034
+FIS,Fiscalía Popayan,courthouse,2.439589,-76.615580
+POL,Colegio de la Policía - Nuestra Señora de Fátima,school,2.442051,-76.617241
+POL,CAI Benito Juárez,police,2.440336,-76.612078
+JUD,Juzgados de Popayán,courthouse,2.439566,-76.610811
+POL,CAI,police,2.446099,-76.606384
+POL,CAD POLICIA,police,2.447276,-76.620949
+POL,CAI El Mirador,police,2.444353,-76.627316
+POL,,police,2.431238,-76.603267
+ALC,Alcaldia de Popayán,town_hall,2.441787,-76.605488
+POL,,police,2.449741,-76.613476
+POL,Cai Catama,police,4.142655,-73.601392
+POL,CAI Popular,police,4.139894,-73.611614
+POL,CAI Barzal,police,4.142043,-73.641772
+POL,CAI Fundadores,police,4.121188,-73.642334
+INPEC,Cárcel de Villavicencio - (EPMSC Villavicencio),prison,4.145729,-73.625263
+JUD,Palacio de Justicia,courthouse,4.146576,-73.635425
+POL,CAI Comuna 7,police,4.122494,-73.632171
+POL,CAI Buque,police,4.136713,-73.645895
+ALC,Alcaldía Municipal de Floresta,town_hall,5.859801,-72.919295
+POL,,police,5.860793,-72.920768
+POL,Estación de policia de El Ortigal,police,3.280349,-76.345657
+POL,,police,7.103209,-73.184199
+INPEC,"Centro Penitenciario ""La Pola""",prison,5.165814,-74.687675
+INPEC,Establecimiento Penitenciario de Guaduas La Pola - (EP Guaduas La Esperanza),prison,5.166382,-74.688705
+ALC,,town_hall,5.398765,-75.547788
+NOT,Notaría Única,courthouse,9.379961,-75.268982
+REG,Registraduría,public_building,9.379193,-75.268439
+POL,Estación de Policía,police,9.379533,-75.271061
+ALC,Alcaldía Municipal,public_building,9.379082,-75.268494
+ICBF,Casa ICBF,hotel,11.552518,-72.904248
+ALC,Alcaldía Municipal de Mistrató,town_hall,5.296291,-75.882571
+POL,Estación de Policía de Mistrató,police,5.296221,-75.881682
+NOT,Notaría Única de Mistrató,town_hall,5.296454,-75.882877
+JUD,Palacio de Justicia de Mistrató,courthouse,5.295424,-75.881956
+POL,Subestación de Policía San Antonio del Chamí,police,5.416070,-75.903704
+POL,Policia Nacional,police,2.040484,-77.215827
+ALC,Alcandia municipal,town_hall,4.270765,-73.488277
+POL,Estacion de Policia Cumaral,police,4.272660,-73.488510
+NOT,Notaria Unica de Vijes,town_hall,3.699866,-76.442477
+ALC,Alcaldía Municipal de Vijes,town_hall,3.700821,-76.442417
+POL,Estación de Policía Vijes,police,3.700861,-76.442603
+POL,Puesto de policia Pozos Colorados,police,11.171297,-74.229240
+POL,Estaciòn Policia San Javier,police,4.654593,-74.462444
+REG,Registraduría,town_hall,4.675974,-75.658482
+INS,Inspección de policía,town_hall,4.674151,-75.658148
+POL,,police,4.673606,-75.659200
+ICBF,ICBF,kindergarten,4.671860,-75.661351
+ALC,Alcaldía de Filandia,town_hall,4.672458,-75.655702
+POL,Policía Nacional Antinarcoticos,police,11.224820,-74.178441
+INPEC,Cárcel de Santa Marta (EPMSC Santa Marta),prison,11.235525,-74.198389
+POL,CAI MAMATOCO,police,11.228727,-74.167663
+POL,Cai Almendros,police,11.245553,-74.193928
+POL,Sistema Integrado de Emergencia y Seguridad 123,police,11.207840,-74.175883
+CJ,Casa de Justicia Kennedy,courthouse,4.617284,-74.150442
+POL,CAI Almenar,police,4.621064,-74.169179
+POL,CAI Gran Britalia,police,4.624414,-74.170991
+POL,Cai Caldas,police,4.633091,-74.155589
+POL,Octava Estacion de Policia Kennedy,police,4.619394,-74.159311
+POL,CAI Antonia Santos,police,4.612995,-74.187230
+POL,CAI Piamonte,police,4.602236,-74.190298
+POL,CAI Tintal,police,4.644856,-74.154642
+POL,Estación VII de Policía de Bosa,police,4.600210,-74.186756
+CJ,Casa de Justicia de Bosa,courthouse,4.613625,-74.184886
+POL,CAI Bosa La Libertad,police,4.626151,-74.191782
+POL,CAI Porvenir,police,4.641797,-74.193335
+POL,CAI Patio Bonito,police,4.639045,-74.161145
+POL,CAI Roma,police,4.613438,-74.175624
+POL,CAI Brasilia,police,4.630070,-74.179143
+POL,CAI Bellavista,police,4.643953,-74.175505
+POL,CAI Bosa Laureles,police,4.608150,-74.197525
+POL,CAI Timiza,police,4.607698,-74.157855
+POL,CAI Socorro,police,4.607944,-74.166070
+ALC,,town_hall,4.147894,-74.722966
+POL,estacion de Policia,police,4.148496,-74.722984
+ICBF,Instituto Colombiano de Bienestar Familiar,college,3.992210,-73.762624
+POL,Estación de Policía Acacías,police,3.985880,-73.756748
+POL,Caí Policía Nacional Cruz de Mayo,police,9.307237,-75.398626
+FIS,CTI Fiscalía,police,9.304575,-75.391372
+POL,CAI Florencia,police,9.309005,-75.383300
+ALC,,town_hall,9.301838,-75.393698
+ALC,Gobernación de Sucre,town_hall,9.301772,-75.385502
+INPEC,Cárcel Nacional La Vega,prison,9.320236,-75.396681
+POL,Policía Nacional,police,9.298881,-75.393905
+POL,Centro Médico Policia Nacional,clinic,9.298219,-75.396440
+POL,Parque Gran Colombia-CAI,park,9.284729,-75.386018
+ALC,Alcaldía de Sincelejo,town_hall,9.299739,-75.382936
+POL,Estacion Pescadero,police,6.825584,-73.001353
+POL,,police,6.807438,-73.048419
+POL,Comando de Policía,police,5.898513,-74.734070
+POL,Estación de Policia,police,2.353953,-76.683691
+ALC,Alcaldía Municipal,town_hall,2.351103,-76.683360
+ALC,ALCALDIA DE TIMBIO,town_hall,2.351100,-76.683382
+POL,Estacion de Policia Municipal,police,2.353918,-76.683813
+POL,Comando Departamento de Policia Tolima,police,4.453198,-75.227063
+POL,,police,4.451989,-75.235936
+POL,Centro Vacacional de la Policia Nacional,sports_centre,4.392251,-75.133739
+POL,Policía Metropolitana de Ibagué,police,4.394658,-75.135127
+POL,Departamento de Policía Tolima,police,4.394394,-75.135493
+POL,CAI Mirolindo Picaleña,police,4.396453,-75.146063
+POL,Colegio Policia Nacional,school,4.393636,-75.134618
+ALC,Alcaldia,town_hall,3.016230,-76.640258
+POL,Estación buenos aires,police,3.016061,-76.639849
+ALC,Alcaldía Municipal de San Pedro,town_hall,3.995854,-76.227461
+POL,estacion de policia,police,5.368067,-73.521651
+ALC,Alcaldía Ventaquemada,town_hall,5.366029,-73.521339
+POL,Estación de Policia de Turmequé,police,5.324083,-73.490987
+ALC,Alcaldía Municipal de Turmequé,town_hall,5.323976,-73.491049
+POL,Estación de Policía,police,1.197435,-75.704296
+ALC,Palacio Municipal,town_hall,1.197535,-75.704922
+FIS,Fiscalia General de la Nación,courthouse,4.453137,-75.789266
+NOT,Notaria,pub,4.454250,-75.788488
+POL,Estación de Policia La Tebaida,police,4.451347,-75.784414
+ALC,Centro Administrativo Municipal La Tebaida,town_hall,4.453243,-75.789169
+ALC,,town_hall,8.196771,-72.677107
+POL,Estación,police,2.645882,-75.971626
+ALC,Alcaldía Municipal de Páez Cauca,town_hall,2.645282,-75.971417
+POL,Estación de Policía Belalcázar,police,2.645724,-75.971692
+ALC,Casa Municipal,town_hall,4.935273,-73.835007
+JUD,Juzgado,courthouse,4.934636,-73.832342
+POL,Centro de Atencion Inmediata (C.A.I.),police,10.396012,-75.563075
+POL,Centro de Operación y Contro HATOVIAL S.A.S.,police,6.350419,-75.508861
+POL,Policía,police,7.275793,-76.561912
+POL,Estación de Policía Arabia,police,4.718918,-75.716011
+POL,Estación de policía,police,4.706074,-75.707118
+ALC,Alcaldía,town_hall,4.703275,-75.737294
+POL,Estación de Policía Ulloa,police,4.703724,-75.737365
+ALC,Alcaldía Municipal,town_hall,8.897082,-76.354587
+POL,CAI Santa Fe,police,8.744881,-75.900073
+POL,Policía,police,0.672147,-77.591646
+POL,Policía Comunitaria,police,0.801916,-77.854502
+POL,Policía Nacional,police,0.912012,-78.106497
+POL,Policia,police,3.123243,-73.753663
+NOT,Notaría Única,town_hall,3.123263,-73.754938
+ALC,Alcaldía de Vista Hermosa,town_hall,3.123736,-73.754032
+ALC,Palacio de Gobierno Municipal Miguel Durán Durán,town_hall,7.714822,-72.656985
+POL,Estación de policía,police,7.714037,-72.658244
+POL,Estación de Policía,police,1.329112,-75.877928
+POL,CAI,police,7.077024,-70.775332
+INPEC,Cárcel,prison,7.082241,-70.762221
+POL,CAI Malecón,police,7.094327,-70.755274
+JUD,Juzgados Municipales,courthouse,7.085315,-70.758566
+NOT,Notaría Primera,public_building,5.401288,-73.335688
+INPEC,INPEC,prison,5.400754,-73.334103
+ALC,Alcaldía Ramiriquí,town_hall,5.401439,-73.335692
+ORIP,Oficina de Instrumentos Públicos,public_building,5.400985,-73.336641
+POL,Comando de Policia de Ramiriqui,police,5.401218,-73.336951
+JUD,PALACIO DE JUSTICIA,courthouse,5.400071,-73.337799
+JUD,Circuito Judicial (Tribunales),courthouse,5.652098,-67.601117
+ALC,Alcaldía del Municipio Atures,town_hall,5.666989,-67.629156
+ALC,Gobernación del Estado Amazonas,town_hall,5.667075,-67.628679
+POL,SEBIN Puerto Ayacucho,police,5.667663,-67.601631
+POL,CICPC - SubDelegación Puerto Ayacucho,police,5.667101,-67.619093
+POL,módulo policia,police,5.669451,-67.619055
+ALC,Alcaldía Municipal de El Carmen de Viboral,town_hall,6.083933,-75.335369
+POL,Estación de Policía,police,6.084041,-75.335311
+JUD,Juzgados,courthouse,6.083239,-75.334776
+ALC,Alcaldía municipal Istmina,town_hall,5.151575,-76.687092
+POL,Estacion De Policia Istmina,police,5.154110,-76.687409
+POL,,police,5.154100,-76.687440
+ALC,Alcaldia de la Sierra,town_hall,2.177353,-76.764729
+ALC,Alcaldía La Sierra,town_hall,2.177491,-76.764722
+REG,Registraduria,public_building,2.039013,-76.925407
+POL,,police,2.038209,-76.926190
+ALC,Alcaldia municipal,public_building,2.039173,-76.924727
+POL,,police,5.608235,-75.177706
+JUD,Promiscuo municipal,courthouse,1.915089,-76.854989
+POL,Estacion de Policia,police,1.913925,-76.858229
+POL,Estacion de Policia,police,1.913954,-76.858315
+ALC,,town_hall,1.914044,-76.854503
+CJ,Casa de Justicia La Juventud,courthouse,7.145274,-73.128157
+POL,DESAN,police,7.128490,-73.124695
+POL,DESAN,police,7.128482,-73.124688
+ALC,Alcaldía de Bucaramanga,town_hall,7.117761,-73.130246
+POL,CAI San Pío,police,7.118689,-73.109279
+INPEC,Carcel La Modelo de Bucaramanga,prison,7.111395,-73.132183
+POL,CAI Sotomayor,police,7.116538,-73.112146
+JUD,Juzgados de Ejecución Civil del Circuto,courthouse,7.112102,-73.110784
+POL,CAI Terrazas,police,7.112741,-73.106211
+POL,CAI Campo Hermoso,police,7.101325,-73.140656
+POL,CAI San Alonso,police,7.130766,-73.113685
+POL,CAI Parque de Los Niños,police,7.126075,-73.119056
+POL,CAI Las Américas,police,7.126631,-73.110011
+POL,CAI La Virgen,police,7.141260,-73.133199
+POL,Estación de Policía Norte de Bucaramanga,police,7.140522,-73.132813
+POL,CAI Morrorico,police,7.133868,-73.105319
+POL,CAI - Antonia Santos,police,7.122768,-73.122169
+POL,CAI Centenario,police,7.122217,-73.125102
+POL,CAI Santander,police,7.119873,-73.122777
+POL,Estación de Policia del Sur de Bucaramanga,police,7.103652,-73.126761
+POL,,police,7.103704,-73.126624
+POL,Clínica Policial de Bucaramanga - Policlíinica,hospital,7.103409,-73.119436
+JUD,Palacio de Justicia de Bucaramanga -  Vicente Azuero Plata,courthouse,7.117908,-73.129491
+JUD,Juzgado Civil del Circuito Bucaramanga,courthouse,7.118096,-73.129517
+POL,,police,7.116383,-73.128842
+POL,,police,7.115747,-73.128718
+POL,,police,7.116204,-73.128993
+POL,Centro Empresarial García Rovira - Artículos Militares y Policiales,mall,7.116040,-73.129217
+POL,,police,7.111894,-73.131805
+ALC,Concejo de Bucaramanga,town_hall,7.117873,-73.130448
+MED,Medicina Legal y Ciencias Forenses,public_building,4.556745,-75.657186
+POL,Subestación de Policía Hojas Anchas,police,4.561533,-75.675039
+DEF,Defensoría del Pueblo,courthouse,4.553497,-75.657415
+POL,Estación de Policía,police,6.317512,-76.134251
+POL,SIJIN,police,6.317574,-76.134054
+ALC,Alcaldía Municipal,town_hall,6.322001,-76.134048
+NOT,Notaría,public_building,5.962581,-75.979716
+POL,Policía Salgar,police,5.963124,-75.978665
+ALC,Alcaldía Salgar,town_hall,5.962678,-75.979378
+ALC,Alcaldia Municipal de Honda,public_building,5.203954,-74.737202
+INPEC,CARCEL EPMSC Honda,prison,5.229260,-74.732528
+POL,Estación de Policía Caramanta,police,5.547950,-75.645004
+ALC,Administración municipal,town_hall,5.548792,-75.645261
+NOT,Notaria Unica,town_hall,4.156427,-76.287014
+POL,Estación de Policia Río frio,police,4.155704,-76.286311
+POL,CAI Kennedy,police,4.310548,-74.791193
+POL,Comando Distrital de Girardot,police,4.300667,-74.796141
+CJ,Casa de Justicia,courthouse,4.312611,-74.783534
+POL,Fuerte de Carabineros CR. FRANCISCO RODRIGUEZ DELGADO,police,4.347738,-74.788623
+ALC,Alcaldía Municipal,town_hall,1.800653,-77.166143
+ALC,Alcaldia Municipal,town_hall,0.870345,-77.641495
+ALC,Alcaldía de Morales,town_hall,2.757637,-76.630191
+ALC,,town_hall,2.610861,-76.379513
+POL,,police,2.613077,-76.378274
+POL,Estación de Policía,police,0.823155,-77.633343
+ALC,Alcaldía Municipal de Ipiales,town_hall,0.823210,-77.634960
+POL,CAI Centenario,police,0.828633,-77.624619
+POL,,police,0.824508,-77.633448
+POL,Caí champaggnat,police,0.828998,-77.633494
+INPEC,Cárcel EPMSC Ipiales,prison,0.834860,-77.624473
+POL,UBIC IPIALES,police,0.828858,-77.622507
+POL,,police,12.481512,-81.730602
+JUD,Juzgado 1 y 2,courthouse,5.525596,-75.458405
+PER,Personería Municipal,town_hall,5.525559,-75.458380
+ALC,Centro Administrativo Municipal Pácora - CAM,town_hall,5.526991,-75.459872
+POL,CAI,police,6.295105,-75.537580
+JUD,,courthouse,6.295813,-75.540142
+JUD,,courthouse,6.264739,-75.541921
+JUD,"civil, municipal",courthouse,6.263535,-75.543143
+POL,Fuerte Carabineros,police,6.279783,-75.509233
+POL,,police,6.277226,-75.546702
+ALC,ALCALDÍA MUNICIPAL DE SAN JACINTO BOLIVAR,town_hall,9.827438,-75.122034
+POL,Policía Municipal,police,3.249979,-76.229480
+POL,,police,4.292902,-74.820676
+POL,CAI Ospina Perez,police,4.288636,-74.807893
+ALC,Alcaldía de Girardot,town_hall,4.296341,-74.807350
+POL,,police,4.276092,-74.817452
+POL,,police,4.275975,-74.817159
+POL,,police,4.275672,-74.816348
+POL,,police,4.275559,-74.816048
+ALC,Alcaldia de Piamonte,town_hall,1.119174,-76.326838
+POL,Estacion de policia,police,1.117678,-76.329993
+POL,Estación de Policía La Granja,police,8.737400,-75.891148
+POL,Cai Granada,police,8.742427,-75.884276
+POL,La Sijin,police,8.745257,-75.893044
+POL,Cai Villa melissa,police,8.722608,-75.886105
+POL,Caí Villa melisa,police,8.722588,-75.886055
+POL,,police,8.737298,-75.890733
+POL,Cai Los Robles,police,8.722429,-75.882118
+INPEC,Cárcel Las Mercedes (EPMSC Monteria),prison,8.749382,-75.870838
+POL,Policía Nacional,police,1.338869,-77.592815
+POL,Policía Nacional,police,2.389377,-75.892223
+INPEC,Cárcel,prison,2.396755,-75.880545
+ICBF,Instituto Colombiano de Bienestar familiar,playground,2.392021,-75.895740
+ICBF,I.C.B.F (Instituto Colombiano de Bienestar Familiar),tourist_info,2.393308,-75.893161
+POL,,police,0.962066,-77.730839
+ALC,Alcaldia Municipal,town_hall,0.961549,-77.731186
+POL,CAI Segundo Centenario,police,8.769272,-75.884767
+POL,CAI Comunitario,police,8.751786,-75.894082
+POL,CAI Turistico,police,8.758783,-75.886443
+JUD,DIAN,courthouse,8.759041,-75.884690
+POL,Sanidad Policía.,doctors,8.760019,-75.874144
+TTO,Policía de tránsito.,police,8.767954,-75.868677
+TTO,Tránsito Montería,attraction,8.767328,-75.867867
+TTO,Tránsito Montería,attraction,8.762101,-75.886747
+POL,Comando Departamento Policía Córdoba.,police,8.754765,-75.886356
+POL,CAI,police,8.778777,-75.863596
+POL,Comando Policia Metropolitana de Monteria,police,8.755442,-75.884342
+ALC,Alcaldía de Montería y Gobernación de Córdoba,town_hall,8.754883,-75.886937
+ALC,Alcaldía de Montería sede occidente,town_hall,8.761503,-75.887195
+POL,Policía Nacional,police,0.808150,-77.572891
+ALC,Alcaldía Municipal,town_hall,0.806080,-77.575298
+ALC,"Palacio Municipal ""Esteban Jaramillo""",town_hall,5.791467,-75.426582
+POL,Estación de Policía,police,5.791765,-75.426884
+JUD,Juzgado,courthouse,5.790705,-75.426846
+ALC,Alcaldía Sáchica,town_hall,5.583571,-73.542608
+JUD,Juzgado Sáchica,courthouse,5.585782,-73.543850
+POL,,police,5.583507,-73.542557
+POL,Estación de Policia,police,3.826108,-73.689683
+ALC,Alcaldía Sede Principal,town_hall,3.827060,-73.689774
+ALC,Alcaldía Subsede,town_hall,3.826183,-73.689825
+ALC,Alcaldía Sede Antiguo Hospital,town_hall,3.826977,-73.691289
+POL,Subestacion de Policia,police,3.659039,-76.246485
+ALC,Alcaldía Municipal de El Molino,town_hall,10.652568,-72.923037
+POL,Policía Nacional,police,10.656825,-72.931143
+ALC,Concejo Municipal,town_hall,4.584623,-74.445357
+ALC,Alcaldía Municipal de El Colegio,town_hall,4.584324,-74.445651
+POL,Estación de Policía de El Colegio,police,4.581378,-74.442086
+POL,Estación de Policía La Virginia,police,4.896083,-75.882210
+ALC,Alcaldía Municipal de La Virginia,town_hall,4.893739,-75.882839
+ALC,Alcaldia Municipal,town_hall,10.899530,-74.886737
+POL,Estacion de Policia,police,10.898954,-74.885978
+POL,Estación de Policía Galapa,police,10.896264,-74.883090
+ALC,Palacio Municipal,town_hall,4.936507,-75.738680
+POL,Comando Policía,police,4.937094,-75.737973
+POL,Estación de policia,police,1.334582,-74.840540
+ALC,Palacio Municipal,travel_agent,0.698690,-75.254409
+ALC,,town_hall,0.698666,-75.254442
+POL,Policía,police,0.699938,-75.252528
+FIS,Fiscalía Funza,courthouse,4.714796,-74.213617
+FIS,Fiscalía Mosquera,courthouse,4.706900,-74.229271
+JUD,Unidad Judicial de Infancia y Adolescencia,courthouse,4.717114,-74.212870
+ALC,Alcaldía de Mosquera,town_hall,4.704702,-74.229914
+ALC,Alcalía Municipal de Funza,town_hall,4.716718,-74.212693
+POL,Estación de Policía de Mosquera,police,4.704195,-74.228982
+POL,CAI Siete Trojes,police,4.730768,-74.220040
+POL,Estación de Policía de Funza,police,4.716071,-74.205714
+POL,Estación de Policía La Rivera,police,3.475608,-76.489480
+ICBF,Colegio Infantil Bienestar Familiar,school,3.488975,-76.488142
+POL,Policia Metropolitana Santiago de Calí,police,3.475101,-76.490290
+POL,Estación de Policía Aeropuerto Internacional Alfonso Bonilla Aragón,police,3.536704,-76.388331
+POL,CAI San Pedro,police,3.533815,-76.283432
+POL,CAI Factoria,police,3.529598,-76.297714
+POL,Csi Delicias,police,3.523587,-76.296855
+FIS,canchas de las casas fiscales,park,3.521644,-76.281810
+POL,,police,3.529582,-76.297746
+POL,Estacion de Policia,police,3.541725,-76.297592
+POL,Cai las flores,police,3.521026,-76.278435
+POL,CAI Olímpico,police,3.525363,-76.306116
+POL,CAI Simón Bolívar,police,3.546703,-76.311601
+ALC,Palacio municipal de justicia,courthouse,3.521018,-76.300782
+INPEC,Penitenciaria Municipal de Palmira - (EPAMSCAS Palmira),prison,3.520653,-76.307133
+POL,Policia de Carreteras,police,3.542200,-76.300795
+POL,CAI Zamorano,police,3.556196,-76.296543
+POL,Estación de Policia,police,0.811769,-77.846522
+POL,CAI La Dolores,police,3.500611,-76.471569
+POL,UPC-Frontera 1,police,1.445128,-78.861568
+POL,Estación de Policía,police,6.030508,-75.429456
+ALC,Casa Consistorial (Alcaldía),town_hall,6.030746,-75.431059
+POL,Parque lineal Policía Nacional,park,6.030166,-75.428086
+CJ,Casa de Justicia de Apartadó,community_centre,7.887716,-76.630019
+ALC,Consejo Municipal,town_hall,7.880871,-76.632852
+POL,Comando de Policía,police,7.881969,-76.631935
+POL,CIA La Libertad,police,7.889704,-76.637186
+POL,Estación Policía Desepaz,police,3.425129,-76.465542
+POL,CAI Alfonso Bonilla Aragón,police,3.414652,-76.479511
+CJ,Casa de Justicia Aguablanca,courthouse,3.426084,-76.483723
+POL,Estación Los Mangos,police,3.426862,-76.483995
+POL,CAI,police,3.406830,-76.470698
+POL,CAI Manuela Beltrán,police,3.420714,-76.471560
+ALC,Alcaldía Municipal de Santa Rosa de Cabal,town_hall,4.864901,-75.620609
+POL,Subestación de Policía Guacas,police,4.896234,-75.613557
+INPEC,INPEC Santa Rosa de Cabal (EPMSC Santa Rosa De Cabal),prison,4.866490,-75.623292
+POL,,police,4.881997,-75.625202
+POL,Estacion de Policía Santa Rosa de Cabal,police,4.867235,-75.619418
+ALC,Alcaldía San Sebastian,town_hall,1.838936,-76.768880
+ALC,Alcaldia La Vega,town_hall,2.000994,-76.778521
+ICBF,Hogar ICBF,kindergarten,2.002562,-76.780430
+ALC,Alcaldia Municipal,town_hall,2.000948,-76.778499
+POL,,police,6.377177,-75.140652
+ALC,Alcaldía Municipal,town_hall,6.377374,-75.140751
+ALC,Alcaldía Municipal de Yotoco.,town_hall,3.860773,-76.385648
+ALC,Alcaldia Municipal de Yotoco,town_hall,3.860527,-76.385569
+POL,Estación de Policía Yotoco,police,3.860359,-76.385675
+ALC,Palacio Municipal,town_hall,2.255538,-75.770001
+POL,Estaciòn de Policia,police,2.255980,-75.770175
+ALC,Alcaldía Municipal,town_hall,2.487170,-75.730819
+POL,Estación de Policía,police,2.485881,-75.731451
+POL,Estación de Policia,police,1.722683,-76.130286
+ALC,Alcaldia Municipal,cafe,1.723410,-76.131246
+POL,Estacion Policia Nal.,police,3.151963,-75.053426
+ALC,Alcaldia Municipal,town_hall,3.152468,-75.052317
+ALC,Coso y Matadero Municipal,town_hall,3.151747,-75.049814
+POL,,police,1.263792,-70.228735
+ALC,Alcaldía de Mitú,town_hall,1.258181,-70.236703
+POL,Comado de Policía de Vaupés,police,1.258345,-70.234587
+POL,Policía,police,8.301950,-72.890152
+ALC,Alcaldía Municipal,town_hall,3.174793,-76.262147
+POL,Policía Nacional,police,3.173910,-76.262712
+ALC,Alcaldía Municipal de Belalcázar,town_hall,4.994535,-75.812446
+POL,Estación de Policía Belalcázar,police,4.993353,-75.812614
+POL,,police,5.712675,-73.601005
+ALC,,town_hall,5.713794,-73.602267
+ALC,,town_hall,5.713815,-73.602131
+ALC,,town_hall,5.713840,-73.602231
+ALC,Alcaldía Municipal,town_hall,4.337161,-76.184316
+POL,CAI,kindergarten,1.868726,-76.825836
+POL,Policía Nacional,police,1.611770,-75.611226
+POL,Cai Villamonica,police,1.600557,-75.600087
+POL,Comando Policia Caquetá,police,1.611489,-75.611319
+POL,Estacion de Policía Salento,police,4.637172,-75.570268
+ALC,Alcaldía Municipal,town_hall,4.637067,-75.570187
+JUD,Palacio de Justicia,courthouse,6.553034,-73.130934
+ALC,Alcaldia,town_hall,6.554473,-73.133206
+POL,Policia de Turismo,police,6.551410,-73.129144
+POL,Estación de Policía San Gil,police,6.551126,-73.132333
+POL,Cai contador,police,4.720620,-74.046889
+POL,Estacion Policia Usaquen,police,4.741546,-74.026732
+POL,Servitá,police,4.741467,-74.026826
+TTO,Policía de Tránsito,police,4.705067,-74.032567
+POL,Cai Toberin,police,4.743686,-74.039699
+POL,CAI Villa Nidia,police,4.737768,-74.022591
+POL,Fuerte de Carabineros Villanidia,police,4.728582,-74.013618
+POL,CAI Bella Suiza,police,4.708445,-74.028938
+POL,Subestación de Policía San Pedro,police,4.491952,-75.702188
+POL,Subestación de Policía Murillo,police,4.489377,-75.742745
+FIS,Fiscalia General de la Nación,courthouse,4.566816,-75.750483
+POL,Policia Nacional - Estación Central Montenegro,police,4.567758,-75.750026
+ALC,Centro Administrativo Municipal,town_hall,4.566738,-75.750498
+POL,Estación de policía Baraya,police,4.555167,-75.766068
+POL,Subestación de Policía El Laurel,police,4.582586,-75.795980
+ALC,Centro Administrativo Municipal Quimbaya,town_hall,4.622950,-75.760386
+FIS,Fiscalia Quimbaya,town_hall,4.622962,-75.760253
+ALC,Alcaldia Municipal,town_hall,4.622724,-75.760406
+ALC,Alcaldia Municipal Palacio del Mangostino,town_hall,5.199415,-74.897886
+JUD,Juzgado Promiscuo Municipal,courthouse,6.056623,-75.185580
+POL,Estación de Policía,police,6.057180,-75.185799
+ICBF,Jardín Infantil ICBF,kindergarten,6.056141,-75.186346
+POL,"Estación de policía ""Villagorgona""",police,3.396971,-76.387138
+POL,CAI Franciscanos,police,4.084188,-76.192327
+POL,CAI Plazuela,police,4.083858,-76.199637
+POL,CAI Palobonito,police,4.090097,-76.199365
+POL,Estación de Policía Tuluá,police,4.092594,-76.189789
+ALC,Alcaldía Municipal de Tuluá,town_hall,4.086165,-76.198270
+JUD,Palacio de Justicia de Tuluá,courthouse,4.085314,-76.195805
+INPEC,INPEC Carcel y Penitenciaria de Media Seguridad (CPMS Tulua),prison,4.093593,-76.191557
+POL,Policía Nacional de Colombia - Escuela de Policía Simón Bolívar (ESBOL),police,4.066651,-76.185824
+POL,IPS Dirección de Sanidad de la Policía Nacional - Sede Tuluá,hospital,4.071737,-76.189583
+POL,Estación de Policia Tienda Nueva,police,3.571291,-76.223865
+POL,Estación Policía,police,3.220106,-75.218828
+ALC,Alcaldía Municipal de Aipe,town_hall,3.221051,-75.237456
+JUD,Jusgado,courthouse,10.258446,-74.835639
+POL,Estación de Policía,police,10.256622,-74.832857
+ALC,Alcaldía,town_hall,10.258982,-74.835238
+POL,Estación de Policia Puerto Caldas,police,4.759337,-75.899331
+POL,CAI Puente Bolívar,police,4.757617,-75.898655
+POL,,police,4.759342,-75.899342
+POL,Estación de Policía Santa Fe de Antioquia,police,6.555241,-75.826969
+POL,Subestacion Policia Nacional la Española,police,4.614589,-75.702250
+POL,Subestación de Policía El Paraíso,police,4.629695,-75.718476
+POL,Estación de Policia Guatapé,police,6.235259,-75.162334
+ALC,Alcaldía,town_hall,6.234671,-75.161433
+NOT,Notaria Unica,town_hall,3.420601,-76.242210
+POL,Policia de Pradera,police,3.420368,-76.242326
+ALC,Alcaldia California,town_hall,7.347916,-72.945981
+POL,ESTACIÓN DE POLICÍA,police,7.347788,-72.946633
+POL,Estación de Policía Guapotá,police,6.307405,-73.321320
+POL,Estación de Policia,police,7.937591,-76.718426
+POL,Puesto Militar de Mapurito,police,10.213906,-75.388753
+POL,Estación de Policía,police,2.330293,-72.628979
+POL,Estación de Policía,police,2.335221,-72.627511
+POL,Estación de Policía,police,6.295004,-75.028371
+ALC,Alcaldía Municipal San Rafael,town_hall,6.295079,-75.028239
+POL,Estación de Policía,police,7.996013,-75.202723
+INPEC,Comidas Rápidas La Cárcel,fast_food,7.979741,-75.200994
+POL,Comando de Policía,police,7.172704,-75.764095
+ALC,Palacio Municipal - Hotel Ituango,town_hall,7.172272,-75.763848
+ALC,Alcaldía Municipal Ituango,town_hall,7.172691,-75.763825
+ALC,Alcaldía Municipal Venecia,town_hall,5.963153,-75.734352
+POL,Estacion de Policía Venecia,police,5.963576,-75.735509
+ALC,Alcaldía Municipal,town_hall,6.681161,-75.219219
+POL,Estación de Policía,police,6.681780,-75.220317
+ALC,,town_hall,6.486317,-75.394996
+ALC,Alcaldia mpal,town_hall,6.486130,-75.395221
+POL,Puesto Policia Carreteras,police,4.056847,-73.464372
+POL,Estación de Policía,police,6.042268,-74.994226
+POL,Comando Municipio de San Luis,police,6.042288,-74.994248
+ALC,Alcaldía Municipal,town_hall,6.042111,-74.991722
+ALC,Alcaldía Municipal,town_hall,3.541122,-74.895143
+POL,estacion de Policia,police,3.541351,-74.895632
+POL,Estación de policia,police,5.556937,-73.282772
+ALC,Palacio Municipal,pitch,5.557860,-73.282863
+JUD,Juzgado Municipal,courthouse,5.558994,-73.282529
+POL,,police,5.556942,-73.282796
+POL,Estacion de policia,police,5.751853,-73.549616
+ICBF,Jardín Infantil del ICBF,kindergarten,5.750888,-73.548741
+JUD,Promiscuo Municipal,courthouse,5.751749,-73.548879
+ALC,Palacio Municipal,town_hall,5.751872,-73.549622
+JUD,Juzgado Promiscuo,courthouse,5.513470,-73.245196
+POL,ESTACIÓN POLICIA,police,5.514423,-73.244547
+POL,Policía Nacional,police,1.088288,-77.618198
+INPEC,INPEC,prison,1.081583,-77.613123
+ALC,Alcaldía,town_hall,1.088210,-77.618766
+JUD,Juzgados,courthouse,1.087834,-77.619611
+POL,,police,6.631649,-76.064456
+ALC,Alcaldia,town_hall,6.632324,-76.064671
+POL,Estación de Policía Aeropuerto,police,1.395133,-77.289374
+POL,Policia Nacional,police,2.511513,-76.403294
+JUD,Juzgado promiscuo municipal,courthouse,2.511220,-76.403946
+POL,Estación de Policía,police,5.964984,-75.102486
+ALC,Alcaldía Municipal San Francisco,town_hall,5.965277,-75.101764
+ALC,Alcaldía,town_hall,5.168615,-72.547308
+POL,,police,5.176439,-72.545538
+POL,Estación de Policía La Pintada,police,5.741574,-75.607173
+ALC,Alcaldía Municipal de La Pintada,town_hall,5.740945,-75.606996
+ALC,Alcaldía Municipal de Andes - Palacio Municipal,town_hall,5.654491,-75.877025
+POL,Estacion de Policía,police,5.657247,-75.881043
+POL,Estacion de Policia,police,5.657237,-75.881042
+INPEC,Cárcel municipal (EPMSC Andes),prison,5.654293,-75.881418
+POL,,police,11.246002,-73.561684
+REG,Registraduria Nacional del Estado Civil;Jusgado Civil del Circuito,courthouse,5.709204,-75.310019
+FIS,Fiscalias,courthouse,5.709212,-75.310040
+ALC,Palacio Municipal,town_hall,5.709292,-75.310419
+INPEC,Cárcel del Circuito(EPMSC Sonson),prison,5.713887,-75.309740
+POL,Estación Pacho,police,5.136889,-74.156807
+FIS,Fiscalía Pacho,courthouse,5.136556,-74.158890
+JUD,Juzgados Pacho,courthouse,5.134387,-74.159458
+POL,Estación de Policía,police,6.045760,-75.907938
+ALC,Alcaldía Municipal,town_hall,6.045820,-75.907335
+ALC,Alcadía Municipal,town_hall,6.113207,-75.984331
+POL,Estación de Policía,police,6.113659,-75.984208
+POL,Segundo Distrito de Policía Socorro,police,6.469836,-73.261930
+POL,Distrito de Policía Socorro,police,6.469668,-73.261935
+JUD,Palacio de Justicia,courthouse,6.470847,-73.261183
+ALC,Alcaldía Municipal de El Socorro,town_hall,6.470671,-73.261531
+POL,,police,12.582333,-81.702845
+POL,,police,12.558765,-81.708959
+ALC,Palacio Municipal,town_hall,5.945972,-75.524356
+POL,Estación de Policía,police,5.945820,-75.523688
+ALC,Alcaldía Municipal de Santa Bárbara,town_hall,5.873967,-75.568137
+POL,Estación de Policía,police,6.396101,-75.258350
+ALC,Palacio Municipal,town_hall,6.395471,-75.259701
+ALC,Alcaldía Municipal Concepción,town_hall,6.395432,-75.259865
+POL,Estación de Policía,police,6.281955,-75.333265
+ALC,Alcaldía Municipal de San Vicente Ferrer,town_hall,6.282283,-75.331271
+POL,Estación de Policía,police,5.798493,-75.907757
+POL,Estación de Policía,police,1.881716,-76.271632
+POL,Estación de policía San agustín,police,1.881609,-76.271703
+POL,,police,11.423367,-73.066717
+POL,Policia Camarones,police,11.423331,-73.066232
+POL,Estacion  de Policía,police,6.488590,-74.400525
+POL,Distrito de Policia  Numero Dos,police,6.491140,-74.401205
+ALC,Alcaldía Municipal,town_hall,6.489465,-74.402233
+INPEC,Cárcel del Circuito (EPMSC Puerto Berrio),prison,6.490583,-74.405397
+POL,,police,5.263780,-76.561628
+ALC,Alcaldía Municipal de Tadó,town_hall,5.262965,-76.561697
+POL,Estación de Policía,police,6.719648,-75.906677
+ALC,Alcaldía,town_hall,6.719841,-75.907362
+JUD,Juzgado,courthouse,6.719597,-75.907322
+ALC,Palacio Municipal,town_hall,6.677821,-75.811344
+POL,Estación de Policía,police,6.677624,-75.811587
+CJ,Casa de Justicia Usme,courthouse,4.470270,-74.125374
+POL,Estación Quinta Usme,police,4.470871,-74.125894
+POL,CAI Nuevo Porvenir,police,4.491734,-74.104582
+POL,CAI Antonio José de Sucre,police,4.490734,-74.114827
+JUD,Unidad Ley de Infancia y Adolescencia,courthouse,6.257907,-75.600911
+POL,CAI periferico La Loma,police,6.262287,-75.625590
+INPEC,Carcel de Pedregal,prison,6.283809,-75.627308
+ICBF,Hogar comunitario ICBF - Las Lucecitas,kindergarten,6.271777,-75.632127
+POL,CAI San Michel,police,6.253882,-75.621843
+CJ,Casa de justicia,public_building,6.252813,-75.622626
+POL,CAI Periferico El Salado Parta Alta,police,6.254081,-75.629693
+POL,CAI / Santa Lucía,police,6.259475,-75.604325
+INPEC,Cárcel Metropolitana para Sindicados,prison,6.286795,-75.617514
+ALC,Alcaldía Municipal,town_hall,6.979201,-75.296251
+POL,Comando de Policía,police,6.979293,-75.296300
+POL,,police,6.437563,-75.331500
+ALC,Alcaldía Municipal,town_hall,6.437495,-75.331252
+FIS,URI - Fiscalía General de la Nación,courthouse,10.981462,-74.782979
+INPEC,Cárcel de Mujeres - El Buen Pastor,prison,10.967452,-74.789683
+POL,inmaculada,police,10.999434,-74.798060
+POL,Comando Policia Nacional Metropolitana De Barranquilla,police,10.982921,-74.788320
+ALC,Alcaldía de Barranquilla,town_hall,10.981707,-74.778444
+ALC,Alcaldía Local Suroriente,town_hall,10.950073,-74.774330
+POL,Estación de Policia San José,police,10.961717,-74.789774
+POL,CAI - Rebolo,police,10.974049,-74.775246
+POL,CAI - San Roque,police,10.975454,-74.779129
+POL,CAI - Parque Almendra,police,10.971189,-74.783912
+INS,Inspección de Policía 10,police,10.999595,-74.788201
+POL,CAI Tomás Arrieta,police,10.994337,-74.784622
+INPEC,Carcel Distrital - Modelo,prison,10.998136,-74.782884
+POL,CAI - El Carmen,police,10.966695,-74.798926
+POL,CAI - La Loma,police,10.998341,-74.772255
+POL,CAI - Cervercería,police,10.974848,-74.773907
+POL,CAI - Aduana,police,10.989332,-74.779036
+POL,CAI - Plaza de la Paz,police,10.987448,-74.788312
+POL,CAI - Ambiental,police,10.953003,-74.795602
+POL,CAI - San Jose,police,10.979129,-74.781946
+ALC,Gobernación del Atlántico,town_hall,10.985615,-74.780880
+POL,CAI - Coca Cola,police,10.957320,-74.785986
+POL,CAI - Coolechera,police,10.954925,-74.773810
+CJ,Casa de la Justicia,courthouse,7.672394,-76.684617
+ALC,Alcaldía Municipal,town_hall,7.672233,-76.684581
+POL,Estación de Policía,police,7.670572,-76.684835
+POL,Cooperativa de la Policía,bank,0.812006,-77.719241
+POL,UPC,police,0.810089,-77.713223
+POL,Policía Nacional,police,0.824835,-77.706464
+POL,,police,0.818217,-77.714409
+POL,Punto seguro,police,0.816288,-77.713846
+POL,Comando de Policía,police,5.631513,-67.605135
+POL,Guardia Nacional,police,5.647659,-67.614568
+FIS,Fiscalía Facatativá,courthouse,4.819669,-74.355948
+POL,CAI Santa Rita,police,4.815221,-74.354936
+ALC,Alcaldía Municipal de Facatativá,town_hall,4.810332,-74.353901
+POL,CAI Tisquesusa,police,4.817772,-74.363221
+POL,CAI San Benito,police,4.803806,-74.354276
+COM,Comisaria de Familia,police,4.819608,-74.358404
+FIS,URI Fiscalia Facatativá,courthouse,4.819949,-74.358133
+POL,CAI Santa Rita,police,4.815219,-74.355035
+FIS,Fiscalía Floridablanca,courthouse,7.063235,-73.085324
+POL,Fuerte Sur,police,7.058130,-73.090248
+POL,CAI El Reposo,police,7.092491,-73.091981
+ALC,Alcaldía de Floridablanca,town_hall,7.063199,-73.086161
+POL,,police,7.060659,-73.092660
+CJ,Casa de Justicia Primero de Mayo,courthouse,10.453970,-73.252936
+JUD,Palacio de Justicia,courthouse,10.474038,-73.252217
+CJ,Casa de Justicia sede NEVADA,town_hall,10.475221,-73.282437
+INS,Inspección Central de Policía,police,10.458715,-73.260257
+POL,Puesto de Policía,police,2.345583,-76.496273
+POL,Estación de Policía,police,6.326767,-75.769042
+ALC,Palacio Municipal,town_hall,6.326845,-75.768755
+POL,Estación de policía,police,5.599437,-75.818497
+ALC,Alcaldia Municipal,town_hall,5.599341,-75.818466
+POL,Estacion policia,police,3.326741,-76.237550
+ALC,Alcaldía Municipal de Ricaurte,town_hall,4.277862,-74.771819
+POL,,police,4.291269,-74.796904
+FIS,Fiscalía La Mesa,courthouse,4.633521,-74.459930
+JUD,Juzgados,courthouse,4.632749,-74.462622
+POL,Estación de Policía de La Mesa,police,4.633096,-74.463561
+ALC,Alcaldia Municipal de La Mesa,town_hall,4.632632,-74.463341
+POL,Estacion de Policía Fredonia,police,5.927328,-75.672552
+POL,El Alto,police,6.663245,-72.764957
+POL,Base Antin,police,7.809591,-76.648245
+TTO,Parqueadero y Lavadero Secretaría de Tránsito,car_wash,6.147678,-75.619180
+POL,Subestación de Policía La Tablaza,police,6.118734,-75.634153
+POL,Estación de Policía,police,6.138065,-75.639414
+POL,Estación de Policía de Sabaneta,police,6.148638,-75.625014
+ALC,Alcaldía Municipal,public_building,8.636800,-72.733866
+POL,Estación de Policía,police,8.635638,-72.738221
+POL,,police,8.635550,-72.738496
+POL,Estación de Policía,police,6.069819,-73.412044
+POL,Estación de Policía,police,5.875230,-73.680558
+ALC,Palacio municipal,town_hall,5.876016,-73.680301
+JUD,Palacio de justicia,courthouse,5.876156,-73.680433
+FIS,Cti fiscalia,police,5.876198,-73.680498
+ICBF,ICBF fami,kindergarten,5.876507,-73.681259
+POL,ESTACIÓN DE POLICÍA,police,7.265096,-73.150439
+POL,,police,7.265128,-73.150490
+POL,Estación de Policía,police,6.312487,-73.947070
+ALC,Alcaldía Cimitarra,town_hall,6.313677,-73.949010
+ALC,Alcaldía,town_hall,6.173235,-75.334741
+POL,Estación de Policía,police,6.173262,-75.337914
+POL,Comando de Policía,police,6.173185,-75.338006
+POL,ESTACIÓN DE POLICÍA SABANA DE TORRES,police,7.394952,-73.491630
+POL,PUESTO DE POLICÍA OFICINAS,police,7.379079,-73.463178
+POL,,police,7.988747,-75.199961
+ALC,Alcaldía Municipal,town_hall,7.988728,-75.197908
+POL,Policía,police,12.194231,-72.146655
+POL,,police,9.374342,-75.759418
+ALC,Alcaldía Municipal,town_hall,7.004660,-73.910650
+JUD,Palacio de justicia,courthouse,5.342347,-72.403802
+ALC,Alcaldía de Yopal,town_hall,5.340057,-72.401589
+POL,CAI La Estancia,police,5.346958,-72.401165
+POL,Comando de departamento de Policía Nacional,police,5.339526,-72.403384
+POL,,police,5.337896,-72.405171
+ALC,Fuente Alcaldía,fountain,5.340159,-72.401180
+ALC,Fuente Alcaldía,fountain,5.340425,-72.401527
+JUD,Juzgado Departamental,courthouse,5.341468,-72.403482
+JUD,URI,courthouse,5.349975,-72.402443
+ALC,Antiguo palacio municipal,courthouse,5.349071,-72.401944
+POL,Policia Nacional,police,6.750236,-76.025663
+POL,Estación de Policía,police,7.580697,-75.399710
+ALC,Alcaldía Municipal de La Victoria,town_hall,4.523376,-76.036398
+POL,Policia Turismo,police,3.897473,-76.303310
+POL,Policia Nacional,police,3.892666,-76.303856
+POL,Policia Federal - Migraciones,police,-4.236641,-69.937333
+POL,,police,-4.216092,-69.944634
+ALC,Gobernación del Amazonas,town_hall,-4.213532,-69.943205
+ALC,Alcaldía de Leticia,town_hall,-4.213513,-69.942974
+POL,CAI La Frontera,police,-4.219149,-69.935652
+POL,Comando Policia Nacional de Colombia - Sede Amazonas,police,-4.210373,-69.944120
+INPEC,Cárcel de Leticia (EPMSC Leticia),prison,-4.209648,-69.944589
+JUD,Juzgados de Circuito,courthouse,4.262853,-75.931587
+POL,Estación sevilla,police,4.263979,-75.931928
+ALC,Alcaldía Sevilla,town_hall,4.265039,-75.934185
+POL,CAI,police,4.272626,-75.931380
+POL,Policia Nacional Sub Estacion Tunia,police,2.675735,-76.531991
+POL,Policia Nacional Subestación Pedregal,police,1.050745,-77.452489
+ALC,Alcaldía Municipal de Imues,town_hall,1.055437,-77.495500
+POL,Estación de Policía Imues,police,1.055850,-77.495857
+TTO,Sede local transitoria,camp_site,2.275594,-72.883650
+POL,Comando de Policía,police,7.581107,-75.348362
+ALC,Palacio Municipal,town_hall,7.582180,-75.348052
+REG,Registraduria Muicipal,hospital,7.582606,-75.348067
+ALC,ALCALDIA,town_hall,7.582108,-75.348190
+CJ,Casa de Justicia,courthouse,7.580329,-75.348022
+POL,Estación de Policia,police,6.914781,-75.676181
+ALC,Palacio Municipal,town_hall,6.915121,-75.676275
+POL,Estacion de Policía El Banco,police,8.993165,-73.970461
+ALC,Alcaldia Municipal El Banco,town_hall,8.999667,-73.974230
+POL,ESTACIÓN DE POLICIA,police,5.189053,-74.480181
+ALC,ALCALDÍA MUNICIPAÑ,town_hall,5.188957,-74.479774
+POL,Estación de Policía,police,5.841491,-74.826108
+ALC,Alcaldia Municipal,town_hall,10.185649,-74.060945
+ALC,Palacio Municipal,town_hall,6.501328,-75.742827
+POL,Estación de Policía,police,6.501122,-75.741966
+POL,Policía Judicial,police,8.853208,-76.427439
+POL,Estación de Policía,police,8.853218,-76.427330
+ALC,Palacio Municipal Jorge Eliecer Gaitán,town_hall,8.853358,-76.426581
+POL,Comando de Policia san Jerónimo,police,6.442667,-75.728209
+ALC,Palacio Municipal Guerra Serna,town_hall,6.442136,-75.727786
+CJ,Casa de Justicia,courthouse,6.773133,-74.798714
+POL,Estación de Policía Vegachí,police,6.776748,-74.797991
+ALC,Alcaldía de La Hormiga,town_hall,0.424105,-76.903425
+POL,,police,0.424683,-76.903884
+POL,Quinto Distrito  de Policía La Hormiga,police,0.421866,-76.904790
+POL,Estacion de Policia,police,5.689943,-73.229596
+POL,Comando Policia Tuta,police,5.690232,-73.229600
+POL,CAI ENEA - POLICIA,police,5.031946,-75.466780
+POL,CAI La Enea,police,5.031975,-75.466833
+ALC,Alcaldía Municipal de Urumita,town_hall,10.555388,-73.012135
+ALC,Alcaldia Municipal De Fonseca,tourist_info,10.889482,-72.852384
+ALC,,town_hall,10.889406,-72.850407
+POL,Estación de Policía,police,5.938400,-73.513388
+ALC,Alcaldía Municipal,town_hall,4.287810,-74.898547
+POL,Estación de Policía,police,4.287531,-74.898526
+ALC,Alcaldia,town_hall,0.495705,-76.503541
+POL,Estacion de Policia Puerto Asis,police,0.496242,-76.504496
+POL,Centro Vacacional Tolu Policía Nacional,alpine_hut,9.509939,-75.587795
+ALC,Alcaldia Santiago de Tolú,town_hall,9.523930,-75.584730
+ALC,Alcaldía Municipal de San Juan del Cesar,town_hall,10.773691,-73.001998
+ALC,Alcaldia Municipal de Villanueva,town_hall,10.604415,-72.982269
+ALC,Alcaldía Municipal de Villanueva,town_hall,10.604395,-72.982390
+JUD,Juzgado,courthouse,10.604115,-72.982030
+POL,Estación Villanueva,police,10.602443,-72.984942
+POL,Subestación de Policía Santa Ana,police,5.308070,-75.819453
+ALC,Alcaldía Municipal de Guática,town_hall,5.315478,-75.801116
+POL,Estación de Policía Guática,police,5.315220,-75.800720
+POL,Comando de Policia Cumaribo,police,4.442855,-69.795272
+POL,,police,6.184932,-75.656000
+POL,Escuela de Policía Carlos E. Restrepo,police,6.159502,-75.654785
+POL,Estación de Policía de Andalucía,police,4.168672,-76.166729
+ALC,Alcaldía Municipal de Andalucía,town_hall,4.168807,-76.166749
+POL,,police,11.303077,-73.928489
+JUD,Juzgados,courthouse,5.708259,-72.929234
+POL,Estación Policía Nacional de Colombia,police,5.715470,-72.931157
+POL,CAI ALCALA,police,5.703369,-72.937383
+POL,Estacion de Policia de Sogamoso,police,5.715638,-72.931172
+ALC,Alcaldía de Sogamoso,town_hall,5.719254,-72.927580
+POL,Subestación de Policía Coello Cocora,police,4.400250,-75.290290
+POL,,police,4.425324,-75.251899
+POL,CAI Boquerón,police,4.412984,-75.265612
+POL,"Policia De Puerto Rico, Caquetá",police,1.908830,-75.154225
+POL,,police,2.623663,-76.569344
+ALC,,town_hall,2.622804,-76.568975
+POL,Estación de Policía,police,6.111147,-75.710078
+ALC,Alcaldia Municipal,town_hall,6.111284,-75.709969
+ALC,,town_hall,6.111206,-75.710035
+ALC,Alcaldia Municipal,town_hall,5.512153,-73.943161
+POL,ESPRI,police,5.491185,-70.412219
+POL,,police,5.492009,-70.412745
+POL,Estación de Policia La Unión,police,1.606262,-77.131539
+INPEC,INPEC Carcel Municipal,prison,1.600738,-77.131692
+ALC,Alcaldia Municipal,town_hall,5.385440,-73.364920
+ALC,Alcaldía Municipal de Inzá,town_hall,2.550126,-76.065110
+ALC,Alcaldía Municipal de Apía,town_hall,5.107107,-75.942386
+POL,estación de Policía Apia,police,5.105510,-75.942479
+POL,Estación de Policía Yolombó,police,6.600992,-75.007986
+POL,"Estacion de Policia ""El curubito""",police,4.859394,-74.060391
+ALC,Centro Administrativo de Chía,town_hall,4.860405,-74.058530
+ALC,Alcaldía de Chía,town_hall,4.861441,-74.060826
+POL,Subestación de Policía Taparcal,police,5.169318,-75.861849
+ALC,Alcaldía Municipal de Alcalá,town_hall,4.675053,-75.781879
+ALC,Alcaldía de Guarne,town_hall,6.280014,-75.442206
+POL,,police,6.277739,-75.441762
+POL,Administrativo Policia Nacional,police,4.876500,-72.896659
+POL,CAI Rancho grande,police,8.754233,-75.908083
+POL,Estación de Policía Alto de la Cruz,police,4.884131,-75.659654
+POL,CAI de Policía Bosques de la Acuarela,police,4.855535,-75.661836
+POL,Estación de policía,police,6.567507,-75.517279
+ALC,Alcaldía Municipal,town_hall,6.567683,-75.517185
+POL,Morelia Subestacion,police,4.773243,-75.759106
+TTO,Altar de Nuestra Señora del Transito,monument,4.967156,-73.912905
+POL,Centro de Policía de Tocancipá,police,4.967427,-73.912191
+TTO,Hospital de Tocancipá Nuestra Señora del Tránsito,hospital,4.964606,-73.910884
+ALC,Alcaldía Municipal de Tocancipá,town_hall,4.966105,-73.913173
+POL,,police,4.439688,-75.846554
+ALC,Alcaldía,town_hall,0.882018,-77.700234
+ALC,Alcaldía Municipal,town_hall,0.863567,-77.727725
+POL,policía Florencia,police,1.683644,-77.072516
+POL,Estación de Policía,police,2.068157,-74.247071
+INS,Inspección Guanape,community_centre,4.363810,-70.995479
+POL,Estacion Santana,police,2.698897,-76.872250
+ALC,Alcaldia Municipal,town_hall,5.875886,-73.783021
+POL,Estación de Policía,police,5.875937,-73.782823
+ALC,Alcaldía Jesus María,town_hall,5.875834,-73.783004
+POL,Estación de Policía,police,4.269316,-75.876997
+POL,Estación de Policía,police,4.215813,-75.939555
+POL,Estación de Policía,police,5.731545,-75.142747
+ALC,Palacio Municipal Antonio Diaz García,town_hall,5.730832,-75.142387
+ALC,Alcaldía Municipal de Pajarito,town_hall,5.294449,-72.702799
+POL,Comando de Policía,police,6.157307,-75.786694
+ALC,Alcaldía Municipal,town_hall,6.156630,-75.787886
+POL,,police,4.785285,-75.658522
+POL,CAI de Policia Boston,police,4.798505,-75.694913
+POL,Subestación de Policía Briceño,police,4.941446,-73.961547
+POL,,police,6.017368,-73.547905
+ALC,Alcaldía Municipal de San José de Pare,town_hall,6.018003,-73.547614
+POL,Estación de Policia San José de Pare,police,6.017227,-73.547909
+ALC,ALCALDIA MUNICIPAL,library,6.018045,-73.547799
+ALC,Alcaldía San Pedro de Iguaque,town_hall,5.639378,-73.449116
+ALC,Alcaldia San Pedro de Iguaque,town_hall,5.639397,-73.449135
+POL,Estación de Policía,police,5.639510,-73.449238
+ALC,Alcaldía Municipal de Amagá,town_hall,6.041179,-75.703264
+POL,Estación de Policía de Guacarí,police,3.763636,-76.333900
+ALC,Alcaldía Municipal de Guacarí,town_hall,3.763552,-76.334184
+POL,Subestación de Policía Sonso,police,3.801805,-76.308066
+POL,Subestación de Policía San Clemente,police,5.317307,-75.786906
+CJ,Casa de la Justicia,courthouse,5.449934,-75.649715
+POL,Estación de Policía Santuario,police,5.073577,-75.962503
+ALC,Alcaldía Municipal de Santuario,town_hall,5.073645,-75.962442
+ALC,Alcaldía Municipal de Riosucio,town_hall,5.421205,-75.702964
+POL,Estación de Policía Riosucio,police,5.425108,-75.703669
+JUD,Palacio de Justicia Enrique Alejandro Becerra Franco,courthouse,5.424857,-75.703697
+POL,Subestación de Policía La Paila,police,4.320876,-76.071183
+ICBF,Upa Bienestar Familiar,kindergarten,6.233960,-75.625926
+POL,Cai La Castellana,police,6.238198,-75.608390
+POL,Base Militar,police,6.247680,-75.628929
+ALC,Institución Educativa Alcaldía de Medellín Sede Antonio José Restrepo,school,6.212099,-75.602592
+ALC,Institución Educativa Alcaldía de Medellín,school,6.212593,-75.603574
+ICBF,UPA Bienestar Familiar Zafra,kindergarten,6.228250,-75.605455
+ALC,Consejo Municipal,town_hall,5.615966,-73.814943
+POL,Estacion de Policia,police,5.615740,-73.816094
+ALC,Centro Administrativo municipal,town_hall,5.615789,-73.814843
+COM,E Comisario,arts_centre,5.618691,-73.816626
+POL,,police,5.614882,-73.817002
+POL,Comando Distrito III de Policía,police,5.627608,-73.805527
+POL,Puesto policia vial,police,10.408845,-75.446558
+POL,,police,10.408674,-75.446537
+POL,Estación de Policía Payande,police,4.294486,-75.096399
+POL,,police,4.294501,-75.096238
+POL,POLICÍA,police,4.206147,-75.793148
+ALC,Centro Administrativo Municipal,town_hall,4.206861,-75.791036
+INS,Inspección de Policía La Catorce,community_centre,4.521271,-70.229336
+POL,Estación de Policía Jericó,police,5.789996,-75.785443
+POL,Guardacosta,police,8.067163,-76.734729
+POL,Comando Distrito de Policía Nº2 de Turbo,police,8.094148,-76.716884
+ALC,Alcaldía Municipal de Turbo,town_hall,8.093362,-76.716186
+FIS,Policia Fiscal y Aduanera,police,8.091873,-76.728028
+INPEC,Carcel Granja el Olivo,prison,5.891558,-72.969664
+JUD,Juzgado Santa Rosa de Viterbo,courthouse,5.874303,-72.982658
+JUD,Tribunal Superior Santa Rosa de Viterbo,courthouse,5.875021,-72.981971
+INPEC,Cárcel Santa Rosa (EPMSC Santa Rosa de Viterbo),prison,5.891621,-72.969528
+POL,Escuela de Policía General Rafael Reyes,police,5.873596,-72.977679
+JUD,Juzgado promiscuo municipal,courthouse,1.487622,-75.726488
+ALC,Alcaldía municipal,town_hall,1.487191,-75.725886
+POL,Estación de Policía,police,1.487245,-75.726128
+POL,Policia Nacional de Colombia Estacion Socha,police,5.998091,-72.692610
+ALC,Alcaldía,town_hall,5.997915,-72.692503
+POL,Policia,police,6.227419,-77.406433
+POL,Estación de policia,police,11.296358,-73.261583
+POL,Estación de policía,police,11.292837,-73.264044
+POL,Estación de Policía,police,2.266418,-75.803321
+ALC,Palacio Municipal,town_hall,2.265134,-75.805585
+POL,Policía San Vicente del Caguan,police,2.112575,-74.768760
+POL,estación de policias,police,2.112508,-74.768886
+POL,Estación Policía,police,2.956535,-76.268276
+POL,,police,2.956697,-76.268292
+POL,Petrolea,police,8.468618,-72.578544
+POL,Policia,police,8.468484,-72.578198
+ALC,Alcaldìa Municipal,town_hall,6.461282,-72.412292
+POL,Estación de Policia Güicán - Boyacá,police,6.460841,-72.411721
+COM,Comisaría de Familia,community_centre,6.462092,-72.412471
+POL,Estación de Policía Güicán - Boyacá,police,6.460817,-72.411763
+ALC,Alcaldía Municipal,public_building,1.033921,-76.617703
+ALC,,town_hall,1.033869,-76.617892
+POL,,police,5.249472,-73.769095
+POL,Estación de Policía,police,6.061750,-73.637342
+ALC,Alcaldía Chipatá,town_hall,6.062309,-73.637804
+JUD,Juzgado Promiscuo,courthouse,6.062385,-73.636862
+POL,Policía Nacional Estación Chipatá,police,6.061765,-73.637355
+ALC,Alcaldía de Chipatá,town_hall,6.062337,-73.637831
+JUD,Juzgado Municipal,courthouse,5.722902,-72.849624
+POL,Policía,police,5.719828,-72.848625
+ALC,Alcaldìa Municipal,town_hall,5.722712,-72.849264
+POL,Policia,police,5.769141,-72.940172
+ALC,Alcaldía de Nobsa,town_hall,5.770147,-72.939428
+ALC,ALCALDIA,town_hall,6.672024,-73.176268
+JUD,Juzgado Promiscuo Municipal Villanueva,courthouse,6.673026,-73.175352
+ICBF,icbf,kindergarten,6.669323,-73.174337
+POL,Policia Nacional,police,6.669173,-73.176649
+POL,Estación de Policía Playa Blanca,police,10.216655,-75.614321
+POL,Policía,police,2.639359,-76.529111
+ALC,Alcaldia,town_hall,2.640556,-76.527773
+POL,UPC,police,0.116117,-75.864563
+POL,Portugal,police,7.174811,-73.280278
+POL,La Vacuna,police,7.126915,-73.255858
+POL,La vacuna.,police,7.127522,-73.255440
+POL,Estacion de policia,police,5.101566,-73.052290
+ALC,Alcadía Municipal,town_hall,5.102089,-73.052529
+JUD,,courthouse,5.100241,-73.051618
+ALC,Alcaldía,town_hall,8.586754,-73.838548
+POL,Estación Policía,police,8.589336,-73.841399
+ICBF,ICBF,school,8.589529,-73.843587
+POL,,police,8.589446,-73.841442
+JUD,Palacio de Justicia,courthouse,5.688558,-76.662145
+ALC,Gobernación del Chocó - Edificio de la Confianza,town_hall,5.695354,-76.660983
+ALC,Alcaldìa de Quibdó,town_hall,5.688975,-76.661528
+POL,Comando de Policia Municipal,police,5.692894,-76.660679
+FIS,Fiscalía General de la Nación,courthouse,5.686563,-76.661915
+POL,Cai,police,11.254224,-74.203466
+ALC,Alcaldia Municipal,town_hall,8.541048,-74.631856
+POL,Estación de Policia,police,8.540229,-74.629911
+COM,Comisaría PNP El Estrecho,police,-2.447198,-72.668714
+ALC,Municipalidad Provincial de Putumayo,town_hall,-2.446999,-72.667824
+ALC,,town_hall,4.928093,-74.173021
+JUD,Juzgado Promiscuo Municipal de Subachoque,courthouse,4.927313,-74.172870
+POL,Estación de Policia de Subachoque,police,4.926598,-74.174795
+POL,,police,4.984410,-75.607852
+ALC,Alcaldía Municipal de Chinchiná,town_hall,4.983498,-75.605948
+POL,Policía Nacional,police,4.984621,-75.607655
+TTO,Oficina de Tránsito,police,9.658929,-73.749647
+POL,Subestación de Policía Lisboa,police,5.117392,-75.592990
+POL,Estación Policía Mongua,police,5.753034,-72.799428
+POL,Estación de Policía,police,6.444033,-73.337496
+JUD,Juzgado,courthouse,6.443582,-73.338856
+ALC,Alcaldía Municipal,town_hall,6.443380,-73.338465
+POL,Estacion de Policia Puerto Rico,police,2.938903,-73.210031
+POL,Estacion de Policia Pueblo Rico,police,5.221508,-76.030890
+ALC,Alcaldía Municipal de Elías,town_hall,2.013268,-75.938819
+POL,Cai Santa Rosa,police,2.975192,-75.287761
+POL,Subestacion de Bonda,police,11.234745,-74.125319
+POL,,police,11.234735,-74.125242
+POL,subestacion el Retiro,police,4.757956,-75.744053
+POL,CAI San Joaquín,police,4.793557,-75.737861
+ALC,Alcaldía La Victoria Boyacá,town_hall,5.524641,-74.233706
+POL,Policia,police,2.068098,-77.054649
+ALC,,town_hall,5.564496,-73.184324
+POL,Estación de Policía La Unión,police,4.532645,-76.102629
+ALC,Alcaldía Municipal de La Unión,town_hall,4.532389,-76.103015
+ALC,Alcaldia,town_hall,4.964752,-73.491087
+ALC,Alcaldia de Cucaita,town_hall,5.544700,-73.453663
+JUD,Juzgado Promuisco,courthouse,5.544827,-73.454010
+ALC,Alcaldia,town_hall,5.544673,-73.453633
+POL,Policía Nacional,police,5.544105,-73.454589
+ALC,Alcaldía de San Miguel de Sema,town_hall,5.519271,-73.723312
+POL,PNC San Miguel de Sema,police,5.519315,-73.723168
+CJ,Casa de Justicia Simón Bolivar,courthouse,10.944660,-74.777850
+POL,Escuela de Policia Antonio Nariño,school,10.946848,-74.773435
+POL,Estación Simon Bolivar,police,10.943700,-74.777523
+POL,CAI - INEM,police,10.932499,-74.780577
+INS,Inspeccion 3 Vista Hermosa,police,10.941524,-74.774815
+POL,Estación de Polícia Muvdi,police,10.914267,-74.775479
+POL,CAI - Hipodromo,police,10.927366,-74.771632
+POL,Estación de Polícia Soledad 2000,police,10.912805,-74.775497
+ALC,Alcaldía Municipal de Soledad,town_hall,10.913298,-74.779017
+POL,CAI - Costa Hermosa,police,10.941034,-74.769662
+POL,C.A.I. Alboraya,police,10.946711,-74.796644
+POL,CAI - El Limón,police,10.941467,-74.786690
+POL,Estacion de Policia Villalobos,police,1.498646,-76.372210
+JUD,Juzgado promiscuo Municipal de Chima,courthouse,6.343998,-73.371979
+POL,Estación Policía Chima,police,6.344810,-73.372606
+POL,Estación de Policía Palmas del Socorro,police,6.405841,-73.288269
+ALC,Alcaldia municipal de Palmas del Socorro,town_hall,6.406349,-73.288102
+JUD,Juzgado Promiscuo,town_hall,6.531737,-73.172905
+ALC,Alcaldia Pinchote,town_hall,6.532526,-73.173469
+POL,Estacion de Policia Pinchote,police,6.532973,-73.173676
+POL,Estacion de Policia Guaca,police,6.875367,-72.856510
+ALC,Alcaldia de Guaca,town_hall,6.875609,-72.855837
+POL,,police,6.875241,-72.856438
+ALC,,town_hall,6.875658,-72.855747
+POL,Estacion de Policía Contratacion,police,6.290838,-73.473926
+ALC,Alcaldia de Contratación,town_hall,6.290931,-73.474207
+REG,Registraduría Municipal,town_hall,6.443706,-72.459867
+POL,,police,7.368510,-72.984703
+ALC,Alcaldía de Suratá,town_hall,7.367313,-72.983461
+POL,ESTACION DE POLICIA SURATA (PROVICIONAL),police,7.368670,-72.984836
+POL,Estación de Policía Surata,police,7.365208,-72.985010
+JUD,Juzgado 001 Promiscuo,courthouse,6.220967,-73.811723
+ICBF,Centro Educativo Cent Doc Bienestar Familiar El Porvenir,school,6.227228,-73.805571
+ALC,Alcaldía Municipal,town_hall,6.220435,-73.811815
+JUD,Juzgado,courthouse,6.220957,-73.811730
+POL,Estación de Policía,police,6.220732,-73.812049
+POL,Subestación Tienda Nueva,police,7.119863,-73.444931
+POL,Subestación de Policía Tienda Nueva,police,7.119696,-73.445099
+POL,Estación de Policía El Carmen de Chucuri,police,6.698885,-73.511606
+JUD,JUZGADO,courthouse,6.699800,-73.510256
+POL,ESTACION DE POLICIA EL CARMEN DE CHUCURI,police,6.698917,-73.511687
+ALC,Alcaldía Municipal de El Carmen de Chucurí,town_hall,6.698473,-73.510824
+POL,Estacion de Policia Oiba,police,6.264950,-73.299819
+ALC,Alcaldia Municipal,town_hall,6.264601,-73.298811
+JUD,1 y 2 Promiscuo,courthouse,6.267106,-73.298198
+POL,Estación de Policía Valle de San José,police,6.449093,-73.144653
+JUD,Juzgado Promiscuo Municipal,courthouse,6.447796,-73.143373
+ALC,Alcaldía,town_hall,6.448470,-73.144186
+POL,Estación de Policía Valle de San José,police,6.449110,-73.144719
+JUD,Juzgado Promiscuo Municipal,courthouse,6.447767,-73.143435
+ALC,Alcaldía,town_hall,6.448477,-73.144191
+INS,Inspeccion de Policia,police,7.189631,-72.877863
+POL,,police,7.186671,-72.877704
+INS,Inspeccion de Policia,police,7.189666,-72.877789
+POL,Estacion de policia betulia,police,6.900348,-73.283113
+ALC,Antigua Alcaldía,town_hall,5.081501,-73.363779
+INPEC,Inpec,prison,5.081565,-73.364319
+POL,Estacion de Policia Garagoa,police,5.084968,-73.362195
+TTO,Tienda Señora Transito,convenience,4.970254,-73.379312
+POL,,police,4.971662,-73.378334
+JUD,,courthouse,4.971234,-73.379157
+ALC,Alcaldía Municipal,town_hall,5.917440,-73.791461
+POL,Policía Nacional,police,5.918773,-73.790686
+ALC,Alcaldia,town_hall,5.917439,-73.791489
+FIS,Fiscalia,courthouse,0.494527,-76.496194
+ALC,Alcaldía de San Miguel,town_hall,0.345199,-76.910306
+POL,Estación de Policía,police,0.344145,-76.909673
+ALC,Alcaldía de Orito,town_hall,0.667656,-76.870610
+ALC,Alcaldía Puerto Guzmán,town_hall,0.964002,-76.407850
+ALC,,town_hall,0.964035,-76.407899
+JUD,Palacio de Justicia,courthouse,1.147366,-76.646067
+POL,Comando de Policía Putumayo,police,1.147119,-76.648981
+POL,Estación Policía Florían,police,5.803590,-73.971361
+JUD,Juzgado Municipal de Florian,courthouse,5.803376,-73.970286
+ALC,Palacio Municipal,town_hall,5.804847,-73.969752
+JUD,Juzgado promiscuo,courthouse,10.415221,-73.586823
+POL,Policía,police,10.415595,-73.586510
+ALC,Alcaldía Municpal,town_hall,6.668170,-72.699714
+ALC,Alcaldía Municipal de Enciso,courthouse,6.668157,-72.699741
+POL,Estación de Policía Enciso,police,6.668935,-72.698714
+JUD,Juzgado Promiscuo,courthouse,6.420356,-72.692755
+ALC,Alcaldía Municipal,town_hall,6.538050,-73.290830
+ALC,Alcaldía Palmar,town_hall,6.538058,-73.290852
+POL,Policía Nacional,police,6.538052,-73.290723
+ALC,Alcaldia,town_hall,6.335413,-72.681026
+POL,Estación Quinta de Policía,police,6.334435,-72.683292
+POL,Subestación de Policía San José de Suaita,police,6.158157,-73.448866
+POL,"Subestación de Policía ""San José de Suaita""",police,6.158185,-73.448934
+POL,Estación de Policía,police,5.730005,-73.932693
+POL,Estación de Policía Puerto Gaitan,police,4.312849,-72.086561
+POL,Subestación de Policía Galicia,police,4.811567,-75.795757
+POL,CAI Belmonte,police,4.811466,-75.754967
+POL,Establecimiento de Sanidad Policial Risaralda,clinic,4.805142,-75.756589
+POL,El Mirador,police,1.069568,-76.736584
+ALC,Palacio Municipal,town_hall,5.765412,-73.247426
+POL,Estación de Policía,police,5.765343,-73.247216
+POL,CAI de Policia,police,10.500989,-73.268096
+POL,,police,3.461608,-73.618719
+POL,Estación de Policía,police,3.370981,-73.871629
+ALC,alcaldia,town_hall,3.371249,-73.872786
+ALC,,town_hall,3.371232,-73.872862
+POL,,police,6.221726,-74.566406
+POL,Estacion de Policía Granada,police,3.540321,-73.707082
+INPEC,IPS METSALUD S.A.S GRANADA / ESTABLECIMIENTO PENITENCIARIO DE MEDIANA SEGURIDAD Y CARCELARIO DE GRAN,hospital,3.540119,-73.706889
+POL,CAI Arrocera,police,10.407438,-75.495121
+POL,CAI - Fredonia,police,10.402675,-75.474389
+POL,Cai,police,10.405928,-75.455933
+CJ,Casa de Justicia - Chiquinquirá,courthouse,10.406084,-75.491736
+POL,Estación de Policía,police,3.794192,-73.840290
+ALC,Palacio Municipal,castle,3.793971,-73.840264
+INS,Inspección de Policía Chupave,community_centre,4.067944,-70.222954
+POL,Estación de Policía,town_hall,3.385285,-74.042807
+ALC,Alcaldia Municipal,town_hall,3.384387,-74.042457
+JUD,Juzgado Municipal,courthouse,3.381745,-74.041116
+POL,Estacion de policía,police,8.310683,-73.604269
+POL,Calle 4A,police,8.310822,-73.602119
+POL,Estacion de policía aguachica,police,8.310680,-73.604280
+ALC,Alcaldía Municipal,public_building,8.310429,-73.623872
+JUD,Palacio de Justicia,public_building,8.308631,-73.623597
+INPEC,Carcel (EPMSC Aguachica),prison,8.303276,-73.626227
+TTO,Tránsito y Transporte,public_building,8.311495,-73.619423
+POL,Estación de Policía El Dorado,police,3.738945,-73.836206
+ALC,Alcaldía Municipal,castle,3.740219,-73.835703
+INS,Inspección de Policía,town_hall,3.711366,-73.243848
+ALC,ALCALDIA,town_hall,3.710476,-73.244118
+PER,PERSONERIA,town_hall,3.711291,-73.242136
+COM,Comisaria de Familia,town_hall,3.711341,-73.242174
+POL,Estación de Policía San Carlos de Guaroa,police,3.712119,-73.250690
+POL,,police,5.571214,-73.342348
+INPEC,Centro Penitenciario,prison,4.031873,-74.968225
+POL,Estación de Policia,police,4.030577,-74.970435
+POL,Subestacion de Policía,police,4.283745,-75.032061
+ALC,alcaldia,town_hall,4.048399,-74.833487
+POL,Estación de Policía,police,4.048413,-74.833810
+ALC,alcaldia,town_hall,3.934722,-75.219578
+POL,,police,3.933836,-75.219437
+POL,Subestacion de Policia,police,3.810651,-75.332195
+POL,Subestacion de Policia Olaya Herrera,police,3.810561,-75.332217
+ALC,Concejo Municipal,town_hall,7.265182,-73.149898
+FIS,FISCALIA LOCAL,courthouse,7.264674,-73.148512
+ALC,,town_hall,7.265149,-73.148786
+ALC,Alcaldía Municipal,town_hall,5.094880,-76.646751
+ALC,Alcaldia Municipal de la Unión,town_hall,1.599791,-77.132080
+POL,Estación de Policía San Pedro de Cartago,police,1.553174,-77.118895
+ALC,Edificio Alcaldía Mnicipal de la Unión,town_hall,1.599876,-77.132024
+ALC,Palacio Municipal Alcaldía,town_hall,1.551139,-77.119618
+ALC,Alcaldía Municipal de San Jose de Albán,town_hall,1.473742,-77.081616
+ALC,Alcaldía Municipio de San Jose de Albán,town_hall,1.473710,-77.081626
+POL,Policía Nacional,police,1.428016,-77.097416
+ALC,Alcaldía Municipal,town_hall,1.427455,-77.097165
+POL,Estación de Policia Buesaco,police,1.383550,-77.156588
+ALC,Alcaldía municipal de Buesaco.,town_hall,1.383981,-77.156167
+POL,,police,1.383474,-77.156655
+ALC,Alcaldía Municipal,town_hall,4.908651,-76.041944
+POL,Estación de Policía San Bernardo,police,1.517310,-77.046165
+POL,Estación de Policía Genova,police,1.643707,-77.018664
+POL,Estacion de policia,police,6.499677,-72.739362
+ALC,Alcaldía Municipal Covarachia,town_hall,6.499888,-72.738304
+JUD,,courthouse,6.500068,-72.738264
+ALC,Alcaldía Municipal de Contadero,town_hall,0.908387,-77.547149
+POL,Estación de Policía Contadero,police,0.908224,-77.549705
+POL,,police,4.319843,-72.462658
+POL,Estación de Policía Obando,police,4.576479,-75.974781
+ALC,Alcaldía Municipal de Obando,town_hall,4.575263,-75.972190
+ALC,Alcaldía Municipal,town_hall,5.698122,-73.765655
+POL,La Oriental,police,4.884531,-75.757551
+POL,,police,4.868516,-75.792169
+POL,Estación de policía,police,5.615779,-75.540085
+ALC,Alcaldia Municipal,town_hall,7.081539,-74.700745
+POL,,police,7.082276,-74.701048
+JUD,Juzgados Barbosa,courthouse,5.932642,-73.615740
+ALC,Alcaldía Barbosa,town_hall,5.931452,-73.615722
+POL,Estación de Policía,police,5.928807,-73.619055
+ALC,Alcaldía Vieja,town_hall,5.930465,-73.618473
+POL,,police,4.214691,-74.981434
+POL,CAI Kennedy,police,7.152864,-73.134199
+POL,Estación Norte de Policía,police,8.801343,-75.858083
+POL,,police,8.801380,-75.858092
+POL,,police,8.801300,-75.858195
+POL,,police,8.801271,-75.858071
+POL,Cai Garzones,police,8.824743,-75.838930
+POL,Caí Garzones,police,8.824728,-75.838977
+ALC,Alcaldía Municipal,town_hall,3.391307,-74.933087
+POL,Estacion de Policia,police,3.390336,-74.932709
+ALC,,town_hall,3.391367,-74.933107
+ALC,Palacio Municipal,town_hall,3.590850,-75.383388
+ALC,,town_hall,7.743007,-73.048028
+POL,Estación Policía,police,7.743074,-73.048091
+POL,Caí de palmas,police,2.940521,-75.249328
+POL,Migración,police,8.637603,-77.346999
+POL,Migración Panamá,police,8.666101,-77.420583
+ALC,Alcaldía Municipal Santa Helena del Opón,town_hall,6.339322,-73.616993
+POL,Subestacion Sapzurro,police,8.661378,-77.366444
+ALC,,town_hall,4.952990,-77.367066
+POL,Polícia estadal,police,6.205532,-67.454975
+POL,Naval,police,6.204623,-67.453896
+POL,GNB Destacamento de Fronteras de Puerto Paez,police,6.206645,-67.454783
+POL,GNB de Puerto Paez,police,6.230997,-67.452970
+POL,GNB Destacamento de Fronteras de Puerto Paez,police,6.206641,-67.454808
+POL,Policia Risaralda,police,4.816896,-75.699008
+NOT,Notaria Cuarta,mall,4.814858,-75.696272
+POL,C.A.I.,police,4.817471,-75.699447
+ALC,Alcaldía de Pereira,town_hall,4.814486,-75.693902
+POL,CAI Valher,police,4.822655,-75.682073
+POL,Estación de Policía Dosquebradas,police,4.838284,-75.666286
+POL,CAI Centenario,police,4.808666,-75.699271
+POL,CAI Kennedy,police,4.807800,-75.672221
+ALC,Centro Administrativo Municipal,town_hall,4.833861,-75.671012
+POL,Parque de la Policia,park,4.817518,-75.698697
+POL,,police,4.817107,-75.698743
+INPEC,Cárcel de mujeres La Badea,prison,4.823443,-75.696652
+ALC,Gobernación de Risaralda,town_hall,4.808976,-75.694605
+POL,Comando de Atención Inmediata 20 de Julio,police,4.814701,-75.683655
+ALC,Alcaldía Municipal San Martín,town_hall,8.002980,-73.513582
+JUD,Juzgado Promiscuo Municipal,courthouse,1.571248,-75.327354
+ALC,Alcaldía de El Paujil,town_hall,1.570753,-75.326752
+POL,Estación de Policía,police,1.571124,-75.326277
+ALC,Centro Administrativo Municipal Cartago,town_hall,4.747907,-75.909600
+JUD,Palacio de Justicia,public_building,4.748693,-75.912386
+INPEC,Establecimiento Penitenciario y Carcelario de Cartago Valle - (EPMSC Cartago),prison,4.740861,-75.910950
+POL,Estacion de policia de Cartago El Berlin,police,4.741150,-75.906436
+POL,E.S.P. Roldanillo,police,4.412333,-76.153330
+POL,Farmacia Policía Nacional,pharmacy,4.411551,-76.151579
+POL,Estacion Roldanillo,police,4.416428,-76.153377
+ALC,Alcaldía Municipal de Roldanillo,town_hall,4.411156,-76.154367
+ALC,Alcaldía Municipal de Roldanillo,town_hall,4.411156,-76.154343
+INPEC,EPMSC Roldanillo - INPEC,prison,4.411383,-76.154316
+JUD,Juzgado civil del Municipio de Roldanillo,courthouse,4.410588,-76.152986
+POL,Estacion Roldanillo,police,4.416436,-76.153440
+POL,,police,9.353460,-75.952290
+ALC,Alcaldía Municipal de San Bernardo del Viento,town_hall,9.354458,-75.951617
+POL,Estación de Policia,police,9.355137,-75.952050
+ALC,Alcaldia Municipal,town_hall,10.955324,-72.787794
+CJ,Juzgado Municipal - Casa de Justicia,courthouse,10.956066,-72.786805
+POL,,police,5.616729,-75.623250
+ALC,Alcaldia Municipal,town_hall,0.688860,-76.605107
+POL,Estacion de Policia,police,0.682946,-76.602624
+POL,Estación de Policía Municipal,police,8.850771,-75.278354
+ALC,Alcaldía Municipal,town_hall,8.850882,-75.278788
+JUD,Juzgado Promiscuo Municipal,courthouse,6.178238,-73.589958
+ALC,Alcaldía La Paz,town_hall,6.177510,-73.589714
+POL,Estación de Policía La Paz,police,6.177493,-73.589631
+POL,CAI,police,11.015677,-74.826973
+ALC,Alcaldía Local Riomar Atención al Ciudadano,town_hall,11.015723,-74.826204
+POL,CAI Las Flores,police,11.039425,-74.825412
+POL,Estación de Policia Distrito I Norte,police,11.009288,-74.841701
+POL,CAI Electrificadora,police,11.013330,-74.813053
+POL,CAI Venezuela,police,11.001825,-74.824144
+POL,C.A.I Las Tres Avemarías,police,11.014923,-74.807477
+POL,Puesto de Guardia,police,11.001157,-74.822699
+ALC,Alcaldía Local Riomar,town_hall,11.015221,-74.826504
+POL,CAI - Harvi,police,11.003469,-74.806112
+ALC,Consejo Municipal Curillo,town_hall,1.033152,-75.919929
+ALC,Alcaldía Municipal,town_hall,5.407073,-71.662068
+POL,Estación de Policia,police,5.407873,-71.662649
+POL,Puesto de Control Covid-19 urrao,police,6.257091,-76.128481
+ICBF,jardin ICBF,kindergarten,4.713093,-75.098580
+POL,Estación de Policía,police,4.713593,-75.096396
+POL,Reten policia,police,4.905780,-74.728630
+POL,Subestación Cambao,police,4.906456,-74.734096
+POL,,police,4.908134,-74.737259
+ALC,Alcaldía de Ospina,town_hall,1.058383,-77.566268
+POL,Policia Nacional,police,1.058563,-77.566505
+ALC,Alcaldía,town_hall,1.037315,-77.621106
+ALC,Alcaldía,town_hall,0.969557,-77.520535
+POL,Policía,police,0.969292,-77.520661
+POL,Estacion de policia,police,5.123845,-74.950922
+ALC,Alcaldía Municipal de Yalí,town_hall,6.674481,-74.842503
+POL,Estación de Policía Yalí,police,6.674402,-74.842585
+ALC,Palacio Municipal,attraction,6.674435,-74.842527
+POL,,police,7.107974,-70.763440
+POL,,police,7.103085,-70.757811
+POL,Policía Local,police,7.103101,-70.757832
+POL,,police,7.089846,-70.740283
+TTO,Institución Educativa El Transito,school,7.062548,-70.741409
+POL,Departamento de Policía Arauca,police,7.083590,-70.746678
+POL,Policia Nacional,police,5.317361,-74.912067
+ALC,Alcaldía Municipal de Victoria,town_hall,5.317327,-74.911917
+ALC,Alcaldía de Victoria,town_hall,5.317359,-74.911900
+POL,Policía Nacional,police,5.317409,-74.912046
+POL,,police,-4.197473,-69.941348
+POL,Caserio KM6,police,-4.159505,-69.936081
+POL,Policia Aeroportuaria,police,-4.198946,-69.941280
+POL,,police,-0.373522,-74.675309
+ALC,Municipalidad Distrital de Teniente Manuel Clavero,town_hall,-0.373267,-74.675917
+ALC,Municipalidad Distrital de Rosa Pandura,town_hall,-1.788717,-73.413022
+POL,,police,-2.408861,-71.174881
+ALC,Municipalidad Distrital de Yaguas,town_hall,-2.407979,-71.176501
+PER,"Personería Municipal de Córdoba, Q,",town_hall,4.390189,-75.684897
+ALC,CAM - Alcaldía de Córdoba,town_hall,4.390371,-75.685109
+POL,Estación de Policía - Coórdoba,police,4.390240,-75.684879
+POL,Policía la Vega( cauca ),police,1.999545,-76.776064
+POL,Estacion de Policia Mesa de los Santos,police,6.865062,-73.057546
+REG,Registraduría Nacional del Estado Civil,town_hall,10.743267,-74.976932
+JUD,Juzgado Municipal,courthouse,10.391333,-73.029980
+ICBF,Hogar ICBF,park,10.390632,-73.025678
+POL,Estación de PolicÍa,police,10.388737,-73.029775
+FIS,Escuela Fiscal Mixta Adolfo Jurado,school,1.185100,-78.487637
+FIS,Esc. Fiscal Mixta Adolfo Jurado González,school,1.185824,-78.483743
+FIS,Escuela Fiscal Bilingüe La Corozala,school,1.153669,-78.444368
+POL,Naval,police,7.021136,-71.352047
+ALC,Alcaldía Municipal de Aracataca,town_hall,10.594326,-74.192070
+POL,Estación de Policia de Aracataca,police,10.594518,-74.192479
+ALC,Antigua sede de la Alcaldía municipal de Paz de Ariporo,artwork,5.880990,-71.892812
+REG,registraduria municipal de Paz de Ariporo,town_hall,5.881882,-71.895010
+POL,Alcabala de Paraguachón,police,11.356140,-72.118388
+POL,Alcabala Fronteriza Venezuela - Colombia,police,11.359203,-72.127110
+POL,Alcabala Fronteriza Venezuela - Colombia,police,11.360000,-72.129414
+POL,,police,11.288777,-74.001070
+POL,,police,2.648423,-74.804154
+ALC,Alcaldía Municipal,town_hall,5.633189,-73.324492
+POL,,police,5.633195,-73.324474
+ALC,,town_hall,5.633098,-73.324625
+POL,,police,5.632801,-73.324556
+JUD,,courthouse,5.633663,-73.324850
+POL,Policía Nacional de Colombia - Estación El Carmen,police,8.511041,-73.446953
+ALC,Alcaldía Municipal de Río de Oro - Cesar,town_hall,8.292882,-73.385443
+ALC,Alcaldía,town_hall,-3.782102,-70.365527
+POL,,police,-2.146928,-71.751864
+POL,Estación de Policia,police,8.098616,-73.508816
+ALC,Alcaldía Municipal de Pore,town_hall,5.727405,-71.994758
+ALC,Alcaldía de Pore,town_hall,5.727532,-71.996308
+ALC,Concejo de Pore,town_hall,5.727134,-71.996605
+POL,,police,5.726066,-71.996470
+JUD,Juzgados Santa Rosa de Osos,courthouse,6.647945,-75.461571
+ALC,Alcaldia,town_hall,6.649254,-75.460427
+POL,Estación de policía,police,6.649804,-75.459732
+POL,,police,1.749342,-77.509547
+POL,,police,3.682560,-76.312297
+ALC,Alcaldia Municipal,town_hall,3.684634,-76.312652
+COM,Comisaría PNP Caballococha,police,-3.905402,-70.516314
+ALC,Municipalidad Provincial de Mariscal Ramón Castilla,town_hall,-3.906364,-70.516311
+POL,Estación Municipal de Policia,police,8.556093,-74.265526
+ALC,Alcaldía De Tiquisio,town_hall,8.556397,-74.264064
+POL,Cuartel de Policía,police,3.551495,-76.385891
+ALC,Alcaldía Municipal,town_hall,5.096083,-73.445038
+ALC,Alcaldía de Tenza,town_hall,5.076408,-73.420011
+ALC,Alcaldía de Ciénega,town_hall,5.408979,-73.296573
+POL,Estación de Policía,police,5.410055,-73.296833
+ALC,Alcaldia Municipal,town_hall,7.110335,-75.551980
+ALC,,town_hall,5.868434,-74.641227
+POL,,police,9.760442,-75.637388
+ALC,Alcaldía Municipal de Aguadas,town_hall,5.613560,-75.457863
+POL,Policía guardián,artwork,5.612254,-75.459150
+INPEC,INPEC - Establecimiento Penitenciario de Mediana Seguridad Carcelario (EPMSC de Aguadas),prison,5.615408,-75.456888
+POL,Estación de Policía Aguadas,police,5.612215,-75.459242
+POL,Puesto de policia,police,11.214007,-73.401420
+ALC,Alcaldía Municipal de Dibulla Guajira,town_hall,11.271764,-73.311598
+ALC,Alcaldía muncipal de Tibasosa,town_hall,5.745198,-73.003948
+POL,Estación de Policía,police,5.554394,-73.865084
+ALC,Alcaldía Municipal,town_hall,5.554631,-73.865945
+TTO,Centro de retención transitorio de Rionegro,prison,6.161382,-75.365198
+POL,Comando de Policia,police,6.150445,-75.390495
+ALC,Alcaldía,town_hall,6.153020,-75.373869
+POL,Estación de Policia Rivera,police,2.777976,-75.257607
+ALC,Alcaldía Municipal de Rivera,town_hall,2.778718,-75.257240
+ALC,Alcaldia,town_hall,5.079758,-75.176217
+POL,Estacion de Policia,police,5.079717,-75.176112
+POL,Alto Español,police,4.930341,-75.696423
+ALC,Entrada A Alcaldía,town_hall,10.422002,-75.550231
+ALC,Alcaldía de Cartagena,town_hall,10.421861,-75.550202
+JUD,Juzgados - El Cuertel del Fijo,courthouse,10.426235,-75.550943
+POL,CAI El Limbo,police,10.416527,-75.551485
+POL,Estación de Policía Jardín,police,5.600708,-75.818916
+ICBF,Centro Agrupado de Bienestar Familiar,kindergarten,3.563324,-73.796798
+ALC,Casa Municipal,town_hall,4.719783,-73.968770
+POL,,police,4.714759,-73.981311
+ALC,,town_hall,6.789893,-71.773956
+POL,Estación de Policía de Beteitiva,police,5.910910,-72.809175
+POL,PVF PNP,police,-4.222087,-69.960356
+ALC,Alcaldía Local de Sumapaz,town_hall,4.213993,-74.146192
+ALC,Alcaldía de sácama,town_hall,6.099074,-72.247872
+ALC,,town_hall,6.099043,-72.247888
+POL,Policía Municipal,police,5.668587,-67.597774
+POL,,police,3.484742,-76.553341
+POL,,police,2.448679,-75.773351
+POL,Estacion policial,police,2.448755,-75.773338
+POL,Estación de Policia Luruaco,police,10.610382,-75.143723
+ALC,Alcaldía Municipal de Luruaco Atlántico,town_hall,10.610252,-75.143901
+POL,Estacion de Policia,police,6.849863,-75.817008
+ALC,,town_hall,6.146346,-72.570934
+POL,CAI Porfía,police,4.077844,-73.670274
+POL,,police,4.058362,-73.672682
+POL,,police,4.058365,-73.672686
+POL,CAI Esperanza,police,4.140709,-73.666192
+JUD,,courthouse,6.057667,-73.482742
+ALC,Alcaldía Municipal de Santana,town_hall,6.057924,-73.482569
+POL,Estación de policía,police,6.058410,-73.482956
+POL,,police,10.445868,-73.234055
+ICBF,Jardin Infantil ICBF,college,5.220941,-73.592708
+POL,Estación de Policía de Villapinzón,police,5.216607,-73.596302
+ALC,Alcaldía Municipal de Villapinzón,town_hall,5.216333,-73.597132
+ALC,,town_hall,4.511277,-76.238690
+POL,,police,4.512362,-76.238017
+ALC,ALCALDIA MUNICIPAL EL DOVIO-VALLE DEL CAUCA,town_hall,4.511234,-76.238808
+JUD,juzgado,courthouse,4.506887,-76.236401
+POL,Polica Nacional,police,6.278237,-71.100279
+JUD,Juzgado Municipal,courthouse,6.278401,-71.100627
+ALC,Alcaldia Municipal,town_hall,6.278142,-71.100988
+POL,Tienda El Cai,general,5.307527,-73.871748
+POL,Estación De Policia,police,2.583914,-75.452499
+POL,Estación Policía Mogotes,police,6.475954,-72.971040
+ALC,Administración Municipal de Mogotes Santander,town_hall,6.476478,-72.970771
+POL,Poligono Policia,pitch,10.965572,-74.872915
+POL,CAI - Villa San Pablo,police,10.959656,-74.863297
+POL,CAI Santuario,police,4.262533,-73.565490
+ALC,Alcaldía Municipal de Restrepo,town_hall,4.262857,-73.565732
+POL,Policía Nacional,police,1.627744,-77.459530
+ALC,Alcaldía Municipal,town_hall,1.628401,-77.459567
+ALC,Alcaldía municipal,town_hall,9.787654,-74.788505
+POL,Escuela Urbano Mix Centenario Policía Nal,school,8.219830,-75.490118
+POL,Policía de Carabineros,police,2.465325,-76.626977
+POL,CAI María Occidente,police,2.457009,-76.632762
+POL,,police,2.458706,-76.643634
+POL,,police,11.003909,-74.220470
+POL,Estacion de Policia Cienaga,police,11.009301,-74.249700
+POL,Policía Nacional de Colombia - Punto de Información Turística - Tourist Information,police,11.021623,-74.794154
+ALC,Alcaldia Municipal de Ovejas,town_hall,9.525044,-75.231763
+ALC,Alcaldia Municipal de Ovejas,town_hall,9.525034,-75.231792
+POL,Policía Nacional,police,1.139991,-77.864305
+ALC,Alcaldía Municipio de Mallama,town_hall,1.140610,-77.864839
+ALC,Alcaldía Municipal,town_hall,0.999650,-77.448985
+POL,Policia Nacional,police,6.484671,-74.918964
+POL,Policía Nacional,police,1.739687,-77.335226
+ALC,Alcaldía Municipal,town_hall,1.744321,-77.334924
+POL,Policía Nacional,police,1.491543,-77.521141
+ALC,Alcaldía Municipal,town_hall,1.491710,-77.521061
+POL,Policía Nacional,police,1.222623,-77.676045
+ALC,Alcaldía Municipal,town_hall,1.222363,-77.676003
+POL,Subestacion Paila Arriba,police,4.239753,-76.038805
+ALC,Alcaldía Municipal de Arbeláez,town_hall,4.271571,-74.414651
+POL,Estación de Policía de ArbelÜez,police,4.272017,-74.414239
+ALC,Alcaldía Municipal de Sibaté,town_hall,4.492278,-74.259843
+ALC,Palacio Municipal,town_hall,4.492188,-74.259823
+CJ,Casa de la Justicia Sibaté,courthouse,4.490717,-74.259926
+POL,Comando de Policía Sibaté,police,4.490912,-74.260056
+ALC,Alcaldía Municipal de Armero Guayabal,town_hall,5.027171,-74.889120
+ALC,,town_hall,5.027162,-74.889162
+POL,Estación de Policía Armero Guayabal,police,5.027436,-74.888197
+POL,Estación de Policia,police,5.131821,-72.197453
+ALC,Alcaldía Municipal San Antonio Del Tequendama,town_hall,4.616868,-74.352050
+POL,Estación de Policía Municipal,police,4.615196,-74.351985
+ALC,Alcaldía Municipal de Pasca,town_hall,4.308958,-74.300398
+POL,Estación de Policía de Pasca,police,4.309869,-74.301617
+ALC,,town_hall,4.308954,-74.300409
+POL,CAI Ciudad Montes,police,4.327563,-74.803890
+JUD,,courthouse,4.308711,-74.804786
+POL,Interpol,police,6.171951,-75.427734
+POL,Estación de Policía,police,9.659294,-73.751229
+ALC,Alcaldía Municipal de El Paso,town_hall,9.659109,-73.750461
+POL,Estación de Policía Tauramena,police,5.018900,-72.750635
+ALC,Centro administrativo municipal Tauramena,town_hall,5.017190,-72.751643
+FIS,CASA FISCAL,town_hall,5.019370,-72.751431
+ALC,Despacho Municipal,town_hall,5.422752,-71.730879
+JUD,Juzgado Promiscuo Municipal,courthouse,5.422168,-71.731953
+ALC,Alcaldía de San Luis de Palenque,town_hall,5.422779,-71.730904
+ALC,Concejo Municipal,town_hall,5.422230,-71.731958
+POL,Estacion de Policía Palenque,police,5.423199,-71.730079
+ALC,Despacho Municipal,town_hall,5.422757,-71.730884
+POL,Subestación de Policía Cincelada,police,6.239730,-73.078568
+ALC,Alcaldía Municipal,town_hall,6.344532,-72.816733
+POL,Departamento de Policía Santander  Estación Onzaga,police,6.344702,-72.816742
+ALC,Alcaldía de Tibacuy,town_hall,4.348257,-74.452038
+POL,Estación de Policía de Tibacuy,police,4.348084,-74.452179
+POL,Policia Nacional Estación Cumaca,police,4.336592,-74.468373
+POL,Policía nacional,police,10.609640,-74.168318
+ALC,Alcaldía Municipal de El Cairo Valle Del Cauca,town_hall,4.762617,-76.220899
+ALC,Ejercito Nacional Alcaldía de El Cairo,memorial,4.762423,-76.220715
+POL,Estación de Policía El Cairo,police,4.762967,-76.220558
+POL,,police,6.135467,-75.269124
+ALC,Alcaldía de Caldas,town_hall,6.091936,-75.634911
+POL,Policía Nacional de Colombia,police,6.079820,-75.634925
+POL,Policía Nacional de Colombia,police,6.094315,-75.629280
+POL,Estación de Policía de Guamalito,police,8.567921,-73.467111
+POL,Estación de Policia Palmitas,police,6.343685,-75.690657
+POL,,police,6.343702,-75.690653
+ALC,Secretaria de gobierno y planeación. Concejo municipal,town_hall,5.662391,-75.712681
+ALC,Alcaldía Local Ciudad Bolívar,town_hall,4.595048,-74.168968
+POL,Policia de Carabineros Sierra Morena,police,4.581200,-74.162588
+POL,CAI Arborizadora Alta,police,4.568436,-74.162987
+INS,Inspección de Policia León XIII,police,4.594020,-74.193576
+POL,Estación de Policía Ciudad Bolívar,police,4.577591,-74.164690
+JUD,Palacio de Justicia de Soacha,courthouse,4.589547,-74.195713
+COM,Inspección 5 de Policia - Comisaría de Familia,courthouse,4.590119,-74.195817
+POL,Estación de Policia de Ciudadela Sucre,police,4.566847,-74.186480
+POL,CAI Bosa La Estación,police,4.597352,-74.180117
+POL,CAI Candelaria La Nueva,police,4.573305,-74.153185
+POL,CAI Villa del Río,police,4.599806,-74.162515
+POL,CAI Santo Domingo,police,4.577791,-74.179384
+POL,CAI Perdomo,police,4.591458,-74.167787
+POL,Estación de Policía La Capilla,police,4.584766,-74.187107
+POL,Comando Distrito Especial de Policía Soacha,police,4.590281,-74.195290
+ALC,Alcaldía de Caicedo,town_hall,6.405739,-75.982468
+POL,Policía Nacional de Colombia,police,6.405740,-75.982915
+POL,policia,police,1.798221,-78.786236
+POL,Estación de Golicía de Gama,police,4.763233,-73.610273
+ALC,Alcaldía Municipal de Gama,town_hall,4.763310,-73.610277
+POL,Policía Nacional de Colombia Estación Remolino,police,10.700828,-74.717688
+ALC,Palacio Municipal - Alcaldía de Remolino en Magdalena,town_hall,10.700864,-74.718004
+POL,Ruta de la memoria La Acequia. El dolar restrepo. Cuartel de policia.,memorial,4.958955,-74.903107
+POL,Heroes de Armero - Policia Nacional de Colombia,memorial,4.959110,-74.902714
+ALC,Alcaldía,town_hall,6.056132,-73.815300
+POL,Estación de Policía,police,6.056262,-73.814830
+ALC,Alcaldía Municipal de Belmira,town_hall,6.605829,-75.667211
+POL,Policía Nacional de Colombia - Estación Belmira,police,6.605662,-75.666632
+POL,Estación de Policía Nansalbid,police,1.872383,-78.116168
+POL,Estación de Policía El Playón,police,1.887699,-78.176189
+POL,Estación de Policía,police,2.071533,-78.468926
+POL,Estación de Policía,police,1.913955,-78.402811
+POL,Estación de Policía,police,1.936697,-78.408602
+POL,Policía Nacional de Colombia - Subestación La Gabarra,police,9.000429,-72.900529
+ALC,Alcaldía Municipal de González - Cesar,town_hall,8.391731,-73.382674
+POL,Departamento de Policía de Bolívar,police,10.391320,-75.486554
+POL,CAI ‒ Blas de Lezo,police,10.387546,-75.486302
+POL,Estación de Policía - Los Caracoles,police,10.384996,-75.494206
+CJ,Casa de Justicia - El Country,courthouse,10.392514,-75.497977
+POL,CAI - San Pedro,police,10.392835,-75.483183
+POL,CAI - Castellana,police,10.397953,-75.487504
+ALC,Alcaldía Municipal de La Dorada,town_hall,5.453755,-74.663165
+ALC,Alcaldia de Puerto Salgar,town_hall,5.465070,-74.656430
+ALC,Alcaldia,town_hall,-0.195208,-74.780192
+POL,,police,-0.196315,-74.781880
+POL,Puesto de vigilancia,police,-0.180586,-74.779081
+POL,,police,-0.196054,-74.781757
+POL,,police,-0.196098,-74.781879
+POL,Estación de Policía,police,-0.195971,-74.781843
+POL,Policia,police,5.501454,-73.851658
+ALC,Centro Administrativo Municipal,town_hall,5.502915,-73.852088
+ALC,Alcaldía Municipal de Simijaca,town_hall,5.502072,-73.852588
+POL,Estación de Policía de Simijaca,police,5.501315,-73.851672
+POL,,police,6.188153,-74.581909
+ALC,Alcaldia Municipal de Puerto Nare,town_hall,6.187648,-74.581601
+POL,Estacion de Policía Puerto Nare,police,6.188144,-74.582003
+POL,,police,4.986407,-73.432640
+POL,Estación de Policía de Bugalagrande,police,4.212108,-76.157419
+ALC,Alcaldía Municipal de Bugalagrande,town_hall,4.212301,-76.157274
+POL,Policía Nacional de Colombia,police,6.552326,-74.787803
+ALC,Alcaldía Municipal,town_hall,6.553536,-74.787479
+POL,Estación de Policía - Trujillo,police,4.211991,-76.319481
+ALC,Alcaldía de Trujillo,town_hall,4.212651,-76.318217
+POL,Estación de Policía de San Francisco de Sales,police,4.975375,-74.289130
+ALC,Alcaldía Municipal de San Francisco de Sales,town_hall,4.975288,-74.289172
+POL,,police,6.380157,-75.446188
+POL,Estación de policia Girardota,police,6.373928,-75.449239
+ALC,Alcaldía de Girardota - Antioquia,town_hall,6.377201,-75.445741
+POL,Estacion de Policia Puerto Escondido,hospital,9.019380,-76.260989
+POL,,police,8.878697,-75.771659
+ALC,Alcaldía Municipal de Astrea - Cesar,town_hall,9.498981,-73.973612
+REG,Registraduria,public_building,4.781934,-74.765074
+POL,Estación de Policía de Ambalema,police,4.780730,-74.763441
+NOT,Notaria,public_building,4.782450,-74.765979
+NOT,Notaria,public_building,4.782375,-74.765959
+ALC,Alcaldía,town_hall,5.537948,-73.633354
+POL,ESTACION DE POLICIA DE RAQUIRA,police,5.537489,-73.634467
+JUD,Promiscuo Municipal,courthouse,5.537824,-73.634507
+ALC,Alcaldía,public_building,5.579301,-73.646367
+POL,CAI,police,4.819031,-74.074655
+POL,Estación de Policía de Cota,police,4.816108,-74.096314
+ALC,Alcaldía,town_hall,3.241079,-74.354250
+POL,Base Militar,police,10.400655,-75.155152
+ALC,Alcaldía de San Cristobal,town_hall,10.392317,-75.067807
+INS,Inspección de Policía,town_hall,10.505663,-74.814973
+INS,Inspección de Policía,town_hall,10.460337,-74.834529
+TTO,Policía de Tránsito,police,10.557083,-75.455030
+ALC,Alcaldía municipal,town_hall,10.396567,-75.147834
+TTO,Transito Y Transporte,town_hall,9.248508,-74.761093
+ALC,Alcaldía Municipal de Magangué,town_hall,9.247349,-74.759967
+ALC,Palacio del Concejo Municipal de Zipaquirá,town_hall,5.023632,-74.004620
+POL,Comando Especial de Policía Sabana Norte,police,5.012948,-74.004575
+ALC,Alcaldía de Zipaquirá,town_hall,5.023719,-74.003483
+JUD,Palacio de Justicia Ricardo Hinestrosa Daza,courthouse,5.011619,-74.004642
+POL,Estacion de policia,police,5.533109,-74.105431
+ALC,Alcaldia Municipal,town_hall,5.532940,-74.105312
+ALC,Alcaldia de Guapi,town_hall,2.570179,-77.882678
+INPEC,Carcel Municipal de Guapi,prison,2.574300,-77.888683
+CJ,Casa de justicia,courthouse,2.570008,-77.882636
+POL,Estación de Policia Guapi,police,2.570782,-77.883167
+ALC,Alcaldia Municipal de El Tambo,town_hall,2.450860,-76.807868
+POL,Estación de Policia,police,2.450642,-76.808227
+JUD,Juzgado Municipal,courthouse,2.451837,-76.810495
+ICBF,Hogar ICBF,kindergarten,2.450892,-76.811187
+ALC,Alcadia Municipal de Lopez de Micay,town_hall,2.847339,-77.248534
+POL,,police,2.844961,-77.249457
+ALC,Alcaldía,town_hall,5.333073,-74.023817
+POL,Carabineros,police,7.055917,-73.113085
+POL,CAI INEM,police,7.085294,-73.118068
+POL,CAI - Niza,police,7.087726,-73.105693
+POL,CAI Villabel,police,7.079435,-73.102994
+POL,CAI Viaducto,police,7.096575,-73.110387
+POL,CAI Ciudad Venecia,police,7.088475,-73.122778
+POL,CAI - Parque La Pera,police,7.069780,-73.107289
+ALC,Alcaldía,town_hall,7.983569,-75.421563
+ALC,Alcaldía,town_hall,10.494320,-75.122048
+POL,Puesto de Policia de Miraflor,police,1.029844,-76.437935
+POL,Policía CAI (Centro Atención Inmediata),police,9.238042,-75.813699
+POL,Policia Nacional,police,9.227233,-75.819466
+JUD,Juzgados de Lorica,courthouse,9.227535,-75.820790
+INPEC,Carcel Municipal La Amarilla,prison,9.229970,-75.816059
+FIS,Fiscalía General de la Nación,courthouse,9.227241,-75.820296
+ALC,Alcaldia Municipal de Suarez,town_hall,2.951892,-76.694017
+INS,Inspección de policía,police,10.476413,-75.493903
+POL,Estacion de Policia San Andres,police,12.584694,-81.697308
+POL,Comando Departamento de Policia San Andres,police,12.580590,-81.696465
+INPEC,Carcel de Buenaventura - (EPMSC Buenaventura),prison,3.881656,-77.012903
+ALC,Alcaldía de Coveñas,town_hall,9.398628,-75.679671
+ALC,Palacio Municipal,town_hall,4.854622,-73.041162
+POL,Estación de Policía,police,4.850016,-73.041354
+ALC,Alcaldía Municipal de Miranda,town_hall,3.250661,-76.229065
+POL,Estación Nuevo Bosque,police,10.388112,-75.507309
+POL,CAI - Ceballos,police,10.388261,-75.502924
+INS,Inspección de Policía,police,10.372554,-75.500229
+ALC,Alcaldia Municipal El Bordo,town_hall,2.112832,-76.986483
+JUD,Palacio de Justicia,courthouse,2.112936,-76.985922
+POL,Policia municipal,police,2.112765,-76.986083
+INPEC,Cárcel y Penitenciaría de Media Seguridad de El Bordo (CPMS El Bordo),prison,2.111429,-76.989580
+ALC,Alcaldía de Puerto Colombia,town_hall,10.988156,-74.959463
+POL,Cai El Bosque,police,10.948231,-74.815979
+POL,CAI - Las Gardenias,police,10.935352,-74.827954
+POL,Estación de Policia Los Almendros,police,10.915683,-74.819277
+INS,Inspección Carrizal,police,10.941462,-74.802508
+POL,Colegio de los Pensionados de la Policia,school,10.938768,-74.800099
+ALC,Alcaldía Local Metropolitana,town_hall,10.924963,-74.811186
+INS,Inspección Cuarta,police,10.948011,-74.815589
+POL,CAI - Santa María,police,10.934283,-74.825476
+POL,Estación de Policia - Ciudadela,police,10.937696,-74.801103
+POL,Estacion de Policia,police,5.973189,-75.361852
+ALC,Alcaldia de La Unión,town_hall,5.973228,-75.361723
+POL,Estación de Policía de Ubaque,police,4.482960,-73.934799
+ALC,,town_hall,4.482639,-73.934641
+JUD,Juzgado de Promiscuo Municipal,courthouse,4.482778,-73.935082
+ALC,Alcaldia municipal,town_hall,3.229932,-76.419276
+INPEC,INPEC Establecimiento Penitenciario de Mediana Seguridad Carcelario (EPMSC Buga),prison,3.921960,-76.296353
+ALC,Alcaldia,town_hall,4.799710,-74.741812
+POL,,police,4.799901,-74.741836
+POL,Estación de policía Cravo Norte,police,6.298599,-70.206120
+ALC,Alcaldía,town_hall,6.299145,-70.207184
+POL,subestación de policía de Berrugas,police,9.698317,-75.613871
+ALC,Centro Administrativo Municipal de Cota,town_hall,4.809546,-74.101027
+ALC,Alcaldía,public_building,5.120332,-75.023470
+POL,Estación de policia palocabildo,police,5.120754,-75.022935
+INPEC,Cárcel de Máxima Seguridad de Palogordo,prison,6.976911,-73.140729
+INPEC,Cárcel de Máxima Seguridad de Palogordo,prison,6.978042,-73.139384
+INPEC,Carcel Las Mercedes (EPMSC Garzon),prison,2.194894,-75.640566
+ALC,Alcaldía Garzón,town_hall,2.196537,-75.626418
+POL,POLICIA NACIONAL,police,2.194525,-75.629425
+ALC,Alcaldía de Guachene,town_hall,3.132965,-76.392277
+POL,Policia Nacional,police,3.132428,-76.392014
+POL,Policia Nacional,police,3.033200,-76.408351
+CJ,Casa de Justicia,courthouse,3.046177,-76.407736
+INPEC,Carcel municipal,prison,3.036159,-76.409655
+POL,Subestación de Policía Puerto Espejo,police,4.517631,-75.713888
+POL,Subestación de Policía Pantanillo,police,4.535780,-75.737948
+POL,Puesto de Policía Nacional Los Patios,police,7.835750,-72.508849
+ALC,,town_hall,5.412263,-74.992409
+POL,Policía Nacional de Colombia Estación Samaná,police,5.411773,-74.992917
+INPEC,Cárcel La Tramacua,prison,10.448681,-73.308043
+POL,Comando de Atención Inmediata - CAI Pórtico,police,4.572350,-75.647436
+ALC,Alcaldia de Caldono,town_hall,2.795977,-76.483946
+POL,,police,4.397902,-74.827507
+ALC,,town_hall,4.517210,-74.789434
+POL,,police,4.516996,-74.789723
+ALC,,town_hall,4.562321,-74.693796
+POL,,police,4.561951,-74.694409
+POL,Estación de Policía de Pulí,police,4.681981,-74.714796
+POL,Estación de Policía,police,10.027236,-73.236989
+POL,Portería del Embalse San Rafael,police,4.699374,-73.983246
+POL,CAI Ciudad Verde,police,4.607058,-74.214572
+POL,Estación Policía Ciudad Verde,police,4.605837,-74.219909
+POL,CAI Metrovivienda,police,4.632966,-74.201481
+POL,CAI Bosa San José,police,4.611167,-74.206266
+POL,CAI Campo Verde,police,4.624303,-74.212601
+POL,Escuela de Suboficiales Gonzalo Jiménez de Quesada,police,4.502852,-74.245780
+POL,Estación de Policia El Cortijo,police,3.417627,-76.559878
+POL,Estación de Policia La Sultana,police,3.422354,-76.563972
+POL,CAI,police,3.409848,-76.555735
+POL,Distrito Estación de Policia El Lido,police,3.416372,-76.553249
+ALC,Alcaldia Municipal de Rosas,town_hall,2.261813,-76.740960
+POL,Estación de policia,police,5.117236,-74.479627
+ALC,Alcaldia,town_hall,5.117318,-74.478829
+POL,SIJIN,police,10.985947,-74.813081
+POL,CAI de los andes,police,10.975162,-74.803871
+POL,CAI - Romelio Martinez,police,10.992819,-74.806932
+POL,C.A.I. La Victoria,police,10.953705,-74.801573
+POL,CAI - San Vicente,police,10.961883,-74.803007
+INS,Inspección 9,police,10.995380,-74.822102
+POL,Laboratorio Criminalistica #8,police,10.985853,-74.812753
+CJ,Casa de Justicia La Paz,courthouse,10.964787,-74.832905
+INPEC,Carcel Distrital - El Bosque,prison,10.952622,-74.822738
+POL,CAI - La Cumbre,police,10.997354,-74.826940
+POL,"CAI ""Las Mercedes""",police,10.984223,-74.817950
+POL,GAULA,police,10.986010,-74.813306
+POL,CAI - SURI,police,10.994367,-74.804204
+POL,CAI - La Paz,police,10.966073,-74.834633
+ALC,Alcaldía de Hatonuevo,town_hall,11.064670,-72.765870
+POL,Estación de Policía Jamondino,police,1.184102,-77.260674
+POL,CAI Barrio Chambú,police,1.190913,-77.275124
+POL,CAI Potrerillo,police,1.196669,-77.271867
+POL,CAI Barrio Miraflores,police,1.194854,-77.265871
+POL,CAI Barrio Granada,police,1.196803,-77.282512
+POL,Cai Ccp,police,1.194389,-77.269258
+ALC,Alcaldía Municipal de Viterbo,town_hall,5.062188,-75.872667
+POL,Estación de Policía Viterbo,police,5.061346,-75.869916
+ALC,Alcaldía Municipal,town_hall,6.850769,-75.818477
+ALC,,town_hall,7.464445,-76.779231
+POL,Subestación de Policia La Voragine,police,3.346508,-76.589609
+POL,,police,3.363639,-76.563082
+POL,,police,3.363393,-76.563197
+POL,CAI Nápoles,police,3.388026,-76.551243
+POL,Policia Nacional de Colombia - Estación Circasia,police,4.621804,-75.635403
+ALC,Centro Administrativo Municipal de Circasia - CAM,town_hall,4.619542,-75.634712
+FIS,Fiscalia General de la Nación,courthouse,4.621063,-75.632993
+ALC,Alcaldia de Manaure,town_hall,11.778023,-72.447159
+POL,Estación de Policía-Manaure,police,11.772485,-72.446166
+POL,,police,2.395972,-76.748726
+POL,,police,2.395856,-76.747555
+ALC,Administración Municipal,town_hall,6.187506,-74.990518
+POL,Estación de Policía,police,6.187724,-74.992121
+ALC,Gobernación del Vichada,town_hall,6.185153,-67.482057
+POL,Estación de Policía,police,6.185805,-67.482928
+POL,Comando Distrito 4 de Policía Cisneros,police,6.538528,-75.089318
+ALC,Alcaldía Municipal,town_hall,6.539327,-75.089359
+POL,Estación de Policía,police,3.402777,-76.417108
+POL,Estación de Policía,police,5.865820,-75.822170
+ALC,Palacio Municipal,town_hall,5.865662,-75.822205
+POL,Estación de Policía,police,6.814992,-75.240843
+ALC,Alcaldía Municipal Guillermo Gaviria Correa,town_hall,6.814806,-75.241039
+POL,Estación de Policía,police,6.486180,-75.018199
+ALC,Alcaldía Municipal,town_hall,6.485321,-75.019978
+POL,Estación de Policía,police,5.790088,-75.841809
+ALC,Alcaldía Municipal,town_hall,6.409720,-74.756902
+ALC,Casa Municipal,town_hall,7.073715,-75.146954
+ALC,Administración Municipal,town_hall,7.022212,-75.909354
+ALC,Alcaldía de Nuevo Belén de Bajirá,town_hall,7.371942,-76.715816
+POL,Estación de Policía,police,7.000499,-76.266720
+ALC,Palacio Municipal,town_hall,7.001023,-76.267492
+POL,Estacion de Policia,police,3.384351,-76.413779
+ALC,Centro Administrativo Municipal - CAM,town_hall,4.359774,-75.738033
+ALC,Palacio Municipal,courthouse,4.359165,-75.738147
+POL,Estación de Policía Buenavista,police,4.359107,-75.738431
+POL,CAI Altamira,police,4.537011,-74.086075
+POL,CAI Victoria,police,4.544249,-74.095611
+POL,CAI Libertadores,police,4.532589,-74.087141
+POL,CAI Juan Rey,police,4.517932,-74.090031
+POL,CAI Juan rey,police,4.517544,-74.090039
+ALC,Alcaldía Municipal,town_hall,5.830242,-72.843841
+POL,Estación de Policía Gámeza,police,5.801505,-72.806167
+POL,,police,-1.318094,-69.585723
+POL,Estación de Policía,police,7.754699,-75.254591
+INPEC,Establecimiento Penitenciario y Carcelario,prison,1.158798,-76.657512
+ALC,Alcaldia Municipal,town_hall,5.624498,-72.423637
+POL,Estación de Policía,police,4.334570,-75.703190
+ALC,Alcaldía municipal,town_hall,4.333891,-75.703463
+ALC,Palacio Municipal,town_hall,6.850891,-75.682094
+POL,Estación de Policía,police,6.851969,-75.682622
+ALC,Palacio Municipal,town_hall,5.549998,-74.005386
+ALC,Alcaldía Municipal de La Paz,town_hall,10.385588,-73.168592
+POL,Estación de Policía,police,7.165639,-75.438766
+ALC,Alcaldía Municipal,town_hall,7.164168,-75.438603
+ALC,Centro Administrivo Municipal,town_hall,7.243961,-76.437022
+POL,Comando de Policía,police,7.244732,-76.437666
+ALC,,town_hall,1.959451,-72.653458
+ALC,Palacio Municipal,town_hall,7.492277,-74.867957
+ALC,Alcadia Municipal,town_hall,8.786151,-76.240547
+ALC,Alcaldía,town_hall,4.439517,-74.522142
+POL,Estación de Policía de Viota,police,4.439156,-74.521781
+ALC,Alcaldía Municipal de Fómeque,town_hall,4.486287,-73.895701
+POL,Estación de Policía de Fómeque,police,4.486147,-73.895784
+INPEC,Carcel de Socorro,prison,6.500695,-73.237850
+ALC,Alcaldia Municipal,town_hall,8.096543,-74.774979
+CJ,Casa de Justicia Municipal,courthouse,8.096301,-74.775548
+POL,Estaciòn de Policía,police,5.884450,-75.315646
+ALC,Alcaldía Municipal de Risaralda,town_hall,5.162983,-75.767872
+ALC,Alcaldía,town_hall,8.929806,-75.027671
+POL,Estación de Policía Suesca,police,5.102769,-73.798782
+ALC,Alcaldía Municipal de Suesca,town_hall,5.102786,-73.799198
+POL,Puesto de Policía,police,2.889995,-76.486929
+POL,,police,5.559423,-73.052452
+ICBF,MUNDO MARINO ICBF,community_centre,10.177007,-75.740833
+POL,Subestación Furatena,police,4.711036,-74.196680
+INPEC,Escuela Penitenciara Nacional INPEC,college,4.734077,-74.192387
+ALC,Alcaldía Municipal,town_hall,10.255135,-75.343164
+POL,Subestación de policia La Florida,police,4.758406,-75.611413
+POL,Estación de Policía de Facatativá,police,4.809824,-74.349821
+ICBF,Jardin ICBF Aprendamos a Crecer,school,4.811658,-74.338288
+POL,Escuela Nacional De Carabineros,police,4.828742,-74.342891
+POL,CAI San José de Bavaria,police,4.755541,-74.065168
+POL,CAI Villa del Prado,police,4.753282,-74.046986
+POL,CAI Codito,police,4.763904,-74.024236
+POL,CAI Verbenal,police,4.764459,-74.040368
+ALC,Alcaldía Municipal,town_hall,8.426043,-76.786298
+ALC,,town_hall,3.931198,-76.484291
+ALC,,town_hall,7.105742,-77.765105
+POL,,police,7.104215,-77.763840
+POL,Estación de Policía Usme,police,4.501208,-74.117794
+INPEC,Centro Penitenciario La Picota - (COMEB),prison,4.549528,-74.118615
+POL,CAI Danubio,police,4.537369,-74.113373
+FIS,IED Fiscala Alta,school,4.533012,-74.103963
+POL,CAI La Aurora,police,4.519860,-74.121666
+POL,CAI Yomasa,police,4.501646,-74.109914
+POL,CAI La Joya,police,4.537335,-74.144399
+POL,CAI Vista Hermosa,police,4.546997,-74.149334
+POL,CAI Palermo Sur,police,4.542234,-74.110656
+POL,Estación de policia de Amalfi,police,6.907643,-75.073506
+CJ,Casa de Justicia amalfi,courthouse,6.907228,-75.075775
+ALC,Alcaldía Municipal,town_hall,6.908068,-75.074967
+ALC,Alcaldía Municipal,town_hall,6.885986,-75.334884
+ALC,Alcaldía Municipal de Puerto Boyacá,town_hall,5.978990,-74.593404
+ALC,Parque Alcaldía,park,5.978833,-74.593487
+POL,Estación Policia de Ubalá,police,4.743825,-73.534555
+ALC,Alcaldía Municipal de Ubalá,town_hall,4.743754,-73.534637
+POL,Estación de Policía Anserma,police,5.236326,-75.785116
+ALC,Alcaldía Municipal de Anserma,town_hall,5.229158,-75.787981
+INPEC,Cárcel de Anserma,prison,5.226837,-75.788345
+POL,CAI Barrio Popular,police,1.200267,-77.246839
+POL,Estación de Policía Belén de Umbría,police,5.201494,-75.869071
+ALC,Alcaldía Municipal de Belén de Umbría,town_hall,5.202716,-75.866072
+POL,CAI Tres Esquinas,police,4.117676,-76.220346
+POL,Subestación de Policía Villanueva,police,4.969931,-76.038053
+POL,Estación de Policía La Celia,police,5.003514,-76.002832
+ALC,Alcaldía Municipal de La Celia,town_hall,5.004240,-76.003453
+POL,Estación de Policía Balboa,police,4.951024,-75.958842
+ALC,Alcaldía Municipal de Supía,town_hall,5.455079,-75.649481
+POL,Estación de Policía Supía,police,5.451462,-75.650915
+POL,Subestación de Policía Corozal,police,4.399587,-75.918245
+POL,Estación de Policía Zarzal,police,4.401424,-76.066982
+INPEC,Cárcel De Tunja Boyacá,prison,5.540034,-73.348904
+INPEC,Cárcel De Tunja Boyacá,prison,5.540165,-73.349029
+INPEC,Carcel y Penitenciaría de Media Seguridad (CPMS - Tunja),prison,5.540156,-73.348942
+POL,Estacion De Policia,police,2.524705,-75.317447
+POL,Estacion de Policia,police,10.876103,-74.976278
+ALC,Alcaldia Municipal,town_hall,10.875116,-74.976393
+POL,Policía Seccional Charalá,police,6.287836,-73.149152
+JUD,Palacio de Justicia,courthouse,6.287198,-73.148722
+ALC,,town_hall,8.279965,-76.383529
+POL,,police,8.279419,-76.383548
+ALC,Palacio Municipal,town_hall,5.758919,-73.915509
+POL,Estación de Policía Albania,police,5.758057,-73.913241
+ALC,Alcaldía Albania,town_hall,5.757653,-73.912030
+POL,Estación de Policía,police,5.955985,-73.699955
+ALC,Alcaldía Guavatá,town_hall,5.955686,-73.699936
+POL,CAI Casablanca,police,4.726806,-74.261121
+POL,Estación de Policia de Madrid,police,4.731564,-74.265150
+POL,Estación de Policia El Sosiego,police,4.736609,-74.276530
+POL,CAI Parques de Santa María,police,4.727951,-74.282164
+ALC,Alcaldia Municipal,town_hall,3.622376,-75.096052
+POL,Estación de Policía Norte,police,4.449518,-75.144646
+JUD,Palacio de Justicia de Curumaní,courthouse,9.198180,-73.543697
+POL,Estación de Policía Municipal,police,5.518328,-72.882740
+POL,CAI La Calera,police,4.766562,-73.999557
+POL,,police,5.221584,-73.077473
+ALC,Municipalidad de Since,town_hall,9.243949,-75.146789
+ICBF,ICBF CARITAS ALEGRES,kindergarten,6.458733,-72.501413
+POL,ESTACION DE POLICIA GUACAMAYAS,police,6.461327,-72.500377
+POL,,police,13.381324,-81.364716
+ALC,Alcaldía Municipal de Providencia,town_hall,13.381926,-81.367719
+ALC,Alcaldía de Sotará,town_hall,2.253784,-76.613939
+POL,Estación de Policía de Curumaní,police,9.202411,-73.540090
+POL,Estacion de Policia la Paz,police,11.149500,-74.222028
+ALC,Alcaldia,town_hall,9.182008,-75.377640
+POL,Estación de Policía,police,9.181097,-75.376711
+POL,Policía Nacional,police,9.542097,-75.312243
+POL,Policia Nacional Planadas Tolima,police,3.194235,-75.645420
+ALC,Administración Municipal Planadas,town_hall,3.194433,-75.645659
+ALC,Alcaldía Municipal,town_hall,5.248399,-74.289751
+POL,Subestación de Policía Tres Puertas,police,5.088373,-75.650396
+INPEC,Carcel,prison,8.240578,-73.358762
+ALC,Alcaldía de Ubaté,town_hall,5.306958,-73.815307
+POL,Estación de Policía de Ubaté,police,5.308148,-73.814015
+POL,Escuela de Carabineros Rafael Núñez,police,9.338837,-75.278680
+INPEC,Cárcel y Penitenciaria de Media Seguridad de Puerto Triunfo,prison,5.905981,-74.726163
+POL,Distrito de policia N°3,police,3.559767,-73.709883
+POL,C.A.I Villa Campestre,police,11.021214,-74.861058
+POL,,police,11.020715,-74.870699
+POL,CAI - La Playa,police,11.032599,-74.865393
+POL,Subestacion de Policia Palermo,police,10.961365,-74.748142
+POL,Estación de policía,police,5.707128,-77.271003
+JUD,Juzgado promiscuo municipal,courthouse,5.708758,-77.267299
+POL,Estación de Policía,police,5.990309,-73.769859
+ALC,Palacio Municipal,town_hall,5.989340,-73.770555
+POL,CAI - Villa Olimpica,police,10.922867,-74.869173
+POL,CAI - Villas de la Cordialidad,police,10.939815,-74.860277
+ALC,Alcaldía San Joaquín,town_hall,6.427592,-72.867365
+POL,Estación de Policía San Joaquín,police,6.427722,-72.867249
+POL,Estación de Policía Málaga,police,6.702572,-72.734980
+ALC,Alcaldía de Zapatoca,town_hall,6.816424,-73.268163
+ALC,alcaldia,town_hall,6.606226,-73.069378
+POL,Estacion de Policía,police,6.606108,-73.069350
+POL,ESTACION DE POLICIA CARCASI,police,6.626420,-72.626681
+ALC,ALCALDIA CARCASI,town_hall,6.626957,-72.626067
+JUD,JUZGADO CARCASI,courthouse,6.626954,-72.626503
+INPEC,Cárcel San Vicente de Chucurí,prison,6.881143,-73.418009
+POL,Estación de Policía San Vicente,police,6.879217,-73.409098
+POL,Subestación de Policía Barcelona,police,4.426951,-75.718395
+ALC,Alcaldia,town_hall,6.694894,-73.018807
+POL,Estacion de Policia Aratoca,police,6.694991,-73.018944
+POL,estacion de policia santa bárbara,police,6.989622,-72.907154
+POL,Estación de Policía,police,6.505495,-72.592722
+POL,ESTACION DE POLICIA SAN MIGUEL,police,6.575259,-72.646625
+ALC,Alcaldia de Anapoima,town_hall,4.549845,-74.536026
+POL,Estación de Policía San José De Miranda,police,6.659887,-72.734224
+JUD,JUZGADO MALAGA,courthouse,6.699990,-72.732323
+ALC,Alcaldía de Málaga,town_hall,6.699280,-72.733089
+INPEC,Centro Carcelario de Málaga (EPMSC Málaga),prison,6.699168,-72.733170
+POL,Policía,police,4.519629,-74.594346
+POL,,police,6.637431,-73.287757
+ALC,,town_hall,6.637414,-73.287634
+POL,,police,6.138137,-73.098618
+ALC,Alcaldia Encino,town_hall,6.138239,-73.099118
+JUD,Juzgado,courthouse,6.138233,-73.098890
+POL,Estacion de policia concepcion,police,6.768268,-72.693846
+ALC,Alcaldia municipal,town_hall,6.768905,-72.694221
+POL,Estacion de Policia Nacional,police,6.809661,-72.850867
+POL,ESTACION DE POLICIA CHARTA,police,7.281503,-72.968557
+ALC,Alcaldía Municipal de Capitanejo,town_hall,6.529610,-72.698714
+POL,Estación de Policía de Capitanejo,police,6.528532,-72.696536
+JUD,JUZGADO PROMISCUO CAPITANEJO,courthouse,6.529081,-72.696247
+ALC,Alcaldía Coromoro,town_hall,6.294694,-73.040998
+POL,Estación de Policía Coromoro,police,6.295002,-73.040687
+POL,Estación de Polícia,police,6.294173,-73.041787
+ALC,Alcaldia,town_hall,6.673642,-72.808782
+ALC,Cancha micro futbol Alcaldia,pitch,6.673610,-72.808649
+POL,Estación de Policía Molagavita,police,6.675414,-72.808598
+POL,Estación de Policía,police,6.542451,-73.308371
+JUD,Juzgado,courthouse,6.542934,-73.307493
+ALC,,town_hall,6.542653,-73.308378
+POL,Estacion de Policia de Pueblo viejo,police,10.993775,-74.281844
+POL,SUBESTACION POLICIA YARIMA,police,6.831073,-73.711734
+POL,Estacion de Policia,police,7.473751,-73.203254
+ALC,Alcaldia municial,town_hall,6.635742,-73.224031
+POL,Estación Policía Barichara,police,6.634089,-73.221802
+ALC,Alcaldía Municipal,town_hall,6.247283,-73.418532
+POL,Estación de Policía Guadalupe,police,6.245976,-73.417964
+ALC,Alcaldia de Confines,town_hall,6.356270,-73.240814
+POL,Estacion de Policia Confines,police,6.355733,-73.241356
+POL,Estación de Policía Cabrera,police,6.593574,-73.246642
+ALC,Alcadia Municipal de Cabrera,town_hall,6.593341,-73.246753
+POL,Estacion de Policia Guepsa,police,6.024360,-73.572343
+JUD,Juzgado Promiscuo Guepsa,courthouse,6.024496,-73.572450
+ALC,Alcaldia Municipal,town_hall,5.030324,-73.104526
+POL,Estacion de policia,police,5.031508,-73.102157
+POL,Subestación de Policía La Granja,police,5.925426,-73.920075
+POL,Policía Nacional,police,5.925376,-73.920331
+POL,Estación de Policía,police,10.334336,-74.878162
+POL,Estacion San Jose de Fragua,police,1.328656,-75.974157
+ALC,Alcaldía de Sitio Nuevo,town_hall,10.777189,-74.722013
+POL,Estacion de Policia Sitionuevo,police,10.777246,-74.722115
+POL,Subestación de Policía Farallones,police,5.800054,-76.028484
+ALC,Alcaldia Municipal,town_hall,11.011193,-74.251201
+POL,ESTACION DE POLICIA PUERTOM LLERAS,police,3.270207,-73.377765
+POL,Subestación de Policia,police,3.916944,-73.237148
+ALC,Alcaldía Municipal,town_hall,5.221642,-73.456698
+POL,,police,5.219361,-73.455912
+POL,Comando Policía Sativanorte,police,6.131510,-72.707330
+ALC,alcaldia,town_hall,4.060383,-74.692414
+POL,Estación de Policía,police,4.060137,-74.692561
+POL,estacion de Policia,police,5.031340,-75.116484
+INPEC,Cárcel de Cómbita,prison,5.678989,-73.265989
+POL,Estación de Polícia Malambo,police,10.862095,-74.773403
+ALC,Alcaldía de Malambo,town_hall,10.862719,-74.773825
+POL,CAI - Concorde,police,10.870628,-74.774911
+ALC,Alcaldía Municipal,town_hall,6.032247,-72.856369
+POL,Subestacion de Policia Taganga,police,11.266471,-74.190187
+ALC,Alcandia Municipal,town_hall,4.999562,-74.340046
+POL,Estación de Policía La Vega,police,4.998388,-74.340609
+POL,Estacion Policia La ELvira,police,3.518255,-76.605331
+POL,,police,0.860811,-76.580970
+ALC,Alcaldía Municipal La Chapolera,town_hall,1.850237,-76.046234
+POL,Estación de Policía,police,1.852915,-76.049274
+JUD,Palacio de Justicia Pitalito,courthouse,1.855973,-76.042024
+POL,CAI Tequendama,police,1.865710,-76.032638
+POL,CAI Cálamo,police,1.859742,-76.048898
+ICBF,CDI ICBF,kindergarten,1.618353,-75.598493
+POL,,police,8.512207,-77.276586
+ALC,,town_hall,5.006091,-73.472863
+ALC,,town_hall,5.170569,-72.551503
+POL,,police,5.208834,-74.886499
+POL,Policía Metropolitana de Villavicencio MEVIL,police,4.122736,-73.576364
+POL,Estación Neusa,police,5.135710,-73.969792
+POL,Estación de Policía,police,4.863293,-74.914400
+ALC,Alcaldia de Lerida,town_hall,4.862594,-74.907537
+POL,Parque del CAI,park,9.230843,-74.744003
+POL,Estación de policía,police,4.204329,-74.643423
+ALC,Alcaldía de Melgar,town_hall,4.204651,-74.643271
+ALC,Alcaldía Municipal,town_hall,3.857150,-74.929108
+POL,Estacion de Policia,police,3.858442,-74.931166
+POL,Estacion de Policia,police,4.243324,-75.240445
+POL,estacion de Policia,police,4.200885,-75.117980
+POL,Estacion de Policia,police,3.934715,-74.601204
+ALC,Palacio Municipal,town_hall,6.555884,-76.884812
+ALC,,town_hall,6.589456,-76.896084
+POL,,police,6.589452,-76.896509
+POL,CAI NUEVO GIRÓN,police,7.032511,-73.165602
+POL,Subestacion de Policia,police,3.456159,-74.884715
+POL,Estación Policía La Aguada,police,6.161783,-73.522048
+POL,Estacion policia Caicedonia,police,4.335853,-75.830379
+INPEC,Carcel municipal - (EPMSC Caicedonia),prison,4.339508,-75.835823
+POL,Estación de Policía,police,4.722950,-74.927433
+POL,Estacion de Policia,police,4.874603,-75.171853
+POL,subestacion de Policia,police,5.031469,-75.013680
+POL,Estación El Palenque,police,7.083440,-73.170491
+INPEC,Cárcel de Mujeres de Bucaramanga,prison,7.097758,-73.163189
+ALC,Nueva Alcaldía de Girón,town_hall,7.058914,-73.171073
+POL,Estación de Policía,police,4.178118,-74.533917
+INPEC,Cárcel Pitalito (EPMSC Pitalito),prison,1.849428,-76.062173
+POL,CAI Madelena,police,1.846595,-76.069000
+ALC,Alcaldía Municipal de Cajicá,town_hall,4.916602,-74.025509
+POL,Estación de Policía de Cajicá,police,4.917212,-74.026157
+JUD,Juzgado Municipal,courthouse,1.211067,-77.994962
+ALC,Alcaldía Municipal,town_hall,1.210501,-77.993688
+POL,Policía Nacional,police,1.211220,-77.994752
+POL,Estación de Policía de San Juanito,police,4.457901,-73.677025
+POL,,police,3.383266,-75.710373
+POL,,police,3.530842,-75.645412
+POL,Estacion de Policia,police,3.799726,-75.195182
+POL,Distrito No. 3 de Policia - Cienaga,police,10.993697,-74.241609
+POL,ESTACION DE POLICIA,police,8.082514,-73.220840
+POL,Mirador antigua estación de policia,viewpoint,5.525047,-75.042052
+POL,,police,5.521826,-75.042422
+TTO,Policía Transito y Transporte,police,11.216792,-73.376544
+ALC,Alcaldía Municipal,town_hall,2.450418,-77.979724
+POL,,police,5.079701,-75.120248
+ALC,alcaldia,town_hall,5.079603,-75.120490
+INS,Inspección Policía Hato Grande,police,5.216180,-73.706567
+TTO,I.E.D. Nuestra Señora del Tránsito de Guachetá,college,5.384254,-73.685371
+TTO,I.E.D Nuestra Señora del Tránsito de Guachetá,school,5.383904,-73.685666
+ALC,Alcaldía Municipal de Guachetá,town_hall,5.385373,-73.686436
+POL,Estación de Policía de Guachetá,police,5.382662,-73.686280
+POL,Estación de policia Fresno,police,5.151032,-75.037965
+ALC,Palacio Municipal Humberto Bohórquez,town_hall,4.610482,-72.932331
+POL,,police,3.933994,-75.018531
+INS,Inspección de Policia de El Charquito,town_hall,4.546190,-74.276230
+ALC,Alcaldia Municipal,town_hall,9.801037,-74.395345
+POL,Estacion de Policia,police,9.799718,-74.392213
+POL,Estacion de policia,police,8.041249,-72.867881
+ALC,Alcaldía Municipal de Silvania,town_hall,4.403673,-74.387892
+POL,Estación de Policía de Silvania,police,4.404098,-74.386587
+JUD,Juzgado Municipal,courthouse,4.404025,-74.387001
+ALC,Alcaldía Municipal de Nóvita,town_hall,4.955352,-76.608311
+POL,Estación de Policia de Currulao,police,7.995050,-76.637320
+ALC,Alcaldía de Tocaima,town_hall,4.457466,-74.634534
+POL,Estación de Policia de Tocaima,police,4.458402,-74.635207
+POL,Estación de Policía,police,8.277134,-73.869158
+ALC,Alcaldía,town_hall,8.276742,-73.869218
+POL,Policía Nacional,police,2.449803,-77.980423
+POL,Estación de Policía de Barranca de Upìa,police,4.571426,-72.964644
+ALC,Alcaldía Municipal de Barranca de Upìa,town_hall,4.571562,-72.964602
+ALC,Alcaldía de Puerto López,town_hall,4.085717,-72.953285
+ALC,Alcaldía Municipal,town_hall,2.400026,-78.188762
+JUD,Juzgado Civil Municipal,courthouse,2.400648,-78.191026
+POL,CAI Matanza,police,7.323388,-73.015110
+ALC,Alcaldía Municipal de Matanza,town_hall,7.322593,-73.015555
+ALC,Concejo Municipal,town_hall,7.322697,-73.015446
+POL,Estación de Policía,police,6.186722,-72.473717
+ALC,Alcaldia San Antonio,town_hall,3.914199,-75.478263
+ALC,Alcaldía municipal de Boyacá,town_hall,5.454086,-73.363218
+ALC,Alcaldía Municipal de San Luis de Gaceno,town_hall,4.821309,-73.168056
+POL,Estación de Policía de Santa María,police,4.861409,-73.262698
+ALC,Alcaldía Municipal de Junín,town_hall,4.790635,-73.663116
+POL,Estación de Policía de Junín,police,4.791363,-73.664368
+POL,Estación de Policía Neira,police,5.167973,-75.520121
+ALC,Palacio Municipal,town_hall,5.383162,-75.160580
+POL,CAI,police,7.045050,-73.848617
+POL,Policia,police,4.667699,-76.230240
+POL,Estación de Policía de Miraflores,police,5.197631,-73.144105
+ALC,Alcaldía Municipal de Miraflores,town_hall,5.195925,-73.144000
+ALC,Alcaldía Municipal,town_hall,5.360258,-74.390275
+POL,Estación de Policía La PAlma,police,5.360379,-74.389257
+ALC,Alcaldia Machetá,town_hall,5.081273,-73.608174
+POL,Estación de Policía Machetá,police,5.081090,-73.608219
+INS,INSPECCION DE POLICIA,police,5.565595,-73.450401
+ALC,Alcaldía de Buenaventura,town_hall,3.887816,-77.077194
+ALC,GOBERNACION DEL VALLE,town_hall,3.888000,-77.076930
+FIS,Fiscalía General de la Nación,courthouse,3.891601,-77.077585
+POL,UBIC,police,3.891106,-77.074639
+POL,ESTACION MARTE,police,3.891121,-77.074229
+POL,CELDAS,police,3.891346,-77.074111
+POL,,police,3.884341,-77.059746
+POL,CAI Alberto Lleras Camargo,police,3.875606,-77.063035
+POL,Suibestación de Policía de Sáname,police,4.343463,-73.913553
+ALC,Alcaldía de Fosca,town_hall,4.339364,-73.938728
+POL,Estación de Policia Fosca,police,4.338676,-73.938202
+ALC,Alcaldía de Cáqueza,town_hall,4.405770,-73.945475
+POL,Estación de Policía de Cáqueza,police,4.404991,-73.947346
+ALC,Alcaldía de Guayabetal,town_hall,4.215493,-73.815361
+POL,Estación de Policía de Guayabetal,police,4.215225,-73.814492
+ALC,Palacio Municipal POLICARPA SALAVARRIETA,town_hall,0.871418,-75.619100
+POL,Estación de Policia,police,1.416218,-75.873183
+ALC,Alcaldía municipal,town_hall,1.416001,-75.873059
+ALC,Alcaldía Municipal,town_hall,1.765563,-78.183702
+POL,Policía Nacional,police,1.765272,-78.182681
+ALC,Alcaldía municipal,town_hall,8.957094,-75.839771
+ALC,Palacio Amarillo - Alcaldia de El Carmen de Bolívar,town_hall,9.715940,-75.121912
+POL,DEBOL Distrito II - Estación de Policia Carmen de Bolivar,police,9.715508,-75.121747
+ALC,Concejo municipal de El Carmen de Bolívar,town_hall,9.716050,-75.121932
+POL,U.P.C,police,0.936381,-78.185697
+JUD,Juzgado Municipal de El Calvario,courthouse,4.352478,-73.713386
+POL,Estación de Policia El Calvario,police,4.351805,-73.713369
+ALC,Alcaldía Municipal,town_hall,4.352842,-73.714558
+ALC,Alcaldía de Maroa,town_hall,2.718445,-67.561857
+ALC,Alcaldia Municipal de Marulanda,town_hall,5.283357,-75.260109
+POL,CAI Cartagenita,police,4.789769,-74.334618
+POL,Centro de Reclusión Policial,police,4.795054,-74.327830
+ALC,,town_hall,6.756669,-73.103202
+POL,,police,6.756808,-73.103097
+ALC,,town_hall,4.442805,-74.044981
+POL,Estación de Policía de Chipaque,police,4.444018,-74.043758
+POL,Estación de Policía Une,police,4.403632,-74.025043
+ALC,Alcaldía Municipal de Une,town_hall,4.403337,-74.025010
+POL,Estación de policía de Baranoa,police,10.792139,-74.916214
+ALC,Alcaldia de Baranoa,town_hall,10.796610,-74.914699
+POL,Escuela de Policía Siwai,school,11.711603,-72.255528
+POL,Escuela de Policia,police,11.716323,-72.267982
+ALC,Alcaldía Municipal,town_hall,11.715770,-72.265736
+ALC,Alcaldía Municipal de Bojacá,town_hall,4.731953,-74.342253
+POL,Estación de Policía de Bojacá,police,4.738480,-74.343094
+ALC,Alcaldía Municipal,town_hall,0.909328,-77.791854
+POL,Policía Nacional,police,0.907621,-77.787270
+POL,Estación de Policía de El Rosal,police,4.853003,-74.260892
+ALC,Alcaldía Municipal de El Rosal,town_hall,4.852118,-74.260585
+JUD,Juzgado Promiscuo El Rosal,courthouse,4.853011,-74.260658
+POL,Puesto de Policia - Cuatro Vías,police,11.415554,-72.406416
+ALC,CENTRO ADMINISTRATIVO MUNICIPAL LA SALINA,town_hall,6.128476,-72.334201
+POL,Policía,police,5.639703,-72.194607
+ALC,Alcaldia de Maní,town_hall,4.816234,-72.284356
+POL,Estacion de Policia Maní,police,4.816670,-72.284969
+JUD,Juzgado Promiscuo Municipal,courthouse,4.814243,-72.284802
+ALC,Alcaldía Municipal de Zipacón,town_hall,4.759343,-74.380284
+POL,Estación de Policía de Zipacón,police,4.759283,-74.380337
+ALC,Alcaldía Municipal de Gutiérrez,town_hall,4.254923,-74.003331
+POL,CAI - Granabastos,police,10.887944,-74.803252
+ALC,Alcaldía de Gachalá,town_hall,4.694635,-73.519443
+ALC,Alcaldía Municipal de Gachetá,town_hall,4.817319,-73.636514
+POL,Estación de Policía de Gachetá,police,4.816918,-73.635850
+INPEC,Cárcel Municipal de Gachetá - (CPMS Gachetá),prison,4.817224,-73.636697
+POL,Subestació de Policía,police,4.497298,-72.750590
+POL,,police,1.967221,-77.117175
+POL,CAI de policia Betty camacho,police,4.121838,-73.533295
+ALC,Alcaldía Municipal de Guasca,town_hall,4.866987,-73.877563
+POL,Estación de Policía de Guasca,police,4.866879,-73.877514
+ALC,Alcaldía de Filadelfia,town_hall,5.296959,-75.562270
+ALC,Alcaldía de Filaldefia,town_hall,5.296949,-75.562028
+POL,Policía de Filadelfia,police,5.297099,-75.562048
+ALC,Alcaldia,town_hall,9.702108,-73.279224
+ALC,,town_hall,4.442148,-75.426058
+POL,Estación de Policía,police,4.442509,-75.425329
+POL,Centro Vacacional Eje Cafetero,police,4.428733,-75.797813
+ALC,Palacio Municipal,town_hall,6.985961,-73.049912
+POL,Estación de Policía de Nemocón,police,5.067058,-73.877222
+ALC,Alcaldía Municipal de Nemocón,town_hall,5.066129,-73.877208
+ALC,Alcaldía Municipal de Cogua,town_hall,5.059745,-73.978257
+ALC,Concejo Municipal de Cogua,town_hall,5.060526,-73.978925
+POL,Estación de Policía de Cogua,police,5.059321,-73.978844
+POL,Estación de Policía Castilletes,police,11.853137,-71.324588
+POL,CAI Venecia,police,1.844503,-76.041401
+ALC,Alcaldía de San José de Uré,town_hall,7.788590,-75.534673
+POL,Estación de Policía de Granada,police,4.519359,-74.351891
+ALC,Alcaldía Municipal de Granada,town_hall,4.519764,-74.351018
+INPEC,Ruinas de la Carcel de Nazareth,ruins,4.316630,-74.205407
+POL,Subestación de Policía de Chinauta,police,4.297610,-74.454232
+POL,Estacion Playa Mendoza,police,10.902986,-75.031996
+TTO,Panadería Tránsito,bakery,-2.892376,-69.741961
+ALC,Alcaldía de Alban,town_hall,4.877387,-74.437484
+POL,Estación de Policía de Albán,police,4.876931,-74.438981
+POL,,police,5.996051,-76.785622
+ALC,Alcaldía  Municipal de Medio Atrato,town_hall,5.995874,-76.783957
+ALC,Alcaldía Municipal de Fúquene,town_hall,5.404820,-73.795996
+POL,Estación de Policía de Fúquene,police,5.404622,-73.795759
+ALC,Alcaldía Municipal,town_hall,2.478388,-78.112355
+ALC,Alcaldía Municipal,town_hall,0.853763,-77.518683
+POL,Estación de Policía de Puerres,police,0.884102,-77.503525
+ALC,Alcaldía Municipal de Puerres,town_hall,0.882879,-77.504401
+ALC,Alcaldía Municipal,town_hall,1.933998,-77.305605
+ALC,Alcaldía Municipal,town_hall,1.647860,-77.578438
+ALC,Alcaldía Municipal,town_hall,1.473006,-77.580241
+POL,Estacion de policia,police,2.111217,-75.826484
+ALC,Alcaldía Municipal,town_hall,1.453921,-77.439858
+ALC,Alcaldía Municipal,town_hall,1.409995,-77.395241
+ALC,Centro Administrativo Municipal,town_hall,7.915721,-72.787147
+POL,Estación de Policía,police,7.916724,-72.787166
+ALC,Alcaldía Municipal,town_hall,1.299144,-77.405351
+ALC,Casa de Gobierno Municipal,town_hall,4.992142,-73.870729
+POL,Estación de Policía de Gachancipá,police,4.992161,-73.870556
+INPEC,Cárcel de Sabanalarga (EC Sabanalarga),prison,10.636005,-74.915351
+ALC,Alcaldía de San Benito,town_hall,6.125219,-73.509975
+JUD,,courthouse,6.125301,-73.510080
+POL,Estación de Policía San Benito,police,6.125589,-73.509578
+ALC,Alcaldía Municipal de Puerto Parra,town_hall,6.650215,-74.055351
+POL,Estación Policía Puerto Parra,police,6.650575,-74.058016
+POL,Estación de la Policía Vetas,police,7.311690,-72.871448
+POL,,police,7.311625,-72.871478
+JUD,Juzgado Promiscuo Municipal con funciones de garantías - Vetas,courthouse,7.308814,-72.871804
+ALC,Alcaldía de Vetas,town_hall,7.309199,-72.871475
+POL,CAI Panachi,police,6.789001,-73.004062
+POL,Subestación Puerto Araujo,police,6.521349,-74.100493
+POL,Estación de Policía de Cubará,police,7.000516,-72.108144
+ALC,Alcaldía Municipal de Cubará,town_hall,7.001303,-72.109517
+ALC,,town_hall,1.701291,-76.572783
+ALC,,town_hall,1.701171,-76.572732
+JUD,,courthouse,1.701267,-76.572349
+POL,Estación de Policía de Mompóx,police,9.240987,-74.426393
+JUD,Palacio de Justicia,courthouse,9.363278,-73.601960
+ALC,Alcaldía Municipal,town_hall,9.363224,-73.601704
+POL,,police,9.363293,-73.600039
+POL,Estación de Policía de Tenjo,police,4.874648,-74.144241
+ALC,Alcaldía Municipal de Tenjo,town_hall,4.871549,-74.145373
+POL,Estación de Policía de Medina,police,4.510615,-73.350052
+ALC,Alcaldía Municipal de Medina,town_hall,4.510091,-73.350490
+POL,,police,5.945644,-73.345047
+ALC,Palacio Municipal de Gámbita,town_hall,5.945785,-73.345039
+ALC,Alcaldía Municipal de El Cantón de San Pablo,town_hall,5.334392,-76.726954
+POL,,police,4.742626,-75.677905
+ALC,Alcaldía Municipal de Tena,town_hall,4.655317,-74.388913
+POL,Estación de Policía de Tena,police,4.654627,-74.388369
+ALC,Alcaldía Municipal de Quipile,town_hall,4.743631,-74.533729
+POL,,police,4.743603,-74.533453
+POL,Subestación de Policía La Florida,police,4.772512,-74.432795
+POL,Subestación de Policía Barragán,police,4.338394,-75.791125
+POL,Estación de Policía de San Juan de Rioseco,police,4.846365,-74.622884
+ALC,Alcaldía Municipal de San Juan de Rioseco,town_hall,4.845892,-74.622305
+ALC,Alcaldía de Vianí,town_hall,4.874578,-74.561997
+POL,Estación de Policía de Vianí,police,4.874523,-74.563916
+ALC,Alcaldía de Bituima,town_hall,4.871847,-74.538886
+ALC,Alcaldía Municipal de Guayabal de Siquima,town_hall,4.878555,-74.466586
+POL,Estación de Policía de Guayabal de Siquima,police,4.878313,-74.466730
+ALC,Alcaldía Municipal de San Pedro de los Milagros,town_hall,6.461998,-75.555047
+POL,,police,1.699803,-76.573166
+ALC,Alcaldía Municipal de Agua de Dios,town_hall,4.377005,-74.669797
+POL,Estación de Policía de Agua de Dios,police,4.376836,-74.669427
+ALC,Alcaldía Municipal de Tausa,town_hall,5.195565,-73.885912
+POL,Estación de Policía de Tausa,police,5.195794,-73.886420
+ALC,Alcaldía y Concejo Municipal de Venecia,town_hall,4.088622,-74.478034
+POL,Estación de Policía de Venecia,police,4.089873,-74.477145
+POL,Estación de Policía de Pandi,police,4.191729,-74.487561
+ALC,Alcaldía de Pandi,town_hall,4.191445,-74.487429
+ALC,Alcaldía de San Bernardo,town_hall,4.179702,-74.422569
+POL,Estación de Policía de San Bernardo,police,4.179926,-74.422544
+POL,Estación de Policía de Manta,police,5.008726,-73.540755
+ALC,Alcaldía Municipal de Manta,town_hall,5.008308,-73.541612
+ALC,Alcaldia de Bsoconia,town_hall,9.966946,-73.886138
+POL,Estacion de Policia Bosconia Km 0,police,9.970857,-73.889759
+ALC,Alcaldía Municial de Acevedo,town_hall,1.806314,-75.888678
+POL,Estación de Policía de Lenguazaque,police,5.307078,-73.712482
+ALC,Alcaldía Municipal de Lenguazaque,town_hall,5.306167,-73.711969
+POL,Estación de Policía de Carmen de Carupa,police,5.348661,-73.901141
+ALC,Alcaldia Municipal de Carmen de Carupa,town_hall,5.348117,-73.901257
+ALC,Alcaldía Municipal de Titiribí,town_hall,6.063634,-75.793405
+ALC,Alcaldía Municipal de Zarzal,town_hall,4.394871,-76.070563
+POL,Estación de Policía de Sutatausa,police,5.246284,-73.853378
+ALC,Alcaldía Municipal de Sutatausa,town_hall,5.246515,-73.853344
+ALC,Alcaldía Municipal de Supatá,town_hall,5.062240,-74.235905
+ALC,Alcaldiía Municipal de Saladoblanco,town_hall,1.991673,-76.045299
+POL,Estación de Policía de Saladoblanco,police,1.991889,-76.046472
+ALC,Alcaldía Municipal de Caparrapí,town_hall,5.346370,-74.491538
+POL,Estación de Policía de Caparrapí,police,5.345191,-74.492223
+POL,CAI de mercabastos,police,10.440588,-73.266171
