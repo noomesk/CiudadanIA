@@ -125,13 +125,13 @@ sub("FAM03","FAM","Violencia en la familia","Mi pareja me pega, me amenaza o me 
     "Ley 294 de 1996; Ley 1257 de 2008; Ley 1542 de 2012; Ley 2126 de 2021","Siempre: riesgo para la vida va a 123 primero.","verificada")
 sub("FAM04","FAM","Separación y divorcio","Nos queremos separar o divorciar; repartir lo del matrimonio","R19","",
     "NOT","CC CJU CJ","JFA","opcional","De mutuo acuerdo: notaría. Sin acuerdo: se puede conciliar alimentos, custodia y bienes antes del juez.",
-    "Ley 25 de 1992; Ley 1564 de 2012 (CGP)","Hay violencia (FAM03) o hijos sin acuerdo (FAM01, FAM02).","verificada")
+    "Ley 25 de 1992; Ley 1564 de 2012 art. 22 num. 1","Hay violencia (FAM03) o hijos sin acuerdo (FAM01, FAM02).","verificada")
 sub("FAM05","FAM","Unión marital de hecho","Vivimos juntos años y nos separamos; quiero que reconozcan la unión libre; repartir lo que compramos","nueva","",
     "NOT CC","CJU CEQ CJ","JFA","requisito","Declarar o terminar la unión y repartir bienes: notaría o conciliación si hay acuerdo; si no, el juez.",
     "Ley 54 de 1990; Ley 979 de 2005; Ley 2220 de 2022 art. 69","Pasaron más de 1 año desde la separación (plazo para pedir los bienes).","nueva")
 sub("FAM06","FAM","Herencias y sucesiones","Murió mi papá y hay que repartir; los hermanos no se ponen de acuerdo con la casa","R20","",
     "NOT","CC CJU","JFA JCM","opcional","Con acuerdo de todos: notaría. Sin acuerdo: juez de familia (mayor cuantía) o juez municipal (menor y mínima cuantía).",
-    "Decreto 902 de 1988; Ley 1564 de 2012 arts. 17, 18 y 22","Hay menores herederos o deudas grandes.","verificada")
+    "Decreto 902 de 1988 (compilado en el Decreto 1069 de 2015); Ley 1564 de 2012 arts. 17 num. 2, 18 num. 4, 22 num. 9 y 487","Hay menores herederos o deudas grandes.","verificada")
 sub("FAM07","FAM","Paternidad y filiación","El papá no quiere reconocer al niño; prueba de ADN; no es mi hijo","nueva","",
     "ICBF","NOT REG CJU COM","JFA","opcional","El defensor de familia puede citar al presunto padre para reconocimiento voluntario; si no, se demanda y el ICBF puede presentar la demanda.",
     "Ley 75 de 1968; Ley 721 de 2001; Ley 1098 de 2006","Impugnar una paternidad ya registrada: remitir a consultorio jurídico.","nueva")
@@ -164,7 +164,7 @@ sub("LAB05","LAB","Estabilidad reforzada","Me echaron estando embarazada; me ech
 # SALUD Y SEGURIDAD SOCIAL
 sub("SSO01","SSO","Servicios de salud negados o demorados","La EPS no me autoriza un medicamento, una cita o una cirugía","R11","Petición escrita a la EPS",
     "SNS","JCM PER DEF CJU SSM","JCM","no aplica","La Supersalud tiene función jurisdiccional; si hay urgencia, tutela.",
-    "Ley 1751 de 2015; Ley 1122 de 2007 art. 41; Ley 1949 de 2019; Decreto 2591 de 1991","Riesgo para la vida: tutela de inmediato.","verificada")
+    "Ley 1751 de 2015; Ley 1122 de 2007 art. 41 (modificado por la Ley 1949 de 2019 art. 6); Decreto 2591 de 1991","Riesgo para la vida: tutela de inmediato.","verificada")
 sub("SSO02","SSO","Afiliación y Sisbén","No tengo EPS; me desafiliaron; me sacaron del Sisbén o el puntaje está mal","R29","",
     "SIS SSM","PER SNS DEF","JCM","no aplica","","Ley 100 de 1993; Ley 1438 de 2011","","propuesta")
 sub("SSO03","SSO","Pensión","Me negaron la pensión; Colpensiones no responde; pensión de sobreviviente","nueva","Petición escrita al fondo o a Colpensiones",
@@ -174,7 +174,7 @@ sub("SSO04","SSO","Incapacidades","No me pagan las incapacidades","nueva","Recla
     "SNS","ITR PER CJU","JLA","no aplica","","Ley 100 de 1993; Decreto 1427 de 2022","","nueva")
 sub("SSO05","SSO","Calificación de invalidez","No estoy de acuerdo con mi porcentaje de pérdida de capacidad","nueva","",
     "JCI","PER CJU","JLA","no aplica","La primera calificación la hace la EPS, ARL o fondo; se apela ante la junta regional y luego la nacional.",
-    "Decreto 1072 de 2015; Decreto 1352 de 2013","Hay plazos cortos para apelar: remitir a consultorio jurídico.","nueva")
+    "Decreto 1072 de 2015, Libro 2, Parte 2, Título 5, Capítulo 1 (arts. 2.2.5.1.1 y ss.)","Hay plazos cortos para apelar: remitir a consultorio jurídico.","nueva")
 
 # CIVIL
 sub("CIV01","CIV","Arriendo","El arrendador no me devuelve el depósito; el inquilino no paga; me quieren sacar de la casa","R04","",
@@ -185,7 +185,7 @@ sub("CIV02","CIV","Me deben plata","Me deben plata y no me pagan; préstamo; tra
     "Ley 1564 de 2012 arts. 419 a 421 (monitorio); Ley 2220 de 2022","","verificada")
 sub("CIV03","CIV","No puedo pagar mis deudas","Debo mucho y ya no puedo pagar a nadie","R06","",
     "CC NOT","CJU","JCM","no aplica","Trámite de insolvencia de persona natural no comerciante.",
-    "Ley 1564 de 2012 arts. 531 y siguientes","La persona tiene negocio propio (régimen distinto).","verificada")
+    "Ley 1564 de 2012 arts. 531 y siguientes (modificados por la Ley 2445 de 2025)","La persona tiene un negocio: confirmar en el centro de conciliación qué régimen aplica.","verificada")
 sub("CIV04","CIV","Contratos y servicios entre particulares","El maestro de obra me dejó la obra mal; le compré un carro a un particular; no cumplió lo pactado","nueva","Reclamo por escrito",
     "CC CEQ CJU","CJ","JCM","requisito","Si quien vendió es un comerciante, va a COM01.",
     "Código Civil; Ley 1564 de 2012; Ley 2220 de 2022","","nueva")
@@ -197,7 +197,7 @@ sub("CIV06","CIV","Propiedad de un inmueble urbano","No tengo escritura de la ca
     "Código Civil; Ley 1564 de 2012 arts. 375 y 406; Ley 1561 de 2012","Siempre conviene asesoría: remitir a consultorio jurídico.","nueva")
 sub("CIV07","CIV","Propiedad horizontal","Problemas con la administración del conjunto; no pago administración; el consejo no rinde cuentas","nueva","Petición escrita a la administración",
     "CCV CC","INS CEQ CJU","JCM","opcional","Comité de convivencia del conjunto; si es ruido o mascotas, va a POL01.",
-    "Ley 675 de 2001; Ley 2450 de 2025","","verificada")
+    "Ley 675 de 2001","","verificada")
 
 # CONSUMIDOR Y COMERCIAL
 sub("COM01","COM","Garantía y compras","Compré algo que salió malo; no me responden la garantía; compra por internet; me arrepentí","R07","Reclamo directo y por escrito al vendedor",
@@ -208,7 +208,7 @@ sub("COM02","COM","Bancos, créditos y seguros","El banco me cobró de más; pro
     "Ley 1328 de 2009","","verificada")
 sub("COM03","COM","Celular, internet y televisión","La empresa de celular me cobra algo que no pedí; me cortaron el internet","R10","PQR al operador",
     "SIC","PER CJU","JCM","no aplica","Si el operador no responde a tiempo, la SIC.",
-    "Ley 1341 de 2009; régimen de protección de usuarios de la CRC","","verificada")
+    "Ley 1341 de 2009; Resolución CRC 5111 de 2017 (compilada en la Resolución CRC 5050 de 2016)","","verificada")
 sub("COM04","COM","Datos personales y centrales de riesgo","Me reportaron en Datacrédito sin avisarme; usan mis datos sin permiso","R26","Reclamo escrito a quien reportó o a la central",
     "SIC","JCM PER CJU","JCM","no aplica","Si no hay respuesta, queja ante la SIC; si hay urgencia, tutela.",
     "Ley 1266 de 2008; Ley 1581 de 2012; Ley 2157 de 2021","","propuesta")
@@ -222,16 +222,16 @@ sub("COM06","COM","Negocio propio","Problema con mi socio; me pagaron con un che
 # PENAL
 sub("PEN01","PEN","Robo y estafa","Me robaron; me atracaron; me estafaron","R15","",
     "FIS","POL CJ PER CJU","","depende","En algunos casos (hurto o estafa de menor cuantía) la Fiscalía cita primero a conciliar. La Fiscalía indica cuál aplica.",
-    "Ley 906 de 2004 arts. 74 y 522","","verificada")
+    "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022","","verificada")
 sub("PEN02","PEN","Amenazas y lesiones","Me amenazaron; me golpearon en la calle","R15","Línea 123 si hay peligro",
     "FIS","POL CJ PER DEF","","depende","Lesiones leves: puede haber conciliación previa en la Fiscalía; amenazas van directo a denuncia.",
-    "Ley 906 de 2004 arts. 74 y 522","Amenaza de muerte: 123 y protección.","verificada")
+    "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022","Amenaza de muerte: 123 y protección.","verificada")
 sub("PEN03","PEN","Violencia sexual","Abusaron de mí; abusaron de un niño","nueva","Urgencias de salud (atención gratuita) y Línea 155 o 141",
     "FIS","ICBF COM POL DEF PER","","no se concilia","",
     "Ley 1719 de 2014; Ley 1257 de 2008; Ley 1098 de 2006","Siempre: atención en salud y acompañamiento.","nueva")
 sub("PEN04","PEN","Injuria y calumnia","Me están difamando en el barrio o en redes; dicen mentiras de mí","R27","",
     "CC CEQ FIS","CJU JCM","","requisito","Conciliación previa antes de la querella (centro, conciliador en equidad o fiscal). Para retirar una publicación: tutela.",
-    "Ley 906 de 2004 arts. 74 y 522; Decreto 2591 de 1991","","propuesta")
+    "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022; Decreto 2591 de 1991","","propuesta")
 sub("PEN05","PEN","Delitos informáticos y suplantación","Me hackearon la cuenta; abrieron un crédito a mi nombre; me suplantan en redes","R24","",
     "FIS POL","SFC SIC CJU","","no aplica","Denuncia en línea o en el CAI Virtual de la Policía.",
     "Ley 1273 de 2009","","propuesta")
@@ -240,12 +240,12 @@ sub("PEN06","PEN","Me investigan o me capturaron","Me citó la Fiscalía; captur
     "Ley 941 de 2005; Ley 906 de 2004","Siempre: remitir a defensor público.","nueva")
 sub("PEN07","PEN","Choque con heridos","Me atropellaron; choque con heridos","nueva","Línea 123; reclamar el SOAT en el hospital",
     "FIS","TTO CC CJU","","depende","Lesiones culposas: puede haber conciliación previa en la Fiscalía.",
-    "Ley 906 de 2004 arts. 74 y 522; Ley 769 de 2002","Muerte o heridas graves.","nueva")
+    "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022; Ley 769 de 2002","Muerte o heridas graves.","nueva")
 
 # POLICIVO
 sub("POL01","POL","Ruido, mascotas y basuras","El vecino pone música a todo volumen; el perro del vecino; basuras","R13","Hablar con el vecino o el comité de convivencia",
     "INS","CEQ CJ CC POL CCV","","opcional","Mediación del conciliador en equidad o la casa de justicia.",
-    "Ley 1801 de 2016 art. 33; Ley 2450 de 2025","","verificada")
+    "Ley 1801 de 2016 art. 33 (modificado por la Ley 2450 de 2025 art. 18) y arts. 116 a 124","","verificada")
 sub("POL02","POL","Perturbación de la posesión","El vecino se metió en mi lote; me corrió la cerca; me tapó el paso","R14","",
     "INS","CEQ CC CJU","JCM","opcional","Querella policiva; la discusión de quién es el dueño va ante el juez.",
     "Ley 1801 de 2016 arts. 77 y 79","","verificada")
@@ -257,7 +257,7 @@ sub("POL04","POL","Construcciones del vecino","El vecino construye sin licencia;
     "Ley 1801 de 2016 art. 135","","nueva")
 sub("POL05","POL","Animales","Maltratan a un animal; perro peligroso sin bozal","nueva","",
     "INS POL","FIS ALC PER","","no aplica","Si el maltrato es grave, la persona puede denunciar; la Fiscalía lo evalúa.",
-    "Ley 1801 de 2016 arts. 116 a 124; Ley 1774 de 2016","","nueva")
+    "Ley 1801 de 2016 arts. 116 a 134; Ley 1774 de 2016","","nueva")
 sub("POL06","POL","Riñas y seguridad del barrio","Peleas en la cuadra; consumo en el parque; problemas de convivencia","nueva","Línea 123 si hay peligro",
     "POL INS","CEQ CJ PER","","opcional","","Ley 1801 de 2016","","nueva")
 
@@ -272,10 +272,10 @@ sub("ADM03","ADM","Identidad y registro civil","Mi registro civil o mi cédula t
     "Decreto 1260 de 1970; Decreto 999 de 1988","","propuesta")
 sub("ADM04","ADM","Migrantes","Soy venezolano y no tengo papeles; PPT; quiero la nacionalidad para mi hijo","nueva","",
     "MIG","DEF PER CJU REG","","no aplica","Las demás puertas (comisaría, Fiscalía, EPS) atienden sin importar el estatus migratorio.",
-    "Decreto 216 de 2021","","nueva")
+    "Decreto 216 de 2021; Decreto 1209 de 2024","El registro del PPT para adultos ya cerró: Migración Colombia confirma qué vía aplica hoy.","nueva")
 sub("ADM05","ADM","Queja contra un servidor público","Un funcionario me trató mal; un policía abusó; un funcionario pidió plata","nueva","",
     "PER PRO","DEF FIS","","no aplica","Queja disciplinaria; si la persona quiere denunciar un posible delito, la Fiscalía lo evalúa.",
-    "Ley 1952 de 2019","","nueva")
+    "Ley 1952 de 2019 (modificada por la Ley 2094 de 2021)","","nueva")
 sub("ADM06","ADM","Daño causado por el Estado","Una obra pública me dañó la casa; un error de una entidad me causó un perjuicio","nueva","",
     "PRO","PER CJU","JAD","requisito","Conciliación ante la Procuraduría antes de demandar.",
     "Ley 1437 de 2011 arts. 140 y 164; Ley 2220 de 2022","Siempre: hay plazo de 2 años; remitir a consultorio jurídico.","nueva")
@@ -291,7 +291,7 @@ sub("SPD02","SPD","Corte o mala calidad","Me cortaron el agua; la luz se va a ca
     "Ley 142 de 1994 arts. 137 y 140","","propuesta")
 sub("SPD03","SPD","Estrato y conexión","Me subieron el estrato; no me quieren conectar el servicio","nueva","Estrato: reclamo ante la alcaldía",
     "ALC SSP","PER","JCM","no aplica","El estrato lo revisa la alcaldía (comité permanente de estratificación).",
-    "Ley 142 de 1994 art. 101","","nueva")
+    "Ley 142 de 1994 arts. 101 y 104","","nueva")
 
 # CONSTITUCIONAL
 sub("CON01","CON","Discriminación","Me discriminaron por mi color, mi origen, mi orientación o mi discapacidad","R18","",
@@ -306,28 +306,28 @@ sub("CON03","CON","Derechos colectivos del barrio","Contaminan el barrio; el par
 # VÍCTIMAS
 sub("VIC01","VIC","Registro como víctima","Soy víctima del conflicto armado y no sé cómo registrarme","R16","",
     "PER DEF PRO","UV CJU","","no aplica","Declaración ante el Ministerio Público.",
-    "Ley 1448 de 2011; Ley 2343 de 2023 art. 3","Hechos de hace más de 3 años: confirmar plazo con la personería.","verificada")
+    "Ley 1448 de 2011 art. 155 (modificado por la Ley 2343 de 2023 art. 3)","Hechos antiguos: la ventana extra para declarar ya cerró; la personería confirma el plazo.","verificada")
 sub("VIC02","VIC","Ayuda, reparación e indemnización","Estoy en el RUV y no me han pagado; ayuda humanitaria","nueva","Petición a la Unidad para las Víctimas",
     "UV","PER DEF","JCM","no aplica","Sin respuesta: tutela.","Ley 1448 de 2011","","nueva")
 sub("VIC03","VIC","Desaparición","Mi familiar está desaparecido","nueva","",
     "FIS UBPD","PER DEF","","no aplica","La búsqueda (UBPD) y la denuncia (Fiscalía) van en paralelo.",
-    "Ley 589 de 2000; Decreto 589 de 2017","Siempre.","nueva")
+    "Ley 589 de 2000; Decreto Ley 589 de 2017","Siempre.","nueva")
 sub("VIC04","VIC","Amenazas a líderes","Soy líder social y me amenazaron","nueva","Línea 123",
-    "FIS UNP","DEF PER","","no aplica","Denuncia y solicitud de protección.","Decreto 4065 de 2011","Siempre.","nueva")
+    "FIS UNP","DEF PER","","no aplica","Denuncia y solicitud de protección.","Decreto 4065 de 2011 (creación de la UNP)","Siempre.","nueva")
 
 # AGRARIO
 sub("AGR01","AGR","Despojo y restitución","Me quitaron la tierra por el conflicto","R31","",
-    "URT","PER DEF CJU","","no aplica","","Ley 1448 de 2011 título IV","Siempre.","propuesta")
+    "URT","PER DEF CJU","","no aplica","","Ley 1448 de 2011 título IV, capítulo III (arts. 72 y ss.)","Siempre.","propuesta")
 sub("AGR02","AGR","Títulos y baldíos","No tengo papeles de mi finca; quiero que me adjudiquen el baldío","R31","",
     "ANT","PER CJU ALC","JCM","no aplica","","Decreto Ley 902 de 2017","","propuesta")
 sub("AGR03","AGR","Linderos y servidumbres rurales","El vecino de la finca me cerró el camino o el agua","nueva","",
     "INS CEQ","CC CJU","JCM","opcional","Perturbación: inspección de policía; el reconocimiento de la servidumbre: juez.",
-    "Ley 1801 de 2016 art. 77; Código Civil","","nueva")
+    "Ley 1801 de 2016 arts. 77, 79 y 80; Código Civil","","nueva")
 
 # AMBIENTAL
 sub("AMB01","AMB","Daño ambiental","Están talando; contaminan el río; minería o quemas cerca","nueva","",
     "CAR ALC","POL PER FIS","JAD","no aplica","Queja ante la autoridad ambiental; si la persona quiere denunciar, la Fiscalía lo evalúa.",
-    "Ley 99 de 1993; Ley 1333 de 2009","","nueva")
+    "Ley 99 de 1993; Ley 1333 de 2009 (modificada por la Ley 2387 de 2024)","","nueva")
 
 # PRIVADOS DE LA LIBERTAD
 sub("PNT01","PNT","Derechos de la persona presa","Mi familiar en la cárcel no recibe atención; libertad condicional","nueva","",
@@ -340,7 +340,7 @@ sub("CIV08","CIV","Me llegó una demanda","Me llegó una notificación de un juz
     "Ley 1564 de 2012 arts. 151 a 158","Siempre: hay plazos cortos; remitir a consultorio jurídico.","nueva")
 sub("SSO06","SSO","Daño en la atención en salud","Operaron mal a mi papá; un error médico","nueva","Pedir copia de la historia clínica",
     "CJU","SNS PER PRO","JCM JAD","requisito","Hospital público: conciliación ante la Procuraduría; privado: centro de conciliación. Siempre con asesoría.",
-    "Ley 2220 de 2022; Ley 1437 de 2011 art. 164","Siempre: remitir a consultorio jurídico.","nueva")
+    "Ley 2220 de 2022; Ley 1437 de 2011 art. 164 num. 2 lit. i)","Siempre: remitir a consultorio jurídico.","nueva")
 sub("ADM08","ADM","Colegio y matoneo","A mi hijo le hacen matoneo en el colegio; el rector no hace nada; no me dan cupo","nueva","Queja escrita al colegio (comité de convivencia escolar)",
     "SED","ICBF PER COM","JCM","no aplica","Si hay agresión, suma el ICBF; si el colegio no actúa, la secretaría de educación.",
     "Ley 1620 de 2013; Ley 1098 de 2006","Lesiones o violencia sexual (PEN02, PEN03).","nueva")
@@ -421,6 +421,31 @@ for (sid, rid, nom, ej, ruta, previo, prim, otras, juez, conc, nconc, norma, rem
         "verificar_con_abogada": "no" if estado == "verificada" else "sí",
     })
 
+# Cruce con Croma (12-dic): trámites SUIT, tutelas de la Corte 2025-2026 y verificación de normas
+CR = os.path.join(AQUI, "croma")
+def _leer(n):
+    f = os.path.join(CR, n)
+    return list(csv.DictReader(open(f, encoding="utf-8"))) if os.path.exists(f) else []
+_orden = {"exacta": 0, "parcial": 1, "ninguna": 2}
+suit, tut, anc = collections.defaultdict(list), {}, collections.defaultdict(list)
+for x in _leer("submaterias_suit.csv"):
+    if x["coincidencia"] != "ninguna": suit[x["id_submateria"]].append(x)
+for x in _leer("tutelas_por_submateria.csv"): tut[x["id_submateria"]] = int(x["total"] or 0)
+for x in _leer("tutelas_anclas.csv"): anc[x["id_submateria"]].append(x)
+for so in subs_out:
+    t = sorted(suit.get(so["id_submateria"], []), key=lambda x: _orden[x["coincidencia"]])
+    so["tramite_suit"] = t[0]["tramite_suit_nombre"] if t else ""
+    so["tramite_suit_url"] = t[0]["url_oficial"] if t else ""
+    so["tramite_suit_coincidencia"] = t[0]["coincidencia"] if t else "sin trámite en el SUIT"
+    so["tramite_en_linea"] = t[0]["en_linea"] if t else ""
+    so["tutelas_corte_2025_2026"] = tut.get(so["id_submateria"], 0)
+    so["sentencias_ancla"] = " ".join(x["sentencia"] for x in anc.get(so["id_submateria"], []))
+croma_json = {so["id_submateria"]: {
+    "tramites_suit": [{k: x[k] for k in ("tramite_suit_nombre", "tramite_suit_id", "entidad", "tipo", "es_gratuito", "en_linea", "url_oficial", "requisitos_resumidos", "coincidencia", "nota")} for x in sorted(suit.get(so["id_submateria"], []), key=lambda x: _orden[x["coincidencia"]])],
+    "tutelas_corte_2025_2026": tut.get(so["id_submateria"], 0),
+    "sentencias_ancla": [{k: x[k] for k in ("sentencia", "fecha", "que_dice_util", "url")} for x in anc.get(so["id_submateria"], [])],
+} for so in subs_out}
+
 def escribir(nombre, filas):
     with open(os.path.join(AQUI, nombre), "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(filas[0].keys())); w.writeheader(); w.writerows(filas)
@@ -439,6 +464,8 @@ json.dump({
     "enfoques": [dict(id=a, enfoque=b, linea=c, puertas=codigos(d), norma=e, nota=f) for a,b,c,d,e,f in ENFOQUES],
     "asesoria_gratuita": [{"codigo": c, "nombre": ENT[c][0]} for c in ASESORIA],
     "desempate": [dict(si_el_relato_dice=a, pregunta=b, segun_respuesta=c) for a,b,c in DESEMPATE],
+    "croma": {"fuente": "Croma (API de datos de gobierno): SUIT de Función Pública, relatoría de la Corte Constitucional, SIDN y Función Pública para normas; consultado el 12-dic-2026",
+              "por_submateria": croma_json},
 }, open(os.path.join(AQUI, "json", "taxonomia.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 est = collections.Counter(s[13] for s in S)
