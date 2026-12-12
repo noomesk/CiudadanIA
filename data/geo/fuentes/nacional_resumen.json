@@ -1,0 +1,638 @@
+{
+ "fiscalia": {
+  "filas_fuente": 2092,
+  "con_coordenada": 2075,
+  "cod_FIS": 2075,
+  "sin_dane": 36,
+  "descartado_>50km_de_cabecera_y_centroide": 17,
+  "dane_corregido_por_nombre": 14,
+  "igual_centroide": 22,
+  "duplicado_exacto": 360,
+  "puntos_distintos": 1311,
+  "filas_salida": 1715,
+  "descartes": [
+   [
+    "FGN-DIR-192",
+    "Fiscalía - DIRECCIÓN SECCIONAL DE HUILA - PITAL",
+    "PITAL",
+    "41548",
+    2.86955,
+    -75.45731,
+    77
+   ],
+   [
+    "FGN-DIR-375",
+    "Fiscalía - DIRECCIÓN SECCIONAL DE NORTE DE SANTANDER - CÚCUT",
+    "CÚCUTA",
+    "54001",
+    8.26018,
+    -73.3564,
+    97
+   ],
+   [
+    "FGN-DIR-678",
+    "Fiscalía - DIRECCIÓN SECCIONAL DE ANTIOQUIA - ITUANGO",
+    "ITUANGO",
+    "05361",
+    6.2445,
+    -75.5725,
+    105
+   ],
+   [
+    "FGN-DIR-710",
+    "Fiscalía - DIRECCIÓN SECCIONAL DE ANTIOQUIA - YARUMAL",
+    "YARUMAL",
+    "05887",
+    6.26782,
+    -75.57394,
+    79
+   ],
+   [
+    "FGN-DIR-713",
+    "Fiscalía - DIRECCIÓN SECCIONAL DE ANTIOQUIA - COCORNÁ",
+    "COCORNÁ",
+    "05197",
+    6.04676,
+    -75.90709,
+    80
+   ],
+   [
+    "FGN-DIR-1111",
+    "Fiscalía - DIRECCIÓN ESPECIALIZADA DE EXTINCION DEL DERECHO ",
+    "BARRANQUILLA",
+    "08001",
+    6.24395,
+    -75.57196,
+    533
+   ],
+   [
+    "FGN-DIR-1206",
+    "Fiscalía - DIRECCIÓN SECCIONAL DE NARIÑO - EL ROSARIO",
+    "EL ROSARIO",
+    "52256",
+    0.83357,
+    -77.63806,
+    107
+   ],
+   [
+    "FGN-DEN-141",
+    "PAF-CÁCERES-RECEPCIÓN DE DENUNCIAS - DIRECCIÓN SECCIONAL DE ",
+    "CACERES",
+    "05120",
+    5.59955,
+    -75.81855,
+    226
+   ],
+   [
+    "FGN-DEN-155",
+    "PAF-SAN LUIS-RECEPCIÓN DE DENUNCIAS - DIRECCIÓN SECCIONAL DE",
+    "SAN LUIS",
+    "05660",
+    4.1335,
+    -75.09643,
+    210
+   ],
+   [
+    "FGN-DEN-185",
+    "PAF-SAN JACINTO DEL CAUCA -RECEPCIÓN DE DENUNCIAS - DIRECCIÓ",
+    "SAN JACINTO DEL CAUCA ",
+    "13655",
+    9.82301,
+    -75.12287,
+    180
+   ],
+   [
+    "FGN-DEN-222",
+    "PAF-CORREGIMIENTO ROZO - PALMIRA-RECEPCIÓN DE DENUNCIAS - DI",
+    "PALMIRA",
+    "76520",
+    6.14942,
+    -76.39,
+    289
+   ],
+   [
+    "FGN-DEN-240",
+    "PAF-MANAURE-RECEPCIÓN DE DENUNCIAS - DIRECCIÓN SECCIONAL DE ",
+    "MANAURE",
+    "44560",
+    10.39125,
+    -73.02726,
+    144
+   ],
+   [
+    "FGN-DEN-280",
+    "PAF-ALGARROBO-RECEPCIÓN DE DENUNCIAS - DIRECCIÓN SECCIONAL D",
+    "ALGARROBO",
+    "47030",
+    1.01,
+    -74.2666,
+    1021
+   ],
+   [
+    "FGN-DEN-315",
+    "PAF-VILLANUEVA-RECEPCIÓN DE DENUNCIAS - DIRECCIÓN SECCIONAL ",
+    "VILLANUEVA",
+    "68872",
+    4.6108,
+    -72.932,
+    231
+   ],
+   [
+    "FGN-REC-6194",
+    "UNIDAD LOCAL - UNIDAD LOCAL - SANTA ANA RECEPCION DE DEUNUNC",
+    "SANTA ANA",
+    "47707",
+    8.99304,
+    -73.96979,
+    71
+   ],
+   [
+    "FGN-REC-6200",
+    "UNIDAD LOCAL - UNIDAD LOCAL - DESPACHO FISCAL - DIRECCIÓN SE",
+    "SAN PABLO",
+    "13670",
+    7.76116,
+    -73.3894,
+    67
+   ],
+   [
+    "FGN-CAF-11",
+    "CAF CIUDAD BOLIVAR",
+    "CIUDAD BOLIVAR",
+    "05101",
+    4.5577,
+    -74.12183,
+    254
+   ]
+  ]
+ },
+ "inpec": {
+  "filas_fuente": 126,
+  "con_coordenada": 125,
+  "cod_INPEC": 125,
+  "dane_corregido_por_nombre": 5,
+  "descartado_>50km_de_cabecera_y_centroide": 1,
+  "puntos_distintos": 125,
+  "filas_salida": 125,
+  "descartes": [
+   [
+    "INPEC-501",
+    "CPAMS LA PAZ",
+    "La Paz",
+    "68397",
+    6.17004,
+    -75.64489,
+    223
+   ]
+  ]
+ },
+ "icbf": {
+  "filas_fuente": 218,
+  "con_coordenada": 216,
+  "cod_ICBF": 216,
+  "sin_dane": 7,
+  "descartado_>50km_de_cabecera_y_centroide": 2,
+  "puntos_distintos": 212,
+  "filas_salida": 216,
+  "descartes": [
+   [
+    "ICBF-CZ-4408",
+    "CZ NAZARETH",
+    "Uribia",
+    "44847",
+    12.17534,
+    -71.28229,
+    54
+   ],
+   [
+    "ICBF-CZ-5206",
+    "CZ LA UNION",
+    "La Unión",
+    "52399",
+    0.85173,
+    -77.51669,
+    94
+   ]
+  ]
+ },
+ "comisarias": {
+  "filas_fuente": 1249,
+  "con_coordenada": 1170,
+  "cod_COM": 1170,
+  "sin_coordenada_valida": 70,
+  "descartado_>50km_de_cabecera_y_centroide": 9,
+  "igual_centroide": 25,
+  "duplicado_exacto": 2,
+  "puntos_distintos": 1153,
+  "filas_salida": 1168,
+  "descartes": [
+   [
+    "MJD-COM-64",
+    "cOMISARIA 1, 2, 3 Y 4",
+    "YUMBO",
+    "76892",
+    5.34019,
+    -72.38178,
+    497
+   ],
+   [
+    "MJD-COM-110",
+    "Comisaría de Familia - Casa de Justicia",
+    "TULUÁ",
+    "76834",
+    3.272,
+    -76.53531,
+    98
+   ],
+   [
+    "MJD-COM-197",
+    "Comisaria de Familia",
+    "PROVIDENCIA",
+    "88564",
+    12.57947,
+    -81.69758,
+    93
+   ],
+   [
+    "MJD-COM-413",
+    "COMISARIA DE FAMILIA MUNICIPIO DE OTANCHE BOYACÁ",
+    "OTANCHE",
+    "15507",
+    5.59578,
+    -73.30878,
+    97
+   ],
+   [
+    "MJD-COM-459",
+    "COMISARIA ÚNICA - TOGUI BOYACA",
+    "TOGÜÍ",
+    "15816",
+    5.36533,
+    -73.52136,
+    61
+   ],
+   [
+    "MJD-COM-794",
+    "COMISARIA DE FAMILIA DE GUAMAL",
+    "GUAMAL",
+    "50318",
+    9.15,
+    -74.23306,
+    579
+   ],
+   [
+    "MJD-COM-807",
+    "COMISARIA DE FAMILIA DE SAN MARTÍN",
+    "SAN MARTÍN",
+    "50689",
+    8.0,
+    -73.51028,
+    478
+   ],
+   [
+    "MJD-COM-817",
+    "COMISARIA DE FAMILIA DE CONSACÁ",
+    "CONSACÁ",
+    "52207",
+    1.64222,
+    -77.01889,
+    67
+   ],
+   [
+    "MJD-COM-839",
+    "COMISARIA DE FAMILIA DE LA UNIÓN",
+    "LA UNIÓN",
+    "52399",
+    0.90778,
+    -77.79083,
+    106
+   ]
+  ]
+ },
+ "unp": {
+  "filas_fuente": 32,
+  "con_coordenada": 30,
+  "cod_UNP": 30,
+  "sin_coordenada_valida": 2,
+  "sin_dane": 3,
+  "puntos_distintos": 27,
+  "filas_salida": 30,
+  "descartes": []
+ },
+ "alcaldias": {
+  "filas_fuente": 1122,
+  "con_coordenada": 1111,
+  "cod_ALC": 1111,
+  "igual_centroide": 38,
+  "descartado_>50km_de_cabecera_y_centroide": 11,
+  "sin_dane": 1,
+  "puntos_distintos": 1111,
+  "filas_salida": 1111,
+  "descartes": [
+   [
+    "MINTIC-1197-ALCALDIA_TOGUI_BOYACA",
+    "Alcaldía de Togüí, Boyacá",
+    "Togüí",
+    "15816",
+    5.3906,
+    -73.51673,
+    59
+   ],
+   [
+    "MINTIC-1218-ALCALDIA_TUTAZA_BOYACA",
+    "Alcaldía de Tutazá, Boyacá",
+    "Tutazá",
+    "15839",
+    5.69053,
+    -73.22791,
+    56
+   ],
+   [
+    "MINTIC-0343-ALCALDIA_CHAMEZA_CASANARE",
+    "Alcaldía de Chámeza, Casanare",
+    "Chámeza",
+    "85015",
+    5.44999,
+    -71.83325,
+    117
+   ],
+   [
+    "MINTIC-0201-ALCALDIA_CARMEN_DARIEN_CHOCO",
+    "Alcaldía de Carmen del Darién, Chocó",
+    "Carmen Del Darién",
+    "27150",
+    5.69145,
+    -76.65898,
+    153
+   ],
+   [
+    "MINTIC-0000-ALCALDIA_MAPIRIPANA_GUAINIA",
+    "Alcaldía de Mapiripana, Guainía",
+    "Mapiripana",
+    "94663",
+    2.63277,
+    -68.06803,
+    245
+   ],
+   [
+    "MINTIC-0540-ALCALDIA_DORADO_META",
+    "Alcaldía de El Dorado, Meta",
+    "El Dorado",
+    "50270",
+    2.77526,
+    -72.86391,
+    149
+   ],
+   [
+    "MINTIC-0415-ALCALDIA_UNION_NARINO",
+    "Alcaldía de La Unión, Nariño",
+    "La Unión - Nariño",
+    "52399",
+    0.8747,
+    -77.80998,
+    110
+   ],
+   [
+    "MINTIC-1100-ALCALDIA_SANTACRUZ_NARINO",
+    "Alcaldía de Santacruz, Nariño",
+    "Santacruz",
+    "52699",
+    1.51723,
+    -77.25114,
+    58
+   ],
+   [
+    "MINTIC-0072-ALCALDIA_ALPUJARRA_TOLIMA",
+    "Alcaldía de Alpujarra, Tolima",
+    "Alpujarra",
+    "73024",
+    3.39306,
+    -75.93553,
+    110
+   ],
+   [
+    "MINTIC-0791-ALCALDIA_MURILLO_TOLIMA",
+    "Alcaldía de Murillo, Tolima",
+    "Murillo",
+    "73461",
+    3.80419,
+    -74.94281,
+    118
+   ],
+   [
+    "MINTIC-0161-ALCALDIA_BUGALAGRANDE_VALLE_CAUCA",
+    "Alcaldía de Bugalagrande, Valle del Cauca",
+    "Bugalagrande",
+    "76113",
+    3.80089,
+    -76.64127,
+    70
+   ]
+  ]
+ },
+ "personerias": {
+  "filas_fuente": 1104,
+  "con_coordenada": 1091,
+  "cod_PER": 1091,
+  "igual_centroide": 40,
+  "descartado_>50km_de_cabecera_y_centroide": 13,
+  "sin_dane": 1,
+  "puntos_distintos": 1089,
+  "filas_salida": 1091,
+  "descartes": [
+   [
+    "MINTIC-5164-PERSONERIA_CONCORDIA_ANTIOQUIA",
+    "Personería de Concordia, Antioquia",
+    "Concordia",
+    "05209",
+    4.57087,
+    -74.29733,
+    242
+   ],
+   [
+    "MINTIC-5510-PERSONERIA_TOGUI_BOYACA",
+    "Personería de Togüí, Boyacá",
+    "Togüí",
+    "15816",
+    5.3906,
+    -73.51673,
+    59
+   ],
+   [
+    "MINTIC-5072-PERSONERIA_AGUAZUL_CASANARE",
+    "Personería de Aguazul, Casanare",
+    "Aguazul",
+    "85010",
+    4.64636,
+    -74.06325,
+    176
+   ],
+   [
+    "MINTIC-5010-PERSONERIA_CARMEN_DARIEN_CHOCO",
+    "Personería de Carmen del Darién, Chocó",
+    "Carmen Del Darién",
+    "27150",
+    5.69145,
+    -76.65898,
+    153
+   ],
+   [
+    "MINTIC-5737-PERSONERIA_MEDIO_SAN_JUAN_CHOCO",
+    "Personería de Medio San Juan, Chocó",
+    "Medio San Juan",
+    "27450",
+    5.69145,
+    -76.65898,
+    66
+   ],
+   [
+    "MINTIC-4988-PERSONERIA_CACHIPAY_CUNDINAMARCA",
+    "Personería de Cachipay, Cundinamarca",
+    "Cachipay",
+    "25123",
+    5.26674,
+    -74.56672,
+    61
+   ],
+   [
+    "MINTIC-5152-PERSONERIA_CHOCONTA_CUNDINAMARCA",
+    "Personería de Chocontá, Cundinamarca",
+    "Chocontá",
+    "25183",
+    4.80879,
+    -74.10307,
+    58
+   ],
+   [
+    "MINTIC-5579-PERSONERIA_DORADO_META",
+    "Personería de El Dorado, Meta",
+    "El Dorado",
+    "50270",
+    2.77526,
+    -72.86391,
+    149
+   ],
+   [
+    "MINTIC-5284-PERSONERIA_UNION_NARINO",
+    "Personería de La Unión, Nariño",
+    "La Unión - Nariño",
+    "52399",
+    0.8747,
+    -77.80998,
+    110
+   ],
+   [
+    "MINTIC-5471-PERSONERIA_SANTACRUZ_NARINO",
+    "Personería de Santacruz, Nariño",
+    "Santacruz",
+    "52699",
+    1.51723,
+    -77.25114,
+    58
+   ],
+   [
+    "MINTIC-5078-PERSONERIA_ALPUJARRA_TOLIMA",
+    "Personería de Alpujarra, Tolima",
+    "Alpujarra",
+    "73024",
+    3.39306,
+    -75.93553,
+    110
+   ],
+   [
+    "MINTIC-5336-PERSONERIA_MURILLO_TOLIMA",
+    "Personería de Murillo, Tolima",
+    "Murillo",
+    "73461",
+    3.80419,
+    -74.94281,
+    118
+   ],
+   [
+    "MINTIC-5535-PERSONERIA_VILLA_HERMOSA_TOLIMA",
+    "Personería de Villa Hermosa, Tolima",
+    "Villahermosa",
+    "73870",
+    4.16487,
+    -74.75787,
+    99
+   ]
+  ]
+ },
+ "entidades_nacionales_sede_central": {
+  "filas_fuente": 25,
+  "con_coordenada": 25,
+  "cod_COLP": 1,
+  "cod_ANT": 1,
+  "cod_JUD": 2,
+  "cod_DEF": 1,
+  "cod_POL": 1,
+  "cod_FIS": 1,
+  "cod_REG": 3,
+  "cod_ICBF": 1,
+  "cod_MED": 1,
+  "cod_INPEC": 1,
+  "cod_JEP": 1,
+  "cod_MJD": 1,
+  "cod_ITR": 1,
+  "cod_PRO": 1,
+  "cod_SIC": 1,
+  "cod_SNS": 2,
+  "cod_SSP": 1,
+  "cod_SFC": 1,
+  "cod_URT": 1,
+  "cod_MIG": 1,
+  "cod_UNP": 1,
+  "puntos_distintos": 23,
+  "filas_salida": 25,
+  "descartes": []
+ },
+ "policia": {
+  "filas_fuente": 1922,
+  "con_coordenada": 1921,
+  "cod_POL": 1921,
+  "igual_centroide": 9,
+  "descartado_>50km_de_cabecera_y_centroide": 1,
+  "sin_dane": 1310,
+  "puntos_distintos": 1916,
+  "filas_salida": 1921,
+  "descartes": [
+   [
+    "FGN-DEN-522",
+    "ESTACIÓN DE POLICÍA NARIÑO",
+    "NARIÑO",
+    "52480",
+    4.39797,
+    -74.8274,
+    443
+   ]
+  ]
+ },
+ "osm_juzgados": {
+  "filas_fuente": 228,
+  "sin_dane": 168,
+  "con_coordenada": 228,
+  "cod_JUD": 228,
+  "puntos_distintos": 228,
+  "filas_salida": 228,
+  "descartes": []
+ },
+ "osm_notarias": {
+  "filas_fuente": 145,
+  "sin_dane": 121,
+  "con_coordenada": 145,
+  "cod_NOT": 145,
+  "puntos_distintos": 145,
+  "filas_salida": 145,
+  "descartes": []
+ },
+ "osm_carceles": {
+  "filas_fuente": 170,
+  "sin_dane": 84,
+  "con_coordenada": 170,
+  "cod_INPEC": 170,
+  "puntos_distintos": 169,
+  "filas_salida": 170,
+  "descartes": []
+ }
+}

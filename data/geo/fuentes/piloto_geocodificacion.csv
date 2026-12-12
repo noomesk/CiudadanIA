@@ -1,0 +1,61 @@
+grupo,id,codigo,municipio,direccion,verdad_lat,verdad_lon,dist_verdad_centro_m,ovp_prec,ovp_det,ovp_err_m,ovp_dist_centro_m,nom_tipo,nom_err_m,nom_dist_centro_m,pho_tipo,pho_err_m,pho_dist_centro_m
+bogota,LA11992,CJU,BOGOTÁ,Calle 77 # 11-63 Bogotá,4.598501,-74.072375,12508,geocodificado_direccion,"cruce de vías, nodo compartido",7281,5766,building/university/building,7260,5737,building/university/house/Bogotá,7260,5737
+bogota,LA12006,CJU,BOGOTÁ,Avenida Boyacá # 66a-61 Bogotá,4.681674,-74.099453,4452,,dirección sin nomenclatura; 1 candidatos por nombre sin coincidencia inequívoca,,,,,,shop/hardware/house/Bogotá,896,3703
+bogota,LA12939,CJU,BOGOTÁ,Carrera 16A # 79-94,4.666986,-74.058206,5129,geocodificado_direccion,"cruce de vías, nodo compartido",133,5220,place/house/place,12,5136,place/house/house/Bogotá,12,5136
+bogota,LA11994,CJU,BOGOTÁ,Calle 60 # 7-12 Bogotá,4.651689,-74.065911,6629,geocodificado_direccion,"cruce de vías, nodo compartido",870,7398,highway/tertiary/tertiary,666,7251,landuse/residential/locality/Bogotá,6683,9652
+bogota,LA12015,CJU,BOGOTÁ,Calle 12 # 8-37 Bogotá,4.599752,-74.073213,12370,geocodificado_direccion,"cruce de vías, nodo compartido",273,12379,highway/tertiary/tertiary,4204,10526,amenity/parking/house/Bogotá,7511,5462
+bogota,LA12001,CJU,BOGOTÁ,calle 58a # 37-94 Bogotá,4.650041,-74.082333,6871,geocodificado_direccion,"cruce de vías, separación 38 m",146,6923,highway/residential/residential,215,6925,highway/residential/street/Bogotá,215,6925
+bogota,LA12005,CJU,BOGOTÁ,Calle 39 # 14-39 Bogotá,4.626681,-74.069369,9379,,las vías no se cruzan (2767 m); 1 candidatos por nombre sin coincidencia inequívoca,,,highway/residential/residential,237,9315,shop/beauty/house/Bogotá D.C.,387,9276
+bogota,LA12943,CJU,BOGOTÁ,Calle 161 # 16a – 25,4.739692,-74.039226,4843,,dirección sin nomenclatura; 1 candidatos por nombre sin coincidencia inequívoca,,,highway/residential/residential,503,5181,highway/pedestrian/street/Bogotá,2752,4032
+bogota,LA12003,CJU,BOGOTÁ,Carrera 5 # 21-75 Bogotá,4.605613,-74.068666,11723,geocodificado_direccion,"cruce de vías, nodo compartido",108,11666,highway/tertiary/tertiary,2940,8928,building/yes/house/Bogotá D.C.,286,11546
+bogota,LA12021,CJU,BOGOTÁ,Calle 68 # 12-40 Bogotá,4.654098,-74.062256,6419,geocodificado_direccion,"cruce de vías, nodo compartido",49,6396,highway/tertiary/tertiary,8575,5843,office/association/house/Bogotá D.C.,4962,7133
+bogota,LA12013,CJU,BOGOTÁ,Calle 12 # 0-71 Bogotá,4.595356,-74.068588,12864,,las vías no se cruzan (2863 m); 1 candidatos por nombre sin coincidencia inequívoca,,,building/university/building,122,12829,building/university/house/Santa Fé,122,12829
+bogota,LA12944,CJU,BOGOTÁ,CRA 6 # 118-60,4.695128,-74.030584,4926,geocodificado_direccion,"cruce de vías, nodo compartido",51,4923,,,,building/yes/house/Bogotá,2072,2874
+medellin,LA17119,INS,MEDELLÍN,CALLE PRINCIPAL PALACIO MUNICIPAL,6.25669,-75.56034,1781,,dirección sin nomenclatura; 5 candidatos por nombre sin coincidencia inequívoca,,,,,,highway/residential/street/Medellín,4737,6379
+medellin,LA8762,CJU,MEDELLÍN,Carrera 74 # 52,6.262315,-75.588818,2218,,dirección sin nomenclatura,,,highway/tertiary/tertiary,191,2292,tourism/museum/house/Medellín,2438,705
+medellin,LA16951,POL,MEDELLÍN,CALLE 2 C CARRERA 13 A ESQUINA BARRIO 21 DE ENERO,6.277334,-75.6361549,7552,,las vías no se cruzan (1080 m); 56 candidatos por nombre sin coincidencia inequívoca,,,,,,,,
+medellin,LA26558,CC,MEDELLÍN,TRANSVERSAL 51 A # 67 B-90,6.257716,-75.583069,1406,,las vías no se cruzan (118 m),,,,,,building/yes/house/Medellín,184,1589
+medellin,LA28938,POL,MEDELLÍN,CARRERA 2 # 8-33 BARRIO SAN FRANCISCO,6.2593745,-75.6042633,3527,,las vías no se cruzan (3972 m); 56 candidatos por nombre sin coincidencia inequívoca,,,,,,,,
+medellin,LA26557,CC,MEDELLÍN,CARRERA 55 # 49-51,6.251117,-75.572707,327,geocodificado_direccion,"cruce de vías, nodo compartido",80,268,highway/secondary/secondary,4502,4815,tourism/gallery/house/Medellín,62,311
+medellin,LA12953,CJU,MEDELLÍN,Calle 51 # 65-240,6.258561,-75.583777,1528,geocodificado_direccion,"cruce de vías, nodo compartido",395,1147,highway/residential/residential,1824,3279,tourism/hostel/house/Medellín,2871,1538
+medellin,LA26561,CC,MEDELLÍN,TRANSVERSAL 35 # 72-92,6.241045,-75.596188,2567,,las vías no se cruzan (152 m),,,highway/residential/residential,78,2553,amenity/clinic/house/Medellín,168,2533
+medellin,LA134,CC,MEDELLÍN,AVENIDA LAS AMÉRICAS # 46-35,6.24097139999999,-75.5835614999999,1335,,dirección sin nomenclatura,,,,,,amenity/clinic/house/Medellín,3293,4528
+medellin,LA28030,ORIP,MEDELLÍN,CARRERA 17 # 11-50 BARRIO LAS AMERICAS,6.22841289999999,-75.5728676,2251,,las vías no se cruzan (1418 m),,,,,,,,
+medellin,LA17125,INS,MEDELLÍN,CALLE 14 # 15-95,6.2529003,-75.5645991999999,1168,,las vías no se cruzan (166 m); 5 candidatos por nombre sin coincidencia inequívoca,,,highway/tertiary/tertiary,12536,11384,highway/tertiary/street/Medellín,4128,4553
+medellin,LA17110,INS,MEDELLÍN,CALLE # 3 5-47,6.25669,-75.56034,1781,,dirección sin nomenclatura; 5 candidatos por nombre sin coincidencia inequívoca,,,highway/tertiary/tertiary,6347,5718,amenity/love_hotel/house/Medellín,2827,1710
+barranquilla,LA27993,ORIP,BARRANQUILLA,CARRERA 11 # 10- 13,10.9830814,-74.7798783,3771,geocodificado_direccion,"cruce de vías, nodo compartido",10461,6745,highway/residential/residential,3676,6710,place/house/house/Barranquilla,6076,5106
+barranquilla,LA28470,CJ,BARRANQUILLA,CALLE 38 CON CARRERA 8 MERCADO PÚBLICO,10.9686337,-74.8070856,3944,geocodificado_direccion,"cruce de vías, nodo compartido",2913,6627,,,,leisure/park/other/Localidad Norte - Centro Histórico,2204,2067
+barranquilla,LA12946,CJU,BARRANQUILLA,Calle 90 #46-112,11.00419,-74.823581,1812,geocodificado_direccion,"cruce de vías, nodo compartido",115,1908,highway/tertiary/tertiary,264,1778,shop/chemist/house/Barranquilla,343,2147
+barranquilla,LA28922,POL,BARRANQUILLA,CALLE 28 B CARRERA 16 C-14 BARRIO EL CARMEN SECTOR PATEE GALLO,10.9437356,-74.7773073999999,7454,,las vías no se cruzan (3486 m); 53 candidatos por nombre sin coincidencia inequívoca,,,,,,,,
+barranquilla,LA28107,ORIP,BARRANQUILLA,CALLE 7 # 11-06 BARRIO CENTRO DIAGONAL A LA CASA CURAL,10.9979603,-74.7890317,2075,,las vías no se cruzan (322 m),,,,,,,,
+barranquilla,LA28387,CJ,BARRANQUILLA,DIAGONAL 8 # 2 - 48 ESQUINA BARRIO EL ROCIO,11.0291778,-74.8660812,7027,,las vías no se cruzan (279 m); 2 candidatos por nombre sin coincidencia inequívoca,,,,,,,,
+barranquilla,LA11242,COLP,BARRANQUILLA,CALLE 4A NO 10 - 33 ALCALDIA MUNICIPAL DE AGUACHICA,11.0051511,-74.8210096999999,1536,,vías en OSM: principal=0 generadora=53,,,,,,,,
+barranquilla,LA28971,POL,BARRANQUILLA,SIN NOMENCLATURA,10.9979325,-74.7889258,2087,,dirección sin nomenclatura; 53 candidatos por nombre sin coincidencia inequívoca,,,,,,shop/motorcycle_repair/house/Barranquilla,6800,7935
+capital,LA11865,CJU,CARTAGENA,Calle Real de Ternera # 30 - 966; Edificio Bancolombia,10.386631,-75.465952,1553,,dirección sin nomenclatura,,,,,,,,
+capital,LA2246,CJU,PASTO,Carrera 22 Calle 19 Esquina Piso 1,1.21294,-77.277421,1217,geocodificado_direccion,"cruce de vías, nodo compartido",57,1238,,,,,,
+capital,LA24850,INPEC,POPAYÁN,Carrera 24 # 21-23,2.4767767,-76.5831111,4998,,las vías no se cruzan (231 m),,,highway/residential/residential,5909,1113,highway/secondary/street/Popayán,5241,662
+capital,LA11863,CJU,CARTAGENA,Centro Calle de la Soledad N° 5 -70,10.425166,-75.550176,8618,,dirección sin nomenclatura,,,,,,building/yes/house/Cartagena de Indias,13,8627
+capital,LA11867,CJU,CARTAGENA,"Carrera 50 #31-21, Cartagena, Bolívar; Av. Pedro Heredia Sector Cuatro Vientos #31-50",10.407336,-75.501963,3059,geocodificado_direccion,"cruce de vías, separación 4 m",33,3039,highway/tertiary/tertiary,93,3086,,,
+capital,LA11862,CJU,CARTAGENA,"Claustro de San Agustín Centro, Carrera 6 # 36-100, Calle de la Universidad, Cartagena",10.425693,-75.549577,8585,,las vías no se cruzan (2983 m),,,,,,,,
+capital,LA11868,CJU,CARTAGENA,Pie de la Popa Calle Real # 20-177,10.419893,-75.531982,6582,,dirección sin nomenclatura,,,,,,highway/secondary/street/Cartagena de Indias,195,6775
+capital,LA11866,CJU,CARTAGENA,"Avenida Pedro de Heredia, Calle 49A #31-45, Sector Tesca",10.421849,-75.536429,7113,,las vías no se cruzan (1580 m),,,highway/trunk/trunk,1922,5201,amenity/university/house/Cartagena,3827,3307
+capital,LA12961,CJU,VALLEDUPAR,Calle 14 con 13,10.4504479,-73.2606842,3237,,dirección sin nomenclatura,,,,,,building/house/house/Valledupar,3540,604
+capital,LA4806,CJ,RIOHACHA,Calle 38 Con Carrera 8 Mercado Público,11.5505071,-72.9151654,1356,,las vías no se cruzan (194 m),,,,,,building/residential/house/Riohacha,2548,1562
+capital,LA12960,CJU,VALLEDUPAR,Calle 5 # 22-170,10.4829182,-73.2723588,3286,geocodificado_direccion,"cruce de vías, separación 31 m",129,3167,highway/residential/residential,381,3110,amenity/place_of_worship/house/Valledupar,781,2797
+capital,LA11864,CJU,CARTAGENA,Calle 31 No. 19 - 51 Barrio Pie de la Popa,10.421442,-75.534678,6924,geocodificado_direccion,"cruce de vías, nodo compartido",46,6968,,,,,,
+municipio,LA15527,ICBF,ITAGUI,CARRERA 27 # 26-51 SUR BARRIO CENTENARIO,6.1728863,-75.6095946,1167,,vías en OSM: principal=0 generadora=2,,,,,,,,
+municipio,LA28213,ORIP,EL CARMEN DE BOLÍVAR,Calle 25 # 48-47 Barrio Centro El Carmen de Bolívar,9.7171225,-75.1225195999999,863,geocodificado_direccion,"cruce de vías, nodo compartido",39,841,,,,,,
+municipio,LA168,CC,SOPETRÁN,CARRERA 3 # 1-83,6.48466999999999,-75.8208399999999,8759,,vías en OSM: principal=0 generadora=0,,,,,,highway/residential/street/Sopetrán,8758,37
+municipio,LA15661,ICBF,EL CARMEN DE VIBORAL,CARRERA 50 # 26-51 CAN,6.08308999999999,-75.3347479999999,309,,vías en OSM: principal=0 generadora=4,,,,,,,,
+municipio,LA16036,ALC,Chia,Carrera 11 # 11-29,4.8587658,-74.0605552,1259,geocodificado_direccion,"cruce de vías, nodo compartido",259,1164,highway/residential/residential,3225,2042,highway/tertiary/street/Chía,1049,821
+municipio,LA12724,SSM,Chia,Carrera 11 # 11-29,4.851088,-74.0468339999999,1586,geocodificado_direccion,"cruce de vías, nodo compartido",1902,1164,highway/residential/residential,3301,2042,highway/tertiary/street/Chía,2210,821
+municipio,LA26841,NOT,CHÍA,"Calle 12 # 12-22,Calle del antiguo teatro",4.86217,-74.06128,1184,geocodificado_direccion,"cruce de vías, nodo compartido",16,1173,highway/tertiary/tertiary,1173,745,,,
+municipio,LA11996,CJU,CHÍA,Carrera 12 # 12-55 2 piso Chía,4.846828,-74.029409,3107,geocodificado_direccion,"cruce de vías, nodo compartido",3906,1173,,,,amenity/school/house/Chía,3430,892
+municipio,LA28020,ORIP,ENVIGADO,CARRERA 6 # 8-82 PISO 1,6.16487,-75.5757499999999,919,,vías en OSM: principal=0 generadora=0,,,,,,,,
+municipio,LA12168,TTO,SOATÁ,Calle 11 Carrera 4 Esquina,6.336551,-72.680513,1028,geocodificado_direccion,"cruce de vías, nodo compartido",105,1087,,,,amenity/bar/house/San Luis de Gaceno,176932,177531
+municipio,LA28731,PER,PEDRAZA,Carrera 5 # 1-05,10.1878452,-74.9167843999999,75,geocodificado_direccion,"cruce de vías, nodo compartido",123,176,highway/residential/residential,17642,17614,highway/residential/street/Pedraza,95,124
+municipio,LA28909,POL,SOLEDAD,CALLE ATRÁS # 18A-39 BARRIO CENTRO,10.9204675,-74.7760131,2554,,dirección sin nomenclatura; 6 candidatos por nombre sin coincidencia inequívoca,,,,,,,,
+municipio,LA18382,ITR,TIERRALTA,Calle 7 # 14-64,8.17668619999999,-76.0609127999999,589,geocodificado_direccion,"cruce de vías, nodo compartido",205,433,highway/residential/residential,452,227,building/commercial/house/Tierralta,12,577
+municipio,LA9039,COM,Chia,Carrera 11 # 11-29,4.8745561,-74.0402503999999,1607,geocodificado_direccion,"cruce de vías, nodo compartido",2722,1164,highway/residential/residential,631,2042,highway/tertiary/street/Chía,2075,821
+municipio,LA18444,ICBF,EL CARMEN DE BOLÍVAR,Calle 25 # 47-17,9.7182768,-75.1218976,743,geocodificado_direccion,"cruce de vías, nodo compartido",154,889,highway/residential/residential,800,1459,highway/residential/street/El Carmen de Bolívar,481,698
+municipio,LA12214,TTO,CHÍA,Calle 17 # 8-07,4.86381,-74.05509,474,geocodificado_direccion,"cruce de vías, nodo compartido",175,572,highway/residential/residential,268,221,highway/secondary/street/Chía,160,558
