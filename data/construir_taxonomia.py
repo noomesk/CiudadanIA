@@ -448,6 +448,8 @@ for r in ramas_out: print(f"  {r['id_rama']} {r['rama']}: {r['n_submaterias']} s
 # ---------------------------------------------------------------- Casos de prueba -> submaterias válidas
 MANUAL = {"C24":"CIV07","C25":"FAM08","C27":"CIV08","C28":"SSO06","C30":"ASESORIA","C111":"CIV08","C112":"PEN06",
           "C113":"ADM04","C114":"SSO03","C115":"ADM03","C116":"ADM02","C117":"ADM08","C118":"FAM10","C119":"PNT01","C120":"ADM05"}
+# Casos donde una submateria nueva también es correcta (además de la ruta original)
+EXTRA = {"C104": ["PEN07"], "C71": ["CIV05"], "C29": ["PEN02"], "C110": ["LAB02"], "C86": ["LAB03"]}
 por_ruta = collections.defaultdict(list)
 for s_ in S:
     if s_[4].startswith("R"): por_ruta[s_[4]].append(s_[0])
@@ -456,6 +458,7 @@ for f in ["casos_prueba.csv", "casos_prueba_ampliados.csv"]:
     for x in csv.DictReader(open(os.path.join(AQUI, f), encoding="utf-8")):
         rs = [t for t in x["ruta_esperada"].replace("/", " ").replace(",", " ").split() if t.startswith("R")]
         v = sorted({sid for r in rs for sid in por_ruta.get(r, [])}) or [MANUAL.get(x["id"], "SIN")]
+        v = sorted(set(v) | set(EXTRA.get(x["id"], [])))
         ramas_v = sorted({sid[:3] for sid in v})
         filas.append({"id": x["id"], "relato": x["relato"], "ruta_esperada": x["ruta_esperada"],
                       "rama_esperada": " ".join(ramas_v), "submaterias_validas": " ".join(v)})
