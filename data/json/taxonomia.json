@@ -390,7 +390,13 @@
    "norma_base": "Ley 1098 de 2006 arts. 24 y 111; Ley 2220 de 2022 art. 69",
    "remitir_a_persona_si": "Hay violencia: va primero FAM03.",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Garantía del derecho de alimentos, visitas y custodia",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T700",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 2,
+   "sentencias_ancla": "T-242/26 T-372/25"
   },
   {
    "id_submateria": "FAM02",
@@ -409,7 +415,13 @@
    "norma_base": "Ley 1098 de 2006; Ley 2220 de 2022 art. 69",
    "remitir_a_persona_si": "Hay violencia o el niño está en riesgo.",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Garantía del derecho de alimentos, visitas y custodia",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T700",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 7,
+   "sentencias_ancla": "T-248/26 T-173/26"
   },
   {
    "id_submateria": "FAM03",
@@ -428,7 +440,13 @@
    "norma_base": "Ley 294 de 1996; Ley 1257 de 2008; Ley 1542 de 2012; Ley 2126 de 2021",
    "remitir_a_persona_si": "Siempre: riesgo para la vida va a 123 primero.",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Comisarías de familia",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T85526",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 21,
+   "sentencias_ancla": "T-091/26 T-322/26"
   },
   {
    "id_submateria": "FAM04",
@@ -444,10 +462,16 @@
    "si_no_hay_acuerdo": "Juzgado de familia (o municipal donde no hay)",
    "conciliacion_previa": "opcional",
    "nota": "De mutuo acuerdo: notaría. Sin acuerdo: se puede conciliar alimentos, custodia y bienes antes del juez.",
-   "norma_base": "Ley 25 de 1992; Ley 1564 de 2012 (CGP)",
+   "norma_base": "Ley 25 de 1992; Ley 1564 de 2012 art. 22 num. 1",
    "remitir_a_persona_si": "Hay violencia (FAM03) o hijos sin acuerdo (FAM01, FAM02).",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Fijación de residencia separada",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T7694",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-193/26"
   },
   {
    "id_submateria": "FAM05",
@@ -466,7 +490,13 @@
    "norma_base": "Ley 54 de 1990; Ley 979 de 2005; Ley 2220 de 2022 art. 69",
    "remitir_a_persona_si": "Pasaron más de 1 año desde la separación (plazo para pedir los bienes).",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Audiencia Conciliación Extrajudicial en Comisarías de Familia",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T85765",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "FAM06",
@@ -482,10 +512,16 @@
    "si_no_hay_acuerdo": "Juzgado de familia (o municipal donde no hay); Juzgado civil o promiscuo municipal",
    "conciliacion_previa": "opcional",
    "nota": "Con acuerdo de todos: notaría. Sin acuerdo: juez de familia (mayor cuantía) o juez municipal (menor y mínima cuantía).",
-   "norma_base": "Decreto 902 de 1988; Ley 1564 de 2012 arts. 17, 18 y 22",
+   "norma_base": "Decreto 902 de 1988 (compilado en el Decreto 1069 de 2015); Ley 1564 de 2012 arts. 17 num. 2, 18 num. 4, 22 num. 9 y 487",
    "remitir_a_persona_si": "Hay menores herederos o deudas grandes.",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Registro de instrumentos públicos",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T418",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "FAM07",
@@ -504,7 +540,13 @@
    "norma_base": "Ley 75 de 1968; Ley 721 de 2001; Ley 1098 de 2006",
    "remitir_a_persona_si": "Impugnar una paternidad ya registrada: remitir a consultorio jurídico.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Reconocimiento voluntario de paternidad o maternidad de un niño, niña o adolescente",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T702",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "FAM08",
@@ -523,7 +565,13 @@
    "norma_base": "Ley 1098 de 2006 arts. 50 a 52 y 96",
    "remitir_a_persona_si": "Siempre que haya riesgo para el niño.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Privación y/o suspensión de la patria potestad",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T721",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 10,
+   "sentencias_ancla": "T-276/26 T-092/26"
   },
   {
    "id_submateria": "FAM09",
@@ -542,7 +590,13 @@
    "norma_base": "Ley 1850 de 2017; Ley 1251 de 2008",
    "remitir_a_persona_si": "Riesgo para la vida o la salud.",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Comisarías de familia",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T85526",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 3,
+   "sentencias_ancla": "T-229/26 T-087/26"
   },
   {
    "id_submateria": "FAM10",
@@ -561,7 +615,13 @@
    "norma_base": "Ley 1996 de 2019",
    "remitir_a_persona_si": "La persona no puede expresar su voluntad de ninguna forma.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Servicio de valoración de apoyos.",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T89511",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 2,
+   "sentencias_ancla": "T-303/26 T-187/26"
   },
   {
    "id_submateria": "LAB01",
@@ -580,7 +640,13 @@
    "norma_base": "Código Sustantivo del Trabajo; Ley 2220 de 2022",
    "remitir_a_persona_si": "Pasaron cerca de 3 años desde el hecho (prescripción).",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Intervención del Inspector de Trabajo para demostrar los créditos por salarios, cesantías, prestaciones sociales, indemnizaciones y demás acreencias laborales",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T80846",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 2,
+   "sentencias_ancla": "T-409/26 T-360/26"
   },
   {
    "id_submateria": "LAB02",
@@ -599,7 +665,13 @@
    "norma_base": "Ley 1010 de 2006 arts. 9 y 12",
    "remitir_a_persona_si": "Hay agresión física o sexual (PEN03).",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Orientación laboral",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T33683",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 2,
+   "sentencias_ancla": "T-178/26 T-403/25"
   },
   {
    "id_submateria": "LAB03",
@@ -618,7 +690,13 @@
    "norma_base": "Código Sustantivo del Trabajo; Ley 100 de 1993",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Orientación laboral",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T33683",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-155/25"
   },
   {
    "id_submateria": "LAB04",
@@ -637,7 +715,13 @@
    "norma_base": "Ley 1562 de 2012; Decreto 1072 de 2015",
    "remitir_a_persona_si": "Incapacidad larga o pérdida de capacidad.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Reporte de los accidentes de trabajo y las enfermedades laborales.",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T399",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-115/25"
   },
   {
    "id_submateria": "LAB05",
@@ -656,7 +740,13 @@
    "norma_base": "Código Sustantivo del Trabajo arts. 239 a 241; Ley 361 de 1997 art. 26; Decreto 2591 de 1991",
    "remitir_a_persona_si": "Siempre conviene asesoría: remitir a consultorio jurídico.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Autorización para terminación de contratos de trabajadoras en estado de embarazo o lactancia",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T100",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 50,
+   "sentencias_ancla": "T-489/25 T-123/26"
   },
   {
    "id_submateria": "SSO01",
@@ -672,10 +762,16 @@
    "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal",
    "conciliacion_previa": "no aplica",
    "nota": "La Supersalud tiene función jurisdiccional; si hay urgencia, tutela.",
-   "norma_base": "Ley 1751 de 2015; Ley 1122 de 2007 art. 41; Ley 1949 de 2019; Decreto 2591 de 1991",
+   "norma_base": "Ley 1751 de 2015; Ley 1122 de 2007 art. 41 (modificado por la Ley 1949 de 2019 art. 6); Decreto 2591 de 1991",
    "remitir_a_persona_si": "Riesgo para la vida: tutela de inmediato.",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 93,
+   "sentencias_ancla": "T-315/26 T-500/25"
   },
   {
    "id_submateria": "SSO02",
@@ -694,7 +790,13 @@
    "norma_base": "Ley 100 de 1993; Ley 1438 de 2011",
    "remitir_a_persona_si": "",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Encuesta del sistema de identificación y clasificación de potenciales beneficiarios de programas sociales - SISBEN",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T4792",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-435/25"
   },
   {
    "id_submateria": "SSO03",
@@ -713,7 +815,13 @@
    "norma_base": "Ley 100 de 1993; Ley 1755 de 2015",
    "remitir_a_persona_si": "Siempre conviene asesoría: remitir a consultorio jurídico.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Pensión de vejez en el Régimen de Prima Media",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T78",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 77,
+   "sentencias_ancla": "T-177/26 T-161/26"
   },
   {
    "id_submateria": "SSO04",
@@ -732,7 +840,13 @@
    "norma_base": "Ley 100 de 1993; Decreto 1427 de 2022",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Calificación en primera oportunidad",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T1126",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-009/25"
   },
   {
    "id_submateria": "SSO05",
@@ -748,10 +862,16 @@
    "si_no_hay_acuerdo": "Juzgado laboral",
    "conciliacion_previa": "no aplica",
    "nota": "La primera calificación la hace la EPS, ARL o fondo; se apela ante la junta regional y luego la nacional.",
-   "norma_base": "Decreto 1072 de 2015; Decreto 1352 de 2013",
+   "norma_base": "Decreto 1072 de 2015, Libro 2, Parte 2, Título 5, Capítulo 1 (arts. 2.2.5.1.1 y ss.)",
    "remitir_a_persona_si": "Hay plazos cortos para apelar: remitir a consultorio jurídico.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Calificación en primera oportunidad",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T1126",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 8,
+   "sentencias_ancla": "T-072/26 T-379/25"
   },
   {
    "id_submateria": "CIV01",
@@ -770,7 +890,13 @@
    "norma_base": "Ley 820 de 2003; Ley 1564 de 2012 art. 384; Ley 2220 de 2022",
    "remitir_a_persona_si": "Desalojo con fecha ya fijada.",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "CIV02",
@@ -789,7 +915,13 @@
    "norma_base": "Ley 1564 de 2012 arts. 419 a 421 (monitorio); Ley 2220 de 2022",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "CIV03",
@@ -805,10 +937,16 @@
    "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal",
    "conciliacion_previa": "no aplica",
    "nota": "Trámite de insolvencia de persona natural no comerciante.",
-   "norma_base": "Ley 1564 de 2012 arts. 531 y siguientes",
-   "remitir_a_persona_si": "La persona tiene negocio propio (régimen distinto).",
+   "norma_base": "Ley 1564 de 2012 arts. 531 y siguientes (modificados por la Ley 2445 de 2025)",
+   "remitir_a_persona_si": "La persona tiene un negocio: confirmar en el centro de conciliación qué régimen aplica.",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "CIV04",
@@ -827,7 +965,13 @@
    "norma_base": "Código Civil; Ley 1564 de 2012; Ley 2220 de 2022",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "CIV05",
@@ -846,7 +990,13 @@
    "norma_base": "Código Civil art. 2341; Ley 2220 de 2022",
    "remitir_a_persona_si": "Hubo heridos (PEN07).",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "CIV06",
@@ -865,7 +1015,13 @@
    "norma_base": "Código Civil; Ley 1564 de 2012 arts. 375 y 406; Ley 1561 de 2012",
    "remitir_a_persona_si": "Siempre conviene asesoría: remitir a consultorio jurídico.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Postulación bien(es) fiscales titulables a sus ocupantes",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T22988",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-282/26"
   },
   {
    "id_submateria": "CIV07",
@@ -881,10 +1037,16 @@
    "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal",
    "conciliacion_previa": "opcional",
    "nota": "Comité de convivencia del conjunto; si es ruido o mascotas, va a POL01.",
-   "norma_base": "Ley 675 de 2001; Ley 2450 de 2025",
+   "norma_base": "Ley 675 de 2001",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Consulta Registro Único de Administradores de Propiedad Horizontal",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T89509",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 6,
+   "sentencias_ancla": "T-233/26 T-182/26"
   },
   {
    "id_submateria": "COM01",
@@ -903,7 +1065,13 @@
    "norma_base": "Ley 1480 de 2011 (arts. 7, 47 y 58)",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Registro de Consumidor/Proveedor en SICFACILITA",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T60953",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "COM02",
@@ -922,7 +1090,13 @@
    "norma_base": "Ley 1328 de 2009",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 5,
+   "sentencias_ancla": "T-469/25 T-228/25"
   },
   {
    "id_submateria": "COM03",
@@ -938,10 +1112,16 @@
    "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal",
    "conciliacion_previa": "no aplica",
    "nota": "Si el operador no responde a tiempo, la SIC.",
-   "norma_base": "Ley 1341 de 2009; régimen de protección de usuarios de la CRC",
+   "norma_base": "Ley 1341 de 2009; Resolución CRC 5111 de 2017 (compilada en la Resolución CRC 5050 de 2016)",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Registro de Consumidor/Proveedor en SICFACILITA",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T60953",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "COM04",
@@ -960,7 +1140,13 @@
    "norma_base": "Ley 1266 de 2008; Ley 1581 de 2012; Ley 2157 de 2021",
    "remitir_a_persona_si": "",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 6,
+   "sentencias_ancla": "T-379/26 T-208/26"
   },
   {
    "id_submateria": "COM05",
@@ -979,7 +1165,13 @@
    "norma_base": "Ley 1328 de 2009; Ley 1273 de 2009",
    "remitir_a_persona_si": "",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "COM06",
@@ -998,7 +1190,13 @@
    "norma_base": "Código de Comercio; Ley 1564 de 2012; Ley 2220 de 2022",
    "remitir_a_persona_si": "Siempre conviene asesoría: remitir a consultorio jurídico.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Conciliación",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T706",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "PEN01",
@@ -1014,10 +1212,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "depende",
    "nota": "En algunos casos (hurto o estafa de menor cuantía) la Fiscalía cita primero a conciliar. La Fiscalía indica cuál aplica.",
-   "norma_base": "Ley 906 de 2004 arts. 74 y 522",
+   "norma_base": "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "PEN02",
@@ -1033,10 +1237,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "depende",
    "nota": "Lesiones leves: puede haber conciliación previa en la Fiscalía; amenazas van directo a denuncia.",
-   "norma_base": "Ley 906 de 2004 arts. 74 y 522",
+   "norma_base": "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022",
    "remitir_a_persona_si": "Amenaza de muerte: 123 y protección.",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Medidas de protección individual",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T17622",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "PEN03",
@@ -1055,7 +1265,13 @@
    "norma_base": "Ley 1719 de 2014; Ley 1257 de 2008; Ley 1098 de 2006",
    "remitir_a_persona_si": "Siempre: atención en salud y acompañamiento.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "PEN04",
@@ -1071,10 +1287,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "requisito",
    "nota": "Conciliación previa antes de la querella (centro, conciliador en equidad o fiscal). Para retirar una publicación: tutela.",
-   "norma_base": "Ley 906 de 2004 arts. 74 y 522; Decreto 2591 de 1991",
+   "norma_base": "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022; Decreto 2591 de 1991",
    "remitir_a_persona_si": "",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 12,
+   "sentencias_ancla": "T-348/26 T-241/26"
   },
   {
    "id_submateria": "PEN05",
@@ -1093,7 +1315,13 @@
    "norma_base": "Ley 1273 de 2009",
    "remitir_a_persona_si": "",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "PEN06",
@@ -1112,7 +1340,13 @@
    "norma_base": "Ley 941 de 2005; Ley 906 de 2004",
    "remitir_a_persona_si": "Siempre: remitir a defensor público.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Defensoría pública",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T33676",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 4,
+   "sentencias_ancla": "T-069/26 T-042/26"
   },
   {
    "id_submateria": "PEN07",
@@ -1128,10 +1362,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "depende",
    "nota": "Lesiones culposas: puede haber conciliación previa en la Fiscalía.",
-   "norma_base": "Ley 906 de 2004 arts. 74 y 522; Ley 769 de 2002",
+   "norma_base": "Ley 906 de 2004 art. 74 (modificado por la Ley 1826 de 2017 art. 5) y art. 522; Ley 2220 de 2022; Ley 769 de 2002",
    "remitir_a_persona_si": "Muerte o heridas graves.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Reconocimiento y pago de indemnizaciones por muerte y gastos funerarios e incapacidad permanente a víctimas de eventos catastróficos, terroristas y de accidentes de tránsito o a sus beneficiarios",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T70014",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "POL01",
@@ -1147,10 +1387,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "opcional",
    "nota": "Mediación del conciliador en equidad o la casa de justicia.",
-   "norma_base": "Ley 1801 de 2016 art. 33; Ley 2450 de 2025",
+   "norma_base": "Ley 1801 de 2016 art. 33 (modificado por la Ley 2450 de 2025 art. 18) y arts. 116 a 124",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-103/26"
   },
   {
    "id_submateria": "POL02",
@@ -1169,7 +1415,13 @@
    "norma_base": "Ley 1801 de 2016 arts. 77 y 79",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 2,
+   "sentencias_ancla": "T-326/26 T-284/26"
   },
   {
    "id_submateria": "POL03",
@@ -1188,7 +1440,13 @@
    "norma_base": "Ley 1801 de 2016 art. 140; Ley 1755 de 2015",
    "remitir_a_persona_si": "Daño a una persona o su casa por la obra (ADM06).",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Orientación y atención de solicitudes relacionadas con convivencia y control urbanístico",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T89843",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 5,
+   "sentencias_ancla": "T-201/26 T-211/25"
   },
   {
    "id_submateria": "POL04",
@@ -1207,7 +1465,13 @@
    "norma_base": "Ley 1801 de 2016 art. 135",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Orientación y atención de solicitudes relacionadas con convivencia y control urbanístico",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T89843",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-337/26"
   },
   {
    "id_submateria": "POL05",
@@ -1223,10 +1487,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "no aplica",
    "nota": "Si el maltrato es grave, la persona puede denunciar; la Fiscalía lo evalúa.",
-   "norma_base": "Ley 1801 de 2016 arts. 116 a 124; Ley 1774 de 2016",
+   "norma_base": "Ley 1801 de 2016 arts. 116 a 134; Ley 1774 de 2016",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 3,
+   "sentencias_ancla": "T-190/26 T-526/25"
   },
   {
    "id_submateria": "POL06",
@@ -1245,7 +1515,13 @@
    "norma_base": "Ley 1801 de 2016",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "ADM01",
@@ -1264,7 +1540,13 @@
    "norma_base": "Ley 1755 de 2015; Decreto 2591 de 1991",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Asistencia jurídica",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T81578",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 9,
+   "sentencias_ancla": "T-376/26 T-354/26"
   },
   {
    "id_submateria": "ADM02",
@@ -1283,7 +1565,13 @@
    "norma_base": "Ley 769 de 2002; Ley 1801 de 2016; Ley 1755 de 2015",
    "remitir_a_persona_si": "Plazos cortos para pedir la audiencia.",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Consulta de comparendos",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T89788",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-189/26"
   },
   {
    "id_submateria": "ADM03",
@@ -1302,7 +1590,13 @@
    "norma_base": "Decreto 1260 de 1970; Decreto 999 de 1988",
    "remitir_a_persona_si": "",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Corrección o rectificación del registro civil de nacimiento, matrimonio o defunción",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T49",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 6,
+   "sentencias_ancla": "T-141/26 T-401/25"
   },
   {
    "id_submateria": "ADM04",
@@ -1318,10 +1612,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "no aplica",
    "nota": "Las demás puertas (comisaría, Fiscalía, EPS) atienden sin importar el estatus migratorio.",
-   "norma_base": "Decreto 216 de 2021",
-   "remitir_a_persona_si": "",
+   "norma_base": "Decreto 216 de 2021; Decreto 1209 de 2024",
+   "remitir_a_persona_si": "El registro del PPT para adultos ya cerró: Migración Colombia confirma qué vía aplica hoy.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Permiso por Protección Temporal",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T79504",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 17,
+   "sentencias_ancla": "T-237/26 T-149/26"
   },
   {
    "id_submateria": "ADM05",
@@ -1337,10 +1637,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "no aplica",
    "nota": "Queja disciplinaria; si la persona quiere denunciar un posible delito, la Fiscalía lo evalúa.",
-   "norma_base": "Ley 1952 de 2019",
+   "norma_base": "Ley 1952 de 2019 (modificada por la Ley 2094 de 2021)",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "ADM06",
@@ -1359,7 +1665,13 @@
    "norma_base": "Ley 1437 de 2011 arts. 140 y 164; Ley 2220 de 2022",
    "remitir_a_persona_si": "Siempre: hay plazo de 2 años; remitir a consultorio jurídico.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 17,
+   "sentencias_ancla": "T-105/26 T-086/26"
   },
   {
    "id_submateria": "ADM07",
@@ -1378,7 +1690,13 @@
    "norma_base": "Ley 1755 de 2015",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Colombia Mayor",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T81684",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 3,
+   "sentencias_ancla": "T-361/26 T-278/26"
   },
   {
    "id_submateria": "SPD01",
@@ -1397,7 +1715,13 @@
    "norma_base": "Ley 142 de 1994 arts. 152 a 159",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Presentación de reclamos contra entidades inspeccionadas, vigiladas y controladas por la Superintendencia de Servicios Públicos Domiciliarios",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T25275",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "SPD02",
@@ -1416,7 +1740,13 @@
    "norma_base": "Ley 142 de 1994 arts. 137 y 140",
    "remitir_a_persona_si": "",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Presentación de reclamos contra entidades inspeccionadas, vigiladas y controladas por la Superintendencia de Servicios Públicos Domiciliarios",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T25275",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 8,
+   "sentencias_ancla": "T-238/26 T-188/26"
   },
   {
    "id_submateria": "SPD03",
@@ -1432,10 +1762,16 @@
    "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal",
    "conciliacion_previa": "no aplica",
    "nota": "El estrato lo revisa la alcaldía (comité permanente de estratificación).",
-   "norma_base": "Ley 142 de 1994 art. 101",
+   "norma_base": "Ley 142 de 1994 arts. 101 y 104",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Revisión del estrato urbano o rural",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T34116",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 4,
+   "sentencias_ancla": "T-106/26 T-239/26"
   },
   {
    "id_submateria": "CON01",
@@ -1454,7 +1790,13 @@
    "norma_base": "Ley 1482 de 2011; Decreto 2591 de 1991",
    "remitir_a_persona_si": "",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 16,
+   "sentencias_ancla": "T-365/26 T-363/26"
   },
   {
    "id_submateria": "CON02",
@@ -1473,7 +1815,13 @@
    "norma_base": "Constitución art. 86; Decreto 2591 de 1991",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Atención y trámite de Quejas, Solicitudes y Asesorías",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T26456",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "CON03",
@@ -1492,7 +1840,13 @@
    "norma_base": "Ley 472 de 1998",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Asesoría y orientación jurídica",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T49160",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 1,
+   "sentencias_ancla": "T-120/25"
   },
   {
    "id_submateria": "VIC01",
@@ -1508,10 +1862,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "no aplica",
    "nota": "Declaración ante el Ministerio Público.",
-   "norma_base": "Ley 1448 de 2011; Ley 2343 de 2023 art. 3",
-   "remitir_a_persona_si": "Hechos de hace más de 3 años: confirmar plazo con la personería.",
+   "norma_base": "Ley 1448 de 2011 art. 155 (modificado por la Ley 2343 de 2023 art. 3)",
+   "remitir_a_persona_si": "Hechos antiguos: la ventana extra para declarar ya cerró; la personería confirma el plazo.",
    "estado": "verificada",
-   "verificar_con_abogada": "no"
+   "verificar_con_abogada": "no",
+   "tramite_suit": "Inscripción en el Registro Único de Víctimas",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T1223",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 3,
+   "sentencias_ancla": "T-025/26 T-185/25"
   },
   {
    "id_submateria": "VIC02",
@@ -1530,7 +1890,13 @@
    "norma_base": "Ley 1448 de 2011",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Procedimiento para reconocer y otorgar la indemnización por vía administrativa",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T79852",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 5,
+   "sentencias_ancla": "T-231/26 T-041/25"
   },
   {
    "id_submateria": "VIC03",
@@ -1546,10 +1912,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "no aplica",
    "nota": "La búsqueda (UBPD) y la denuncia (Fiscalía) van en paralelo.",
-   "norma_base": "Ley 589 de 2000; Decreto 589 de 2017",
+   "norma_base": "Ley 589 de 2000; Decreto Ley 589 de 2017",
    "remitir_a_persona_si": "Siempre.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "VIC04",
@@ -1565,10 +1937,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "no aplica",
    "nota": "Denuncia y solicitud de protección.",
-   "norma_base": "Decreto 4065 de 2011",
+   "norma_base": "Decreto 4065 de 2011 (creación de la UNP)",
    "remitir_a_persona_si": "Siempre.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Medidas de protección individual",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T17622",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 20,
+   "sentencias_ancla": "T-395/26 T-347/26"
   },
   {
    "id_submateria": "AGR01",
@@ -1584,10 +1962,16 @@
    "si_no_hay_acuerdo": "",
    "conciliacion_previa": "no aplica",
    "nota": "",
-   "norma_base": "Ley 1448 de 2011 título IV",
+   "norma_base": "Ley 1448 de 2011 título IV, capítulo III (arts. 72 y ss.)",
    "remitir_a_persona_si": "Siempre.",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Solicitud de inscripción en el registro de tierras despojadas y abandonadas forzosamente",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T5797",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "no",
+   "tutelas_corte_2025_2026": 4,
+   "sentencias_ancla": "T-207/26 T-102/26"
   },
   {
    "id_submateria": "AGR02",
@@ -1606,7 +1990,13 @@
    "norma_base": "Decreto Ley 902 de 2017",
    "remitir_a_persona_si": "",
    "estado": "propuesta",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Registro de Sujetos de Ordenamiento - RESO",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T85557",
+   "tramite_suit_coincidencia": "exacta",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 2,
+   "sentencias_ancla": "T-342/26 T-105/25"
   },
   {
    "id_submateria": "AGR03",
@@ -1622,10 +2012,16 @@
    "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal",
    "conciliacion_previa": "opcional",
    "nota": "Perturbación: inspección de policía; el reconocimiento de la servidumbre: juez.",
-   "norma_base": "Ley 1801 de 2016 art. 77; Código Civil",
+   "norma_base": "Ley 1801 de 2016 arts. 77, 79 y 80; Código Civil",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 0,
+   "sentencias_ancla": ""
   },
   {
    "id_submateria": "AMB01",
@@ -1641,10 +2037,16 @@
    "si_no_hay_acuerdo": "Juzgado administrativo",
    "conciliacion_previa": "no aplica",
    "nota": "Queja ante la autoridad ambiental; si la persona quiere denunciar, la Fiscalía lo evalúa.",
-   "norma_base": "Ley 99 de 1993; Ley 1333 de 2009",
+   "norma_base": "Ley 99 de 1993; Ley 1333 de 2009 (modificada por la Ley 2387 de 2024)",
    "remitir_a_persona_si": "",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Recepción de quejas sobre temas ambientales",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T87157",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 4,
+   "sentencias_ancla": "T-390/25 T-300/25"
   },
   {
    "id_submateria": "PNT01",
@@ -1663,7 +2065,13 @@
    "norma_base": "Ley 65 de 1993",
    "remitir_a_persona_si": "Siempre.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Atención y trámite de Quejas, Solicitudes y Asesorías",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T26456",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 14,
+   "sentencias_ancla": "T-358/26 T-346/26"
   },
   {
    "id_submateria": "CIV08",
@@ -1682,7 +2090,13 @@
    "norma_base": "Ley 1564 de 2012 arts. 151 a 158",
    "remitir_a_persona_si": "Siempre: hay plazos cortos; remitir a consultorio jurídico.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "",
+   "tramite_suit_url": "",
+   "tramite_suit_coincidencia": "sin trámite en el SUIT",
+   "tramite_en_linea": "",
+   "tutelas_corte_2025_2026": 3,
+   "sentencias_ancla": "T-490/25 T-404/25"
   },
   {
    "id_submateria": "SSO06",
@@ -1698,10 +2112,16 @@
    "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal; Juzgado administrativo",
    "conciliacion_previa": "requisito",
    "nota": "Hospital público: conciliación ante la Procuraduría; privado: centro de conciliación. Siempre con asesoría.",
-   "norma_base": "Ley 2220 de 2022; Ley 1437 de 2011 art. 164",
+   "norma_base": "Ley 2220 de 2022; Ley 1437 de 2011 art. 164 num. 2 lit. i)",
    "remitir_a_persona_si": "Siempre: remitir a consultorio jurídico.",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Historia clínica",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T47442",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 2,
+   "sentencias_ancla": "T-373/25 T-194/25"
   },
   {
    "id_submateria": "ADM08",
@@ -1720,7 +2140,13 @@
    "norma_base": "Ley 1620 de 2013; Ley 1098 de 2006",
    "remitir_a_persona_si": "Lesiones o violencia sexual (PEN02, PEN03).",
    "estado": "nueva",
-   "verificar_con_abogada": "sí"
+   "verificar_con_abogada": "sí",
+   "tramite_suit": "Asignación de cupo escolar",
+   "tramite_suit_url": "https://www.gov.co/ficha-tramites-y-servicios/T1560",
+   "tramite_suit_coincidencia": "parcial",
+   "tramite_en_linea": "sí",
+   "tutelas_corte_2025_2026": 48,
+   "sentencias_ancla": "T-345/26 T-107/26"
   }
  ],
  "enfoques": [
@@ -1894,5 +2320,1858 @@
    "pregunta": "¿Servicio negado, afiliación, incapacidad o pensión?",
    "segun_respuesta": "SSO01 / SSO02 / SSO04 / SSO03"
   }
- ]
+ ],
+ "croma": {
+  "fuente": "Croma (API de datos de gobierno): SUIT de Función Pública, relatoría de la Corte Constitucional, SIDN y Función Pública para normas; consultado el 12-dic-2026",
+  "por_submateria": {
+   "FAM01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Garantía del derecho de alimentos, visitas y custodia",
+      "tramite_suit_id": "700",
+      "entidad": "Instituto Colombiano de Bienestar Familiar",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T700",
+      "requisitos_resumidos": "Registro civil del niño; acta o sentencia previa si existe; soportes económicos y de gastos. Resultado: acta de conciliación o resolución.",
+      "coincidencia": "exacta",
+      "nota": "Incluye fijación, revisión y ofrecimiento de cuota. En comisaría: ver T85765 (ejemplo Sabaneta)"
+     },
+     {
+      "tramite_suit_nombre": "Proceso ejecutivo de alimentos a través de Defensor de Familia",
+      "tramite_suit_id": "3421",
+      "entidad": "Instituto Colombiano de Bienestar Familiar",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T3421",
+      "requisitos_resumidos": "Cédula de los responsables; registro civil del niño; primera copia del acta de conciliación o sentencia con la cuota; relación de la deuda mes a mes.",
+      "coincidencia": "parcial",
+      "nota": "Para cuando el papá no paga una cuota ya fijada; resultado: demanda ejecutiva (embargo)"
+     }
+    ],
+    "tutelas_corte_2025_2026": 2,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-242/26",
+      "fecha": "2026-08-10",
+      "que_dice_util": "Se ordenó a Colpensiones restablecer en 8 días hábiles una cuota alimentaria judicial que suspendió tras la muerte del alimentante.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-242-26.htm"
+     },
+     {
+      "sentencia": "T-372/25",
+      "fecha": "2025-09-04",
+      "que_dice_util": "Cuota alimentaria entre excompañeros: hay libertad probatoria para demostrar la unión, con perspectiva de género.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-372-25.htm"
+     }
+    ]
+   },
+   "FAM02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Garantía del derecho de alimentos, visitas y custodia",
+      "tramite_suit_id": "700",
+      "entidad": "Instituto Colombiano de Bienestar Familiar",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T700",
+      "requisitos_resumidos": "Registro civil del niño; acta o sentencia previa si existe; soportes. Resultado: acta de conciliación o resolución de custodia y visitas.",
+      "coincidencia": "exacta",
+      "nota": "Asignación o modificación de custodia y régimen de visitas"
+     },
+     {
+      "tramite_suit_nombre": "Audiencia Conciliación Extrajudicial en Comisarías de Familia",
+      "tramite_suit_id": "85765",
+      "entidad": "Alcaldía de Sabaneta",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T85765",
+      "requisitos_resumidos": "Datos de la parte a citar (nombre, dirección, teléfono, correo); descripción de hechos; relación de pruebas; registro civil de los niños si aplica.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Sabaneta (Bogotá no tiene OPA específica de conciliación en comisaría)"
+     }
+    ],
+    "tutelas_corte_2025_2026": 7,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-248/26",
+      "fecha": "2026-08-12",
+      "que_dice_util": "Custodia acordada en comisaría: el acuerdo se controla ante los jueces de familia; la tutela fue improcedente por subsidiariedad.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-248-26.htm"
+     },
+     {
+      "sentencia": "T-173/26",
+      "fecha": "2026-06-04",
+      "que_dice_util": "Régimen de visitas con antecedentes de violencia: se ordenó a la Comisaría de Familia una nueva verificación del acuerdo con enfoque de género.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-173-26.htm"
+     }
+    ]
+   },
+   "FAM03": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Comisarías de familia",
+      "tramite_suit_id": "85526",
+      "entidad": "Secretaría Distrital de Integración Social (Bogotá)",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T85526",
+      "requisitos_resumidos": "La ficha dice que no tiene requisitos: es un servicio de acceso a la justicia; acudir a cualquier comisaría de Bogotá.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Bogotá; parcialmente en línea (agendamiento virtual)"
+     },
+     {
+      "tramite_suit_nombre": "Solicitud de medidas de protección por violencia en el contexto familiar",
+      "tramite_suit_id": "88539",
+      "entidad": "Alcaldía de Roldanillo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T88539",
+      "requisitos_resumidos": "Datos de quien solicita (puede ser anónimo) y de la víctima; nombre y domicilio del agresor; relato de hechos de los últimos 30 días; pruebas.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Roldanillo (medida de protección explícita). Fiscalía: no se buscó trámite SUIT de denuncia"
+     }
+    ],
+    "tutelas_corte_2025_2026": 21,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-091/26",
+      "fecha": "2026-04-20",
+      "que_dice_util": "Violencia intrafamiliar con trámites en varias comisarías: se exhortó a MinJusticia a promover que las Comisarías de Familia verifiquen si hay trámites múltiples.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-091-26.htm"
+     },
+     {
+      "sentencia": "T-322/26",
+      "fecha": "2026-10-02",
+      "que_dice_util": "Amenaza de difundir videos íntimos por una expareja: la Corte la trató como violencia contra la mujer y amparó imagen e intimidad de madre e hija.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-322-26.htm"
+     }
+    ]
+   },
+   "FAM04": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Fijación de residencia separada",
+      "tramite_suit_id": "7694",
+      "entidad": "Instituto Colombiano de Bienestar Familiar",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T7694",
+      "requisitos_resumidos": "Registro civil de nacimiento del hijo menor; cédula del solicitante; carta de solicitud.",
+      "coincidencia": "parcial",
+      "nota": "No hay trámite SUIT de divorcio notarial (SNR solo tiene 4 trámites de registro); esto solo concilia dónde viven los hijos al separarse"
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-193/26",
+      "fecha": "2026-06-24",
+      "que_dice_util": "Divorcio con alegaciones de violencia: los jueces de familia deben aplicar perspectiva de género y debida diligencia.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-193-26.htm"
+     }
+    ]
+   },
+   "FAM05": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Audiencia Conciliación Extrajudicial en Comisarías de Familia",
+      "tramite_suit_id": "85765",
+      "entidad": "Alcaldía de Sabaneta",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T85765",
+      "requisitos_resumidos": "Datos de la parte a citar; descripción de hechos; relación de pruebas; firma del solicitante. Cubre declaración y disolución de unión marital.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Sabaneta. No hay trámite SUIT notarial de unión marital ni de centros de conciliación"
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "FAM06": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Registro de instrumentos públicos",
+      "tramite_suit_id": "418",
+      "entidad": "Superintendencia de Notariado y Registro",
+      "tipo": "trámite",
+      "es_gratuito": "no",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T418",
+      "requisitos_resumidos": "Documento sujeto a registro (p. ej. escritura); pago de derechos de registro según cuantía del acto.",
+      "coincidencia": "parcial",
+      "nota": "Paso posterior: registrar la escritura de sucesión sobre la casa. No hay trámite SUIT de sucesión notarial; parcialmente en línea"
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "FAM07": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Reconocimiento voluntario de paternidad o maternidad de un niño, niña o adolescente",
+      "tramite_suit_id": "702",
+      "entidad": "Instituto Colombiano de Bienestar Familiar",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T702",
+      "requisitos_resumidos": "Registro civil de nacimiento si lo tiene; identificación del solicitante; nombre y dirección del presunto padre a citar.",
+      "coincidencia": "exacta",
+      "nota": "Incluye prueba de ADN si el presunto padre la pide o elaboración de demanda de investigación de paternidad"
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "FAM08": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Privación y/o suspensión de la patria potestad",
+      "tramite_suit_id": "721",
+      "entidad": "Instituto Colombiano de Bienestar Familiar",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T721",
+      "requisitos_resumidos": "Registro civil del niño (acredita parentesco del solicitante); cédula del solicitante.",
+      "coincidencia": "parcial",
+      "nota": "Causales incluyen maltrato o abandono. No hay en el SUIT un trámite del ICBF de denuncia o restablecimiento de derechos (PARD) nacional"
+     }
+    ],
+    "tutelas_corte_2025_2026": 10,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-276/26",
+      "fecha": "2026-08-28",
+      "que_dice_util": "Activar rutas institucionales y la comisaría para vacunar a una recién nacida no afectó derechos de los padres; prima la salud del menor.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-276-26.htm"
+     },
+     {
+      "sentencia": "T-092/26",
+      "fecha": "2026-04-20",
+      "que_dice_util": "Restablecimiento de derechos: la institucionalización es excepcional y temporal; llamado al Defensor de Familia a valorar de forma integral y escuchar a los niños.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-092-26.htm"
+     }
+    ]
+   },
+   "FAM09": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Comisarías de familia",
+      "tramite_suit_id": "85526",
+      "entidad": "Secretaría Distrital de Integración Social (Bogotá)",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T85526",
+      "requisitos_resumidos": "La ficha dice que no tiene requisitos; acudir a cualquier comisaría de Bogotá.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Bogotá; parcialmente en línea. Atiende violencia en el entorno familiar (incluye persona mayor)"
+     },
+     {
+      "tramite_suit_nombre": "Solicitud de fijación provisional de cuota de alimentos para adultos mayores",
+      "tramite_suit_id": "88540",
+      "entidad": "Alcaldía de Roldanillo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T88540",
+      "requisitos_resumidos": "Datos del solicitante y del adulto mayor; hechos; cuantía pedida; registro civil que pruebe parentesco con los hijos; gastos del mes; constancia de no acuerdo si la tiene.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Roldanillo (cuando los hijos no responden por el abuelo)"
+     }
+    ],
+    "tutelas_corte_2025_2026": 3,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-229/26",
+      "fecha": "2026-07-31",
+      "que_dice_util": "Comisaría que fijó cuota alimentaria a cargo de una mujer vulnerable: debía valorar antecedentes de maltrato; se pidió a MinJusticia un protocolo.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-229-26.htm"
+     },
+     {
+      "sentencia": "T-087/26",
+      "fecha": "2026-04-16",
+      "que_dice_util": "La Personería presentó la tutela por un adulto mayor solo y enfermo; la autoridad local debe articular su ingreso a un hogar geriátrico.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-087-26.htm"
+     }
+    ]
+   },
+   "FAM10": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Servicio de valoración de apoyos.",
+      "tramite_suit_id": "89511",
+      "entidad": "Gobernación de Cundinamarca",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T89511",
+      "requisitos_resumidos": "Carta de solicitud; cédula de la persona y de quien solicita; acta o acuerdo de apoyo previo si existe; visita técnica en el domicilio.",
+      "coincidencia": "parcial",
+      "nota": "Plantilla Ley 1996: la ofrecen personerías y gobernaciones (varía por territorio; ejemplo con sede en Bogotá); parcialmente en línea. Acuerdo de apoyo en notaría o centro de conciliación: sin trámite SUIT"
+     }
+    ],
+    "tutelas_corte_2025_2026": 2,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-303/26",
+      "fecha": "2026-09-17",
+      "que_dice_util": "Una sentencia de interdicción en revisión no anula la capacidad legal; se ordenó reconstruir el expediente quemado en un incendio judicial.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-303-26.htm"
+     },
+     {
+      "sentencia": "T-187/26",
+      "fecha": "2026-06-22",
+      "que_dice_util": "Tutela contra sentencia sobre apoyos presentada 14 meses después sin justificar la demora: improcedente por inmediatez.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-187-26.htm"
+     }
+    ]
+   },
+   "LAB01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Intervención del Inspector de Trabajo para demostrar los créditos por salarios, cesantías, prestaciones sociales, indemnizaciones y demás acreencias laborales",
+      "tramite_suit_id": "80846",
+      "entidad": "Ministerio del Trabajo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T80846",
+      "requisitos_resumidos": "Carta de solicitud que identifique al empleador y su dirección de notificaciones; soportes de los créditos laborales a favor del trabajador.",
+      "coincidencia": "parcial",
+      "nota": "Parcialmente en línea. Resultado: acta que identifica lo adeudado. No hay en el SUIT trámite de conciliación laboral ni de querella de MinTrabajo"
+     },
+     {
+      "tramite_suit_nombre": "Orientación laboral",
+      "tramite_suit_id": "33683",
+      "entidad": "Ministerio del Trabajo",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T33683",
+      "requisitos_resumidos": "Solicitar cita (teléfono, chat, videollamada) y asistir; sin cita para personas con discapacidad, embarazo avanzado o adultos mayores.",
+      "coincidencia": "parcial",
+      "nota": "Ejemplo de la ficha: demora en el pago de prestaciones. La línea 120 de Bogotá no es gratuita, según la ficha"
+     }
+    ],
+    "tutelas_corte_2025_2026": 2,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-409/26",
+      "fecha": "2026-12-07",
+      "que_dice_util": "La Corte declaró la existencia del contrato de trabajo y su terminación sin justa causa, y pidió al juez explicar en lenguaje sencillo cómo reclamar la liquidación.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-409-26.htm"
+     },
+     {
+      "sentencia": "T-360/26",
+      "fecha": "2026-11-05",
+      "que_dice_util": "Las discusiones sobre sanciones moratorias laborales, sin afectación al mínimo vital, carecen de relevancia constitucional; se negó el amparo.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-360-26.htm"
+     }
+    ]
+   },
+   "LAB02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Orientación laboral",
+      "tramite_suit_id": "33683",
+      "entidad": "Ministerio del Trabajo",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T33683",
+      "requisitos_resumidos": "Solicitar cita (teléfono, chat, videollamada) y asistir a la orientación; también por PQRSD.",
+      "coincidencia": "parcial",
+      "nota": "No hay trámite SUIT de queja por acoso laboral en MinTrabajo (solo asesoría SST de Positiva para empresas)"
+     }
+    ],
+    "tutelas_corte_2025_2026": 2,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-178/26",
+      "fecha": "2026-06-10",
+      "que_dice_util": "Acoso laboral y despido en período de prueba: improcedente por existir medios judiciales idóneos y no probar perjuicio irremediable.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-178-26.htm"
+     },
+     {
+      "sentencia": "T-403/25",
+      "fecha": "2025-09-30",
+      "que_dice_util": "Archivo de un disciplinario por acoso laboral con violencia de género: improcedente porque había que agotar los medios de defensa.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-403-25.htm"
+     }
+    ]
+   },
+   "LAB03": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Orientación laboral",
+      "tramite_suit_id": "33683",
+      "entidad": "Ministerio del Trabajo",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T33683",
+      "requisitos_resumidos": "Solicitar cita (teléfono, chat, videollamada) y asistir a la orientación; también por PQRSD.",
+      "coincidencia": "parcial",
+      "nota": "No hay trámite SUIT de querella por falta de contrato o afiliación en MinTrabajo"
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-155/25",
+      "fecha": "2025-05-02",
+      "que_dice_util": "Trabajadora sin afiliación a riesgos laborales: se declaró contrato a término fijo de tiempo completo y se aplicó el fuero de salud.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-155-25.htm"
+     }
+    ]
+   },
+   "LAB04": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Reporte de los accidentes de trabajo y las enfermedades laborales.",
+      "tramite_suit_id": "399",
+      "entidad": "Positiva Compañía de Seguros S.A.",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T399",
+      "requisitos_resumidos": "Estar afiliado a Positiva; formato de informe de accidente o de enfermedad laboral; historia clínica completa.",
+      "coincidencia": "parcial",
+      "nota": "Solo aplica a afiliados a Positiva (ARL pública); determina el origen. Otras ARL no están en el SUIT"
+     },
+     {
+      "tramite_suit_nombre": "Orientación laboral",
+      "tramite_suit_id": "33683",
+      "entidad": "Ministerio del Trabajo",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T33683",
+      "requisitos_resumidos": "Solicitar cita (teléfono, chat, videollamada) y asistir a la orientación.",
+      "coincidencia": "parcial",
+      "nota": "La ficha incluye temas de riesgos laborales"
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-115/25",
+      "fecha": "2025-03-31",
+      "que_dice_util": "El empleador debe ajustar la carga laboral según las recomendaciones médicas o de la ARL y atender los riesgos psicosociales.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-115-25.htm"
+     }
+    ]
+   },
+   "LAB05": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Autorización para terminación de contratos de trabajadoras en estado de embarazo o lactancia",
+      "tramite_suit_id": "100",
+      "entidad": "Ministerio del Trabajo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T100",
+      "requisitos_resumidos": "Lo pide el empleador: carta con los hechos, contrato si es escrito, pago de seguridad social de 3 meses, datos de notificación de la trabajadora.",
+      "coincidencia": "parcial",
+      "nota": "Es el permiso que el empleador debía pedir antes de despedir; sirve para verificar si existió"
+     },
+     {
+      "tramite_suit_nombre": "Autorización para la terminación del vínculo laboral o de trabajo asociativo, a trabajadores en situación de discapacidad",
+      "tramite_suit_id": "34407",
+      "entidad": "Ministerio del Trabajo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T34407",
+      "requisitos_resumidos": "Lo pide el empleador: causa objetiva o justa, informe de ajustes razonables, estudio de puesto, concepto médico laboral, prueba de no poder reubicar.",
+      "coincidencia": "parcial",
+      "nota": "Permiso previo para despedir a trabajador con discapacidad o debilidad manifiesta. Fuero sindical: sin trámite SUIT"
+     }
+    ],
+    "tutelas_corte_2025_2026": 50,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-489/25",
+      "fecha": "2025-12-03",
+      "que_dice_util": "Fuero de maternidad: se amparó a trabajadoras despedidas embarazadas o lactantes; la terminación sin autorización del inspector de trabajo se declaró ineficaz.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-489-25.htm"
+     },
+     {
+      "sentencia": "T-123/26",
+      "fecha": "2026-05-07",
+      "que_dice_util": "Fuero de maternidad: la tutela fue improcedente porque había mecanismos ordinarios y no se probó perjuicio irremediable. La vía laboral ordinaria era la puerta.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-123-26.htm"
+     }
+    ]
+   },
+   "SSO01": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 93,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-315/26",
+      "fecha": "2026-09-30",
+      "que_dice_util": "Ante demoras de la EPS en autorizar insumos de una cirugía de un niño, la Corte ordenó autorizar sin dilaciones y dar tratamiento integral. Antes: petición escrita a la EPS.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-315-26.htm"
+     },
+     {
+      "sentencia": "T-500/25",
+      "fecha": "2025-12-11",
+      "que_dice_util": "Enfermedades huérfanas: la Corte recordó la inspección, vigilancia y control de la Supersalud y su facultad de intervenir de oficio; también exoneración de copagos.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-500-25.htm"
+     }
+    ]
+   },
+   "SSO02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Encuesta del sistema de identificación y clasificación de potenciales beneficiarios de programas sociales - SISBEN",
+      "tramite_suit_id": "4792",
+      "entidad": "Secretaría Distrital de Planeación (Bogotá)",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T4792",
+      "requisitos_resumidos": "Documento de identidad de todos los integrantes del hogar; último recibo de energía o acueducto si lo tiene; teléfono y correo. Visita del encuestador.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Bogotá. Parcialmente en línea (sisbensol.sdp.gov.co). Bogotá tiene también T21330 actualización de datos Sisbén (totalmente en línea)."
+     },
+     {
+      "tramite_suit_nombre": "Afiliación",
+      "tramite_suit_id": "77681",
+      "entidad": "Capital Salud EPS-S (Bogotá)",
+      "tipo": "trámite",
+      "es_gratuito": "sí",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T77681",
+      "requisitos_resumidos": "Documento de identidad; Sisbén IV grupos A, B o C (o compromiso de encuesta en 4 meses); grupo D con aporte mínimo; listados censales.",
+      "coincidencia": "parcial",
+      "nota": "Afiliación al régimen subsidiado en Bogotá; la ficha dice que es gratuito. Ejemplo Bogotá, no es la secretaría de salud."
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-435/25",
+      "fecha": "2025-10-22",
+      "que_dice_util": "Desafiliación en salud de una cuidadora de hijo con discapacidad: se ordenó reafiliarla en 48 horas como beneficiaria.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-435-25.htm"
+     }
+    ]
+   },
+   "SSO03": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Pensión de vejez en el Régimen de Prima Media",
+      "tramite_suit_id": "78",
+      "entidad": "Administradora Colombiana de Pensiones - Colpensiones",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T78",
+      "requisitos_resumidos": "Edad y semanas cotizadas; formato de solicitud de prestaciones económicas, formato EPS, declaración de no pensión; documento de identidad.",
+      "coincidencia": "parcial",
+      "nota": "Es la solicitud ante el fondo (paso previo), no ante la puerta. Parcialmente en línea. Superfinanciera (6344) no tiene queja ni trámite de defensor del consumidor en SUIT."
+     },
+     {
+      "tramite_suit_nombre": "Pensión de sobrevivientes y sustitución pensional en el régimen de prima media",
+      "tramite_suit_id": "113",
+      "entidad": "Administradora Colombiana de Pensiones - Colpensiones",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T113",
+      "requisitos_resumidos": "Registro civil de defunción; cédula; prueba de parentesco o convivencia; formatos de solicitud, EPS y no pensión; 50 semanas en 3 años si era afiliado.",
+      "coincidencia": "parcial",
+      "nota": "Solicitud ante el fondo (paso previo) para pensión de sobreviviente; totalmente en línea."
+     }
+    ],
+    "tutelas_corte_2025_2026": 77,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-177/26",
+      "fecha": "2026-06-10",
+      "que_dice_util": "Pensión de sobrevivientes de un niño cuidado por su abuela: se ordenó girarle la mesada y que la Superfinanciera reglamente el seguimiento de mesadas de menores.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-177-26.htm"
+     },
+     {
+      "sentencia": "T-161/26",
+      "fecha": "2026-06-02",
+      "que_dice_util": "Tutela para reconocer pensión: improcedente por existir otro medio judicial. Sobre la petición, no hubo vulneración porque Colpensiones respondió a tiempo y de fondo.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-161-26.htm"
+     }
+    ]
+   },
+   "SSO04": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Calificación en primera oportunidad",
+      "tramite_suit_id": "1126",
+      "entidad": "Administradora Colombiana de Pensiones - Colpensiones",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T1126",
+      "requisitos_resumidos": "Formulario de pérdida de capacidad laboral; cédula; historia clínica de los últimos 12 meses; valoración médica presencial.",
+      "coincidencia": "parcial",
+      "nota": "Solo cubre la prestación de Colpensiones tras 180 días de incapacidad de origen común; Supersalud no tiene trámite de queja por incapacidades en SUIT."
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-009/25",
+      "fecha": "2025-01-20",
+      "que_dice_util": "EPS y AFP deben pagar a tiempo las incapacidades prescritas; la demora en el dictamen de pérdida de capacidad afecta el mínimo vital.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-009-25.htm"
+     }
+    ]
+   },
+   "SSO05": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Calificación en primera oportunidad",
+      "tramite_suit_id": "1126",
+      "entidad": "Administradora Colombiana de Pensiones - Colpensiones",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T1126",
+      "requisitos_resumidos": "Formulario de pérdida de capacidad laboral; cédula; historia clínica de los últimos 12 meses; inconformidad por escrito dentro de 10 días hábiles.",
+      "coincidencia": "parcial",
+      "nota": "Es la calificación previa del fondo; la ficha da 10 días hábiles para radicar inconformidad. Las juntas de calificación de invalidez no aparecen en SUIT."
+     }
+    ],
+    "tutelas_corte_2025_2026": 8,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-072/26",
+      "fecha": "2026-04-06",
+      "que_dice_util": "Calificación de pérdida de capacidad: se ordenó trámite expedito de la revisión y, de forma transitoria, pagar la prestación mientras queda en firme el dictamen.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-072-26.htm"
+     },
+     {
+      "sentencia": "T-379/25",
+      "fecha": "2025-09-16",
+      "que_dice_util": "Los dictámenes de las juntas de calificación deben motivarse de forma comprensible; se ordenó a la Junta Nacional emitir uno nuevo en 15 días.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-379-25.htm"
+     }
+    ]
+   },
+   "CIV01": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "CIV02": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "CIV03": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "CIV04": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "CIV05": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "CIV06": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Postulación bien(es) fiscales titulables a sus ocupantes",
+      "tramite_suit_id": "22988",
+      "entidad": "Caja de Vivienda Popular (Bogotá)",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T22988",
+      "requisitos_resumidos": "Visita censal; cédula de los miembros del hogar; prueba de ocupación de 10 años; paz y salvo de predial; no tener otra vivienda ni subsidio.",
+      "coincidencia": "parcial",
+      "nota": "Solo para predios fiscales (públicos) ocupados en Bogotá, no para prescripción ni división entre particulares. Parcialmente en línea. Ejemplo Bogotá."
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-282/26",
+      "fecha": "2026-09-03",
+      "que_dice_util": "Pertenencia de inmueble entre expareja: el enfoque de género se aplicó razonablemente; se negó el amparo.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-282-26.htm"
+     }
+    ]
+   },
+   "CIV07": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Consulta Registro Único de Administradores de Propiedad Horizontal",
+      "tramite_suit_id": "89509",
+      "entidad": "Secretaría Distrital de Gobierno (Bogotá)",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T89509",
+      "requisitos_resumidos": "Consulta en línea; no reemplaza el certificado de representación legal de la propiedad horizontal.",
+      "coincidencia": "parcial",
+      "nota": "Clase SUIT: consulta de información. Sirve para saber a quién dirigir la petición a la administración. Ejemplo Bogotá; no hay trámite de queja contra la administración."
+     }
+    ],
+    "tutelas_corte_2025_2026": 6,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-233/26",
+      "fecha": "2026-08-04",
+      "que_dice_util": "Conflicto en propiedad horizontal: tutela improcedente porque existe el proceso verbal sumario para controversias de propiedad horizontal.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-233-26.htm"
+     },
+     {
+      "sentencia": "T-182/26",
+      "fecha": "2026-06-18",
+      "que_dice_util": "Personas mayores con discapacidad sin acceso a zona común: se ordenó a la junta de la copropiedad restablecer el acceso en 48 horas.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-182-26.htm"
+     }
+    ]
+   },
+   "COM01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Registro de Consumidor/Proveedor en SICFACILITA",
+      "tramite_suit_id": "60953",
+      "entidad": "Superintendencia de Industria y Comercio",
+      "tipo": "OPA",
+      "es_gratuito": "sí",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T60953",
+      "requisitos_resumidos": "Registrarse en SIC Facilita como consumidor y aceptar términos; radicar el reclamo; asistir al chat de mediación. Respuesta programada en 15 días hábiles.",
+      "coincidencia": "exacta",
+      "nota": "La ficha la define como herramienta gratuita de facilitación entre consumidor y proveedor; la demanda jurisdiccional de protección al consumidor no aparece en SUIT."
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "COM02": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 5,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-469/25",
+      "fecha": "2025-11-14",
+      "que_dice_util": "Póliza de vida: se amparó la petición no respondida a tiempo; el reajuste del valor pagado fue improcedente por existir mecanismos ordinarios.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-469-25.htm"
+     },
+     {
+      "sentencia": "T-228/25",
+      "fecha": "2025-06-05",
+      "que_dice_util": "Seguros que amparan créditos: la Corte fijó reglas sobre la objeción por reticencia y dejó sin efectos un fallo de protección al consumidor.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-228-25.htm"
+     }
+    ]
+   },
+   "COM03": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Registro de Consumidor/Proveedor en SICFACILITA",
+      "tramite_suit_id": "60953",
+      "entidad": "Superintendencia de Industria y Comercio",
+      "tipo": "OPA",
+      "es_gratuito": "sí",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T60953",
+      "requisitos_resumidos": "Registrarse en SIC Facilita como consumidor; radicar el reclamo contra el proveedor; chat de mediación.",
+      "coincidencia": "parcial",
+      "nota": "Mecanismo general de consumo de la SIC; no hay trámite SUIT específico de PQR o recurso de telecomunicaciones."
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "COM04": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 6,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-379/26",
+      "fecha": "2026-11-19",
+      "que_dice_util": "Difusión de contenido sexual sin poder revocar el consentimiento: se ordenó identificar plataformas que lo alojan y gestionar su retiro.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-379-26.htm"
+     },
+     {
+      "sentencia": "T-208/26",
+      "fecha": "2026-07-14",
+      "que_dice_util": "Biométricos para pasaporte: la Corte aceptó su captura por sus fines, pero Cancillería debe fijar criterios y plazos de conservación de esos datos sensibles.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-208-26.htm"
+     }
+    ]
+   },
+   "COM05": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "COM06": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Conciliación",
+      "tramite_suit_id": "706",
+      "entidad": "Superintendencia de Sociedades",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T706",
+      "requisitos_resumidos": "Carta de solicitud con causas del conflicto, pretensiones e identificación y notificación de las partes. Para empresarios, personas con empresa o sociedades de hecho.",
+      "coincidencia": "exacta",
+      "nota": "Centro de conciliación público para conflictos entre empresarios o socios; totalmente en línea; resultado: acta de conciliación o constancia de no acuerdo."
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "PEN01": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "PEN02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Medidas de protección individual",
+      "tramite_suit_id": "17622",
+      "entidad": "UNIDAD NACIONAL DE PROTECCION",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T17622",
+      "requisitos_resumidos": "Formulario de inscripción ruta individual; cédula (fotocopia ambas caras); acreditación de población objeto; denuncias si existen.",
+      "coincidencia": "parcial",
+      "nota": "Solo para poblaciones del Decreto 1066 de 2015 (riesgo extraordinario o extremo por actividad política, social, etc.). La denuncia por amenazas (Fiscalía) no está en SUIT."
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "PEN03": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "PEN04": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 12,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-348/26",
+      "fecha": "2026-10-27",
+      "que_dice_util": "Publicaciones en redes que sexualizan a una mujer con fines de crítica política: se ordenó retirarlas en 48 horas. Libertad de expresión con límites.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-348-26.htm"
+     },
+     {
+      "sentencia": "T-241/26",
+      "fecha": "2026-08-10",
+      "que_dice_util": "Entrevista en podcast con datos íntimos: procedió solo por falta de consentimiento; lo de buen nombre y honra se declaró improcedente.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-241-26.htm"
+     }
+    ]
+   },
+   "PEN05": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "PEN06": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Defensoría pública",
+      "tramite_suit_id": "33676",
+      "entidad": "DEFENSORIA DEL PUEBLO",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T33676",
+      "requisitos_resumidos": "Acreditar imposibilidad económica o social de proveerse la defensa; solicitud presencial. Resultado: asignación de defensor público en 3 días.",
+      "coincidencia": "exacta",
+      "nota": "Ficha de 2016; 38 puntos de atención en regionales."
+     }
+    ],
+    "tutelas_corte_2025_2026": 4,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-069/26",
+      "fecha": "2026-03-26",
+      "que_dice_util": "Indebida notificación y defensa técnica negligente en proceso penal: se anuló lo actuado desde la audiencia preparatoria y se ordenó la libertad.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-069-26.htm"
+     },
+     {
+      "sentencia": "T-042/26",
+      "fecha": "2026-03-04",
+      "que_dice_util": "La orden de captura en la sentencia penal debe estar motivada en necesidad y proporcionalidad; se ordenó una nueva decisión.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-042-26.htm"
+     }
+    ]
+   },
+   "PEN07": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Reconocimiento y pago de indemnizaciones por muerte y gastos funerarios e incapacidad permanente a víctimas de eventos catastróficos, terroristas y de accidentes de tránsito o a sus beneficiarios",
+      "tramite_suit_id": "70014",
+      "entidad": "ADMINISTRADORA DE LOS RECURSOS DEL SISTEMA GENERAL DE SEGURIDAD SOCIAL EN SALUD",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T70014",
+      "requisitos_resumidos": "Formulario FURPEN; cédula de reclamantes; registro civil de defunción (si hay muerte); certificación bancaria; epicrisis o resumen clínico.",
+      "coincidencia": "parcial",
+      "nota": "Solo cuando no hay SOAT (vehículo no asegurado, fantasma o en fuga); parcialmente en línea. La denuncia ante Fiscalía no está en SUIT."
+     },
+     {
+      "tramite_suit_nombre": "Informe Policial de Accidentes de Tránsito (IPAT)",
+      "tramite_suit_id": "88592",
+      "entidad": "SECRETARIA DISTRITAL DE MOVILIDAD",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T88592",
+      "requisitos_resumidos": "Siniestro en Bogotá con IPAT levantado; tipo y número de documento, placa y número de noticia criminal; validar identidad.",
+      "coincidencia": "parcial",
+      "nota": "Ejemplo Bogotá; SUIT lo clasifica como consulta de información. Sirve de soporte para el proceso judicial y la aseguradora."
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "POL01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+      "tramite_suit_id": "87186",
+      "entidad": "ALCALDIA DE ROLDANILLO",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+      "requisitos_resumidos": "Cédula de ciudadanía o de extranjería; relato de los hechos con elementos probatorios; radicar por correo o presencial.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; Bogotá (Secretaría Distrital de Gobierno 6127) no tiene querella en SUIT; ejemplo Roldanillo; parcialmente en línea."
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-103/26",
+      "fecha": "2026-04-24",
+      "que_dice_util": "Se ordenó a la corregiduría tramitar por el procedimiento verbal sumario del Código de Convivencia las quejas del accionante.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-103-26.htm"
+     }
+    ]
+   },
+   "POL02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+      "tramite_suit_id": "87186",
+      "entidad": "ALCALDIA DE ROLDANILLO",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+      "requisitos_resumidos": "Cédula de ciudadanía o de extranjería; relato de los hechos con elementos probatorios; radicar por correo o presencial.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; Bogotá (Secretaría Distrital de Gobierno 6127) no tiene querella en SUIT y no hay trámite de amparo a la posesión (buscado amparo posesión, perturbación posesión); ejemplo Roldanillo; parcialmente en línea."
+     }
+    ],
+    "tutelas_corte_2025_2026": 2,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-326/26",
+      "fecha": "2026-10-13",
+      "que_dice_util": "La inspección de policía debe hacer cumplir su fallo de servidumbre de tránsito; amparo transitorio a dos adultos mayores mientras decide el juez civil.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-326-26.htm"
+     },
+     {
+      "sentencia": "T-284/26",
+      "fecha": "2026-09-04",
+      "que_dice_util": "Se ordenó materializar en seis meses órdenes policivas de desalojo pendientes desde 2021, con garantías para la población vulnerable.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-284-26.htm"
+     }
+    ]
+   },
+   "POL03": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Orientación y atención de solicitudes relacionadas con convivencia y control urbanístico",
+      "tramite_suit_id": "89843",
+      "entidad": "ALCALDIA DE ANDES",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T89843",
+      "requisitos_resumidos": "Presentar la solicitud sobre convivencia, obras o construcciones; la alcaldía orienta y remite a la Inspección de Policía o autoridad competente.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; en Bogotá solo hay licencias y permisos de espacio público (IDU, DADEP), no quejas; ejemplo Andes; parcialmente en línea."
+     }
+    ],
+    "tutelas_corte_2025_2026": 5,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-201/26",
+      "fecha": "2026-06-26",
+      "que_dice_util": "Vendedores informales: recuperar el espacio público exige caracterización, alternativas reales de reubicación y respeto de la confianza legítima.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-201-26.htm"
+     },
+     {
+      "sentencia": "T-211/25",
+      "fecha": "2025-06-04",
+      "que_dice_util": "Se ordenó a la Alcaldía de Tunja hacer en 30 días un censo de vendedores informales antes de medidas de restitución del espacio público.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-211-25.htm"
+     }
+    ]
+   },
+   "POL04": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Orientación y atención de solicitudes relacionadas con convivencia y control urbanístico",
+      "tramite_suit_id": "89843",
+      "entidad": "ALCALDIA DE ANDES",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T89843",
+      "requisitos_resumidos": "Presentar la solicitud sobre convivencia, obras o construcciones; la alcaldía orienta y remite a la Inspección de Policía o autoridad competente.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; en Bogotá no hay trámite de queja por obras (buscado control urbanístico); ejemplo Andes; parcialmente en línea."
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-337/26",
+      "fecha": "2026-10-15",
+      "que_dice_util": "Multa y demolición por infracción urbanística: frente a la sanción, el medio es nulidad y restablecimiento; se amparó solo el riesgo estructural.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-337-26.htm"
+     }
+    ]
+   },
+   "POL05": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+      "tramite_suit_id": "87186",
+      "entidad": "ALCALDIA DE ROLDANILLO",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+      "requisitos_resumidos": "Cédula de ciudadanía o de extranjería; relato de los hechos con elementos probatorios; radicar por correo o presencial.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; Bogotá (Secretaría Distrital de Gobierno 6127) no tiene querella en SUIT; no hay trámite de denuncia por maltrato animal (solo adopción y veterinaria); ejemplo Roldanillo; parcialmente en línea."
+     },
+     {
+      "tramite_suit_nombre": "Registro de ejemplares caninos de manejo especial",
+      "tramite_suit_id": "16370",
+      "entidad": "SECRETARIA DISTRITAL DE GOBIERNO",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T16370",
+      "requisitos_resumidos": "Documento del propietario; fotos 3x4; carta con datos del canino; registro de vacunas; certificado de sanidad; póliza.",
+      "coincidencia": "parcial",
+      "nota": "Ejemplo Bogotá; es el registro obligatorio del perro de manejo especial, no una queja; se radica en alcaldías locales."
+     }
+    ],
+    "tutelas_corte_2025_2026": 3,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-190/26",
+      "fecha": "2026-06-24",
+      "que_dice_util": "Mascotas en actuación policiva por maltrato animal: su situación se resuelve dentro del proceso policivo; tutela improcedente.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-190-26.htm"
+     },
+     {
+      "sentencia": "T-526/25",
+      "fecha": "2025-12-18",
+      "que_dice_util": "Se exhortó a la comisaría a aplicar las Leyes 84 de 1989 y 2455 de 2025 en casos de maltrato animal que no son delito.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-526-25.htm"
+     }
+    ]
+   },
+   "POL06": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+      "tramite_suit_id": "87186",
+      "entidad": "ALCALDIA DE ROLDANILLO",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+      "requisitos_resumidos": "Cédula de ciudadanía o de extranjería; relato de los hechos con elementos probatorios; radicar por correo o presencial.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; Bogotá (Secretaría Distrital de Gobierno 6127) no tiene querella en SUIT; ejemplo Roldanillo; parcialmente en línea. Policía Nacional (8016) no tiene trámite de denuncia ni CAI virtual en SUIT."
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "ADM01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Asistencia jurídica",
+      "tramite_suit_id": "81578",
+      "entidad": "PERSONERÍA DE TUNJA",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T81578",
+      "requisitos_resumidos": "Cédula y pruebas; solicitud por teléfono, correo, presencial o web. Incluye tutela y proyección de derechos de petición.",
+      "coincidencia": "parcial",
+      "nota": "Modelo de personerías; varía por municipio; no se halló la Personería de Bogotá en SUIT; ejemplo Tunja; parcialmente en línea."
+     }
+    ],
+    "tutelas_corte_2025_2026": 9,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-376/26",
+      "fecha": "2026-11-18",
+      "que_dice_util": "Se ordenó al ICETEX responder en 3 días, de forma clara y de fondo, una solicitud de condonación del crédito. Petición sin respuesta de fondo.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-376-26.htm"
+     },
+     {
+      "sentencia": "T-354/26",
+      "fecha": "2026-10-29",
+      "que_dice_util": "El derecho de petición también aplica a empresas privadas: se ordenó a dos cadenas de restaurantes responder de fondo en 10 días.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-354-26.htm"
+     }
+    ]
+   },
+   "ADM02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Consulta de comparendos",
+      "tramite_suit_id": "89788",
+      "entidad": "SECRETARIA DISTRITAL DE MOVILIDAD",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T89788",
+      "requisitos_resumidos": "Documento de identificación (cédula, TI, CE, pasaporte o PPT); en algunos casos la placa del vehículo.",
+      "coincidencia": "parcial",
+      "nota": "Ejemplo Bogotá; consulta de información. No hay trámite SUIT de audiencia o impugnación de comparendo (buscado impugnación comparendo, audiencia)."
+     },
+     {
+      "tramite_suit_nombre": "Devolución y/o compensación de pagos en exceso y pagos de lo no debido",
+      "tramite_suit_id": "7925",
+      "entidad": "SECRETARIA DE HACIENDA DE BOGOTA",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T7925",
+      "requisitos_resumidos": "Cédula; documento que respalde el saldo a favor; formulario de solicitud; certificación bancaria si es abono en cuenta; poder si hay apoderado.",
+      "coincidencia": "parcial",
+      "nota": "Ejemplo Bogotá; aplica si ya pagó lo no debido; parcialmente en línea."
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-189/26",
+      "fecha": "2026-06-24",
+      "que_dice_util": "Medidas cautelares en cobro coactivo: improcedente porque el titular no firmó la tutela ni otorgó poder a los abogados.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-189-26.htm"
+     }
+    ]
+   },
+   "ADM03": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Corrección o rectificación del registro civil de nacimiento, matrimonio o defunción",
+      "tramite_suit_id": "49",
+      "entidad": "REGISTRADURIA NACIONAL DEL ESTADO CIVIL",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T49",
+      "requisitos_resumidos": "Solicitud escrita (errores mecanográficos, ortográficos o de comparación) o escritura pública o sentencia; cédula de padres si es menor.",
+      "coincidencia": "exacta",
+      "nota": "También se radica en notarías, alcaldías e inspecciones de policía; resultado en 1 hora."
+     },
+     {
+      "tramite_suit_nombre": "Duplicado de la cédula de ciudadanía",
+      "tramite_suit_id": "44",
+      "entidad": "REGISTRADURIA NACIONAL DEL ESTADO CIVIL",
+      "tipo": "trámite",
+      "es_gratuito": "no",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T44",
+      "requisitos_resumidos": "Haber tenido cédula amarilla con hologramas; pago de $67.350 COP (en línea por PSE o en recaudadores).",
+      "coincidencia": "exacta",
+      "nota": "Parcialmente en línea; exoneración por una vez para víctimas en RUV, Sisbén y otros grupos vulnerables; 35 a 45 días hábiles."
+     }
+    ],
+    "tutelas_corte_2025_2026": 6,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-141/26",
+      "fecha": "2026-05-20",
+      "que_dice_util": "Barreras administrativas y tecnológicas para inscribir la candidatura de una persona trans a Consejo de Juventud: se amparó su identidad de género.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-141-26.htm"
+     },
+     {
+      "sentencia": "T-401/25",
+      "fecha": "2025-09-29",
+      "que_dice_util": "Se ordenó al Ejército incorporar el marcador de sexo no binario en la libreta militar y capacitar a su personal.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-401-25.htm"
+     }
+    ]
+   },
+   "ADM04": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Permiso por Protección Temporal",
+      "tramite_suit_id": "79504",
+      "entidad": "UNIDAD ADMINISTRATIVA ESPECIAL MIGRACION COLOMBIA",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T79504",
+      "requisitos_resumidos": "PEP, pasaporte, acta de nacimiento o cédula venezolana (vigentes o vencidos); prueba de domicilio; pre-registro RUMV y registro biométrico.",
+      "coincidencia": "exacta",
+      "nota": "Parcialmente en línea; la ficha solo cobra duplicado o reexpedición ($19.000 COP); otorgamiento discrecional."
+     },
+     {
+      "tramite_suit_nombre": "Inscripción en el registro civil de nacimiento",
+      "tramite_suit_id": "13",
+      "entidad": "REGISTRADURIA NACIONAL DEL ESTADO CIVIL",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T13",
+      "requisitos_resumidos": "Documento de los padres (cédula, cédula de extranjería o pasaporte); certificado de nacido vivo; testigos si no lo hay; RH del niño.",
+      "coincidencia": "parcial",
+      "nota": "El registro reconoce la nacionalidad, pero la ficha no menciona a hijos de venezolanos. La página de apatridia de Cancillería aclara que ese procedimiento no da nacionalidad."
+     }
+    ],
+    "tutelas_corte_2025_2026": 17,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-237/26",
+      "fecha": "2026-08-05",
+      "que_dice_util": "Refugio y PPT son compatibles: se ordenó a Cancillería (CONARE) admitir y decidir la solicitud de refugio manteniendo vigente el PPT mientras tanto.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-237-26.htm"
+     },
+     {
+      "sentencia": "T-149/26",
+      "fecha": "2026-05-26",
+      "que_dice_util": "Visa negada por inadmisión formalista: se ordenó a Cancillería estudiarla de nuevo sin volver a cobrar y a Migración Colombia prorrogar el salvoconducto 30 días.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-149-26.htm"
+     }
+    ]
+   },
+   "ADM05": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "ADM06": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 17,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-105/26",
+      "fecha": "2026-04-28",
+      "que_dice_util": "Reparación directa por lesiones de evolución progresiva: la caducidad puede contarse desde el dictamen que da certeza del daño, no desde el hecho.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-105-26.htm"
+     },
+     {
+      "sentencia": "T-086/26",
+      "fecha": "2026-04-16",
+      "que_dice_util": "Reparación directa de víctimas de lesa humanidad o crímenes de guerra: la Corte pidió un cómputo flexible y pro víctima del término de caducidad.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-086-26.htm"
+     }
+    ]
+   },
+   "ADM07": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Colombia Mayor",
+      "tramite_suit_id": "81684",
+      "entidad": "DEPARTAMENTO ADMINISTRATIVO PARA LA PROSPERIDAD SOCIAL",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T81684",
+      "requisitos_resumidos": "Cédula física; colombiano con 10 años de residencia; 54 años mujeres o 59 hombres; Sisbén A, B o hasta C1.",
+      "coincidencia": "parcial",
+      "nota": "Lo maneja Prosperidad Social, no la alcaldía; la ficha no describe cómo reclamar si se suspende el pago."
+     },
+     {
+      "tramite_suit_nombre": "Acta de compromiso y corresponsabilidad Renta Ciudadana.",
+      "tramite_suit_id": "89652",
+      "entidad": "DEPARTAMENTO ADMINISTRATIVO PARA LA PROSPERIDAD SOCIAL",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T89652",
+      "requisitos_resumidos": "Consultar estado del hogar en el portal; firma electrónica con preguntas del Sisbén o presencial con documento de identidad y copia.",
+      "coincidencia": "parcial",
+      "nota": "Si el acta no se firma a tiempo el hogar queda suspendido (posible causa de salir del programa)."
+     }
+    ],
+    "tutelas_corte_2025_2026": 3,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-361/26",
+      "fecha": "2026-11-05",
+      "que_dice_util": "PNIS: haber figurado en el régimen contributivo no basta para negar el tratamiento diferencial; se pide valorar la situación real del núcleo familiar.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-361-26.htm"
+     },
+     {
+      "sentencia": "T-278/26",
+      "fecha": "2026-08-28",
+      "que_dice_util": "Colombia Mayor: se ordenó un mecanismo de pago permanente y accesible para personas mayores de corregimientos alejados.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-278-26.htm"
+     }
+    ]
+   },
+   "SPD01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Presentación de reclamos contra entidades inspeccionadas, vigiladas y controladas por la Superintendencia de Servicios Públicos Domiciliarios",
+      "tramite_suit_id": "25275",
+      "entidad": "Superintendencia de Servicios Públicos Domiciliarios",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T25275",
+      "requisitos_resumidos": "Derecho de petición o recurso radicado ante el prestador y no respondido, o pruebas del caso. Canales: telefónico, correo, presencial, Te Resuelvo.",
+      "coincidencia": "exacta",
+      "nota": "Parcialmente en línea. Procede tras el reclamo a la empresa: recursos de apelación y queja (15 días hábiles) o silencio administrativo positivo."
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "SPD02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Presentación de reclamos contra entidades inspeccionadas, vigiladas y controladas por la Superintendencia de Servicios Públicos Domiciliarios",
+      "tramite_suit_id": "25275",
+      "entidad": "Superintendencia de Servicios Públicos Domiciliarios",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T25275",
+      "requisitos_resumidos": "Derecho de petición o recurso radicado ante el prestador y no respondido, o pruebas del caso. Canales: telefónico, correo, presencial, Te Resuelvo.",
+      "coincidencia": "exacta",
+      "nota": "Parcialmente en línea. Mismo trámite SUIT para cortes y calidad: primero petición o recurso ante el prestador."
+     }
+    ],
+    "tutelas_corte_2025_2026": 8,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-238/26",
+      "fecha": "2026-08-06",
+      "que_dice_util": "Agua en hogar comunitario con deuda: se ordenó a EPM reevaluar el acuerdo de pago y garantizar entre 50 y 100 litros diarios por persona mientras tanto.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-238-26.htm"
+     },
+     {
+      "sentencia": "T-188/26",
+      "fecha": "2026-06-22",
+      "que_dice_util": "Suspensión del acueducto por conexión irregular: improcedente; el usuario tenía mecanismos ordinarios y no acreditó vulnerabilidad especial.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-188-26.htm"
+     }
+    ]
+   },
+   "SPD03": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Revisión del estrato urbano o rural",
+      "tramite_suit_id": "34116",
+      "entidad": "Secretaría Distrital de Planeación (Bogotá)",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T34116",
+      "requisitos_resumidos": "Carta de inconformidad con dirección del predio, CHIP y propietario; cédula. Solo viviendas; la pide quien habita o es dueño.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Bogotá. Parcialmente en línea. Resuelve en 2 meses o hay silencio administrativo positivo; luego apelación."
+     },
+     {
+      "tramite_suit_nombre": "Presentación de reclamos contra entidades inspeccionadas, vigiladas y controladas por la Superintendencia de Servicios Públicos Domiciliarios",
+      "tramite_suit_id": "25275",
+      "entidad": "Superintendencia de Servicios Públicos Domiciliarios",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T25275",
+      "requisitos_resumidos": "Derecho de petición o recurso radicado ante el prestador y no respondido, o pruebas del caso. Canales: telefónico, correo, presencial, Te Resuelvo.",
+      "coincidencia": "parcial",
+      "nota": "Parcialmente en línea. Para la negativa de conexión: reclamo a la Superservicios tras petición no respondida por el prestador."
+     }
+    ],
+    "tutelas_corte_2025_2026": 4,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-106/26",
+      "fecha": "2026-04-29",
+      "que_dice_util": "Se ordenó conectar el acueducto a un predio rural; la orden es individual y no autoriza ampliar la cobertura a otros usuarios.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-106-26.htm"
+     },
+     {
+      "sentencia": "T-239/26",
+      "fecha": "2026-08-10",
+      "que_dice_util": "Energía eléctrica: se negó el amparo porque los solicitantes no cumplieron las cargas mínimas para acceder al servicio.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-239-26.htm"
+     }
+    ]
+   },
+   "CON01": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 16,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-365/26",
+      "fecha": "2026-11-09",
+      "que_dice_util": "Aspirante excluida tras revelarse su embarazo en el examen ocupacional: se amparó y se enviaron copias al Ministerio del Trabajo para lo de su competencia.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-365-26.htm"
+     },
+     {
+      "sentencia": "T-363/26",
+      "fecha": "2026-11-09",
+      "que_dice_util": "Teletrabajo para cuidar hijos: la entidad debe valorar la situación familiar concreta y no negar el beneficio a un padre solo por no ser madre.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-363-26.htm"
+     }
+    ]
+   },
+   "CON02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Atención y trámite de Quejas, Solicitudes y Asesorías",
+      "tramite_suit_id": "26456",
+      "entidad": "Defensoría del Pueblo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T26456",
+      "requisitos_resumidos": "Solicitud verbal o escrita con datos del peticionario, domicilio, relato breve de los hechos y soportes si los tiene.",
+      "coincidencia": "parcial",
+      "nota": "Parcialmente en línea. Queja o asesoría en derechos humanos; la puerta indicada es la Personería."
+     },
+     {
+      "tramite_suit_nombre": "Asesoría y orientación jurídica",
+      "tramite_suit_id": "49160",
+      "entidad": "Personería de Villavicencio",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T49160",
+      "requisitos_resumidos": "Cédula de ciudadanía o de extranjería y pruebas o soportes que demuestren la vulneración del derecho.",
+      "coincidencia": "parcial",
+      "nota": "Parcialmente en línea. Ejemplo de una personería (Villavicencio): orientación para acción de tutela. Varía por municipio; Bogotá no tiene la OPA en SUIT."
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "CON03": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Asesoría y orientación jurídica",
+      "tramite_suit_id": "49160",
+      "entidad": "Personería de Villavicencio",
+      "tipo": "OPA",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T49160",
+      "requisitos_resumidos": "Cédula de ciudadanía o de extranjería y pruebas o soportes que demuestren la vulneración del derecho.",
+      "coincidencia": "parcial",
+      "nota": "Parcialmente en línea. Ejemplo de una personería (Villavicencio): incluye demandas de acción popular. Varía por municipio; Bogotá no tiene la OPA en SUIT."
+     },
+     {
+      "tramite_suit_nombre": "Atención y trámite de Quejas, Solicitudes y Asesorías",
+      "tramite_suit_id": "26456",
+      "entidad": "Defensoría del Pueblo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T26456",
+      "requisitos_resumidos": "Solicitud verbal o escrita con datos del peticionario, domicilio, relato breve de los hechos y soportes si los tiene.",
+      "coincidencia": "parcial",
+      "nota": "Parcialmente en línea. Queja o solicitud a la Defensoría en materia de derechos humanos."
+     }
+    ],
+    "tutelas_corte_2025_2026": 1,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-120/25",
+      "fecha": "2025-04-03",
+      "que_dice_util": "Demora en construir un puente que afecta a la comunidad: se ordenó a la Alcaldía de Montelíbano un plan de contingencia en un mes.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-120-25.htm"
+     }
+    ]
+   },
+   "VIC01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Inscripción en el Registro Único de Víctimas",
+      "tramite_suit_id": "1223",
+      "entidad": "Unidad para las Víctimas",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T1223",
+      "requisitos_resumidos": "Declaración ante el Ministerio Público (Personería, Defensoría o Procuraduría), sin soportes; luego notificación del acto de valoración.",
+      "coincidencia": "exacta",
+      "nota": "Parcialmente en línea. El paso 1 del trámite es la declaración ante el Ministerio Público, que es la primera puerta."
+     }
+    ],
+    "tutelas_corte_2025_2026": 3,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-025/26",
+      "fecha": "2026-02-10",
+      "que_dice_util": "Inscripción en el RUV: la UARIV debe aplicar favorabilidad y buena fe; se ordenó registrar a dos personas mayores representadas por la Defensoría.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-025-26.htm"
+     },
+     {
+      "sentencia": "T-185/25",
+      "fecha": "2025-05-14",
+      "que_dice_util": "Se ordenó a la Unidad para las Víctimas emitir en 10 días un nuevo acto sobre la inscripción de una comunidad indígena como sujeto colectivo.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-185-25.htm"
+     }
+    ]
+   },
+   "VIC02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Procedimiento para reconocer y otorgar la indemnización por vía administrativa",
+      "tramite_suit_id": "79852",
+      "entidad": "Unidad para las Víctimas",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T79852",
+      "requisitos_resumidos": "Solicitud por teléfono, correo, presencial o Unidad en Línea; documentos según hecho victimizante (ruta de la Unidad).",
+      "coincidencia": "exacta",
+      "nota": "Parcialmente en línea. Tiempo: 120 días desde la radicación en el sistema Indemniza."
+     },
+     {
+      "tramite_suit_nombre": "Procedimiento y mecanismos técnicos y operativos de reconocimiento y entrega de la atención humanitaria de emergencia y transición a víctimas de desplazamiento forzado",
+      "tramite_suit_id": "83583",
+      "entidad": "Unidad para las Víctimas",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T83583",
+      "requisitos_resumidos": "Estar en el RUV por desplazamiento, datos actualizados, documento de identidad vigente, mayor de 18 años; identificación de carencias.",
+      "coincidencia": "exacta",
+      "nota": "Parcialmente en línea. Para otros hechos victimizantes existe T89072 (ayuda humanitaria, no en línea)."
+     }
+    ],
+    "tutelas_corte_2025_2026": 5,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-231/26",
+      "fecha": "2026-08-03",
+      "que_dice_util": "Comunidad indígena Jiw desplazada: se ordenó acción interinstitucional de salvaguarda étnica, salud, educación y atención a víctimas.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-231-26.htm"
+     },
+     {
+      "sentencia": "T-041/25",
+      "fecha": "2025-02-05",
+      "que_dice_util": "La Unidad para las Víctimas debe dar información clara y actualizada sobre la indemnización y priorizar a víctimas con indemnización judicial.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-041-25.htm"
+     }
+    ]
+   },
+   "VIC03": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "VIC04": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Medidas de protección individual",
+      "tramite_suit_id": "17622",
+      "entidad": "Unidad Nacional de Protección",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T17622",
+      "requisitos_resumidos": "Formulario de inscripción (ruta individual), copia de cédula, acreditación de población objeto y denuncia si existe.",
+      "coincidencia": "exacta",
+      "nota": "Totalmente en línea por formulario UNP. La denuncia ante la Fiscalía no aparece en el SUIT."
+     }
+    ],
+    "tutelas_corte_2025_2026": 20,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-395/26",
+      "fecha": "2026-11-27",
+      "que_dice_util": "Se dejó sin efectos una resolución de la UNP y se le ordenó repetir en un mes el estudio de riesgo del accionante con motivación suficiente.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-395-26.htm"
+     },
+     {
+      "sentencia": "T-347/26",
+      "fecha": "2026-10-26",
+      "que_dice_util": "La UNP debe reevaluar el riesgo de un periodista considerando las alertas tempranas de la Defensoría y adoptar un instrumento de evaluación para periodistas.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-347-26.htm"
+     }
+    ]
+   },
+   "AGR01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Solicitud de inscripción en el registro de tierras despojadas y abandonadas forzosamente",
+      "tramite_suit_id": "5797",
+      "entidad": "Unidad de Restitución de Tierras",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T5797",
+      "requisitos_resumidos": "Ningún documento es obligatorio; sirven cédula, escritura, cédula catastral, resolución INCORA/INCODER, predial o certificado RUV/RUPTA.",
+      "coincidencia": "exacta",
+      "nota": "Solo presencial en puntos de la URT. Para zonas no microfocalizadas existe RUPTA (T52345)."
+     }
+    ],
+    "tutelas_corte_2025_2026": 4,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-207/26",
+      "fecha": "2026-07-14",
+      "que_dice_util": "La URT no puede mantener indefinidamente solicitudes de restitución sin respuesta clara y motivada, aun en zonas sin microfocalizar por seguridad.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-207-26.htm"
+     },
+     {
+      "sentencia": "T-102/26",
+      "fecha": "2026-04-23",
+      "que_dice_util": "Restitución de tierras: se recordaron las presunciones de despojo, la inversión de la carga de la prueba y la buena fe exenta de culpa.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-102-26.htm"
+     }
+    ]
+   },
+   "AGR02": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Registro de Sujetos de Ordenamiento - RESO",
+      "tramite_suit_id": "85557",
+      "entidad": "Agencia Nacional de Tierras",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T85557",
+      "requisitos_resumidos": "Cédula y soportes del núcleo familiar; la ANT verifica RUV y Sisbén IV. Solicitud por WhatsApp (57) 3118681902.",
+      "coincidencia": "exacta",
+      "nota": "Parcialmente en línea. RESO es el registro previo para acceso a tierras, ocupantes de baldíos y formalización; no hay ficha SUIT separada de adjudicación."
+     }
+    ],
+    "tutelas_corte_2025_2026": 2,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-342/26",
+      "fecha": "2026-10-19",
+      "que_dice_util": "La ANT debe vincular y comunicar a los resguardos indígenas en trámites de clarificación de títulos que se traslapan con su territorio.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-342-26.htm"
+     },
+     {
+      "sentencia": "T-105/25",
+      "fecha": "2025-03-25",
+      "que_dice_util": "La titulación colectiva de comunidades afro debe resolverse en un plazo razonable; también estaba pendiente una petición de 2020.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-105-25.htm"
+     }
+    ]
+   },
+   "AGR03": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+      "tramite_suit_id": "87186",
+      "entidad": "Alcaldía de Roldanillo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T87186",
+      "requisitos_resumidos": "Cédula de ciudadanía o extranjería y relato de los hechos con elementos probatorios.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Roldanillo (Bogotá no tiene querella en SUIT). Parcialmente en línea. Sin trámite de conciliador en equidad."
+     }
+    ],
+    "tutelas_corte_2025_2026": 0,
+    "sentencias_ancla": []
+   },
+   "AMB01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Recepción de quejas sobre temas ambientales",
+      "tramite_suit_id": "87157",
+      "entidad": "Alcaldía de Roldanillo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T87157",
+      "requisitos_resumidos": "Carta o correo dirigido a la secretaría de agricultura y medio ambiente.",
+      "coincidencia": "parcial",
+      "nota": "Varía por municipio; ejemplo Roldanillo. Parcialmente en línea. La Secretaría Distrital de Ambiente (Bogotá) no tiene queja ambiental en SUIT."
+     }
+    ],
+    "tutelas_corte_2025_2026": 4,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-390/25",
+      "fecha": "2025-09-24",
+      "que_dice_util": "Derrames del oleoducto Trasandino: se adoptaron medidas para comunidades Awá y se creó una instancia de diálogo con efectos inter comunis.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-390-25.htm"
+     },
+     {
+      "sentencia": "T-300/25",
+      "fecha": "2025-07-07",
+      "que_dice_util": "Licencia ambiental cuestionada por comunidad pesquera: tutela improcedente; había otro medio judicial y no se probó perjuicio irremediable.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-300-25.htm"
+     }
+    ]
+   },
+   "PNT01": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Atención y trámite de Quejas, Solicitudes y Asesorías",
+      "tramite_suit_id": "26456",
+      "entidad": "Defensoría del Pueblo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T26456",
+      "requisitos_resumidos": "Solicitud verbal o escrita con datos del peticionario, domicilio, relato breve de los hechos y soportes si los tiene.",
+      "coincidencia": "parcial",
+      "nota": "Parcialmente en línea. Queja general de derechos humanos; no hay trámite específico para personas privadas de la libertad."
+     },
+     {
+      "tramite_suit_nombre": "Defensoría pública",
+      "tramite_suit_id": "33676",
+      "entidad": "Defensoría del Pueblo",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "no",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T33676",
+      "requisitos_resumidos": "Acreditar imposibilidad económica o social de asumir la defensa; solicitud presencial.",
+      "coincidencia": "parcial",
+      "nota": "Solo presencial. Asigna abogado (útil para libertad condicional). El INPEC solo tiene visitas y turnos (T421, T14948)."
+     }
+    ],
+    "tutelas_corte_2025_2026": 14,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-358/26",
+      "fecha": "2026-11-03",
+      "que_dice_util": "Redención de pena: los jueces debían aplicar la proporción más favorable de la Ley 2466 de 2025 para estudio y enseñanza.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-358-26.htm"
+     },
+     {
+      "sentencia": "T-346/26",
+      "fecha": "2026-10-26",
+      "que_dice_util": "Persona privada de la libertad: tutela improcedente por cosa juzgada, porque ya existía otra tutela en firme por la misma atención quirúrgica.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-346-26.htm"
+     }
+    ]
+   },
+   "CIV08": {
+    "tramites_suit": [],
+    "tutelas_corte_2025_2026": 3,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-490/25",
+      "fecha": "2025-12-03",
+      "que_dice_util": "Proceso ejecutivo: la tutela no sirve para reabrir etapas no usadas; improcedente por inmediatez, subsidiariedad y falta de relevancia constitucional.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-490-25.htm"
+     },
+     {
+      "sentencia": "T-404/25",
+      "fecha": "2025-09-30",
+      "que_dice_util": "En el proceso ejecutivo la notificación personal es clave (Ley 2213 de 2022); en este caso no se acreditó afectación y se negó el amparo.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-404-25.htm"
+     }
+    ]
+   },
+   "SSO06": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Historia clínica",
+      "tramite_suit_id": "47442",
+      "entidad": "Subred Integrada de Servicios de Salud Sur (Bogotá)",
+      "tipo": "trámite",
+      "es_gratuito": "no",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T47442",
+      "requisitos_resumidos": "Documento de identidad del titular; familiar o tercero con autorización o prueba de parentesco; carta de solicitud. $100 por folio desde 10 folios.",
+      "coincidencia": "parcial",
+      "nota": "Paso previo (copia de historia clínica) en un hospital público; cada IPS tiene el suyo. Ejemplo Bogotá. Parcialmente en línea."
+     }
+    ],
+    "tutelas_corte_2025_2026": 2,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-373/25",
+      "fecha": "2025-09-04",
+      "que_dice_util": "Responsabilidad médica: el juez debe usar el estándar de probabilidad prevalente para el nexo causal, sin exigir certeza absoluta.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-373-25.htm"
+     },
+     {
+      "sentencia": "T-194/25",
+      "fecha": "2025-05-22",
+      "que_dice_util": "Las IPS deben informar y socializar a tiempo los resultados de exámenes; se pidió regular su entrega oportuna y confidencial.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2025/T-194-25.htm"
+     }
+    ]
+   },
+   "ADM08": {
+    "tramites_suit": [
+     {
+      "tramite_suit_nombre": "Asignación de cupo escolar",
+      "tramite_suit_id": "1560",
+      "entidad": "SECRETARIA DE EDUCACION DISTRITAL",
+      "tipo": "trámite",
+      "es_gratuito": "no dice",
+      "en_linea": "sí",
+      "url_oficial": "https://www.gov.co/ficha-tramites-y-servicios/T1560",
+      "requisitos_resumidos": "Solicitud web; para matricular: registro civil, TI, cédula de padres, certificado de escolaridad y foto del estudiante.",
+      "coincidencia": "parcial",
+      "nota": "Ejemplo Bogotá; cubre no me dan cupo. No hay trámite SUIT de matoneo (buscado matoneo, acoso escolar, queja en SED 6121)."
+     }
+    ],
+    "tutelas_corte_2025_2026": 48,
+    "sentencias_ancla": [
+     {
+      "sentencia": "T-345/26",
+      "fecha": "2026-10-26",
+      "que_dice_util": "Colegio que no elaboró a tiempo el PIAR de un niño con discapacidad antes de decidir su no promoción: se ordenó implementarlo con ajustes razonables.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-345-26.htm"
+     },
+     {
+      "sentencia": "T-107/26",
+      "fecha": "2026-04-29",
+      "que_dice_util": "Se ordenó a la Secretaría de Educación de Riohacha reanudar la creación del centro etnoeducativo y garantizar transporte escolar seguro a niños indígenas.",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/T-107-26.htm"
+     }
+    ]
+   }
+  }
+ }
 }
