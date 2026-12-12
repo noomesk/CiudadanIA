@@ -1,0 +1,556 @@
+{
+ "arriendo": {
+  "relato": "El inquilino no me paga el arriendo hace 4 meses y no se quiere ir",
+  "questions": [],
+  "card": {
+   "submateria_id": "CIV01",
+   "submateria": "Arriendo",
+   "rama": "Civil",
+   "certeza": "alta",
+   "emergencia": null,
+   "paso_previo": null,
+   "conciliacion_previa": "No es obligatoria para la restitución del inmueble (Ley 2220 de 2022 art. 68 inc. 2). Conciliar es opcional.",
+   "primera_puerta": [
+    {
+     "codigo": "JCM",
+     "nombre": "Juzgado civil o promiscuo municipal"
+    },
+    {
+     "codigo": "CC",
+     "nombre": "Centro de conciliación"
+    }
+   ],
+   "otras_puertas": [
+    {
+     "codigo": "CJ",
+     "nombre": "Casa de justicia o centro de convivencia"
+    },
+    {
+     "codigo": "INS",
+     "nombre": "Inspección de policía"
+    },
+    {
+     "codigo": "NOT",
+     "nombre": "Notaría"
+    }
+   ],
+   "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal",
+   "que_llevar": [
+    "Nombre completo, número de cédula o de documento de identidad y dirección de las partes y del abogado, en caso de que sea necesario contar con sus servicios",
+    "Relato de los hechos, manifestando la razón de la terminación del contrato y lo que el arrendatario aún debe. Por ejemplo, Juan deberá explicar que (i) es…",
+    "Presentar y solicitar pruebas. Es necesario presentar el contrato de arriendo, si fue por escrito, y las pruebas sobre el incumplimiento del arrendatario o de…",
+    "Petición: Que se ordene la entrega o devolución del inmueble, el pago de lo que se debe y de los daños causados"
+   ],
+   "normas": [
+    "Ley 820 de 2003",
+    "Ley 1564 de 2012 art. 384",
+    "Ley 2220 de 2022",
+    "Ley 2220 de 2022 art. 68 inc. 2"
+   ],
+   "notas": [
+    "Conciliar antes de demandar la restitución o el pago.",
+    "Para que el inquilino entregue el inmueble, la vía es el proceso de restitución ante el juez civil. No hace falta conciliar antes."
+   ],
+   "preguntas": [],
+   "fuentes": [
+    {
+     "titulo": "Taxonomía · Arriendo",
+     "ref": "data/json/taxonomia.json#CIV01",
+     "url": null
+    },
+    {
+     "titulo": "LegalApp · ¿Cómo terminar el contrato de arriendo y recuperar el inmueble, por incumplimiento del arrendatario?",
+     "ref": "data/json/legalapp_rutas.json id 175",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Como-terminar-el-contrato-de-arriendo-y-recuperar-el-inmueble-por-incumplimiento-del-arrendatario.aspx"
+    },
+    {
+     "titulo": "LegalApp · ¿Qué hacer si me incumplen un contrato?",
+     "ref": "data/json/legalapp_rutas.json id 167",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-me-incumplen-un-contrato.aspx"
+    },
+    {
+     "titulo": "LegalApp · ¿El arrendatario puede hacer entrega del bien arrendado antes de que termine el contrato?",
+     "ref": "data/json/legalapp_rutas.json id 168",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/El-arrendatario-puede-hacer-entrega-del-bien-arrendado-antes-de-que-termine-el-contrato.aspx"
+    },
+    {
+     "titulo": "Reglas aplicadas: taxonomia:CIV01, arriendo_restitucion (pendiente validar con abogado)",
+     "ref": "apps/api/app/rules/*.yaml",
+     "url": null
+    }
+   ],
+   "sede": {
+    "nombre": "JUZGADO 001 DE PEQUEÑAS CAUSAS Y COMPETENCIA MÚLTIPLE DE MEDELLÍN",
+    "tipo": "JCM",
+    "direccion": "Carrera 50 # 54-51",
+    "telefono": "No tiene",
+    "horario": "Lunes a Viernes De 8:00 a.m. a 1:00 p.m. Y De 2:00 p.m. a 5:00 p.m.",
+    "municipio": "MEDELLÍN",
+    "distancia_km": null,
+    "fuente": "data/json/legalapp_instituciones (id 7448, modificado 26/12/2020)",
+    "nota": ""
+   },
+   "remitir_a_persona": null,
+   "estado_validacion": "verificada (taxonomia.json)",
+   "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+  },
+  "text": "Lo que entendí: su caso es sobre arriendo.\nSu primera puerta: Juzgado civil o promiscuo municipal o Centro de conciliación.\nSede: JUZGADO 001 DE PEQUEÑAS CAUSAS Y COMPETENCIA MÚLTIPLE DE MEDELLÍN, Carrera 50 # 54-51, tel. No tiene, Lunes a Viernes De 8:00 a.m. a 1:00 p.m. Y De 2:00 p.m. a 5:00 p.m.\n¿Hay que conciliar antes?: No es obligatoria para la restitución del inmueble (Ley 2220 de 2022 art. 68 inc. 2). Conciliar es opcional.\nQué llevar: Nombre completo, número de cédula o de documento de identidad y dirección de las partes y del abogado, en caso de que sea necesario contar con sus servicios; Relato de los hechos, manifestando la razón de la terminación del contrato y lo que el arrendatario aún debe. Por ejemplo, Juan deberá explicar que (i) es…; Presentar y solicitar pruebas. Es necesario presentar el contrato de arriendo, si fue por escrito, y las pruebas sobre el incumplimiento del arrendatario o de…; Petición: Que se ordene la entrega o devolución del inmueble, el pago de lo que se debe y de los daños causados.\nSi no hay acuerdo: Juzgado civil o promiscuo municipal.\nPor qué esta puerta: Ley 820 de 2003; Ley 1564 de 2012 art. 384; Ley 2220 de 2022; Ley 2220 de 2022 art. 68 inc. 2.\nAyuda gratis: consultorio jurídico, personería o casa de justicia.\n"
+ },
+ "eps": {
+  "relato": "A mi papá la EPS no le entrega el medicamento de la tensión, dicen que en la farmacia no hay",
+  "questions": [],
+  "card": {
+   "submateria_id": "SSO01",
+   "submateria": "Servicios de salud negados o demorados",
+   "rama": "Salud y seguridad social",
+   "certeza": "alta",
+   "emergencia": null,
+   "paso_previo": "Petición escrita a la EPS",
+   "conciliacion_previa": "no aplica",
+   "primera_puerta": [
+    {
+     "codigo": "SNS",
+     "nombre": "Superintendencia de Salud"
+    }
+   ],
+   "otras_puertas": [
+    {
+     "codigo": "JCM",
+     "nombre": "Juzgado civil o promiscuo municipal"
+    },
+    {
+     "codigo": "PER",
+     "nombre": "Personería"
+    },
+    {
+     "codigo": "DEF",
+     "nombre": "Defensoría del Pueblo"
+    },
+    {
+     "codigo": "CJU",
+     "nombre": "Consultorio jurídico"
+    },
+    {
+     "codigo": "SSM",
+     "nombre": "Secretaría de salud"
+    }
+   ],
+   "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal",
+   "que_llevar": [],
+   "normas": [
+    "Ley 1751 de 2015",
+    "Ley 1122 de 2007 art. 41 (modificado por la Ley 1949 de 2019 art. 6)",
+    "Decreto 2591 de 1991",
+    "Constitución Política art. 86"
+   ],
+   "notas": [
+    "La Supersalud tiene función jurisdiccional; si hay urgencia, tutela.",
+    "Si después de la petición la EPS no entrega, también puede presentar una tutela. Para eso puede pedir ayuda gratis en la personería.",
+    "Las personas mayores tienen prioridad en la atención. La personería puede ayudarle gratis con la petición o la tutela."
+   ],
+   "preguntas": [],
+   "fuentes": [
+    {
+     "titulo": "Taxonomía · Servicios de salud negados o demorados",
+     "ref": "data/json/taxonomia.json#SSO01",
+     "url": null
+    },
+    {
+     "titulo": "Reglas aplicadas: taxonomia:SSO01, eps_medicamento_tutela (pendiente validar con abogado), eps_persona_mayor (pendiente validar con abogado)",
+     "ref": "apps/api/app/rules/*.yaml",
+     "url": null
+    }
+   ],
+   "sede": {
+    "nombre": "JUZGADO 001 DE PEQUEÑAS CAUSAS Y COMPETENCIA MÚLTIPLE DE BOGOTÁ",
+    "tipo": "JCM",
+    "direccion": "Diagonal 62 Sur # 20 F-20",
+    "telefono": "(571)7184424",
+    "horario": "Lunes a Viernes De 8:00 a.m. a 1:00 p.m. Y De 2:00 p.m. a 5:00 p.m.",
+    "municipio": "BOGOTÁ",
+    "distancia_km": 11.3,
+    "fuente": "data/json/legalapp_instituciones (id 7437, modificado 26/12/2020)",
+    "nota": ""
+   },
+   "remitir_a_persona": null,
+   "estado_validacion": "verificada (taxonomia.json)",
+   "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+  },
+  "text": "Lo que entendí: su caso es sobre servicios de salud negados o demorados.\nAntes de ir: Petición escrita a la EPS.\nSu primera puerta: Superintendencia de Salud.\nSede: JUZGADO 001 DE PEQUEÑAS CAUSAS Y COMPETENCIA MÚLTIPLE DE BOGOTÁ, Diagonal 62 Sur # 20 F-20, tel. (571)7184424, Lunes a Viernes De 8:00 a.m. a 1:00 p.m. Y De 2:00 p.m. a 5:00 p.m.\n¿Hay que conciliar antes?: no aplica.\nSi no hay acuerdo: Juzgado civil o promiscuo municipal.\nPor qué esta puerta: Ley 1751 de 2015; Ley 1122 de 2007 art. 41 (modificado por la Ley 1949 de 2019 art. 6); Decreto 2591 de 1991; Constitución Política art. 86.\nAyuda gratis: consultorio jurídico, personería o casa de justicia.\n"
+ },
+ "alimentos": {
+  "relato": "Mi ex no le da plata a la niña desde hace 4 meses y ya no me contesta",
+  "questions": [],
+  "card": {
+   "submateria_id": "FAM01",
+   "submateria": "Cuota de alimentos",
+   "rama": "Familia",
+   "certeza": "alta",
+   "emergencia": null,
+   "paso_previo": null,
+   "conciliacion_previa": "requisito",
+   "primera_puerta": [
+    {
+     "codigo": "COM",
+     "nombre": "Comisaría de familia"
+    },
+    {
+     "codigo": "ICBF",
+     "nombre": "Defensoría de familia (ICBF)"
+    }
+   ],
+   "otras_puertas": [
+    {
+     "codigo": "CC",
+     "nombre": "Centro de conciliación"
+    },
+    {
+     "codigo": "CEQ",
+     "nombre": "Conciliador en equidad"
+    },
+    {
+     "codigo": "CJU",
+     "nombre": "Consultorio jurídico"
+    },
+    {
+     "codigo": "CJ",
+     "nombre": "Casa de justicia o centro de convivencia"
+    },
+    {
+     "codigo": "FIS",
+     "nombre": "Fiscalía"
+    }
+   ],
+   "si_no_hay_acuerdo": "Juzgado de familia (o municipal donde no hay)",
+   "que_llevar": [
+    "Debe presentar una solicitud de conciliación ante la autoridad de su elección (Centro de Conciliación, Notaria), en la cual debe indicar: autoridad a quien se…"
+   ],
+   "normas": [
+    "Ley 1098 de 2006 arts. 24 y 111",
+    "Ley 2220 de 2022 art. 69"
+   ],
+   "notas": [
+    "Conciliar antes de demandar. Si hay incumplimiento, la persona puede además poner la denuncia; la Fiscalía la evalúa.",
+    "Si quiere poner la denuncia por el incumplimiento, la autoridad que la evalúa es la Fiscalía."
+   ],
+   "preguntas": [],
+   "fuentes": [
+    {
+     "titulo": "Taxonomía · Cuota de alimentos",
+     "ref": "data/json/taxonomia.json#FAM01",
+     "url": null
+    },
+    {
+     "titulo": "Garantía del derecho de alimentos, visitas y custodia",
+     "ref": "data/json/taxonomia.json (Croma/SUIT)",
+     "url": "https://www.gov.co/ficha-tramites-y-servicios/T700"
+    },
+    {
+     "titulo": "LegalApp · ¿Qué debo hacer si quiero acordar o fijar la cuota de alimentos de mi hijo?",
+     "ref": "data/json/legalapp_rutas.json id 103",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-si-quiero-acordar-o-fijar-la-cuota-de-alimentos-de-mi-hijo.aspx"
+    },
+    {
+     "titulo": "LegalApp · ¿Qué debo hacer si quiero acordar o fijar alimentos para adultos mayores?",
+     "ref": "data/json/legalapp_rutas.json id 125",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-si-quiero-acordar-o-fijar-alimentos-para-adultos-mayores1213-8544.aspx"
+    },
+    {
+     "titulo": "LegalApp · ¿En cuáles casos se puede solicitar un aumento a la cuota de alimentos?",
+     "ref": "data/json/legalapp_rutas.json id 973",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/¿En-cuáles-casos-se-puede-solicitar-un-aumento-a-la-cuota-de-alimentos.aspx"
+    },
+    {
+     "titulo": "Reglas aplicadas: taxonomia:FAM01, alimentos_incumplimiento_denuncia (pendiente validar con abogado)",
+     "ref": "apps/api/app/rules/*.yaml",
+     "url": null
+    }
+   ],
+   "sede": {
+    "nombre": "USAQUEN 1",
+    "tipo": "COM",
+    "direccion": "Calle 159 No 7F-28",
+    "telefono": "67500-1-2-3-4-5 3045905430",
+    "horario": "Semi- permanente L-V 7a.m. 11 p.m.",
+    "municipio": "BOGOTÁ, D.C.",
+    "distancia_km": null,
+    "fuente": "data/json/directorio_puertas.json (MinJusticia, caracterización de comisarías (datos.gov.co), jul-2026)",
+    "nota": ""
+   },
+   "remitir_a_persona": null,
+   "estado_validacion": "verificada (taxonomia.json)",
+   "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+  },
+  "text": "Lo que entendí: su caso es sobre cuota de alimentos.\nSu primera puerta: Comisaría de familia o Defensoría de familia (ICBF).\nSede: USAQUEN 1, Calle 159 No 7F-28, tel. 67500-1-2-3-4-5 3045905430, Semi- permanente L-V 7a.m. 11 p.m.\n¿Hay que conciliar antes?: requisito.\nQué llevar: Debe presentar una solicitud de conciliación ante la autoridad de su elección (Centro de Conciliación, Notaria), en la cual debe indicar: autoridad a quien se….\nSi no hay acuerdo: Juzgado de familia (o municipal donde no hay).\nPor qué esta puerta: Ley 1098 de 2006 arts. 24 y 111; Ley 2220 de 2022 art. 69.\nAyuda gratis: consultorio jurídico, personería o casa de justicia.\n"
+ },
+ "ruido": {
+  "relato": "El vecino del apartamento de arriba pone música a todo volumen en el conjunto",
+  "questions": [],
+  "card": {
+   "submateria_id": "POL01",
+   "submateria": "Ruido, mascotas y basuras",
+   "rama": "Policivo y convivencia",
+   "certeza": "alta",
+   "emergencia": null,
+   "paso_previo": "Hablar con el vecino o el comité de convivencia",
+   "conciliacion_previa": "opcional",
+   "primera_puerta": [
+    {
+     "codigo": "INS",
+     "nombre": "Inspección de policía"
+    }
+   ],
+   "otras_puertas": [
+    {
+     "codigo": "CEQ",
+     "nombre": "Conciliador en equidad"
+    },
+    {
+     "codigo": "CJ",
+     "nombre": "Casa de justicia o centro de convivencia"
+    },
+    {
+     "codigo": "CC",
+     "nombre": "Centro de conciliación"
+    },
+    {
+     "codigo": "POL",
+     "nombre": "Policía Nacional (Línea 123, CAI, CAI Virtual)"
+    },
+    {
+     "codigo": "CCV",
+     "nombre": "Comité de convivencia (empresa o conjunto)"
+    }
+   ],
+   "si_no_hay_acuerdo": null,
+   "que_llevar": [
+    "• Además del registro de la medida correctiva de carácter policial, la autoridad ambiental cuenta con el Registro Único de Infractores Ambientales –RUIA –, en…"
+   ],
+   "normas": [
+    "Ley 1801 de 2016 art. 33 (modificado por la Ley 2450 de 2025 art. 18) y arts. 116 a 124",
+    "Ley 675 de 2001 art. 58",
+    "Ley 1801 de 2016"
+   ],
+   "notas": [
+    "Mediación del conciliador en equidad o la casa de justicia.",
+    "Si viven en conjunto o edificio, también puede acudir al comité de convivencia del conjunto."
+   ],
+   "preguntas": [],
+   "fuentes": [
+    {
+     "titulo": "Taxonomía · Ruido, mascotas y basuras",
+     "ref": "data/json/taxonomia.json#POL01",
+     "url": null
+    },
+    {
+     "titulo": "Denuncias, quejas, querellas por comportamientos contrarios a la ley 1801",
+     "ref": "data/json/taxonomia.json (Croma/SUIT)",
+     "url": "https://www.gov.co/ficha-tramites-y-servicios/T87186"
+    },
+    {
+     "titulo": "LegalApp · ¿Qué hacer si mi vecino arroja basuras (residuos y escombros) en el espacio público o los queman?",
+     "ref": "data/json/legalapp_rutas.json id 308",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-hacer-si-mi-vecino-arroja-basuras-residuos-y-escombros-en-el-espacio-publico-o-los-queman.aspx"
+    },
+    {
+     "titulo": "LegalApp · ¿Qué debo hacer si conozco personas que tienen animales silvestres de mascotas?",
+     "ref": "data/json/legalapp_rutas.json id 276",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-si-conozco-personas-que-tienen-animales-silvestres-de-mascotas.aspx"
+    },
+    {
+     "titulo": "LegalApp · ¿Qué debo hacer si alguien saca a pasear a su perro de raza peligrosa sin bozal?",
+     "ref": "data/json/legalapp_rutas.json id 307",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-debo-hacer-si-alguien-saca-a-pasear-a-su-perro-de-raza-peligrosa-sin-bozal.aspx"
+    },
+    {
+     "titulo": "Reglas aplicadas: taxonomia:POL01, ruido_en_conjunto (pendiente validar con abogado), ruido_base_legal (pendiente validar con abogado)",
+     "ref": "apps/api/app/rules/*.yaml",
+     "url": null
+    }
+   ],
+   "sede": {
+    "nombre": "Inspección De Policía De Cali",
+    "tipo": "INS",
+    "direccion": "CALLE 73, CARRERA 26 R",
+    "telefono": "4483630",
+    "horario": "",
+    "municipio": "SANTIAGO DE CALI",
+    "distancia_km": null,
+    "fuente": "data/json/directorio_puertas.json (LegalApp (MinJusticia), dic-2020)",
+    "nota": "Datos de 2020: confirma la sede con la alcaldía."
+   },
+   "remitir_a_persona": null,
+   "estado_validacion": "verificada (taxonomia.json)",
+   "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+  },
+  "text": "Lo que entendí: su caso es sobre ruido, mascotas y basuras.\nAntes de ir: Hablar con el vecino o el comité de convivencia.\nSu primera puerta: Inspección de policía.\nSede: Inspección De Policía De Cali, CALLE 73, CARRERA 26 R, tel. 4483630.\n¿Hay que conciliar antes?: opcional.\nQué llevar: • Además del registro de la medida correctiva de carácter policial, la autoridad ambiental cuenta con el Registro Único de Infractores Ambientales –RUIA –, en….\nPor qué esta puerta: Ley 1801 de 2016 art. 33 (modificado por la Ley 2450 de 2025 art. 18) y arts. 116 a 124; Ley 675 de 2001 art. 58; Ley 1801 de 2016.\nAyuda gratis: consultorio jurídico, personería o casa de justicia.\n"
+ },
+ "violencia": {
+  "relato": "Mi pareja me pega y tengo miedo",
+  "questions": [],
+  "card": {
+   "submateria_id": "EMERGENCIA",
+   "submateria": "Atención urgente",
+   "rama": "Emergencia",
+   "certeza": "alta",
+   "emergencia": {
+    "triggered": true,
+    "reasons": [
+     "violencia_mujer"
+    ],
+    "lineas": [
+     {
+      "numero": "155",
+      "descripcion": "Línea 155: orientación a mujeres víctimas de violencia"
+     }
+    ],
+    "enfoques": [
+     "MUJ"
+    ],
+    "source": "data/guia_respuesta.md"
+   },
+   "paso_previo": null,
+   "conciliacion_previa": "",
+   "primera_puerta": [
+    {
+     "codigo": "COM",
+     "nombre": "Comisaría de familia"
+    }
+   ],
+   "otras_puertas": [
+    {
+     "codigo": "FIS",
+     "nombre": "Fiscalía"
+    },
+    {
+     "codigo": "POL",
+     "nombre": "Policía Nacional (Línea 123, CAI, CAI Virtual)"
+    }
+   ],
+   "si_no_hay_acuerdo": null,
+   "que_llevar": [],
+   "normas": [
+    "Ley 1257 de 2008"
+   ],
+   "notas": [
+    "Si la violencia es fuera de la familia, Fiscalía; las medidas las da el juez."
+   ],
+   "preguntas": [],
+   "fuentes": [
+    {
+     "titulo": "Guía de respuesta del agente",
+     "ref": "data/guia_respuesta.md",
+     "url": null
+    },
+    {
+     "titulo": "Enfoques diferenciales",
+     "ref": "data/json/taxonomia.json#enfoques",
+     "url": null
+    }
+   ],
+   "sede": {
+    "nombre": "USAQUEN 1",
+    "tipo": "COM",
+    "direccion": "Calle 159 No 7F-28",
+    "telefono": "67500-1-2-3-4-5 3045905430",
+    "horario": "Semi- permanente L-V 7a.m. 11 p.m.",
+    "municipio": "BOGOTÁ, D.C.",
+    "distancia_km": null,
+    "fuente": "data/json/directorio_puertas.json (MinJusticia, caracterización de comisarías (datos.gov.co), jul-2026)",
+    "nota": ""
+   },
+   "remitir_a_persona": {
+    "motivo": "Tu relato muestra un posible riesgo. Primero comunícate con estas líneas.",
+    "a_quien": "Línea 155"
+   },
+   "estado_validacion": "guia_respuesta.md",
+   "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+  },
+  "text": "Primero, comuníquese con: Línea 155: orientación a mujeres víctimas de violencia.\nLe recomendamos hablar con una persona: Tu relato muestra un posible riesgo. Primero comunícate con estas líneas. Puede acudir a: Línea 155.\nSu primera puerta: Comisaría de familia.\nSede: USAQUEN 1, Calle 159 No 7F-28, tel. 67500-1-2-3-4-5 3045905430, Semi- permanente L-V 7a.m. 11 p.m.\nPor qué esta puerta: Ley 1257 de 2008.\nAyuda gratis: consultorio jurídico, personería o casa de justicia.\n"
+ },
+ "dudoso": {
+  "relato": "me echaron",
+  "questions": [
+   "¿Del trabajo o de la casa?",
+   "¿En qué municipio vive?"
+  ],
+  "card": {
+   "submateria_id": "LAB01",
+   "submateria": "Despido, liquidación y sueldo",
+   "rama": "Laboral",
+   "certeza": "baja",
+   "emergencia": null,
+   "paso_previo": "Pedir por escrito al empleador",
+   "conciliacion_previa": "opcional",
+   "primera_puerta": [
+    {
+     "codigo": "ITR",
+     "nombre": "Inspección de trabajo (MinTrabajo)"
+    }
+   ],
+   "otras_puertas": [
+    {
+     "codigo": "CC",
+     "nombre": "Centro de conciliación"
+    },
+    {
+     "codigo": "CJU",
+     "nombre": "Consultorio jurídico"
+    },
+    {
+     "codigo": "CJ",
+     "nombre": "Casa de justicia o centro de convivencia"
+    }
+   ],
+   "si_no_hay_acuerdo": "Juzgado laboral",
+   "que_llevar": [],
+   "normas": [
+    "Código Sustantivo del Trabajo",
+    "Ley 2220 de 2022"
+   ],
+   "notas": [
+    "La conciliación ante el inspector es gratuita; no es requisito para demandar."
+   ],
+   "preguntas": [
+    "¿Del trabajo o de la casa?"
+   ],
+   "fuentes": [
+    {
+     "titulo": "Taxonomía · Despido, liquidación y sueldo",
+     "ref": "data/json/taxonomia.json#LAB01",
+     "url": null
+    },
+    {
+     "titulo": "Intervención del Inspector de Trabajo para demostrar los créditos por salarios, cesantías, prestaciones sociales, indemnizaciones y demás acreencias laborales",
+     "ref": "data/json/taxonomia.json (Croma/SUIT)",
+     "url": "https://www.gov.co/ficha-tramites-y-servicios/T80846"
+    },
+    {
+     "titulo": "LegalApp · ¿Qué son las vacaciones y qué hacer si no se reconocen o pagan?",
+     "ref": "data/json/legalapp_rutas.json id 379",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-son-las-vacaciones-y-qué-hacer-si-no-se-reconocen-o-pagan.aspx"
+    },
+    {
+     "titulo": "LegalApp · Soy una persona en condición de discapacidad, ¿Qué puedo hacer para que me reintegren al trabajo si fui despedido sin justa causa?",
+     "ref": "data/json/legalapp_rutas.json id 112",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Soy-una-persona-en-condicion-de-discapacidad-Que-puedo-hacer-para-que-me-reintegren-al-trabajo-si-fui-despedido-sin-justa.aspx"
+    },
+    {
+     "titulo": "LegalApp · ¿Qué puedo hacer si me despidieron del trabajo por causa de mi condición de discapacidad?",
+     "ref": "data/json/legalapp_rutas.json id 115",
+     "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/Que-puedo-hacer-si-me-despidieron-del-trabajo-por-causa-de-mi-condicion-de-discapacidad.aspx"
+    },
+    {
+     "titulo": "Reglas aplicadas: taxonomia:LAB01",
+     "ref": "apps/api/app/rules/*.yaml",
+     "url": null
+    }
+   ],
+   "sede": null,
+   "remitir_a_persona": null,
+   "estado_validacion": "verificada (taxonomia.json)",
+   "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+  },
+  "text": "No tenemos certeza de la ruta. Confírmela en la personería o en un consultorio jurídico.\nLo que entendí: su caso es sobre despido, liquidación y sueldo.\nAntes de ir: Pedir por escrito al empleador.\nSu primera puerta: Inspección de trabajo (MinTrabajo).\n¿Hay que conciliar antes?: opcional.\nSi no hay acuerdo: Juzgado laboral.\nPor qué esta puerta: Código Sustantivo del Trabajo; Ley 2220 de 2022.\nAyuda gratis: consultorio jurídico, personería o casa de justicia.\n"
+ }
+}

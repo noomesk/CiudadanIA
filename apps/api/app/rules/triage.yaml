@@ -1,0 +1,29 @@
+# Triage de riesgo (lo usa app/pipeline/triage.py, no el motor de rutas).
+# Líneas: data/guia_respuesta.md ("Líneas que se muestran primero") y data/json/taxonomia.json#enfoques.
+# Las palabras disparadoras son reglas de producto.
+# TODO: validar con abogado (y con el equipo de Derecho) las palabras disparadoras.
+
+source: data/guia_respuesta.md
+lines:
+  - id: violencia_mujer
+    numero: "155"
+    descripcion: "Línea 155: orientación a mujeres víctimas de violencia"
+    enfoque: MUJ
+    triggers: ["me pega", "me pego", "me golpea", "me golpeo", "me maltrata", "me ahorca", "me violo", "abuso sexual", "me obliga a tener relaciones"]
+  - id: riesgo_vida
+    numero: "123"
+    descripcion: "Línea 123: emergencias, riesgo inmediato para la vida"
+    triggers: ["me va a matar", "nos va a matar", "tiene un arma", "tiene un cuchillo", "esta sangrando", "me esta persiguiendo"]
+  - id: menor_en_riesgo
+    numero: "141"
+    descripcion: "Línea 141 del ICBF: un niño, niña o adolescente en riesgo"
+    enfoque: NNA
+    triggers: ["le pegan al nino", "le pegan a la nina", "abusan de mi hija", "abusan de mi hijo", "tocaron a mi hija", "tocaron a mi hijo", "soy menor", "tengo 13 anos", "tengo 14 anos", "tengo 15 anos", "tengo 16 anos", "nino abandonado"]
+  - id: grupos_armados
+    numero: "165"
+    descripcion: "Línea 165 del GAULA: cobros o amenazas de grupos armados"
+    triggers: ["pagar vacuna", "cobran vacuna", "cobrando vacuna", "extorsion", "grupo armado", "paramilitares", "guerrilla", "me cobran por dejarme trabajar"]
+  - id: riesgo_propia_vida
+    numero: "106"
+    descripcion: "Línea 106 de salud mental (Minsalud, gratuita, 24 horas) y Línea 123"
+    triggers: ["me quiero morir", "quitarme la vida", "suicid", "no quiero vivir", "matarme"]

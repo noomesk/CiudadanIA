@@ -1,0 +1,31 @@
+"""Esquema que se pide al LLM (salida estructurada).
+
+Se mantiene simple (sin restricciones numéricas) para que sea compatible con el modo
+de salida estructurada; la validación fuerte ocurre al convertir a `Extraction`.
+"""
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from app.schemas.models import Extraction
+
+
+class ExtractionLLM(BaseModel):
+    submateria_id: str = Field(description="Código de submateria (p. ej. FAM01), ASESORIA o FUERA_DE_ALCANCE")
+    rama_id: str = Field(description="Código de rama (p. ej. FAM)")
+    hechos: list[str] = Field(description="Máximo 4 hechos cortos, sin nombres ni datos personales")
+    partes: list[str] = Field(description="Roles de las partes, sin nombres")
+    relacion: str = Field(description="Relación entre las partes")
+    cuantia_aprox: str = Field(description="Monto aproximado o cadena vacía")
+    urgencia: Literal["alta", "media", "baja"]
+    municipio: str = Field(description="Municipio si lo menciona, o cadena vacía")
+    confianza: float = Field(description="Entre 0 y 1")
+    pregunta_si_dudas: str = Field(description="Una pregunta corta si duda, o cadena vacía")
+
+    def to_extraction(self) -> Extraction:
+        data = self.model_dump()
+        data["confianza"] = max(0.0, min(1.0, data["confianza"]))
+        data["hechos"] = data["hechos"][:4]
+        data["submateria_id"] = data["submateria_id"].strip().upper()
+        data["rama_id"] = data["rama_id"].strip().upper()
+        return Extraction(**data)

@@ -1,0 +1,47 @@
+"""Paso 8 · Verificación y registro.
+
+- verify_sentence: descarta frases que citan normas o números de teléfono que no están en la tarjeta.
+- log_event: registra métricas anonimizadas (sin relato, sin audio, sin datos personales).
+"""
+from __future__ import annotations
+
+import re
+
+from app.observability.anonymize import safe_event
+from app.observability.clickhouse import get_sink
+from app.schemas.models import RouteCard
+from app.utils.text import norm
+
+NORM_RE = re.compile(r"\b(ley|decreto|resolucion)\s+(\d+)\s+de\s+(\d{4})", re.I)
+PHONE_RE = re.compile(r"(?<!\d)(\d[\d\s\-()]{5,}\d)(?!\d)")
+SHORT_LINE_RE = re.compile(r"\b(?:linea|línea)\s+(\d{3})\b", re.I)
+
+
+def _norm_keys(text: str) -> set[tuple[str, str, str]]:
+    return {(m.group(1).lower(), m.group(2), m.group(3)) for m in NORM_RE.finditer(norm(text))}
+
+
+def _digits(text: str) -> set[str]:
+    return {re.sub(r"\D", "", m.group(1)) for m in PHONE_RE.finditer(text)}
+
+
+def allowed_refs(card: RouteCard) -> tuple[set[tuple[str, str, str]], set[str]]:
+    corpus = " ".join(card.normas + card.notas + [card.conciliacion_previa or ""])
+    norms = _norm_keys(corpus)
+    phones: set[str] = set()
+    if card.sede:
+        phones |= _digits(card.sede.telefono)
+    if card.emergencia:
+        phones |= {line.numero for line in card.emergencia.lineas}
+    return norms, phones
+
+
+def verify_sentence(sentence: str, card: RouteCard) -> bool:
+    norms, phones = allowed_refs(card)
+    if not _norm_keys(sentence) <= norms:
+        return False
+    return all(d in phones or len(d) < 7 for d in _digits(sentence))
+
+
+def log_event(event: dict) -> None:
+    get_sink().emit(safe_event(event))

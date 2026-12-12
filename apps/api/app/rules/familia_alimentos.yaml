@@ -1,0 +1,29 @@
+# Cuota de alimentos (FAM01 de data/json/taxonomia.json).
+# Base: primera puerta COM ICBF, conciliación requisito (Ley 2220 de 2022 art. 69).
+
+# TODO: validar con abogado
+- id: alimentos_incumplimiento_denuncia
+  description: >
+    Si ya hay una cuota fijada y no se paga, además de la ruta de familia la persona puede denunciar.
+    La herramienta no califica la conducta: solo informa que la Fiscalía es la autoridad que lo evalúa.
+  source: data/json/taxonomia.json#FAM01 (nota "Si hay incumplimiento, la persona puede además poner la denuncia; la Fiscalía la evalúa")
+  validated: false
+  priority: 30
+  when:
+    submateria_in: [FAM01]
+    text_any: ["no paga", "no le da plata", "no le pasa", "dejo de pagar", "no ha vuelto a pagar", "debe meses"]
+  then:
+    add_note: "Si quiere poner la denuncia por el incumplimiento, la autoridad que la evalúa es la Fiscalía."
+
+# TODO: validar con abogado
+- id: alimentos_persona_mayor
+  description: Alimentos para una persona mayor (no para hijos) tiene su propia ruta en LegalApp.
+  source: data/json/legalapp_rutas.json id 125 (Ley 1251 de 2008 art. 34A; Ley 1850 de 2017); data/json/taxonomia.json#enfoques MAY
+  validated: false
+  priority: 40
+  when:
+    submateria_in: [FAM01, FAM09]
+    text_any: ["mi mama mayor", "mi papa mayor", "adulto mayor", "persona mayor", "abuelo", "abuela"]
+  then:
+    add_norms: ["Ley 1251 de 2008 art. 34A", "Ley 1850 de 2017"]
+    add_note: "Las personas mayores tienen prioridad en la atención."

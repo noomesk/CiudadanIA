@@ -1,0 +1,29 @@
+# Medicamentos y servicios negados por la EPS (SSO01 de data/json/taxonomia.json).
+# Base: primera puerta SNS (Supersalud), paso previo "Petición escrita a la EPS".
+
+# TODO: validar con abogado
+- id: eps_medicamento_tutela
+  description: >
+    Si la EPS niega o demora un medicamento o tratamiento, LegalApp también orienta hacia la tutela.
+    La herramienta no dice si va a ganar: solo informa la vía.
+  source: data/json/legalapp_rutas.json id 993 (Constitución arts. 49 y 86); id 208 (Ley 1755 de 2015); data/json/taxonomia.json#SSO01
+  validated: false
+  priority: 30
+  when:
+    submateria_in: [SSO01]
+    text_any: ["medicamento", "pastillas", "remedio", "farmacia", "tratamiento", "panales", "no hay", "me lo niega"]
+  then:
+    add_note: "Si después de la petición la EPS no entrega, también puede presentar una tutela. Para eso puede pedir ayuda gratis en la personería."
+    add_norms: ["Constitución Política art. 86"]
+
+# TODO: validar con abogado
+- id: eps_persona_mayor
+  description: 'Persona mayor sin medicamentos: prioridad en la atención y la personería como apoyo.'
+  source: data/json/taxonomia.json#enfoques MAY (Ley 1850 de 2017; puertas COM PER)
+  validated: false
+  priority: 40
+  when:
+    submateria_in: [SSO01]
+    text_any: ["mi papa", "mi mama", "abuelo", "abuela", "adulto mayor", "persona mayor", "la tension"]
+  then:
+    add_note: "Las personas mayores tienen prioridad en la atención. La personería puede ayudarle gratis con la petición o la tutela."

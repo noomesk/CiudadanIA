@@ -1,0 +1,148 @@
+"""Cliente LLM: un modelo rápido para extraer y uno capaz para redactar.
+
+- AnthropicLLM: SDK oficial de Anthropic. Modelos por variable de entorno (MODEL_FAST, MODEL_SMART).
+- MockLLM: sin red ni claves. Clasifica con palabras clave de la taxonomía y redacta con plantilla.
+  Sirve para tests, para la demo sin conexión y como respaldo.
+"""
+from __future__ import annotations
+
+import json
+from collections.abc import AsyncIterator
+from functools import lru_cache
+from pathlib import Path
+from typing import Protocol
+
+from app.config import get_settings
+from app.db.local_store import LocalStore, get_store
+from app.llm.schemas import ExtractionLLM
+from app.schemas.models import Extraction, RouteCard
+from app.utils.text import roots
+
+PROMPTS = Path(__file__).parent / "prompts"
+
+
+class LLMError(RuntimeError):
+    """Falla del proveedor LLM (red, cuota, rechazo). El orquestador ofrece el modo guiado."""
+
+
+class LLMClient(Protocol):
+    name: str
+
+    async def extract(self, relato: str, answers: list[str]) -> Extraction: ...
+
+    def compose_stream(self, card: RouteCard, relato: str) -> AsyncIterator[str]: ...
+
+
+def _user_text(relato: str, answers: list[str]) -> str:
+    text = f"<relato>\n{relato}\n</relato>"
+    if answers:
+        text += "\n<respuestas_a_preguntas>\n" + "\n".join(f"- {a}" for a in answers) + "\n</respuestas_a_preguntas>"
+    return text
+
+
+@lru_cache
+def extract_system_prompt(data_dir: Path) -> str:
+    clasificador = (data_dir / "prompt_clasificador.md").read_text(encoding="utf-8")
+    return (PROMPTS / "extract.md").read_text(encoding="utf-8").replace("{clasificador}", clasificador)
+
+
+def compose_system_prompt() -> str:
+    return (PROMPTS / "compose.md").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------- Anthropic
+class AnthropicLLM:
+    name = "anthropic"
+
+    def __init__(self) -> None:
+        import anthropic
+
+        s = get_settings()
+        self._anthropic = anthropic
+        # Sin api_key explícita el SDK usa ANTHROPIC_API_KEY o el perfil de `ant auth login`.
+        kwargs = {"api_key": s.anthropic_api_key} if s.anthropic_api_key else {}
+        self.client = anthropic.AsyncAnthropic(timeout=s.llm_timeout_s, max_retries=1, **kwargs)
+        self.model_fast = s.model_fast
+        self.model_smart = s.model_smart
+        self.data_dir = s.data_dir
+
+    async def extract(self, relato: str, answers: list[str]) -> Extraction:
+        a = self._anthropic
+        try:
+            resp = await self.client.messages.parse(
+                model=self.model_fast,
+                max_tokens=4000,
+                system=[{
+                    "type": "text",
+                    "text": extract_system_prompt(self.data_dir),
+                    "cache_control": {"type": "ephemeral"},  # prompt estable -> caché
+                }],
+                messages=[{"role": "user", "content": _user_text(relato, answers)}],
+                output_format=ExtractionLLM,
+            )
+        except (a.APIConnectionError, a.RateLimitError, a.APIStatusError) as exc:
+            raise LLMError(str(exc)) from exc
+        if resp.stop_reason == "refusal" or resp.parsed_output is None:
+            raise LLMError(f"extracción sin resultado (stop_reason={resp.stop_reason})")
+        return resp.parsed_output.to_extraction()
+
+    async def compose_stream(self, card: RouteCard, relato: str) -> AsyncIterator[str]:
+        a = self._anthropic
+        payload = card.model_dump(exclude={"aviso"}, exclude_none=True)
+        content = f"<relato>\n{relato}\n</relato>\n<tarjeta>\n{json.dumps(payload, ensure_ascii=False)}\n</tarjeta>"
+        try:
+            async with self.client.messages.stream(
+                model=self.model_smart,
+                max_tokens=4000,
+                system=[{"type": "text", "text": compose_system_prompt(), "cache_control": {"type": "ephemeral"}}],
+                messages=[{"role": "user", "content": content}],
+            ) as stream:
+                async for text in stream.text_stream:
+                    yield text
+                final = await stream.get_final_message()
+                if final.stop_reason == "refusal":
+                    raise LLMError("redacción rechazada")
+        except (a.APIConnectionError, a.RateLimitError, a.APIStatusError) as exc:
+            raise LLMError(str(exc)) from exc
+
+
+# ---------------------------------------------------------------- Mock
+class MockLLM:
+    """Clasificador por palabras clave (misma idea que data/prueba_acierto.py, línea base sin IA)."""
+
+    name = "mock"
+
+    def __init__(self, store: LocalStore | None = None) -> None:
+        self.store = store or get_store()
+        self._index: dict[str, tuple[set[str], set[str]]] = {}
+        for sid, s in self.store.submaterias.items():
+            rama = self.store.ramas.get(s["id_rama"], {})
+            self._index[sid] = (roots(s["ejemplos"] + " " + s["submateria"]), roots(rama.get("palabras_clave", "")))
+        self._index["ASESORIA"] = (roots("abogado gratis quien me ayuda gratis asesoria sin plata"), set())
+
+    async def extract(self, relato: str, answers: list[str]) -> Extraction:
+        words = roots(relato + " " + " ".join(answers))
+        scored = sorted(
+            ((2 * len(words & strong) + len(words & weak), sid) for sid, (strong, weak) in self._index.items()),
+            reverse=True,
+        )
+        (best_score, best), (second_score, _) = scored[0], scored[1]
+        if best_score == 0:
+            return Extraction(submateria_id="FUERA_DE_ALCANCE", rama_id="", confianza=0.2)
+        margin = best_score - second_score
+        conf = min(0.95, 0.45 + 0.1 * best_score + 0.1 * margin)
+        rama = "ASESORIA" if best == "ASESORIA" else self.store.submaterias[best]["id_rama"]
+        return Extraction(submateria_id=best, rama_id=rama, confianza=round(conf, 2))
+
+    async def compose_stream(self, card: RouteCard, relato: str) -> AsyncIterator[str]:
+        from app.pipeline.compose import template_text
+
+        for line in template_text(card).splitlines(keepends=True):
+            yield line
+
+
+@lru_cache
+def get_llm() -> LLMClient:
+    if get_settings().effective_llm_provider == "anthropic":
+        return AnthropicLLM()
+    return MockLLM()
