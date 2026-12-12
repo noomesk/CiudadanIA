@@ -129,3 +129,10 @@ Archivos: taxonomia_ramas.csv, taxonomia_submaterias.csv, enfoques_diferenciales
 - Salida: `resultados_acierto.csv` (caso por caso) y `json/resultados_acierto.json`.
 - **Prueba a ciegas con un agente (Claude Sonnet, solo con el prompt y los relatos, sin ver las respuestas):** rama 97,5 %, submateria 89,2 %, puerta exacta 87,5 %, puerta aceptable 100 %. En ninguno de los 120 casos mandó a la persona a una puerta equivocada. Predicciones en `predicciones_agente_sonnet.csv`; `resultados_acierto.csv` muestra esta corrida.
 - De los 13 fallos de submateria, 10 son casos donde el agente eligió una submateria nueva más precisa que la etiqueta original (C79, C80, C84, C88, C98, C105, C107, C108, y C16 y C72 en tierra rural). No se cambió la etiqueta: queda para que Sharon decida si se aceptan.
+
+## 8. Cruce con Croma (normas, SUIT y tutelas)
+
+- Normas: 92 citas revisadas, 62 confirmadas, 27 corregidas en la taxonomía, 3 sin vigencia confirmada.
+- SUIT: 53 de 71 submaterias con trámite oficial y enlace a gov.co (17 exactas).
+- Corte Constitucional: 599 sentencias T de 2025-2026; salud y pensión son el 28 %; 86 sentencias ancla.
+- Detalle en `cruce-croma-12dic.md`; los datos quedaron dentro de `taxonomia.json` (bloque `croma`) y `taxonomia_submaterias.csv`.
