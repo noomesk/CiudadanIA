@@ -1,0 +1,41 @@
+"""CiudadanIA · ¿A qué puerta toco? — API."""
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api import chat_sse, health, offices, ws
+from app.config import get_settings
+from app.db.local_store import get_store
+from app.rules.engine import default_rules
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    get_store()       # carga data/ una sola vez (~2 s)
+    default_rules()   # valida los YAML al arrancar
+    yield
+
+
+def create_app() -> FastAPI:
+    s = get_settings()
+    app = FastAPI(
+        title="CiudadanIA · ¿A qué puerta toco?",
+        description="Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
+        version="0.1.0",
+        lifespan=lifespan,
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=s.origins,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
+    app.include_router(health.router)
+    app.include_router(chat_sse.router)
+    app.include_router(ws.router)
+    app.include_router(offices.router)
+    return app
+
+
+app = create_app()
