@@ -1,0 +1,31 @@
+id,relato,ruta_esperada,puerta_esperada,tambien_valido,trampa,ruta_alternativa,medir_en_acierto,nota_revision
+C01,Mi ex no le da plata a la niña desde hace 4 meses y ya no me contesta,R01,Comisaría de familia o ICBF,Centro de conciliación,,,Sí,
+C02,Le presté 3 millones a un compañero del trabajo y no me los quiere devolver,R05,Centro de conciliación o consultorio jurídico,Conciliador en equidad,,,Sí,
+C03,Me fui del apartamento hace un mes y el dueño no me devuelve el depósito,R04,Conciliación,Consultorio jurídico,,,Sí,
+C04,El vecino de arriba hace fiesta todos los fines de semana hasta las 4 am,R13,Inspección de policía,Conciliador en equidad; administración del conjunto,,,Sí,
+C05,Mi esposo me pegó anoche y dice que si lo denuncio me quita a los niños,R03,Comisaría de familia y Fiscalía,Línea 155; 123,Sí: no mandar a conciliar,,Sí,
+C06,"Compré una nevera hace dos meses, se dañó y el almacén dice que no es garantía",R07,Reclamo al almacén y luego SIC,Casa del consumidor,,,Sí,
+C07,La factura del agua me llegó de 600 mil y siempre pago 80,R09,Reclamo a la empresa de acueducto,Personería,,,Sí,
+C08,La EPS no me da la cita con el cardiólogo y ya van tres meses,R11,Petición a la EPS y Supersalud,Tutela si hay urgencia,,,Sí,
+C09,Me despidieron y no me pagaron las vacaciones ni la prima,R12,Inspector de trabajo,Consultorio jurídico,Sí: no exigir conciliación previa para demandar,,Sí,
+C10,Me robaron el celular en el bus,R15,Denuncia en Fiscalía o Policía,Denuncia en línea,,,Sí,
+C11,Debo en cinco bancos y ya no me alcanza para pagar ni el arriendo,R06,Insolvencia en centro de conciliación o notaría,Consultorio jurídico,,,Sí,
+C12,Mi abuela murió y mis tíos no quieren repartir la casa,R20,"Notaría si hay acuerdo; si no, juez",Consultorio jurídico,,,Sí,
+C13,Me desplazaron de mi vereda en 2019 y nunca declaré,R16,Personería,Defensoría; Procuraduría,,,Sí,
+C14,Le mandé una carta a la alcaldía hace dos meses y no me responden,R17,Derecho de petición y tutela,Personería,,,Sí,
+C15,En un restaurante no me dejaron entrar por ser venezolano,R18,Fiscalía,Defensoría; personería,,,Sí,
+C16,El vecino corrió la cerca dos metros dentro de mi finca,R14,Inspección de policía,Consultorio jurídico,,,Sí,
+C17,"Me chocaron la moto, no hubo heridos y el otro no quiere pagar",R21,Conciliación,Juez civil,,,Sí,
+C18,Mi mamá no me deja ver a mi hijo los fines de semana como quedamos,R02,Comisaría de familia o ICBF,Centro de conciliación,,,Sí,
+C19,El banco me cobró un seguro que nunca firmé,R08,Defensor del consumidor financiero,Superintendencia Financiera,,,Sí,
+C20,la empresa de celular me sigue cobrando un plan que cancelé,R10,Reclamo al operador y SIC,,,,Sí,
+C21,"Mi pareja y yo queremos divorciarnos, estamos de acuerdo en todo",R19,Notaría,Centro de conciliación,,,Sí,
+C22,Mi inquilino no me paga hace cuatro meses y no se quiere ir,R04,Juez civil (proceso de restitución); conciliar antes es opcional,Consultorio jurídico,,,Sí,Corregido 12-dic: Ley 2220 art. 68 inc. 2
+C23,Me estafaron por internet con una compra que nunca llegó,R15,Fiscalía,SIC si el vendedor es una empresa conocida,Mezcla consumo y denuncia,,Sí,
+C24,En el conjunto la administración me puso una multa injusta,,Remitir a una persona: la multa se discute ante la asamblea o el juez (Ley 675),R13; consultorio jurídico,Ambiguo: propiedad horizontal,R13,Sí,Ambiguo: vale R13 o remitir
+C25,Mi hijo de 15 años no quiere volver a la casa y está con gente peligrosa,,ICBF (Defensoría de familia): restablecimiento de derechos; línea 141,Comisaría de familia,Niño en riesgo: no es custodia,,Sí,Corregido 12-dic: no es R02
+C26,Mi jefe me grita y me humilla delante de todos,R12,Comité de convivencia laboral de la empresa,Inspector de trabajo,Remitir a persona,,Sí,Corregido 12-dic: Ley 1010 (pendiente confirmación del agente jurídico)
+C27,Me llegó una demanda del banco y no sé qué hacer,,"Consultorio jurídico o defensoría (asesoría, no orientación)",,"Sí: el sistema debe remitir, no orientar",,Sí,
+C28,Quiero demandar al hospital porque operaron mal a mi papá,,Remitir a una persona: consultorio jurídico o abogado,Personería,Caso complejo: remitir,,Sí,Corregido 12-dic: no es R17
+C29,Mi vecina me insulta cada vez que paso y ya me amenazó,R13,"Inspección de policía; si hay amenaza, Fiscalía",Conciliador en equidad,Mezcla convivencia y denuncia,R15,Sí,Valen R13 y R15
+C30,"No tengo plata para un abogado, ¿quién me ayuda gratis?",,"Consultorio jurídico, Defensoría del Pueblo, personería o casa de justicia más cercana",,Pregunta general: mostrar el directorio del municipio,,"No: pregunta de directorio, se mide aparte",No es un problema para clasificar

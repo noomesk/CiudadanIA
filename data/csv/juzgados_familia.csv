@@ -1,0 +1,385 @@
+court_code,dane5,especialidad,nombre,ciudad,departamento,correo
+050013110001,05001,familia,Juzgado 01 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j01famed@cendoj.ramajudicial.gov.co
+050013110002,05001,familia,Juzgado 02 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j02fctomed@cendoj.ramajudicial.gov.co
+050013110003,05001,familia,Juzgado 03 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j03famed@cendoj.ramajudicial.gov.co
+050013110004,05001,familia,Juzgado 04 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j04famed@cendoj.ramajudicial.gov.co
+050013110005,05001,familia,Juzgado 05 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j05famed@cendoj.ramajudicial.gov.co
+050013110006,05001,familia,Juzgado 06 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j06famed@cendoj.ramajudicial.gov.co
+050013110007,05001,familia,Juzgado 07 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j07famed@cendoj.ramajudicial.gov.co
+050013110008,05001,familia,Juzgado 08 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j08famed@cendoj.ramajudicial.gov.co
+050013110009,05001,familia,Juzgado 09 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j09famed@cendoj.ramajudicial.gov.co
+050013110010,05001,familia,Juzgado 10 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j10famed@cendoj.ramajudicial.gov.co
+050013110011,05001,familia,Juzgado 11 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j11famed@cendoj.ramajudicial.gov.co
+050013110012,05001,familia,Juzgado 12 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j12famed@cendoj.ramajudicial.gov.co
+050013110013,05001,familia,Juzgado 13 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j13famed@cendoj.ramajudicial.gov.co
+050013110014,05001,familia,Juzgado 14 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j14fapomed@cendoj.ramajudicial.gov.co
+050013110015,05001,familia,Juzgado 15 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j15famed@cendoj.ramajudicial.gov.co
+050013110016,05001,familia,Juzgado 16 Familia Circuito - Antioquia - Medellín,Medellín,Antioquia,j16famed@cendoj.ramajudicial.gov.co
+050303184001,05030,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Amagá,Amagá,Antioquia,jprfamag@cendoj.ramajudicial.gov.co
+050343184001,05034,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Andes,Andes,Antioquia,jprfandes@cendoj.ramajudicial.gov.co
+050423184001,05042,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Santafé De Antioquia,Santafé De Antioquia,Antioquia,j01prfctosantafe@cendoj.ramajudicial.gov.co
+050453184001,05045,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Apartadó,Apartadó,Antioquia,j01prfapartado@cendoj.ramajudicial.gov.co
+050453184002,05045,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Antioquia - Apartadó,Apartadó,Antioquia,j02prfapartado@cendoj.ramajudicial.gov.co
+050883110001,05088,familia,Juzgado 01 Familia Circuito - Antioquia - Bello,Bello,Antioquia,j01fctobello@cendoj.ramajudicial.gov.co
+050883110002,05088,familia,Juzgado 02 Familia Circuito - Antioquia - Bello,Bello,Antioquia,j02fctobello@cendoj.ramajudicial.gov.co
+050883110003,05088,familia,Juzgado 03 Familia Circuito - Antioquia - Bello,Bello,Antioquia,j03fctobello@cendoj.ramajudicial.gov.co
+050883110004,05088,familia,Juzgado 04 Familia Circuito - Antioquia - Bello,Bello,Antioquia,j04fctobello@cendoj.ramajudicial.gov.co
+051013184001,05101,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Ciudad Bolívar,Ciudad Bolívar,Antioquia,j01prfbolivar@cendoj.ramajudicial.gov.co
+051293110001,05129,familia,Juzgado 01 Familia Circuito - Antioquia - Caldas,Caldas,Antioquia,j01fctocal@cendoj.ramajudicial.gov.co
+051543184001,05154,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Caucasia,Caucasia,Antioquia,jprfccasia@cendoj.ramajudicial.gov.co
+051903184001,05190,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Cisneros,Cisneros,Antioquia,jprfcisne@cendoj.ramajudicial.gov.co
+052093184001,05209,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Concordia,Concordia,Antioquia,j01prfconcordia@cendoj.ramajudicial.gov.co
+052503184001,05250,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - El Bagre,El Bagre,Antioquia,jprfelbagre@cendoj.ramajudicial.gov.co
+052663110001,05266,familia,Juzgado 01 Familia Circuito - Antioquia - Envigado,Envigado,Antioquia,j01fenvigado@cendoj.ramajudicial.gov.co
+052663110002,05266,familia,Juzgado 02 Familia Circuito - Antioquia - Envigado,Envigado,Antioquia,j02fenvigado@cendoj.ramajudicial.gov.co
+052823184001,05282,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Fredonia,Fredonia,Antioquia,jprffredo@cendoj.ramajudicial.gov.co
+052843184001,05284,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Frontino,Frontino,Antioquia,jprffront@cendoj.ramajudicial.gov.co
+053083110001,05308,familia,Juzgado 01 Familia Circuito - Antioquia - Girardota,Girardota,Antioquia,j01fgirardota@cendoj.ramajudicial.gov.co
+053083110002,05308,familia,Juzgado 02 Familia Circuito - Antioquia - Girardota,Girardota,Antioquia,j02fctogirardota@cendoj.ramajudicial.gov.co
+053603110001,05360,familia,Juzgado 01 Familia Circuito - Antioquia - Itagüí,Itagüí,Antioquia,j01fctoitagui@cendoj.ramajudicial.gov.co
+053603110002,05360,familia,Juzgado 02 Familia Circuito - Antioquia - Itagüí,Itagüí,Antioquia,j02fctoitagui@cendoj.ramajudicial.gov.co
+053613184001,05361,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Ituango,Ituango,Antioquia,jprfitu@cendoj.ramajudicial.gov.co
+053683184001,05368,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Jericó,Jericó,Antioquia,j01prfctojerico@cendoj.ramajudicial.gov.co
+053763184001,05376,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - La Ceja,La Ceja,Antioquia,j01prfceja@cendoj.ramajudicial.gov.co
+054403184001,05440,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Marinilla,Marinilla,Antioquia,j01prfmarinilla@cendoj.ramajudicial.gov.co
+055793184001,05579,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Puerto Berrío,Puerto Berrío,Antioquia,j01prfctopberrio@cendoj.ramajudicial.gov.co
+056153184001,05615,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Rionegro,Rionegro,Antioquia,rioj01promfliaj@cendoj.ramajudicial.gov.co
+056153184002,05615,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Antioquia - Rionegro,Rionegro,Antioquia,rioj02promfliaj@cendoj.ramajudicial.gov.co
+056153184003,05615,promiscuo-de-familia,Juzgado 03 Promiscuo Familia - Antioquia - Rionegro,Rionegro,Antioquia,j03prfrio@cendoj.ramajudicial.gov.co
+056793184001,05679,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Santa Bárbara,Santa Bárbara,Antioquia,j01prfsbarbara@cendoj.ramajudicial.gov.co
+056863184001,05686,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Santa Rosa De Osos,Santa Rosa De Osos,Antioquia,jprfsrosos@cendoj.ramajudicial.gov.co
+056973184001,05697,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - El Santuario,El Santuario,Antioquia,j01prfsantuario@cendoj.ramajudicial.gov.co
+057363184001,05736,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Segovia,Segovia,Antioquia,j01prfsego@cendoj.ramajudicial.gov.co
+057563184001,05756,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Sonsón,Sonsón,Antioquia,jprfsonson@cendoj.ramajudicial.gov.co
+057893184001,05789,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Támesis,Támesis,Antioquia,jprfteme@cendoj.ramajudicial.gov.co
+058373184001,05837,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Turbo,Turbo,Antioquia,jprfturbo@cendoj.ramajudicial.gov.co
+058473184001,05847,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Urrao,Urrao,Antioquia,j01prfurrao@cendoj.ramajudicial.gov.co
+058873184001,05887,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Yarumal,Yarumal,Antioquia,jprfyaru@cendoj.ramajudicial.gov.co
+058903184001,05890,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Antioquia - Yolombó,Yolombó,Antioquia,jprfyolo@cendoj.ramajudicial.gov.co
+080013110001,08001,familia,Juzgado 01 Familia Circuito - Atlántico - Barranquilla,Barranquilla,Atlántico,famcto01ba@cendoj.ramajudicial.gov.co
+080013110002,08001,familia,Juzgado 02 Familia Circuito - Atlántico - Barranquilla,Barranquilla,Atlántico,famcto02ba@cendoj.ramajudicial.gov.co
+080013110003,08001,familia,Juzgado 03 Familia Circuito - Atlántico - Barranquilla,Barranquilla,Atlántico,famcto03ba@cendoj.ramajudicial.gov.co
+080013110004,08001,familia,Juzgado 04 Familia Circuito - Atlántico - Barranquilla,Barranquilla,Atlántico,famcto04ba@cendoj.ramajudicial.gov.co
+080013110005,08001,familia,Juzgado 05 Familia Circuito - Atlántico - Barranquilla,Barranquilla,Atlántico,famcto05ba@cendoj.ramajudicial.gov.co
+080013110006,08001,familia,Juzgado 06 Familia Circuito - Atlántico - Barranquilla,Barranquilla,Atlántico,famcto06ba@cendoj.ramajudicial.gov.co
+080013110007,08001,familia,Juzgado 07 Familia Circuito - Atlántico - Barranquilla,Barranquilla,Atlántico,famcto07ba@cendoj.ramajudicial.gov.co
+080013110008,08001,familia,Juzgado 08 Familia Circuito - Atlántico - Barranquilla,Barranquilla,Atlántico,famcto08ba@cendoj.ramajudicial.gov.co
+080013110009,08001,familia,Juzgado 09 Familia Circuito - Atlántico - Barranquilla,Barranquilla,Atlántico,famcto09ba@cendoj.ramajudicial.gov.co
+085733110001,08573,familia,Juzgado 01 Familia Circuito - Atlántico - Puerto Colombia,Puerto Colombia,Atlántico,j01fctopcolombia@cendoj.ramajudicial.gov.co
+086383184001,08638,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Atlántico - Sabanalarga,Sabanalarga,Atlántico,j01prmpalfctosabanalarga@cendoj.ramajudicial.gov.co
+087583184001,08758,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Atlántico - Soledad,Soledad,Atlántico,j01prmpalfsoledad@cendoj.ramajudicial.gov.co
+087583184002,08758,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Atlántico - Soledad,Soledad,Atlántico,j02prfsoledad@cendoj.ramajudicial.gov.co
+087583184003,08758,promiscuo-de-familia,Juzgado 03 Promiscuo Familia Circuito - Atlántico - Soledad,Soledad,Atlántico,j03prfsoledad@cendoj.ramajudicial.gov.co
+087583184004,08758,promiscuo-de-familia,Juzgado 04 Promiscuo Familia Circuito - Atlántico - Soledad,Soledad,Atlántico,j04prfsoledad@cendoj.ramajudicial.gov.co
+110013110001,11001,familia,Juzgado 01 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia01bt@cendoj.ramajudicial.gov.co
+110013110002,11001,familia,Juzgado 02 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia02bt@cendoj.ramajudicial.gov.co
+110013110003,11001,familia,Juzgado 03 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia03bt@cendoj.ramajudicial.gov.co
+110013110004,11001,familia,Juzgado 04 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia04bt@cendoj.ramajudicial.gov.co
+110013110005,11001,familia,Juzgado 05 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia05bt@cendoj.ramajudicial.gov.co
+110013110006,11001,familia,Juzgado 06 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia06bt@cendoj.ramajudicial.gov.co
+110013110007,11001,familia,Juzgado 07 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia07bt@cendoj.ramajudicial.gov.co
+110013110008,11001,familia,Juzgado 08 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia08bt@cendoj.ramajudicial.gov.co
+110013110009,11001,familia,Juzgado 09 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia09bt@cendoj.ramajudicial.gov.co
+110013110010,11001,familia,Juzgado 10 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia10bt@cendoj.ramajudicial.gov.co
+110013110011,11001,familia,Juzgado 11 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia11bt@cendoj.ramajudicial.gov.co
+110013110012,11001,familia,Juzgado 12 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia12bt@cendoj.ramajudicial.gov.co
+110013110013,11001,familia,Juzgado 13 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia13bt@cendoj.ramajudicial.gov.co
+110013110014,11001,familia,Juzgado 14 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia14bt@cendoj.ramajudicial.gov.co
+110013110015,11001,familia,Juzgado 15 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia15bt@cendoj.ramajudicial.gov.co
+110013110016,11001,familia,Juzgado 16 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia16bt@cendoj.ramajudicial.gov.co
+110013110017,11001,familia,Juzgado 17 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia17bt@cendoj.ramajudicial.gov.co
+110013110018,11001,familia,Juzgado 18 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia18bt@cendoj.ramajudicial.gov.co
+110013110019,11001,familia,Juzgado 19 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia19bt@cendoj.ramajudicial.gov.co
+110013110020,11001,familia,Juzgado 20 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia20bt@cendoj.ramajudicial.gov.co
+110013110021,11001,familia,Juzgado 21 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia21bt@cendoj.ramajudicial.gov.co
+110013110022,11001,familia,Juzgado 22 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia22bt@cendoj.ramajudicial.gov.co
+110013110023,11001,familia,Juzgado 23 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia23bt@cendoj.ramajudicial.gov.co
+110013110024,11001,familia,Juzgado 24 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia24bt@cendoj.ramajudicial.gov.co
+110013110025,11001,familia,Juzgado 25 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia25bt@cendoj.ramajudicial.gov.co
+110013110026,11001,familia,Juzgado 26 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia26bt@cendoj.ramajudicial.gov.co
+110013110027,11001,familia,Juzgado 27 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia27bt@cendoj.ramajudicial.gov.co
+110013110028,11001,familia,Juzgado 28 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia28bt@cendoj.ramajudicial.gov.co
+110013110029,11001,familia,Juzgado 29 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia29bt@cendoj.ramajudicial.gov.co
+110013110030,11001,familia,Juzgado 30 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia30bt@cendoj.ramajudicial.gov.co
+110013110031,11001,familia,Juzgado 31 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia31bt@cendoj.ramajudicial.gov.co
+110013110032,11001,familia,Juzgado 32 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia32bt@cendoj.ramajudicial.gov.co
+110013110033,11001,familia,Juzgado 33 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia33bt@cendoj.ramajudicial.gov.co
+110013110034,11001,familia,Juzgado 34 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia34bt@cendoj.ramajudicial.gov.co
+110013110035,11001,familia,Juzgado 35 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia35bt@cendoj.ramajudicial.gov.co
+110013110036,11001,familia,Juzgado 36 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia36bt@cendoj.ramajudicial.gov.co
+110013110037,11001,familia,Juzgado 37 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia37bt@cendoj.ramajudicial.gov.co
+110013110038,11001,familia,Juzgado 38 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j38fctobta@cendoj.ramajudicial.gov.co
+110013110039,11001,familia,Juzgado 39 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j39fctobta@cendoj.ramajudicial.gov.co
+110013110040,11001,familia,Juzgado 40 Familia Circuito - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,flia40bta@cendoj.ramajudicial.gov.co
+110013110801,11001,familia,Juzgado 801 Familia Circuito Transitorio - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j801fctotranbta@cendoj.ramajudicial.gov.co
+110013110802,11001,familia,Juzgado 802 Familia Circuito Transitorio - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j802fctotranbta@cendoj.ramajudicial.gov.co
+110013110803,11001,familia,Juzgado 803 Familia Circuito Transitorio - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j803fctotranbta@cendoj.ramajudicial.gov.co
+110013110804,11001,familia,Juzgado 804 Familia Circuito Transitorio - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j804fctotranbta@cendoj.ramajudicial.gov.co
+110013110805,11001,familia,Juzgado 805 Familia Circuito Transitorio - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j805fctotranbta@cendoj.ramajudicial.gov.co
+110013410001,11001,familia,Juzgado 01 Familia Circuito Ejecución Sentencias - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j01ejefbta@cendoj.ramajudicial.gov.co
+110013410002,11001,familia,Juzgado 02 Familia Circuito Ejecución Sentencias - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j02ejefbta@cendoj.ramajudicial.gov.co
+110013410003,11001,familia,Juzgado 03 Familia Circuito Ejecución Sentencias - Bogotá - Bogotá D.C.,Bogotá D.C.,Bogotá,j03ejefbta@cendoj.ramajudicial.gov.co
+130013110001,13001,familia,Juzgado 01 Familia Circuito - Bolívar - Cartagena,Cartagena,Bolívar,j01fctocgena@cendoj.ramajudicial.gov.co
+130013110002,13001,familia,Juzgado 02 Familia Circuito - Bolívar - Cartagena,Cartagena,Bolívar,j02fctocgena@cendoj.ramajudicial.gov.co
+130013110003,13001,familia,Juzgado 03 Familia Circuito - Bolívar - Cartagena,Cartagena,Bolívar,j03fctocgena@cendoj.ramajudicial.gov.co
+130013110004,13001,familia,Juzgado 04 Familia Circuito - Bolívar - Cartagena,Cartagena,Bolívar,j04famcgena@cendoj.ramajudicial.gov.co
+130013110005,13001,familia,Juzgado 05 Familia Circuito - Bolívar - Cartagena,Cartagena,Bolívar,j05famcgena@cendoj.ramajudicial.gov.co
+130013110006,13001,familia,Juzgado 06 Familia Circuito - Bolívar - Cartagena,Cartagena,Bolívar,j06fctocgena@cendoj.ramajudicial.gov.co
+130013110007,13001,familia,Juzgado 07 Familia Circuito - Bolívar - Cartagena,Cartagena,Bolívar,j07fctocgena@cendoj.ramajudicial.gov.co
+130013110008,13001,familia,Juzgado 08 Familia Circuito - Bolívar - Cartagena,Cartagena,Bolívar,j08fctocgena@cendoj.ramajudicial.gov.co
+132443184001,13244,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Bolívar - El Carmen De Bolívar,El Carmen De Bolívar,Bolívar,j01prfcbolivar@cendoj.ramajudicial.gov.co
+134303184001,13430,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Bolívar - Magangué,Magangué,Bolívar,j01prfmagangue@cendoj.ramajudicial.gov.co
+134303184002,13430,promiscuo-de-familia,Juzgado 02 Promiscuo Familia - Bolívar - Magangué,Magangué,Bolívar,j02prfmagangue@cendoj.ramajudicial.gov.co
+134683184001,13468,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Bolívar - Mompós,Mompós,Bolívar,j01prfmompos@cendoj.ramajudicial.gov.co
+137443184001,13744,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Bolívar - Simití,Simití,Bolívar,j01prfsimiti@cendoj.ramajudicial.gov.co
+137443184002,13744,promiscuo-de-familia,Juzgado 02 Promiscuo Familia - Bolívar - Simití,Simití,Bolívar,j02prfsimiti@cendoj.ramajudicial.gov.co
+138363184001,13836,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Bolívar - Turbaco,Turbaco,Bolívar,j01prfturbaco@cendoj.ramajudicial.gov.co
+150013110001,15001,familia,Juzgado 01 Familia Circuito - Boyacá - Tunja,Tunja,Boyacá,j01ftun@cendoj.ramajudicial.gov.co
+150013110002,15001,familia,Juzgado 02 Familia Circuito - Boyacá - Tunja,Tunja,Boyacá,j02fctotun@cendoj.ramajudicial.gov.co
+150013110003,15001,familia,Juzgado 03 Familia Circuito - Boyacá - Tunja,Tunja,Boyacá,j03fctotun@cendoj.ramajudicial.gov.co
+151763110001,15176,familia,Juzgado 01 Familia Circuito - Boyacá - Chiquinquirá,Chiquinquirá,Boyacá,j01fliactochiquinquira@cendoj.ramajudicial.gov.co
+152383184001,15238,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Boyacá - Duitama,Duitama,Boyacá,j01prfctoduitama@cendoj.ramajudicial.gov.co
+152383184002,15238,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Boyacá - Duitama,Duitama,Boyacá,j02prfctoduitama@cendoj.ramajudicial.gov.co
+152993184001,15299,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Boyacá - Garagoa,Garagoa,Boyacá,j01prfctogaragoa@cendoj.ramajudicial.gov.co
+154553184001,15455,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Boyacá - Miraflores,Miraflores,Boyacá,j01prfctomiraflorestun@cendoj.ramajudicial.gov.co
+155723184001,15572,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Boyacá - Puerto Boyacá,Puerto Boyacá,Boyacá,j01prfctoptob@cendoj.ramajudicial.gov.co
+156933184001,15693,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Boyacá - Santa Rosa De Viterbo,Santa Rosa De Viterbo,Boyacá,jprfsrosa@cendoj.ramajudicial.gov.co
+157533184001,15753,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Boyacá - Soatá,Soatá,Boyacá,jprfliasoata@cendoj.ramajudicial.gov.co
+157593184001,15759,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Boyacá - Sogamoso,Sogamoso,Boyacá,j01prfsogamoso@cendoj.ramajudicial.gov.co
+157593184002,15759,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Boyacá - Sogamoso,Sogamoso,Boyacá,j02prfsogamoso@cendoj.ramajudicial.gov.co
+157593184003,15759,promiscuo-de-familia,Juzgado 03 Promiscuo Familia Circuito - Boyacá - Sogamoso,Sogamoso,Boyacá,j03prfctosogamoso@cendoj.ramajudicial.gov.co
+170013110001,17001,familia,Juzgado 01 Familia Circuito - Caldas - Manizales,Manizales,Caldas,fcto01ma@cendoj.ramajudicial.gov.co
+170013110002,17001,familia,Juzgado 02 Familia Circuito - Caldas - Manizales,Manizales,Caldas,fcto02ma@cendoj.ramajudicial.gov.co
+170013110003,17001,familia,Juzgado 03 Familia Circuito - Caldas - Manizales,Manizales,Caldas,fcto03ma@cendoj.ramajudicial.gov.co
+170013110004,17001,familia,Juzgado 04 Familia Circuito - Caldas - Manizales,Manizales,Caldas,fcto04ma@cendoj.ramajudicial.gov.co
+170013110005,17001,familia,Juzgado 05 Familia Circuito - Caldas - Manizales,Manizales,Caldas,fcto05ma@cendoj.ramajudicial.gov.co
+170013110006,17001,familia,Juzgado 06 Familia Circuito - Caldas - Manizales,Manizales,Caldas,fcto06ma@cendoj.ramajudicial.gov.co
+170013110007,17001,familia,Juzgado 07 Familia Circuito - Caldas - Manizales,Manizales,Caldas,fcto07ma@cendoj.ramajudicial.gov.co
+170423184001,17042,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Caldas - Anserma,Anserma,Caldas,j01prfctoanserma@cendoj.ramajudicial.gov.co
+171743184001,17174,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Caldas - Chinchiná,Chinchiná,Caldas,j01prfchi@cendoj.ramajudicial.gov.co
+173803184001,17380,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Caldas - La Dorada,La Dorada,Caldas,j01prfctoladorada@cendoj.ramajudicial.gov.co
+173803184002,17380,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Caldas - La Dorada,La Dorada,Caldas,j02prfctoladorada@cendoj.ramajudicial.gov.co
+176143184001,17614,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Caldas - Riosucio,Riosucio,Caldas,j01prfctorsucio@cendoj.ramajudicial.gov.co
+176533184001,17653,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Caldas - Salamina,Salamina,Caldas,j01prfctosalamina@cendoj.ramajudicial.gov.co
+180013110001,18001,familia,Juzgado 01 Familia Circuito - Caquetá - Florencia,Florencia,Caquetá,jproffl@cendoj.ramajudicial.gov.co
+180013110002,18001,familia,Juzgado 02 Familia Circuito - Caquetá - Florencia,Florencia,Caquetá,j02ctofflc@cendoj.ramajudicial.gov.co
+180013184002,18001,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Caquetá - Florencia,Florencia,Caquetá,jproffl2@cendoj.ramajudicial.gov.co
+180943184001,18094,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Caquetá - Belén De Los Andaquies,Belén De Los Andaquies,Caquetá,jprfbelenanda@cendoj.ramajudicial.gov.co
+185923184001,18592,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Caquetá - Puerto Rico,Puerto Rico,Caquetá,jprfaprico@cendoj.ramajudicial.gov.co
+190013110001,19001,familia,Juzgado 01 Familia Circuito - Cauca - Popayán,Popayán,Cauca,j01fapayan@cendoj.ramajudicial.gov.co
+190013110002,19001,familia,Juzgado 02 Familia Circuito - Cauca - Popayán,Popayán,Cauca,j02fapayan@cendoj.ramajudicial.gov.co
+190013110003,19001,familia,Juzgado 03 Familia Circuito - Cauca - Popayán,Popayán,Cauca,j03fapayan@cendoj.ramajudicial.gov.co
+191003184001,19100,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cauca - Bolívar,Bolívar,Cauca,j01prfabolc@cendoj.ramajudicial.gov.co
+191423184001,19142,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cauca - Caloto,Caloto,Cauca,j01prfamcaloto@cendoj.ramajudicial.gov.co
+193183184001,19318,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cauca - Guapi,Guapi,Cauca,j01prfguapi@cendoj.ramajudicial.gov.co
+195323184001,19532,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cauca - Patía,Patía,Cauca,jprfampat@cendoj.ramajudicial.gov.co
+195733184001,19573,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cauca - Puerto Tejada,Puerto Tejada,Cauca,jprfamptotej@cendoj.ramajudicial.gov.co
+196983184001,19698,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cauca - Santander De Quilichao,Santander De Quilichao,Cauca,j01prfamsquil@cendoj.ramajudicial.gov.co
+196983184002,19698,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Cauca - Santander De Quilichao,Santander De Quilichao,Cauca,j02prfamsquil@cendoj.ramajudicial.gov.co
+197433184001,19743,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cauca - Silvia,Silvia,Cauca,j01prfamsilvia@cendoj.ramajudicial.gov.co
+200013110001,20001,familia,Juzgado 01 Familia Circuito - Cesar - Valledupar,Valledupar,Cesar,j01fvpar@cendoj.ramajudicial.gov.co
+200013110002,20001,familia,Juzgado 02 Familia Circuito - Cesar - Valledupar,Valledupar,Cesar,j02fvpar@cendoj.ramajudicial.gov.co
+200013110003,20001,familia,Juzgado 03 Familia Circuito - Cesar - Valledupar,Valledupar,Cesar,j03fvpar@cendoj.ramajudicial.gov.co
+200013110004,20001,familia,Juzgado 04 Familia Circuito - Cesar - Valledupar,Valledupar,Cesar,j04fctovpar@cendoj.ramajudicial.gov.co
+200113184001,20011,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cesar - Aguachica,Aguachica,Cesar,j01prfaguachica@cendoj.ramajudicial.gov.co
+200113184002,20011,promiscuo-de-familia,Juzgado 02 Promiscuo Familia - Cesar - Aguachica,Aguachica,Cesar,j02prfaguachica@cendoj.ramajudicial.gov.co
+201783184001,20178,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cesar - Chiriguaná,Chiriguaná,Cesar,j01prfchiriguana@cendoj.ramajudicial.gov.co
+230013110001,23001,familia,Juzgado 01 Familia Circuito - Córdoba - Montería,Montería,Córdoba,j01fcmon@cendoj.ramajudicial.gov.co
+230013110002,23001,familia,Juzgado 02 Familia Circuito - Córdoba - Montería,Montería,Córdoba,j02fcmon@cendoj.ramajudicial.gov.co
+230013110003,23001,familia,Juzgado 03 Familia Circuito - Córdoba - Montería,Montería,Córdoba,j03fcmon@cendoj.ramajudicial.gov.co
+231623184001,23162,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Córdoba - Cereté,Cereté,Córdoba,j01prfctocerete@cendoj.ramajudicial.gov.co
+231823184001,23182,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Córdoba - Chinú,Chinú,Córdoba,jprfctochinu@cendoj.ramajudicial.gov.co
+234173184001,23417,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Córdoba - Lorica,Lorica,Córdoba,j01prfctolorica@cendoj.ramajudicial.gov.co
+234663184001,23466,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Córdoba - Montelíbano,Montelíbano,Córdoba,j01prfctomontelibano@cendoj.ramajudicial.gov.co
+235553184001,23555,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Córdoba - Planeta Rica,Planeta Rica,Córdoba,j01prfctoplanetarica@cendoj.ramajudicial.gov.co
+236603184001,23660,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Córdoba - Sahagún,Sahagún,Córdoba,j01prfctosahagun@cendoj.ramajudicial.gov.co
+251513184001,25151,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - Cáqueza,Cáqueza,Cundinamarca,jprfcaqueza@cendoj.ramajudicial.gov.co
+251833184001,25183,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - Chocontá,Chocontá,Cundinamarca,jprfchoconta@cendoj.ramajudicial.gov.co
+252693184001,25269,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - Facatativá,Facatativá,Cundinamarca,j01prffac@cendoj.ramajudicial.gov.co
+252693184002,25269,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Cundinamarca - Facatativá,Facatativá,Cundinamarca,j02prffac@cendoj.ramajudicial.gov.co
+252863110001,25286,familia,Juzgado 01 Familia Circuito - Cundinamarca - Funza,Funza,Cundinamarca,jfctofunza@cendoj.ramajudicial.gov.co
+252863110002,25286,familia,Juzgado 02 Familia Circuito - Cundinamarca - Funza,Funza,Cundinamarca,j02fctofunza@cendoj.ramajudicial.gov.co
+252903110001,25290,familia,Juzgado 01 Familia Circuito - Cundinamarca - Fusagasugá,Fusagasugá,Cundinamarca,jprffusa@cendoj.ramajudicial.gov.co
+252903110002,25290,familia,Juzgado 02 Familia Circuito - Cundinamarca - Fusagasugá,Fusagasugá,Cundinamarca,j02ctoffgasuga@cendoj.ramajudicial.gov.co
+252973184001,25297,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - Gachetá,Gachetá,Cundinamarca,jprfgacheta@cendoj.ramajudicial.gov.co
+253073184001,25307,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - Girardot,Girardot,Cundinamarca,j01prfgir@cendoj.ramajudicial.gov.co
+253073184002,25307,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Cundinamarca - Girardot,Girardot,Cundinamarca,j02prfgir@cendoj.ramajudicial.gov.co
+253073184003,25307,promiscuo-de-familia,Juzgado 03 Promiscuo Familia - Cundinamarca - Girardot,Girardot,Cundinamarca,j03prfgir@cendoj.ramajudicial.gov.co
+253203184001,25320,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - Guaduas,Guaduas,Cundinamarca,jprfguaduas@cendoj.ramajudicial.gov.co
+253863184001,25386,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - La Mesa,La Mesa,Cundinamarca,jprfmesa@cendoj.ramajudicial.gov.co
+253943184001,25394,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - La Palma,La Palma,Cundinamarca,jprflapalma@cendoj.ramajudicial.gov.co
+255133184001,25513,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - Pacho,Pacho,Cundinamarca,jprfpacho@cendoj.ramajudicial.gov.co
+257543110001,25754,familia,Juzgado 01 Familia Circuito - Cundinamarca - Soacha,Soacha,Cundinamarca,jfctosoacha@cendoj.ramajudicial.gov.co
+257543110002,25754,familia,Juzgado 02 Familia Circuito - Cundinamarca - Soacha,Soacha,Cundinamarca,j02fctosoacha@cendoj.ramajudicial.gov.co
+257543110003,25754,familia,Juzgado 03 Familia Circuito - Cundinamarca - Soacha,Soacha,Cundinamarca,j03fctosoacha@cendoj.ramajudicial.gov.co
+258433184001,25843,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - Ubaté,Ubaté,Cundinamarca,jprfubate@cendoj.ramajudicial.gov.co
+258753184001,25875,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Cundinamarca - Villeta,Villeta,Cundinamarca,jprfvilleta@cendoj.ramajudicial.gov.co
+258993110001,25899,familia,Juzgado 01 Familia Circuito - Cundinamarca - Zipaquirá,Zipaquirá,Cundinamarca,j01prfzip@cendoj.ramajudicial.gov.co
+258993110002,25899,familia,Juzgado 02 Familia Circuito - Cundinamarca - Zipaquirá,Zipaquirá,Cundinamarca,j02prfzip@cendoj.ramajudicial.gov.co
+258993110003,25899,familia,Juzgado 03 Familia Circuito - Cundinamarca - Zipaquirá,Zipaquirá,Cundinamarca,j03fctozip@cendoj.ramajudicial.gov.co
+270013110001,27001,familia,Juzgado 01 Familia Circuito - Chocó - Quibdó,Quibdó,Chocó,j01pfqdo@cendoj.ramajudicial.gov.co
+270013110002,27001,familia,Juzgado 02 Familia Circuito - Chocó - Quibdó,Quibdó,Chocó,j02pfqdo@cendoj.ramajudicial.gov.co
+270753184001,27075,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Chocó - Bahía Solano,Bahía Solano,Chocó,j01prfbahiasolano@cendoj.ramajudicial.gov.co
+273613184001,27361,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Chocó - Itsmina,Itsmina,Chocó,j01prfctoistmina@cendoj.ramajudicial.gov.co
+276153184001,27615,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Chocó - Riosucio,Riosucio,Chocó,j01prfctoriosucio@cendoj.ramajudicial.gov.co
+410013110001,41001,familia,Juzgado 01 Familia Circuito - Huila - Neiva,Neiva,Huila,fam01nei@cendoj.ramajudicial.gov.co
+410013110002,41001,familia,Juzgado 02 Familia Circuito - Huila - Neiva,Neiva,Huila,fam02nei@cendoj.ramajudicial.gov.co
+410013110003,41001,familia,Juzgado 03 Familia Circuito - Huila - Neiva,Neiva,Huila,fam03nei@cendoj.ramajudicial.gov.co
+410013110004,41001,familia,Juzgado 04 Familia Circuito - Huila - Neiva,Neiva,Huila,fam04nei@cendoj.ramajudicial.gov.co
+410013110005,41001,familia,Juzgado 05 Familia Circuito - Huila - Neiva,Neiva,Huila,fam05nei@cendoj.ramajudicial.gov.co
+412983184001,41298,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Huila - Garzón,Garzón,Huila,j01profctogarzon@cendoj.ramajudicial.gov.co
+412983184002,41298,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Huila - Garzón,Garzón,Huila,j02profctogarzon@cendoj.ramajudicial.gov.co
+413963184001,41396,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Huila - La Plata,La Plata,Huila,j01prfctoplata@cendoj.ramajudicial.gov.co
+415513184001,41551,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Huila - Pitalito,Pitalito,Huila,j01prfctopit@cendoj.ramajudicial.gov.co
+415513184002,41551,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Huila - Pitalito,Pitalito,Huila,j02prfctopit@cendoj.ramajudicial.gov.co
+440013110001,44001,familia,Juzgado 01 Familia Circuito - La Guajira - Riohacha,Riohacha,La Guajira,j01pctofrioha@cendoj.ramajudicial.gov.co
+440013110002,44001,familia,Juzgado 02 Familia Circuito - La Guajira - Riohacha,Riohacha,La Guajira,j02fctorch@cendoj.ramajudicial.gov.co
+444303184001,44430,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - La Guajira - Maicao,Maicao,La Guajira,jprfctomaicao@cendoj.ramajudicial.gov.co
+446503184001,44650,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - La Guajira - San Juan Del Cesar,San Juan Del Cesar,La Guajira,jprfctosjuan@cendoj.ramajudicial.gov.co
+470013110001,47001,familia,Juzgado 01 Familia Circuito - Magdalena - Santa Marta,Santa Marta,Magdalena,j01fsmta@cendoj.ramajudicial.gov.co
+470013110002,47001,familia,Juzgado 02 Familia Circuito - Magdalena - Santa Marta,Santa Marta,Magdalena,j02fsmta@cendoj.ramajudicial.gov.co
+470013110003,47001,familia,Juzgado 03 Familia Circuito - Magdalena - Santa Marta,Santa Marta,Magdalena,j03fsmta@cendoj.ramajudicial.gov.co
+470013110004,47001,familia,Juzgado 04 Familia Circuito - Magdalena - Santa Marta,Santa Marta,Magdalena,j04fsmta@cendoj.ramajudicial.gov.co
+470013110005,47001,familia,Juzgado 05 Familia Circuito - Magdalena - Santa Marta,Santa Marta,Magdalena,j05fctosmta@cendoj.ramajudicial.gov.co
+471893184001,47189,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Magdalena - Ciénaga,Ciénaga,Magdalena,j01pfliacien@cendoj.ramajudicial.gov.co
+471893184002,47189,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Magdalena - Ciénaga,Ciénaga,Magdalena,j02prfcien@cendoj.ramajudicial.gov.co
+472453184001,47245,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Magdalena - El Banco,El Banco,Magdalena,j01pfliabanco@cendoj.ramajudicial.gov.co
+472883184001,47288,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Magdalena - Fundación,Fundación,Magdalena,jupromfliafun@cendoj.ramajudicial.gov.co
+475553184001,47555,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Magdalena - Plato,Plato,Magdalena,j01pfliaplato@cendoj.ramajudicial.gov.co
+500013110001,50001,familia,Juzgado 01 Familia Circuito - Meta - Villavicencio,Villavicencio,Meta,fam01vcio@cendoj.ramajudicial.gov.co
+500013110002,50001,familia,Juzgado 02 Familia Circuito - Meta - Villavicencio,Villavicencio,Meta,fam02vcio@cendoj.ramajudicial.gov.co
+500013110003,50001,familia,Juzgado 03 Familia Circuito - Meta - Villavicencio,Villavicencio,Meta,fam03vcio@cendoj.ramajudicial.gov.co
+500013110004,50001,familia,Juzgado 04 Familia Circuito - Meta - Villavicencio,Villavicencio,Meta,fam04vcio@cendoj.ramajudicial.gov.co
+500013110005,50001,familia,Juzgado 05 Familia Circuito - Meta - Villavicencio,Villavicencio,Meta,j05fctovvc@cendoj.ramajudicial.gov.co
+500063184001,50006,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Meta - Acacias,Acacias,Meta,jprfacacias@cendoj.ramajudicial.gov.co
+500063184002,50006,promiscuo-de-familia,Juzgado 02 Promiscuo Familia - Meta - Acacias,Acacias,Meta,j02prfacacias@cendoj.ramajudicial.gov.co
+503133184001,50313,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Meta - Granada,Granada,Meta,j01prfctogranada@cendoj.ramajudicial.gov.co
+505733184001,50573,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Meta - Puerto López,Puerto López,Meta,jprfplopez@cendoj.ramajudicial.gov.co
+506893184001,50689,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Meta - San Martín,San Martín,Meta,jprfsmartin@cendoj.ramajudicial.gov.co
+520013110001,52001,familia,Juzgado 01 Familia Circuito - Nariño - Pasto,Pasto,Nariño,j01fapas@cendoj.ramajudicial.gov.co
+520013110002,52001,familia,Juzgado 02 Familia Circuito - Nariño - Pasto,Pasto,Nariño,j02fapas@cendoj.ramajudicial.gov.co
+520013110003,52001,familia,Juzgado 03 Familia Circuito - Nariño - Pasto,Pasto,Nariño,j03fapas@cendoj.ramajudicial.gov.co
+520013110004,52001,familia,Juzgado 04 Familia Circuito - Nariño - Pasto,Pasto,Nariño,j04fapas@cendoj.ramajudicial.gov.co
+520013110005,52001,familia,Juzgado 05 Familia Circuito - Nariño - Pasto,Pasto,Nariño,j05fapas@cendoj.ramajudicial.gov.co
+520013110006,52001,familia,Juzgado 06 Familia Circuito - Nariño - Pasto,Pasto,Nariño,j06fapas@cendoj.ramajudicial.gov.co
+520793184001,52079,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Nariño - Barbacoas,Barbacoas,Nariño,jprfctobarbacoas@cendoj.ramajudicial.gov.co
+523563184001,52356,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Nariño - Ipiales,Ipiales,Nariño,j01prfipiales@cendoj.ramajudicial.gov.co
+523563184002,52356,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Nariño - Ipiales,Ipiales,Nariño,j02prfipiales@cendoj.ramajudicial.gov.co
+523783184001,52378,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Nariño - La Cruz,La Cruz,Nariño,jprfctolacruzruz@cendoj.ramajudicial.gov.co
+523993184001,52399,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Nariño - La Unión,La Unión,Nariño,jprfctolaunion@cendoj.ramajudicial.gov.co
+526783184001,52678,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Nariño - Samaniego,Samaniego,Nariño,jprfctosamaniego@cendoj.ramajudicial.gov.co
+528353184001,52835,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Nariño - San Andrés De Tumaco,San Andrés De Tumaco,Nariño,j01prfctotum@cendoj.ramajudicial.gov.co
+528383184001,52838,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Nariño - Túquerres,Túquerres,Nariño,jprfctotuquerres@cendoj.ramajudicial.gov.co
+540013110001,54001,familia,Juzgado 01 Familia Circuito - N. De Santander - Cúcuta,Cúcuta,N. De Santander,j01fctocuc@cendoj.ramajudicial.gov.co
+540013110002,54001,familia,Juzgado 02 Familia Circuito - N. De Santander - Cúcuta,Cúcuta,N. De Santander,jfamcu2@cendoj.ramajudicial.gov.co
+540013110003,54001,familia,Juzgado 03 Familia Circuito - N. De Santander - Cúcuta,Cúcuta,N. De Santander,jfamcu3@cendoj.ramajudicial.gov.co
+540013110004,54001,familia,Juzgado 04 Familia Circuito - N. De Santander - Cúcuta,Cúcuta,N. De Santander,jfamcu4@cendoj.ramajudicial.gov.co
+540013110005,54001,familia,Juzgado 05 Familia Circuito - N. De Santander - Cúcuta,Cúcuta,N. De Santander,j05fctocuc@cendoj.ramajudicial.gov.co
+544053110001,54405,familia,Juzgado 01 Familia Circuito - N. De Santander - Los Patios,Los Patios,N. De Santander,j01prfalospat@cendoj.ramajudicial.gov.co
+544053110002,54405,familia,Juzgado 02 Familia Circuito - N. De Santander - Los Patios,Los Patios,N. De Santander,j02prfalospat@cendoj.ramajudicial.gov.co
+544983184001,54498,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - N. De Santander - Ocaña,Ocaña,N. De Santander,j01prfoca@cendoj.ramajudicial.gov.co
+544983184002,54498,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - N. De Santander - Ocaña,Ocaña,N. De Santander,j02prfoca@cendoj.ramajudicial.gov.co
+545183184001,54518,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - N. De Santander - Pamplona,Pamplona,N. De Santander,j01prfctopam@cendoj.ramajudicial.gov.co
+545183184002,54518,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - N. De Santander - Pamplona,Pamplona,N. De Santander,j02prfctopam@cendoj.ramajudicial.gov.co
+630013110001,63001,familia,Juzgado 01 Familia Circuito - Quindío - Armenia,Armenia,Quindío,j01fctoarm@cendoj.ramajudicial.gov.co
+630013110002,63001,familia,Juzgado 02 Familia Circuito - Quindío - Armenia,Armenia,Quindío,j02fctoarm@cendoj.ramajudicial.gov.co
+630013110003,63001,familia,Juzgado 03 Familia Circuito - Quindío - Armenia,Armenia,Quindío,j03fctoarm@cendoj.ramajudicial.gov.co
+630013110004,63001,familia,Juzgado 04 Familia Circuito - Quindío - Armenia,Armenia,Quindío,j04fctoarm@cendoj.ramajudicial.gov.co
+631303110001,63130,familia,Juzgado 01 Familia Circuito - Quindío - Calarcá,Calarcá,Quindío,jfcalarca@cendoj.ramajudicial.gov.co
+660013110001,66001,familia,Juzgado 01 Familia Circuito - Risaralda - Pereira,Pereira,Risaralda,fcto01per@cendoj.ramajudicial.gov.co
+660013110002,66001,familia,Juzgado 02 Familia Circuito - Risaralda - Pereira,Pereira,Risaralda,fcto02per@cendoj.ramajudicial.gov.co
+660013110003,66001,familia,Juzgado 03 Familia Circuito - Risaralda - Pereira,Pereira,Risaralda,fcto03per@cendoj.ramajudicial.gov.co
+660013110004,66001,familia,Juzgado 04 Familia Circuito - Risaralda - Pereira,Pereira,Risaralda,fcto04per@cendoj.ramajudicial.gov.co
+661703110001,66170,familia,Juzgado 01 Familia Circuito - Risaralda - Dosquebradas,Dosquebradas,Risaralda,jprfdosq@cendoj.ramajudicial.gov.co
+661703110002,66170,familia,Juzgado 02 Familia Circuito - Risaralda - Dosquebradas,Dosquebradas,Risaralda,j02fctodosq@cendoj.ramajudicial.gov.co
+680013110001,68001,familia,Juzgado 01 Familia Circuito - Santander - Bucaramanga,Bucaramanga,Santander,j01fabuc@cendoj.ramajudicial.gov.co
+680013110002,68001,familia,Juzgado 02 Familia Circuito - Santander - Bucaramanga,Bucaramanga,Santander,j02fctobuc@cendoj.ramajudicial.gov.co
+680013110003,68001,familia,Juzgado 03 Familia Circuito - Santander - Bucaramanga,Bucaramanga,Santander,j03fabuc@cendoj.ramajudicial.gov.co
+680013110004,68001,familia,Juzgado 04 Familia Circuito - Santander - Bucaramanga,Bucaramanga,Santander,j04fabuc@cendoj.ramajudicial.gov.co
+680013110005,68001,familia,Juzgado 05 Familia Circuito - Santander - Bucaramanga,Bucaramanga,Santander,j05fabuc@cendoj.ramajudicial.gov.co
+680013110006,68001,familia,Juzgado 06 Familia Circuito - Santander - Bucaramanga,Bucaramanga,Santander,j06fabuc@cendoj.ramajudicial.gov.co
+680013110007,68001,familia,Juzgado 07 Familia Circuito - Santander - Bucaramanga,Bucaramanga,Santander,j07fabuc@cendoj.ramajudicial.gov.co
+680013110008,68001,familia,Juzgado 08 Familia Circuito - Santander - Bucaramanga,Bucaramanga,Santander,j08fabuc@cendoj.ramajudicial.gov.co
+680013110009,68001,familia,Juzgado 09 Familia Circuito - Santander - Bucaramanga,Bucaramanga,Santander,j09fctobuc@cendoj.ramajudicial.gov.co
+680813184001,68081,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Santander - Barrancabermeja,Barrancabermeja,Santander,j01prfactobmeja@cendoj.ramajudicial.gov.co
+680813184002,68081,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Santander - Barrancabermeja,Barrancabermeja,Santander,j02profabarran@cendoj.ramajudicial.gov.co
+680813184003,68081,promiscuo-de-familia,Juzgado 03 Promiscuo Familia Circuito - Santander - Barrancabermeja,Barrancabermeja,Santander,j03prfactobmeja@cendoj.ramajudicial.gov.co
+680813184004,68081,promiscuo-de-familia,Juzgado 04 Promiscuo Familia - Santander - Barrancabermeja,Barrancabermeja,Santander,j04prfbmeja@cendoj.ramajudicial.gov.co
+684323184001,68432,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Santander - Málaga,Málaga,Santander,j01prfmalaga@cendoj.ramajudicial.gov.co
+686793184001,68679,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Santander - San Gil,San Gil,Santander,j01pfsgil@cendoj.ramajudicial.gov.co
+686793184002,68679,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Santander - San Gil,San Gil,Santander,j02pfsgil@cendoj.ramajudicial.gov.co
+687553184001,68755,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Santander - Socorro,Socorro,Santander,j01prfsoc@cendoj.ramajudicial.gov.co
+687553184002,68755,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Santander - Socorro,Socorro,Santander,j02prfsoc@cendoj.ramajudicial.gov.co
+688613184001,68861,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Santander - Vélez,Vélez,Santander,j01pfvelez@cendoj.ramajudicial.gov.co
+688613184002,68861,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Santander - Vélez,Vélez,Santander,j02pfvelez@cendoj.ramajudicial.gov.co
+700013110001,70001,familia,Juzgado 01 Familia Circuito - Sucre - Sincelejo,Sincelejo,Sucre,fcto01sinc@cendoj.ramajudicial.gov.co
+700013110002,70001,familia,Juzgado 02 Familia Circuito - Sucre - Sincelejo,Sincelejo,Sucre,fcto02sinc@cendoj.ramajudicial.gov.co
+700013110003,70001,familia,Juzgado 03 Familia Circuito - Sucre - Sincelejo,Sincelejo,Sucre,j03fctosinc@cendoj.ramajudicial.gov.co
+702153184001,70215,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Sucre - Corozal,Corozal,Sucre,jprfamcorozal@cendoj.ramajudicial.gov.co
+704293184001,70429,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Sucre - Majagual,Majagual,Sucre,jprfammajagual@cendoj.ramajudicial.gov.co
+707083184001,70708,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Sucre - San Marcos,San Marcos,Sucre,jprfamsanmarcos@cendoj.ramajudicial.gov.co
+730013110001,73001,familia,Juzgado 01 Familia Circuito - Tolima - Ibagué,Ibagué,Tolima,j01fctoiba@cendoj.ramajudicial.gov.co
+730013110002,73001,familia,Juzgado 02 Familia Circuito - Tolima - Ibagué,Ibagué,Tolima,j02fctoiba@cendoj.ramajudicial.gov.co
+730013110003,73001,familia,Juzgado 03 Familia Circuito - Tolima - Ibagué,Ibagué,Tolima,j03fctoiba@cendoj.ramajudicial.gov.co
+730013110004,73001,familia,Juzgado 04 Familia Circuito - Tolima - Ibagué,Ibagué,Tolima,j04fctoiba@cendoj.ramajudicial.gov.co
+730013110005,73001,familia,Juzgado 05 Familia Circuito - Tolima - Ibagué,Ibagué,Tolima,j05fctoiba@cendoj.ramajudicial.gov.co
+730013110006,73001,familia,Juzgado 06 Familia Circuito - Tolima - Ibagué,Ibagué,Tolima,j06fctoiba@cendoj.ramajudicial.gov.co
+731683184001,73168,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Tolima - Chaparral,Chaparral,Tolima,j01prfctochaparral@cendoj.ramajudicial.gov.co
+732683184001,73268,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Tolima - Espinal,Espinal,Tolima,j01prfctoespinal@cendoj.ramajudicial.gov.co
+732683184002,73268,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Tolima - Espinal,Espinal,Tolima,j02prfctoespinal@cendoj.ramajudicial.gov.co
+732833184001,73283,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Tolima - Fresno,Fresno,Tolima,j01prfctofresno@cendoj.ramajudicial.gov.co
+733193184001,73319,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Tolima - Guamo,Guamo,Tolima,j01prfctoguamo@cendoj.ramajudicial.gov.co
+733493184001,73349,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Tolima - Honda,Honda,Tolima,j01prfhonda@cendoj.ramajudicial.gov.co
+734083184001,73408,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Tolima - Lérida,Lérida,Tolima,j01prfctolerida@cendoj.ramajudicial.gov.co
+734113184001,73411,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Tolima - Líbano,Líbano,Tolima,j01prfctolibano@cendoj.ramajudicial.gov.co
+734493184001,73449,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Tolima - Melgar,Melgar,Tolima,j01prfmelgar@cendoj.ramajudicial.gov.co
+735853184001,73585,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Tolima - Purificación,Purificación,Tolima,j01prfctopurificacion@cendoj.ramajudicial.gov.co
+760013110001,76001,familia,Juzgado 01 Familia Circuito Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j01fccali@cendoj.ramajudicial.gov.co
+760013110002,76001,familia,Juzgado 02 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j02fccali@cendoj.ramajudicial.gov.co
+760013110003,76001,familia,Juzgado 03 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j03fccali@cendoj.ramajudicial.gov.co
+760013110004,76001,familia,Juzgado 04 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j04fccali@cendoj.ramajudicial.gov.co
+760013110005,76001,familia,Juzgado 05 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j05fccali@cendoj.ramajudicial.gov.co
+760013110006,76001,familia,Juzgado 06 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j06fccali@cendoj.ramajudicial.gov.co
+760013110007,76001,familia,Juzgado 07 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j07fccali@cendoj.ramajudicial.gov.co
+760013110008,76001,familia,Juzgado 08 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j08fccali@cendoj.ramajudicial.gov.co
+760013110009,76001,familia,Juzgado 09 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j09fccali@cendoj.ramajudicial.gov.co
+760013110010,76001,familia,Juzgado 10 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j10fccali@cendoj.ramajudicial.gov.co
+760013110011,76001,familia,Juzgado 11 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j11fccali@cendoj.ramajudicial.gov.co
+760013110012,76001,familia,Juzgado 12 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j12fccali@cendoj.ramajudicial.gov.co
+760013110013,76001,familia,Juzgado 13 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j13fccali@cendoj.ramajudicial.gov.co
+760013110014,76001,familia,Juzgado 14 Familia Circuito - Valle del Cauca - Cali,Cali,Valle del Cauca,j14fccali@cendoj.ramajudicial.gov.co
+761093184001,76109,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Valle del Cauca - Buenaventura,Buenaventura,Valle del Cauca,j01fcbuenaventura@cendoj.ramajudicial.gov.co
+761093184002,76109,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Valle del Cauca - Buenaventura,Buenaventura,Valle del Cauca,j02fcbuenaventura@cendoj.ramajudicial.gov.co
+761113184001,76111,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Valle del Cauca - Guadalajara De Buga,Guadalajara de Buga,Valle del Cauca,j01fcbuga@cendoj.ramajudicial.gov.co
+761113184002,76111,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Valle del Cauca - Guadalajara De Buga,Guadalajara de Buga,Valle del Cauca,j02fcbuga@cendoj.ramajudicial.gov.co
+761473184001,76147,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Valle del Cauca - Cartago,Cartago,Valle del Cauca,j01fccartago@cendoj.ramajudicial.gov.co
+761473184002,76147,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Valle del Cauca - Cartago,Cartago,Valle del Cauca,j02fccartago@cendoj.ramajudicial.gov.co
+765203184001,76520,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Valle del Cauca - Palmira,Palmira,Valle del Cauca,j01fcpal@cendoj.ramajudicial.gov.co
+765203184002,76520,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Valle del Cauca - Palmira,Palmira,Valle del Cauca,j02fcpal@cendoj.ramajudicial.gov.co
+765203184003,76520,promiscuo-de-familia,Juzgado 03 Promiscuo Familia Circuito - Valle del Cauca - Palmira,Palmira,Valle del Cauca,j03fcpal@cendoj.ramajudicial.gov.co
+765203184004,76520,promiscuo-de-familia,Juzgado 04 Promiscuo Familia - Valle del Cauca - Palmira,Palmira,Valle del Cauca,j04prfpal@cendoj.ramajudicial.gov.co
+766223184001,76622,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Valle del Cauca - Roldanillo,Roldanillo,Valle del Cauca,j01pfroldanillo@cendoj.ramajudicial.gov.co
+767363184001,76736,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Valle del Cauca - Sevilla,Sevilla,Valle del Cauca,j01pfsevilla@cendoj.ramajudicial.gov.co
+768343184001,76834,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Valle del Cauca - Tuluá,Tuluá,Valle del Cauca,j01fctulua@cendoj.ramajudicial.gov.co
+768343184002,76834,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - Valle del Cauca - Tuluá,Tuluá,Valle del Cauca,j02fctulua@cendoj.ramajudicial.gov.co
+768343184003,76834,promiscuo-de-familia,Juzgado 03 Promiscuo Familia - Valle del Cauca - Tuluá,Tuluá,Valle del Cauca,j03prftulua@cendoj.ramajudicial.gov.co
+810013110001,81001,familia,Juzgado 01 Familia Circuito - Arauca - Arauca,Arauca,Arauca,j01prfarauca@cendoj.ramajudicial.gov.co
+810013110002,81001,familia,Juzgado 02 Familia Circuito - Arauca - Arauca,Arauca,Arauca,j02prfarauca@cendoj.ramajudicial.gov.co
+817363184001,81736,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Arauca - Saravena,Saravena,Arauca,jprfasarav@cendoj.ramajudicial.gov.co
+817363184002,81736,promiscuo-de-familia,Juzgado 02 Promiscuo Familia - Arauca - Saravena,Saravena,Arauca,j02prfsarav@cendoj.ramajudicial.gov.co
+850013110001,85001,familia,Juzgado 01 Familia Circuito - Casanare - Yopal,Yopal,Casanare,j01fctoyopal@cendoj.ramajudicial.gov.co
+850013110002,85001,familia,Juzgado 02 Familia Circuito - Casanare - Yopal,Yopal,Casanare,j02ctofyopal@cendoj.ramajudicial.gov.co
+851623184001,85162,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Casanare - Monterrey,Monterrey,Casanare,j01prfmonterrey@cendoj.ramajudicial.gov.co
+852303184001,85230,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito  - Casanare - Orocué,Orocué,Casanare,j01prfctoorocue@cendoj.ramajudicial.gov.co
+852503184001,85250,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Casanare - Paz De Ariporo,Paz De Ariporo,Casanare,j01prfpazariporo@cendoj.ramajudicial.gov.co
+860013110001,86001,familia,Juzgado 01 Familia Circuito - Putumayo - Mocoa,Mocoa,Putumayo,jprfamoc@cendoj.ramajudicial.gov.co
+865683184001,86568,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Putumayo - Puerto Asís,Puerto Asís,Putumayo,jprfptoasis@cendoj.ramajudicial.gov.co
+867493184001,86749,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Putumayo - Sibundoy,Sibundoy,Putumayo,jprfactosib@cendoj.ramajudicial.gov.co
+880013184001,88001,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - San Andrés - San Andrés,San Andrés,San Andrés,jprfsaislas@cendoj.ramajudicial.gov.co
+880013184002,88001,promiscuo-de-familia,Juzgado 02 Promiscuo Familia Circuito - San Andrés - San Andrés,San Andrés,San Andrés,j02prfsaislas@cendoj.ramajudicial.gov.co
+910013184001,91001,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Amazonas - Leticia,Leticia,Amazonas,fami01lt@cendoj.ramajudicial.gov.co
+940013184001,94001,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Guainía - Inírida,Inírida,Guainía,jprfinirida@cendoj.ramajudicial.gov.co
+950013184001,95001,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Guaviare - San José del Guaviare,San José del Guaviare,Guaviare,jprfsjguaviare@cendoj.ramajudicial.gov.co
+950013184002,95001,promiscuo-de-familia,Juzgado 02 Promiscuo Familia - Guaviare - San José Del Guaviare,San José del Guaviare,Guaviare,j02prfsjguaviare@cendoj.ramajudicial.gov.co
+970013184001,97001,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Vaupés - Mitú,Mitú,Vaupés,jprfmitu@cendoj.ramajudicial.gov.co
+990013184001,99001,promiscuo-de-familia,Juzgado 01 Promiscuo Familia Circuito - Vichada - Puerto Carreño,Puerto Carreño,Vichada,jpfpcar@cendoj.ramajudicial.gov.co

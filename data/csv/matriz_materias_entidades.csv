@@ -1,0 +1,241 @@
+materia_id,materia,entidad_id,entidad,rol,codigo,condicion,base_normativa,rutas_legalapp_que_la_citan,rutas_legalapp_de_la_materia,rutas_nuestras,columna_directorio
+FAM,Familiares,COM,Comisaría de familia,Primera puerta,P,"Alimentos, custodia y visitas (conciliación) y medida de protección por violencia",Ley 2126 de 2021; Ley 2220 art. 69,11,59,R01 R02 R03 R19 R20,comisaria_direccion
+FAM,Familiares,ICBF,Defensoría de familia (ICBF),Primera puerta,P,"Cuando hay niños, niñas o adolescentes",Ley 1098 de 2006; Ley 2220 art. 69,16,59,R01 R02 R03 R19 R20,icbf_centro_zonal
+FAM,Familiares,INS,Inspección de policía,No aplica,N,"Desde la Ley 2126 de 2021 la violencia intrafamiliar es de la comisaría, no de la inspección",,0,59,R01 R02 R03 R19 R20,inspeccion_direccion
+FAM,Familiares,PER,Personería,Solo orienta,O,Orienta y acompaña,Ley 136 de 1994,3,59,R01 R02 R03 R19 R20,personeria_direccion
+FAM,Familiares,CJ,Casa de justicia o centro de convivencia,Aplica,A,Si en la casa funciona comisaría o centro de conciliación,Decreto 1477 de 2000,3,59,R01 R02 R03 R19 R20,casas_justicia_nombres
+FAM,Familiares,CC,Centro de conciliación,Aplica,A,"Alimentos, custodia, divorcio; nunca violencia",Ley 2220 art. 69,16,59,R01 R02 R03 R19 R20,centros_conciliacion
+FAM,Familiares,CEQ,Conciliador en equidad,Aplica,A,Asuntos conciliables; nunca violencia,Ley 2220,1,59,R01 R02 R03 R19 R20,conciliadores_equidad_nombrados
+FAM,Familiares,CJU,Consultorio jurídico,Aplica,A,Orienta y concilia en su centro,Ley 2113 de 2021,3,59,R01 R02 R03 R19 R20,consultorios_nombres
+FAM,Familiares,NOT,Notaría,Aplica,A,"Divorcio de mutuo acuerdo, sucesión de común acuerdo, conciliación",Ley 962 de 2005; CGP art. 487,23,59,R01 R02 R03 R19 R20,
+FAM,Familiares,JFA,Juzgado de familia,Aplica,A,"Si no hay acuerdo (proceso de alimentos, custodia, divorcio)",CGP art. 21,25,59,R01 R02 R03 R19 R20,correo_juzgado_familia
+FAM,Familiares,JCM,Juzgado civil o promiscuo municipal,Aplica,A,Solo donde no hay juez de familia,CGP art. 17 num. 6,5,59,R01 R02 R03 R19 R20,juzgado_municipal_correo
+FAM,Familiares,JLA,Juzgado laboral,No aplica,N,,,0,59,R01 R02 R03 R19 R20,
+FAM,Familiares,ITR,Inspección de trabajo (MinTrabajo),No aplica,N,,,2,59,R01 R02 R03 R19 R20,
+FAM,Familiares,FIS,Fiscalía,Aplica,A,Denuncia por violencia en la familia o por no pago de la cuota,Código Penal arts. 229 y 233,0,59,R01 R02 R03 R19 R20,
+FAM,Familiares,DEF,Defensoría del Pueblo,No aplica,N,,,4,59,R01 R02 R03 R19 R20,
+FAM,Familiares,PRO,Procuraduría,No aplica,N,,,1,59,R01 R02 R03 R19 R20,
+FAM,Familiares,SIC,Superintendencia de Industria y Comercio,No aplica,N,,,1,59,R01 R02 R03 R19 R20,
+FAM,Familiares,SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,59,R01 R02 R03 R19 R20,
+FAM,Familiares,SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,59,R01 R02 R03 R19 R20,
+FAM,Familiares,SNS,Superintendencia de Salud,No aplica,N,,,0,59,R01 R02 R03 R19 R20,
+VIV,Vivienda y vecinos,COM,Comisaría de familia,No aplica,N,Solo si el conflicto es entre familiares que viven juntos,,0,30,R04 R13,comisaria_direccion
+VIV,Vivienda y vecinos,ICBF,Defensoría de familia (ICBF),No aplica,N,,,0,30,R04 R13,icbf_centro_zonal
+VIV,Vivienda y vecinos,INS,Inspección de policía,Primera puerta,P,"Ruido, convivencia, perturbación de la tenencia",Ley 1801 de 2016 arts. 33 y 77,7,30,R04 R13,inspeccion_direccion
+VIV,Vivienda y vecinos,PER,Personería,Solo orienta,O,Orienta,Ley 136 de 1994,11,30,R04 R13,personeria_direccion
+VIV,Vivienda y vecinos,CJ,Casa de justicia o centro de convivencia,Aplica,A,Concentra inspección y conciliación,Decreto 1477 de 2000,5,30,R04 R13,casas_justicia_nombres
+VIV,Vivienda y vecinos,CC,Centro de conciliación,Primera puerta,P,"Arriendo: cobrar cánones, devolver depósito",Ley 2220 art. 68,11,30,R04 R13,centros_conciliacion
+VIV,Vivienda y vecinos,CEQ,Conciliador en equidad,Primera puerta,P,Convivencia y arriendo,Ley 2220,4,30,R04 R13,conciliadores_equidad_nombrados
+VIV,Vivienda y vecinos,CJU,Consultorio jurídico,Aplica,A,Orienta y concilia,Ley 2113 de 2021,8,30,R04 R13,consultorios_nombres
+VIV,Vivienda y vecinos,NOT,Notaría,Aplica,A,Conciliación en derecho ante notario,Ley 2220,4,30,R04 R13,
+VIV,Vivienda y vecinos,JFA,Juzgado de familia,No aplica,N,,,1,30,R04 R13,correo_juzgado_familia
+VIV,Vivienda y vecinos,JCM,Juzgado civil o promiscuo municipal,Aplica,A,Restitución del inmueble (sin conciliar antes) y cobros,CGP arts. 17 y 384; Ley 2220 art. 68 inc. 2,5,30,R04 R13,juzgado_municipal_correo
+VIV,Vivienda y vecinos,JLA,Juzgado laboral,No aplica,N,,,1,30,R04 R13,
+VIV,Vivienda y vecinos,ITR,Inspección de trabajo (MinTrabajo),No aplica,N,,,0,30,R04 R13,
+VIV,Vivienda y vecinos,FIS,Fiscalía,No aplica,N,"Ruido y arriendo van a inspección o conciliación; la Fiscalía recibe denuncias si hubo daño, amenaza o lesiones",,0,30,R04 R13,
+VIV,Vivienda y vecinos,DEF,Defensoría del Pueblo,Solo orienta,O,Desalojos de familias vulnerables y defensa pública,Ley 24 de 1992,10,30,R04 R13,
+VIV,Vivienda y vecinos,PRO,Procuraduría,No aplica,N,,,0,30,R04 R13,
+VIV,Vivienda y vecinos,SIC,Superintendencia de Industria y Comercio,No aplica,N,,,0,30,R04 R13,
+VIV,Vivienda y vecinos,SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,30,R04 R13,
+VIV,Vivienda y vecinos,SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,30,R04 R13,
+VIV,Vivienda y vecinos,SNS,Superintendencia de Salud,No aplica,N,,,0,30,R04 R13,
+DEU,Deudas y dinero,COM,Comisaría de familia,No aplica,N,,,0,22,R05 R06,comisaria_direccion
+DEU,Deudas y dinero,ICBF,Defensoría de familia (ICBF),No aplica,N,,,0,22,R05 R06,icbf_centro_zonal
+DEU,Deudas y dinero,INS,Inspección de policía,No aplica,N,,,0,22,R05 R06,inspeccion_direccion
+DEU,Deudas y dinero,PER,Personería,Solo orienta,O,Orienta,Ley 136 de 1994,1,22,R05 R06,personeria_direccion
+DEU,Deudas y dinero,CJ,Casa de justicia o centro de convivencia,Aplica,A,Conciliación,Decreto 1477 de 2000,2,22,R05 R06,casas_justicia_nombres
+DEU,Deudas y dinero,CC,Centro de conciliación,Primera puerta,P,Cobro (conciliación previa) e insolvencia de persona natural (centros autorizados),Ley 2220 art. 68; CGP art. 533,4,22,R05 R06,centros_conciliacion
+DEU,Deudas y dinero,CEQ,Conciliador en equidad,Aplica,A,Cobros pequeños,Ley 2220,0,22,R05 R06,conciliadores_equidad_nombrados
+DEU,Deudas y dinero,CJU,Consultorio jurídico,Aplica,A,Orienta; concilia; no tramita insolvencia salvo centro autorizado,Ley 2113 de 2021,1,22,R05 R06,consultorios_nombres
+DEU,Deudas y dinero,NOT,Notaría,Aplica,A,Insolvencia de persona natural no comerciante,CGP art. 533,8,22,R05 R06,
+DEU,Deudas y dinero,JFA,Juzgado de familia,No aplica,N,,,1,22,R05 R06,correo_juzgado_familia
+DEU,Deudas y dinero,JCM,Juzgado civil o promiscuo municipal,Aplica,A,"Monitorio, ejecutivo, pequeñas causas; controversias de insolvencia","CGP arts. 17, 419 y 534",7,22,R05 R06,juzgado_municipal_correo
+DEU,Deudas y dinero,JLA,Juzgado laboral,No aplica,N,,,0,22,R05 R06,
+DEU,Deudas y dinero,ITR,Inspección de trabajo (MinTrabajo),No aplica,N,,,0,22,R05 R06,
+DEU,Deudas y dinero,FIS,Fiscalía,No aplica,N,Una deuda se cobra por conciliación o juez; la Fiscalía recibe la denuncia si la persona dice que la engañaron,,1,22,R05 R06,
+DEU,Deudas y dinero,DEF,Defensoría del Pueblo,No aplica,N,,,1,22,R05 R06,
+DEU,Deudas y dinero,PRO,Procuraduría,No aplica,N,,,0,22,R05 R06,
+DEU,Deudas y dinero,SIC,Superintendencia de Industria y Comercio,No aplica,N,,,1,22,R05 R06,
+DEU,Deudas y dinero,SFC,Superfinanciera y defensor del consumidor financiero,Solo orienta,O,Si la deuda es con un banco: ver Consumo,Ley 1328 de 2009,2,22,R05 R06,
+DEU,Deudas y dinero,SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,22,R05 R06,
+DEU,Deudas y dinero,SNS,Superintendencia de Salud,No aplica,N,,,0,22,R05 R06,
+CON,"Consumo de un producto, bien o servicio",COM,Comisaría de familia,No aplica,N,,,1,23,R07 R08 R10,comisaria_direccion
+CON,"Consumo de un producto, bien o servicio",ICBF,Defensoría de familia (ICBF),No aplica,N,,,1,23,R07 R08 R10,icbf_centro_zonal
+CON,"Consumo de un producto, bien o servicio",INS,Inspección de policía,No aplica,N,La inspección no resuelve garantías ni cobros,,1,23,R07 R08 R10,inspeccion_direccion
+CON,"Consumo de un producto, bien o servicio",PER,Personería,Solo orienta,O,Orienta,Ley 136 de 1994,1,23,R07 R08 R10,personeria_direccion
+CON,"Consumo de un producto, bien o servicio",CJ,Casa de justicia o centro de convivencia,Solo orienta,O,Orienta,,0,23,R07 R08 R10,casas_justicia_nombres
+CON,"Consumo de un producto, bien o servicio",CC,Centro de conciliación,Aplica,A,Conciliación con el vendedor,Ley 2220,0,23,R07 R08 R10,centros_conciliacion
+CON,"Consumo de un producto, bien o servicio",CEQ,Conciliador en equidad,No aplica,N,,,1,23,R07 R08 R10,conciliadores_equidad_nombrados
+CON,"Consumo de un producto, bien o servicio",CJU,Consultorio jurídico,Aplica,A,Orienta y ayuda a reclamar,Ley 2113 de 2021,0,23,R07 R08 R10,consultorios_nombres
+CON,"Consumo de un producto, bien o servicio",NOT,Notaría,No aplica,N,,,1,23,R07 R08 R10,
+CON,"Consumo de un producto, bien o servicio",JFA,Juzgado de familia,No aplica,N,,,0,23,R07 R08 R10,correo_juzgado_familia
+CON,"Consumo de un producto, bien o servicio",JCM,Juzgado civil o promiscuo municipal,Aplica,A,Juez civil en lugar de la SIC,Ley 1480 art. 58,1,23,R07 R08 R10,juzgado_municipal_correo
+CON,"Consumo de un producto, bien o servicio",JLA,Juzgado laboral,No aplica,N,,,1,23,R07 R08 R10,
+CON,"Consumo de un producto, bien o servicio",ITR,Inspección de trabajo (MinTrabajo),No aplica,N,,,0,23,R07 R08 R10,
+CON,"Consumo de un producto, bien o servicio",FIS,Fiscalía,Solo orienta,O,Si la persona quiere denunciar un engaño o fraude,Ley 906 de 2004,4,23,R07 R08 R10,
+CON,"Consumo de un producto, bien o servicio",DEF,Defensoría del Pueblo,Solo orienta,O,Orienta,Ley 24 de 1992,1,23,R07 R08 R10,
+CON,"Consumo de un producto, bien o servicio",PRO,Procuraduría,No aplica,N,,,0,23,R07 R08 R10,
+CON,"Consumo de un producto, bien o servicio",SIC,Superintendencia de Industria y Comercio,Primera puerta,P,Después del reclamo directo a la empresa; también telecomunicaciones,Ley 1480 art. 58; Ley 1341 art. 54,5,23,R07 R08 R10,
+CON,"Consumo de un producto, bien o servicio",SFC,Superfinanciera y defensor del consumidor financiero,Primera puerta,P,"Bancos, créditos y seguros: defensor del consumidor financiero y luego SFC",Ley 1328 art. 13,4,23,R07 R08 R10,
+CON,"Consumo de un producto, bien o servicio",SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,23,R07 R08 R10,
+CON,"Consumo de un producto, bien o servicio",SNS,Superintendencia de Salud,No aplica,N,,,1,23,R07 R08 R10,
+SPD,Servicios públicos domiciliarios,COM,Comisaría de familia,No aplica,N,,,0,4,R09,comisaria_direccion
+SPD,Servicios públicos domiciliarios,ICBF,Defensoría de familia (ICBF),No aplica,N,,,0,4,R09,icbf_centro_zonal
+SPD,Servicios públicos domiciliarios,INS,Inspección de policía,No aplica,N,,,0,4,R09,inspeccion_direccion
+SPD,Servicios públicos domiciliarios,PER,Personería,Aplica,A,Orienta y apoya reclamos; vocales de control,Ley 142,1,4,R09,personeria_direccion
+SPD,Servicios públicos domiciliarios,CJ,Casa de justicia o centro de convivencia,Solo orienta,O,Orienta,,0,4,R09,casas_justicia_nombres
+SPD,Servicios públicos domiciliarios,CC,Centro de conciliación,No aplica,N,"Servicios públicos: reclamo a la empresa y Superservicios, no conciliación privada",,1,4,R09,centros_conciliacion
+SPD,Servicios públicos domiciliarios,CEQ,Conciliador en equidad,No aplica,N,,,0,4,R09,conciliadores_equidad_nombrados
+SPD,Servicios públicos domiciliarios,CJU,Consultorio jurídico,Solo orienta,O,Orienta,,0,4,R09,consultorios_nombres
+SPD,Servicios públicos domiciliarios,NOT,Notaría,No aplica,N,,,0,4,R09,
+SPD,Servicios públicos domiciliarios,JFA,Juzgado de familia,No aplica,N,,,0,4,R09,correo_juzgado_familia
+SPD,Servicios públicos domiciliarios,JCM,Juzgado civil o promiscuo municipal,Aplica,A,Tutela si se vulnera un derecho fundamental,Decreto 2591 de 1991,1,4,R09,juzgado_municipal_correo
+SPD,Servicios públicos domiciliarios,JLA,Juzgado laboral,No aplica,N,,,0,4,R09,
+SPD,Servicios públicos domiciliarios,ITR,Inspección de trabajo (MinTrabajo),No aplica,N,,,0,4,R09,
+SPD,Servicios públicos domiciliarios,FIS,Fiscalía,No aplica,N,,,0,4,R09,
+SPD,Servicios públicos domiciliarios,DEF,Defensoría del Pueblo,Solo orienta,O,Orienta,Ley 24 de 1992,1,4,R09,
+SPD,Servicios públicos domiciliarios,PRO,Procuraduría,Aplica,A,Conciliación previa antes de demandar ante el juez contencioso,Ley 2220 art. 92,1,4,R09,
+SPD,Servicios públicos domiciliarios,SIC,Superintendencia de Industria y Comercio,No aplica,N,,,0,4,R09,
+SPD,Servicios públicos domiciliarios,SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,4,R09,
+SPD,Servicios públicos domiciliarios,SSP,Superintendencia de Servicios Públicos,Primera puerta,P,Después del reclamo a la empresa: apelación y queja,Ley 142 arts. 152 a 159,1,4,R09,
+SPD,Servicios públicos domiciliarios,SNS,Superintendencia de Salud,No aplica,N,,,0,4,R09,
+SAL,"Salud, pensión y riesgos laborales",COM,Comisaría de familia,No aplica,N,,,0,41,R11,comisaria_direccion
+SAL,"Salud, pensión y riesgos laborales",ICBF,Defensoría de familia (ICBF),No aplica,N,,,1,41,R11,icbf_centro_zonal
+SAL,"Salud, pensión y riesgos laborales",INS,Inspección de policía,No aplica,N,,,0,41,R11,inspeccion_direccion
+SAL,"Salud, pensión y riesgos laborales",PER,Personería,Aplica,A,Orienta y ayuda con la tutela,Ley 136 de 1994,4,41,R11,personeria_direccion
+SAL,"Salud, pensión y riesgos laborales",CJ,Casa de justicia o centro de convivencia,No aplica,N,,,0,41,R11,casas_justicia_nombres
+SAL,"Salud, pensión y riesgos laborales",CC,Centro de conciliación,No aplica,N,,,0,41,R11,centros_conciliacion
+SAL,"Salud, pensión y riesgos laborales",CEQ,Conciliador en equidad,No aplica,N,,,0,41,R11,conciliadores_equidad_nombrados
+SAL,"Salud, pensión y riesgos laborales",CJU,Consultorio jurídico,Aplica,A,Redacta la tutela,Ley 2113 de 2021,3,41,R11,consultorios_nombres
+SAL,"Salud, pensión y riesgos laborales",NOT,Notaría,No aplica,N,,,0,41,R11,
+SAL,"Salud, pensión y riesgos laborales",JFA,Juzgado de familia,No aplica,N,,,1,41,R11,correo_juzgado_familia
+SAL,"Salud, pensión y riesgos laborales",JCM,Juzgado civil o promiscuo municipal,Aplica,A,Solo tutela,Decreto 2591 de 1991,2,41,R11,juzgado_municipal_correo
+SAL,"Salud, pensión y riesgos laborales",JLA,Juzgado laboral,Aplica,A,Pensiones y seguridad social,CPTSS art. 2,16,41,R11,
+SAL,"Salud, pensión y riesgos laborales",ITR,Inspección de trabajo (MinTrabajo),Solo orienta,O,Riesgos laborales,,2,41,R11,
+SAL,"Salud, pensión y riesgos laborales",FIS,Fiscalía,No aplica,N,,,0,41,R11,
+SAL,"Salud, pensión y riesgos laborales",DEF,Defensoría del Pueblo,Aplica,A,Orienta y ayuda con la tutela,Ley 24 de 1992,4,41,R11,
+SAL,"Salud, pensión y riesgos laborales",PRO,Procuraduría,Solo orienta,O,Vigilancia,,0,41,R11,
+SAL,"Salud, pensión y riesgos laborales",SIC,Superintendencia de Industria y Comercio,No aplica,N,,,0,41,R11,
+SAL,"Salud, pensión y riesgos laborales",SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,41,R11,
+SAL,"Salud, pensión y riesgos laborales",SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,41,R11,
+SAL,"Salud, pensión y riesgos laborales",SNS,Superintendencia de Salud,Primera puerta,P,"Después de la petición a la EPS: queja o función de juez (20 días, sin abogado)",Ley 1122 art. 41 (Ley 1949 art. 6),1,41,R11,
+TRA,Trabajo o empleo,COM,Comisaría de familia,No aplica,N,La comisaría no resuelve conflictos laborales,,2,67,R12,comisaria_direccion
+TRA,Trabajo o empleo,ICBF,Defensoría de familia (ICBF),No aplica,N,,,1,67,R12,icbf_centro_zonal
+TRA,Trabajo o empleo,INS,Inspección de policía,No aplica,N,,,2,67,R12,inspeccion_direccion
+TRA,Trabajo o empleo,PER,Personería,Solo orienta,O,Orienta,,19,67,R12,personeria_direccion
+TRA,Trabajo o empleo,CJ,Casa de justicia o centro de convivencia,Aplica,A,Si hay inspector de trabajo,,14,67,R12,casas_justicia_nombres
+TRA,Trabajo o empleo,CC,Centro de conciliación,Aplica,A,Conciliación laboral,Ley 2220,6,67,R12,centros_conciliacion
+TRA,Trabajo o empleo,CEQ,Conciliador en equidad,No aplica,N,Lo laboral va con el inspector de trabajo o centros de conciliación,,0,67,R12,conciliadores_equidad_nombrados
+TRA,Trabajo o empleo,CJU,Consultorio jurídico,Aplica,A,Orienta y concilia,Ley 2113 de 2021,7,67,R12,consultorios_nombres
+TRA,Trabajo o empleo,NOT,Notaría,No aplica,N,,,2,67,R12,
+TRA,Trabajo o empleo,JFA,Juzgado de familia,No aplica,N,,,1,67,R12,correo_juzgado_familia
+TRA,Trabajo o empleo,JCM,Juzgado civil o promiscuo municipal,No aplica,N,"Donde no hay juez laboral conoce el civil o promiscuo del circuito, no el municipal (Ley 2452 de 2025 art. 13)",,12,67,R12,juzgado_municipal_correo
+TRA,Trabajo o empleo,JLA,Juzgado laboral,Aplica,A,"Si no hay acuerdo: municipal hasta 40 SMMLV, circuito por encima; sin juez laboral, civil o promiscuo del circuito",Ley 2452 de 2025 art. 13,28,67,R12,
+TRA,Trabajo o empleo,ITR,Inspección de trabajo (MinTrabajo),Primera puerta,P,Conciliación laboral (no es obligatoria antes de demandar),Ley 2220 art. 67; Ley 2452 de 2025 art. 19,41,67,R12,
+TRA,Trabajo o empleo,FIS,Fiscalía,No aplica,N,,,2,67,R12,
+TRA,Trabajo o empleo,DEF,Defensoría del Pueblo,Solo orienta,O,Orienta,,18,67,R12,
+TRA,Trabajo o empleo,PRO,Procuraduría,Solo orienta,O,Conciliación de servidores públicos,,5,67,R12,
+TRA,Trabajo o empleo,SIC,Superintendencia de Industria y Comercio,No aplica,N,,,0,67,R12,
+TRA,Trabajo o empleo,SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,67,R12,
+TRA,Trabajo o empleo,SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,67,R12,
+TRA,Trabajo o empleo,SNS,Superintendencia de Salud,No aplica,N,,,0,67,R12,
+TIE,"Propiedad, uso y tenencia de la tierra",COM,Comisaría de familia,No aplica,N,,,0,15,R14,comisaria_direccion
+TIE,"Propiedad, uso y tenencia de la tierra",ICBF,Defensoría de familia (ICBF),No aplica,N,,,0,15,R14,icbf_centro_zonal
+TIE,"Propiedad, uso y tenencia de la tierra",INS,Inspección de policía,Primera puerta,P,Perturbación de la posesión (querella; caduca a los 4 meses),"Ley 1801 arts. 77, 79 y 80",4,15,R14,inspeccion_direccion
+TIE,"Propiedad, uso y tenencia de la tierra",PER,Personería,Solo orienta,O,Orienta,,2,15,R14,personeria_direccion
+TIE,"Propiedad, uso y tenencia de la tierra",CJ,Casa de justicia o centro de convivencia,Aplica,A,Inspección y conciliación,,1,15,R14,casas_justicia_nombres
+TIE,"Propiedad, uso y tenencia de la tierra",CC,Centro de conciliación,Aplica,A,Conciliación,Ley 2220 art. 68,3,15,R14,centros_conciliacion
+TIE,"Propiedad, uso y tenencia de la tierra",CEQ,Conciliador en equidad,Aplica,A,Linderos y servidumbres,Ley 2220,1,15,R14,conciliadores_equidad_nombrados
+TIE,"Propiedad, uso y tenencia de la tierra",CJU,Consultorio jurídico,Aplica,A,Orienta,,0,15,R14,consultorios_nombres
+TIE,"Propiedad, uso y tenencia de la tierra",NOT,Notaría,Solo orienta,O,Escrituras y títulos,,1,15,R14,
+TIE,"Propiedad, uso y tenencia de la tierra",JFA,Juzgado de familia,No aplica,N,,,0,15,R14,correo_juzgado_familia
+TIE,"Propiedad, uso y tenencia de la tierra",JCM,Juzgado civil o promiscuo municipal,Aplica,A,"Pertenencia, reivindicación, deslinde",CGP arts. 17 y 18,5,15,R14,juzgado_municipal_correo
+TIE,"Propiedad, uso y tenencia de la tierra",JLA,Juzgado laboral,No aplica,N,,,0,15,R14,
+TIE,"Propiedad, uso y tenencia de la tierra",ITR,Inspección de trabajo (MinTrabajo),No aplica,N,,,0,15,R14,
+TIE,"Propiedad, uso y tenencia de la tierra",FIS,Fiscalía,No aplica,N,,,1,15,R14,
+TIE,"Propiedad, uso y tenencia de la tierra",DEF,Defensoría del Pueblo,No aplica,N,,,1,15,R14,
+TIE,"Propiedad, uso y tenencia de la tierra",PRO,Procuraduría,No aplica,N,,,1,15,R14,
+TIE,"Propiedad, uso y tenencia de la tierra",SIC,Superintendencia de Industria y Comercio,No aplica,N,,,0,15,R14,
+TIE,"Propiedad, uso y tenencia de la tierra",SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,15,R14,
+TIE,"Propiedad, uso y tenencia de la tierra",SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,15,R14,
+TIE,"Propiedad, uso y tenencia de la tierra",SNS,Superintendencia de Salud,No aplica,N,,,0,15,R14,
+DEL,Afectaciones derivadas de delitos,COM,Comisaría de familia,Aplica,A,Si es violencia intrafamiliar,Ley 2126 de 2021,2,44,R15 R21,comisaria_direccion
+DEL,Afectaciones derivadas de delitos,ICBF,Defensoría de familia (ICBF),No aplica,N,,,1,44,R15 R21,icbf_centro_zonal
+DEL,Afectaciones derivadas de delitos,INS,Inspección de policía,No aplica,N,,,1,44,R15 R21,inspeccion_direccion
+DEL,Afectaciones derivadas de delitos,PER,Personería,Aplica,A,Ministerio público: orienta a la víctima,,7,44,R15 R21,personeria_direccion
+DEL,Afectaciones derivadas de delitos,CJ,Casa de justicia o centro de convivencia,Aplica,A,Si hay fiscal o conciliador,,10,44,R15 R21,casas_justicia_nombres
+DEL,Afectaciones derivadas de delitos,CC,Centro de conciliación,Aplica,A,Solo delitos querellables: conciliación previa,Ley 906 art. 522,2,44,R15 R21,centros_conciliacion
+DEL,Afectaciones derivadas de delitos,CEQ,Conciliador en equidad,Aplica,A,Solo delitos querellables,Ley 906 art. 522,0,44,R15 R21,conciliadores_equidad_nombrados
+DEL,Afectaciones derivadas de delitos,CJU,Consultorio jurídico,Aplica,A,Orienta y representa,Ley 2113 de 2021,4,44,R15 R21,consultorios_nombres
+DEL,Afectaciones derivadas de delitos,NOT,Notaría,No aplica,N,,,0,44,R15 R21,
+DEL,Afectaciones derivadas de delitos,JFA,Juzgado de familia,No aplica,N,,,0,44,R15 R21,correo_juzgado_familia
+DEL,Afectaciones derivadas de delitos,JCM,Juzgado civil o promiscuo municipal,No aplica,N,,,2,44,R15 R21,juzgado_municipal_correo
+DEL,Afectaciones derivadas de delitos,JLA,Juzgado laboral,No aplica,N,,,1,44,R15 R21,
+DEL,Afectaciones derivadas de delitos,ITR,Inspección de trabajo (MinTrabajo),No aplica,N,,,0,44,R15 R21,
+DEL,Afectaciones derivadas de delitos,FIS,Fiscalía,Primera puerta,P,"Denuncia (en línea, URI o sala de denuncias)",Ley 906 de 2004,31,44,R15 R21,
+DEL,Afectaciones derivadas de delitos,DEF,Defensoría del Pueblo,Aplica,A,Representación de víctimas,Ley 24 de 1992,7,44,R15 R21,
+DEL,Afectaciones derivadas de delitos,PRO,Procuraduría,No aplica,N,,,4,44,R15 R21,
+DEL,Afectaciones derivadas de delitos,SIC,Superintendencia de Industria y Comercio,No aplica,N,,,0,44,R15 R21,
+DEL,Afectaciones derivadas de delitos,SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,44,R15 R21,
+DEL,Afectaciones derivadas de delitos,SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,44,R15 R21,
+DEL,Afectaciones derivadas de delitos,SNS,Superintendencia de Salud,No aplica,N,,,0,44,R15 R21,
+ARM,Conflicto armado u orden público,COM,Comisaría de familia,No aplica,N,La declaración de víctimas va al Ministerio Público,,2,11,R16,comisaria_direccion
+ARM,Conflicto armado u orden público,ICBF,Defensoría de familia (ICBF),No aplica,N,,,1,11,R16,icbf_centro_zonal
+ARM,Conflicto armado u orden público,INS,Inspección de policía,No aplica,N,,,0,11,R16,inspeccion_direccion
+ARM,Conflicto armado u orden público,PER,Personería,Primera puerta,P,Declaración para el Registro Único de Víctimas,Ley 1448 art. 155; Ley 2421 art. 77,6,11,R16,personeria_direccion
+ARM,Conflicto armado u orden público,CJ,Casa de justicia o centro de convivencia,Solo orienta,O,Orienta,,0,11,R16,casas_justicia_nombres
+ARM,Conflicto armado u orden público,CC,Centro de conciliación,No aplica,N,,,1,11,R16,centros_conciliacion
+ARM,Conflicto armado u orden público,CEQ,Conciliador en equidad,No aplica,N,,,0,11,R16,conciliadores_equidad_nombrados
+ARM,Conflicto armado u orden público,CJU,Consultorio jurídico,Solo orienta,O,Orienta,,0,11,R16,consultorios_nombres
+ARM,Conflicto armado u orden público,NOT,Notaría,No aplica,N,,,0,11,R16,
+ARM,Conflicto armado u orden público,JFA,Juzgado de familia,No aplica,N,,,0,11,R16,correo_juzgado_familia
+ARM,Conflicto armado u orden público,JCM,Juzgado civil o promiscuo municipal,No aplica,N,,,1,11,R16,juzgado_municipal_correo
+ARM,Conflicto armado u orden público,JLA,Juzgado laboral,No aplica,N,,,1,11,R16,
+ARM,Conflicto armado u orden público,ITR,Inspección de trabajo (MinTrabajo),No aplica,N,,,1,11,R16,
+ARM,Conflicto armado u orden público,FIS,Fiscalía,Solo orienta,O,"Denunciar es un derecho, pero no es requisito para el registro",Ley 1448,3,11,R16,
+ARM,Conflicto armado u orden público,DEF,Defensoría del Pueblo,Primera puerta,P,Declaración,Ley 1448 art. 155,6,11,R16,
+ARM,Conflicto armado u orden público,PRO,Procuraduría,Primera puerta,P,Declaración,Ley 1448 art. 155,5,11,R16,
+ARM,Conflicto armado u orden público,SIC,Superintendencia de Industria y Comercio,No aplica,N,,,0,11,R16,
+ARM,Conflicto armado u orden público,SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,11,R16,
+ARM,Conflicto armado u orden público,SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,11,R16,
+ARM,Conflicto armado u orden público,SNS,Superintendencia de Salud,No aplica,N,,,0,11,R16,
+EST,Relación con el Estado,COM,Comisaría de familia,No aplica,N,,,0,20,R17,comisaria_direccion
+EST,Relación con el Estado,ICBF,Defensoría de familia (ICBF),No aplica,N,,,0,20,R17,icbf_centro_zonal
+EST,Relación con el Estado,INS,Inspección de policía,No aplica,N,,,0,20,R17,inspeccion_direccion
+EST,Relación con el Estado,PER,Personería,Primera puerta,P,Ayuda con el derecho de petición y la tutela,Ley 136 de 1994; Ley 1755 de 2015,7,20,R17,personeria_direccion
+EST,Relación con el Estado,CJ,Casa de justicia o centro de convivencia,Solo orienta,O,Orienta,,1,20,R17,casas_justicia_nombres
+EST,Relación con el Estado,CC,Centro de conciliación,No aplica,N,,,0,20,R17,centros_conciliacion
+EST,Relación con el Estado,CEQ,Conciliador en equidad,No aplica,N,,,0,20,R17,conciliadores_equidad_nombrados
+EST,Relación con el Estado,CJU,Consultorio jurídico,Aplica,A,Redacta petición y tutela,,3,20,R17,consultorios_nombres
+EST,Relación con el Estado,NOT,Notaría,No aplica,N,,,0,20,R17,
+EST,Relación con el Estado,JFA,Juzgado de familia,No aplica,N,,,2,20,R17,correo_juzgado_familia
+EST,Relación con el Estado,JCM,Juzgado civil o promiscuo municipal,Aplica,A,Tutela si no responden,Decreto 2591 de 1991,0,20,R17,juzgado_municipal_correo
+EST,Relación con el Estado,JLA,Juzgado laboral,No aplica,N,,,0,20,R17,
+EST,Relación con el Estado,ITR,Inspección de trabajo (MinTrabajo),No aplica,N,,,0,20,R17,
+EST,Relación con el Estado,FIS,Fiscalía,Solo orienta,O,"Si la persona quiere denunciar a un funcionario (por ejemplo, que le pidió plata)",Ley 906 de 2004,4,20,R17,
+EST,Relación con el Estado,DEF,Defensoría del Pueblo,Aplica,A,Orienta,,5,20,R17,
+EST,Relación con el Estado,PRO,Procuraduría,Aplica,A,Queja disciplinaria contra el servidor,Ley 1952 de 2019,4,20,R17,
+EST,Relación con el Estado,SIC,Superintendencia de Industria y Comercio,No aplica,N,,,0,20,R17,
+EST,Relación con el Estado,SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,20,R17,
+EST,Relación con el Estado,SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,20,R17,
+EST,Relación con el Estado,SNS,Superintendencia de Salud,No aplica,N,,,0,20,R17,
+DIS,Trato discriminatorio,COM,Comisaría de familia,No aplica,N,,,0,8,R18,comisaria_direccion
+DIS,Trato discriminatorio,ICBF,Defensoría de familia (ICBF),No aplica,N,,,0,8,R18,icbf_centro_zonal
+DIS,Trato discriminatorio,INS,Inspección de policía,No aplica,N,,,0,8,R18,inspeccion_direccion
+DIS,Trato discriminatorio,PER,Personería,Aplica,A,Orienta y acompaña,,2,8,R18,personeria_direccion
+DIS,Trato discriminatorio,CJ,Casa de justicia o centro de convivencia,Solo orienta,O,Orienta,,1,8,R18,casas_justicia_nombres
+DIS,Trato discriminatorio,CC,Centro de conciliación,No aplica,N,La discriminación va a denuncia: no pasa por conciliación,,0,8,R18,centros_conciliacion
+DIS,Trato discriminatorio,CEQ,Conciliador en equidad,No aplica,N,,,0,8,R18,conciliadores_equidad_nombrados
+DIS,Trato discriminatorio,CJU,Consultorio jurídico,Solo orienta,O,Orienta,,0,8,R18,consultorios_nombres
+DIS,Trato discriminatorio,NOT,Notaría,No aplica,N,,,0,8,R18,
+DIS,Trato discriminatorio,JFA,Juzgado de familia,No aplica,N,,,0,8,R18,correo_juzgado_familia
+DIS,Trato discriminatorio,JCM,Juzgado civil o promiscuo municipal,No aplica,N,,,0,8,R18,juzgado_municipal_correo
+DIS,Trato discriminatorio,JLA,Juzgado laboral,No aplica,N,,,0,8,R18,
+DIS,Trato discriminatorio,ITR,Inspección de trabajo (MinTrabajo),Aplica,A,"Si pasa en el trabajo: comité de convivencia laboral e inspector de trabajo, también para servidores públicos",Ley 1010 de 2006 art. 9,2,8,R18,
+DIS,Trato discriminatorio,FIS,Fiscalía,Primera puerta,P,Denuncia por actos de discriminación,Código Penal art. 134A (Ley 1752),6,8,R18,
+DIS,Trato discriminatorio,DEF,Defensoría del Pueblo,Aplica,A,Orienta y acompaña,,1,8,R18,
+DIS,Trato discriminatorio,PRO,Procuraduría,Aplica,A,Si quien discrimina es servidor público: la Procuraduría o la personería revisan la parte disciplinaria,Ley 1010 de 2006 art. 12; Ley 1952 de 2019,2,8,R18,
+DIS,Trato discriminatorio,SIC,Superintendencia de Industria y Comercio,No aplica,N,,,0,8,R18,
+DIS,Trato discriminatorio,SFC,Superfinanciera y defensor del consumidor financiero,No aplica,N,,,0,8,R18,
+DIS,Trato discriminatorio,SSP,Superintendencia de Servicios Públicos,No aplica,N,,,0,8,R18,
+DIS,Trato discriminatorio,SNS,Superintendencia de Salud,No aplica,N,,,0,8,R18,
