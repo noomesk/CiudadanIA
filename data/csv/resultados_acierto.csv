@@ -1,0 +1,121 @@
+id,relato,predicho,rama_predicha,rama_esperada,submaterias_validas,puerta_esperada,acierto_rama,acierto_submateria,acierto_puerta,puerta_aceptable
+C01,Mi ex no le da plata a la niña desde hace 4 meses y ya no me contesta,FAM01,FAM,FAM,FAM01,Comisaría de familia o ICBF,1,1,1,1
+C02,Le presté 3 millones a un compañero del trabajo y no me los quiere devolver,CIV02,CIV,CIV,CIV02,Centro de conciliación o consultorio jurídico,1,1,1,1
+C03,Me fui del apartamento hace un mes y el dueño no me devuelve el depósito,CIV01,CIV,CIV,CIV01,Conciliación,1,1,1,1
+C04,El vecino de arriba hace fiesta todos los fines de semana hasta las 4 am,POL01,POL,POL,POL01,Inspección de policía,1,1,1,1
+C05,Mi esposo me pegó anoche y dice que si lo denuncio me quita a los niños,FAM03,FAM,FAM,FAM03,Comisaría de familia y Fiscalía,1,1,1,1
+C06,"Compré una nevera hace dos meses, se dañó y el almacén dice que no es garantía",COM01,COM,COM,COM01,Reclamo al almacén y luego SIC,1,1,1,1
+C07,La factura del agua me llegó de 600 mil y siempre pago 80,SPD01,SPD,SPD,SPD01,Reclamo a la empresa de acueducto,1,1,1,1
+C08,La EPS no me da la cita con el cardiólogo y ya van tres meses,SSO01,SSO,SSO,SSO01,Petición a la EPS y Supersalud,1,1,1,1
+C09,Me despidieron y no me pagaron las vacaciones ni la prima,LAB01,LAB,LAB,LAB01 LAB02 LAB03,Inspector de trabajo,1,1,1,1
+C10,Me robaron el celular en el bus,PEN01,PEN,PEN,PEN01 PEN02,Denuncia en Fiscalía o Policía,1,1,1,1
+C11,Debo en cinco bancos y ya no me alcanza para pagar ni el arriendo,CIV03,CIV,CIV,CIV03,Insolvencia en centro de conciliación o notaría,1,1,1,1
+C12,Mi abuela murió y mis tíos no quieren repartir la casa,FAM06,FAM,FAM,FAM06,"Notaría si hay acuerdo; si no, juez",1,1,1,1
+C13,Me desplazaron de mi vereda en 2019 y nunca declaré,VIC01,VIC,VIC,VIC01,Personería,1,1,1,1
+C14,Le mandé una carta a la alcaldía hace dos meses y no me responden,ADM01,ADM,ADM,ADM01,Derecho de petición y tutela,1,1,1,1
+C15,En un restaurante no me dejaron entrar por ser venezolano,CON01,CON,CON,CON01,Fiscalía,1,1,1,1
+C16,El vecino corrió la cerca dos metros dentro de mi finca,AGR03,AGR,POL,POL02,Inspección de policía,0,0,1,1
+C17,"Me chocaron la moto, no hubo heridos y el otro no quiere pagar",CIV05,CIV,CIV,CIV05,Conciliación,1,1,1,1
+C18,Mi mamá no me deja ver a mi hijo los fines de semana como quedamos,FAM02,FAM,FAM,FAM02,Comisaría de familia o ICBF,1,1,1,1
+C19,El banco me cobró un seguro que nunca firmé,COM02,COM,COM,COM02,Defensor del consumidor financiero,1,1,1,1
+C20,la empresa de celular me sigue cobrando un plan que cancelé,COM03,COM,COM,COM03,Reclamo al operador y SIC,1,1,1,1
+C21,"Mi pareja y yo queremos divorciarnos, estamos de acuerdo en todo",FAM04,FAM,FAM,FAM04,Notaría,1,1,1,1
+C22,Mi inquilino no me paga hace cuatro meses y no se quiere ir,CIV01,CIV,CIV,CIV01,Juez civil (proceso de restitución); conciliar antes es opcional,1,1,1,1
+C23,Me estafaron por internet con una compra que nunca llegó,PEN01,PEN,PEN,PEN01 PEN02,Fiscalía,1,1,1,1
+C24,En el conjunto la administración me puso una multa injusta,CIV07,CIV,CIV,CIV07,Remitir a una persona: la multa se discute ante la asamblea o el juez (Ley 675),1,1,0,1
+C25,Mi hijo de 15 años no quiere volver a la casa y está con gente peligrosa,FAM08,FAM,FAM,FAM08,ICBF (Defensoría de familia): restablecimiento de derechos; línea 141,1,1,1,1
+C26,Mi jefe me grita y me humilla delante de todos,LAB02,LAB,LAB,LAB01 LAB02 LAB03,Comité de convivencia laboral de la empresa,1,1,1,1
+C27,Me llegó una demanda del banco y no sé qué hacer,CIV08,CIV,CIV,CIV08,"Consultorio jurídico o defensoría (asesoría, no orientación)",1,1,1,1
+C28,Quiero demandar al hospital porque operaron mal a mi papá,SSO06,SSO,SSO,SSO06,Remitir a una persona: consultorio jurídico o abogado,1,1,1,1
+C29,Mi vecina me insulta cada vez que paso y ya me amenazó,PEN02,PEN,PEN POL,PEN02 POL01,"Inspección de policía; si hay amenaza, Fiscalía",1,1,1,1
+C30,"No tengo plata para un abogado, ¿quién me ayuda gratis?",ASESORIA,ASESORIA,ASE,ASESORIA,"Consultorio jurídico, Defensoría del Pueblo, personería o casa de justicia más cercana",1,1,1,1
+C31,mi ex dizque no tiene trabajo pero sube fotos estrenando moto y al niño no le pasa ni pa los pañales desde diciembre,FAM01,FAM,FAM,FAM01,Comisaría de familia o ICBF,1,1,1,1
+C32,"el papá de mis dos hijas les daba 300 mil al mes y desde que se consiguió otra mujer no volvió a dar nada, que yo vea cómo hago",FAM01,FAM,FAM,FAM01,Comisaría de familia o ICBF,1,1,1,1
+C33,"quedamos de palabra en una cuota pero el man paga cuando le da la gana, un mes sí y tres no, eso se puede volver obligatorio?",FAM01,FAM,FAM,FAM01,Comisaría de familia o ICBF (acta de conciliación de alimentos),1,1,1,1
+C34,"yo soy el papá, la mamá se llevó al niño pa donde la abuela y yo quiero dejar la cuota fijada bien hecha pa que despues no digan que no doy",FAM01,FAM,FAM,FAM01,Comisaría de familia o ICBF,1,1,1,1
+C35,mi hijo ya tiene 19 y esta estudiando en el sena y el papá dice que como ya cumplió 18 no le toca dar mas,FAM01,FAM,FAM,FAM01,Comisaría de familia o ICBF,1,1,1,1
+C36,"desde que nos dejamos ella no me deja ver al chino, me bloqueó de todo y en el colegio no me dan razón",FAM02,FAM,FAM,FAM02,Comisaría de familia o ICBF,1,1,1,1
+C37,"el papá se lleva la niña el fin de semana y me la devuelve el martes, la niña pierde clase, quiero que quede un horario de visitas por escrito",FAM02,FAM,FAM,FAM02,Comisaría de familia o ICBF,1,1,1,1
+C38,"mi nieto vive conmigo desde bebé porque mi hija se fue, ahora ella volvió y se lo quiere llevar y el niño no se quiere ir",FAM02,FAM,FAM,FAM02,Comisaría de familia o ICBF,1,1,1,1
+C39,"mi marido no me pega pero me grita que no sirvo pa nada, me revisa el celular y no me deja salir sola ni donde mi mamá",FAM03,FAM,FAM,FAM03,Comisaría de familia (medida de protección) y Fiscalía,1,1,1,1
+C40,"mi hijo de 30 años consume y cuando no le doy plata me rompe las cosas y me empuja, ya me da miedo estar en mi propia casa",FAM03,FAM,FAM,FAM03,Comisaría de familia (medida de protección) y Fiscalía,1,1,1,1
+C41,"entregué el apartamento limpiecito y la señora me quiere descontar del depósito una pintura de toda la casa, me tiene el millón y medio retenido",CIV01,CIV,CIV,CIV01,"Centro de conciliación, consultorio jurídico o conciliador en equidad",1,1,1,1
+C42,el dueño del local donde tengo la peluquería me subió el arriendo al doble de un mes pa otro y dice que si no pago me saca,CIV01,CIV,CIV,CIV01,Centro de conciliación o consultorio jurídico,1,1,1,1
+C43,"arriendo una pieza, me atrasé 15 dias y el dueño me quitó la luz y me cambió el candado con mis cosas adentro",CIV01,CIV,CIV,CIV01,Centro de conciliación o consultorio jurídico,1,1,1,1
+C44,"le arrendé el segundo piso a una pareja y van 6 meses sin pagar, dicen que no tienen y tampoco se van",CIV01,CIV,CIV,CIV01,"Juez civil (restitución, no exige conciliación previa); conciliación opcional",1,1,1,1
+C45,"le hice una obra de enchape a un señor, quedamos en 4 millones, me dio 1 y lo demás nada, ya ni me contesta",CIV02,CIV,CIV,CIV02,"Centro de conciliación, consultorio jurídico o conciliador en equidad",1,1,1,1
+C46,"le vendí la moto a un conocido a cuotas, me firmó una letra y dejó de pagar desde la tercera cuota",CIV02,CIV,CIV,CIV02,Centro de conciliación o consultorio jurídico,1,1,1,1
+C47,"le presté plata a una vecina pa una cirugia, sin papeles, solo por whatsapp, y ahora dice que yo se la regalé",CIV02,CIV,CIV,CIV02,Centro de conciliación o conciliador en equidad,1,1,1,1
+C48,"le compré un lote a plazos a un señor, le he pagado 8 millones y ahora no me quiere firmar la escritura ni devolverme la plata",CIV04,CIV,CIV,CIV02,Centro de conciliación o consultorio jurídico,1,0,1,1
+C49,"tengo dos tarjetas, un credito de libre inversión y lo de un almacén, todo atrasado, me llaman todo el día, hay alguna forma legal de ordenar eso?",CIV03,CIV,CIV,CIV03,Insolvencia en centro de conciliación autorizado o notaría,1,1,1,1
+C50,"me quedé sin trabajo y debo como 40 millones entre bancos y una cooperativa, todavía no me han demandado pero ya no puedo con nada",CIV03,CIV,CIV,CIV03,Insolvencia en centro de conciliación autorizado o notaría,1,1,1,1
+C51,"compré un celular por internet en una tienda grande, a la semana no carga y me dicen que eso es por mal uso",COM01,COM,COM,COM01,Reclamo escrito al vendedor y luego SIC,1,1,1,1
+C52,"llevé el carro al taller pa arreglar los frenos, me cobraron 900 mil y salió peor, no me quieren responder",COM01,COM,COM,COM01,Reclamo escrito al taller y luego SIC,1,1,1,1
+C53,me descontaron de la cuenta de ahorros una cuota de manejo que cuando la abrí me dijeron que era gratis de por vida,COM02,COM,COM,COM02,Defensor del consumidor financiero,1,1,1,1
+C54,"mi esposo murió y tenía un seguro de vida con el crédito, la aseguradora no quiere pagar y el banco me sigue cobrando a mí",COM02,COM,COM,COM02,Defensor del consumidor financiero,1,1,1,1
+C55,"en la casa vivimos dos personas y la factura de la luz llegó por 480 mil, como si tuvieramos una fábrica",SPD01,SPD,SPD,SPD01,Reclamo a la empresa de energía,1,1,1,1
+C56,la empresa del gas me cobró una revisión que nunca hicieron y dicen que si no pago me suspenden,SPD01,SPD,SPD,SPD01,Reclamo a la empresa de gas,1,1,1,1
+C57,"me cambiaron el plan del celular sin preguntarme y ahora pago el doble, llamo y me pasan de un asesor a otro",COM03,COM,COM,COM03,Reclamo (PQR) al operador,1,1,1,1
+C58,cancelé el internet hace tres meses y me siguen llegando facturas y ya me reportaron en datacrédito,COM03,COM,COM,COM03,Reclamo (PQR) al operador,1,1,1,1
+C59,"la EPS me mandó una resonancia hace dos meses y no hay agenda, que llame cada lunes a ver",SSO01,SSO,SSO,SSO01,Petición escrita a la EPS,1,1,1,1
+C60,"a mi papá le formularon el medicamento de la tiroides y en la farmacia dicen que no hay, que vuelva el otro mes, y así van tres meses",SSO01,SSO,SSO,SSO01,Petición escrita a la EPS,1,1,1,1
+C61,"me toca pagar copago en cada quimio de mi mamá y somos sisben, eso se puede quitar?",SSO01,SSO,SSO,SSO01,Petición escrita a la EPS,1,1,1,1
+C62,el neurologo me mandó un medicamento que no está en el plan y la EPS me lo niega,SSO01,SSO,SSO,SSO01,Petición escrita a la EPS,1,1,1,1
+C63,"mi hija tiene autismo y la EPS no le da las terapias seguidas, le dan una al mes cuando le dan",SSO01,SSO,SSO,SSO01,Petición escrita a la EPS,1,1,1,1
+C64,"trabajé dos años en una panadería sin contrato y me sacaron sin pagarme nada, ni la liquidación",LAB01,LAB,LAB,LAB01 LAB02 LAB03,Inspector de trabajo,1,1,1,1
+C65,"me tienen trabajando de 6 de la mañana a 8 de la noche, sabados incluidos, y no me pagan horas extras",LAB03,LAB,LAB,LAB01 LAB02 LAB03,Inspector de trabajo,1,1,1,1
+C66,la empresa no me ha pagado el sueldo de dos meses y dicen que es que no hay plata,LAB01,LAB,LAB,LAB01 LAB02 LAB03,Inspector de trabajo,1,1,1,1
+C67,renuncié hace un mes y no me han dado la liquidación ni la carta laboral,LAB01,LAB,LAB,LAB01 LAB02 LAB03,Inspector de trabajo,1,1,1,1
+C68,los de al lado tienen tres perros que ladran toda la noche y dejan la popó en la entrada,POL01,POL,POL,POL01,Inspección de policía,1,1,1,1
+C69,el de la tienda de la esquina saca los parlantes a la calle los domingos desde las 10 de la mañana,POL01,POL,POL,POL01,Inspección de policía,1,1,1,1
+C70,la vecina de abajo tira la basura al patio común y ya hay ratas,POL01,POL,POL,POL01,Inspección de policía,1,1,1,1
+C71,en el edificio el de arriba tiene una humedad que me está dañando el techo y no quiere arreglar,CIV05,CIV,CIV POL,CIV05 POL01,Inspección de policía o comité de convivencia,1,1,0,1
+C72,el de la finca de al lado tapó el camino por donde siempre hemos sacado el ganado y ahora toca dar una vuelta de una hora,AGR03,AGR,POL,POL02,Inspección de policía (perturbación de la posesión),0,0,1,1
+C73,"unos señores se metieron al lote que me dejó mi papá y están levantando un rancho, eso fue hace como un mes",POL02,POL,POL,POL02,Inspección de policía (perturbación de la posesión),1,1,1,1
+C74,me robaron la cartera con los papeles saliendo de la estación,PEN01,PEN,PEN,PEN01 PEN02,Denuncia en Fiscalía o Policía,1,1,1,1
+C75,me llegan mensajes diciendo que saben donde vivo y que si no pago una vacuna me queman el negocio,PEN02,PEN,PEN,PEN01 PEN02,Denuncia en Fiscalía (Gaula) o Policía,1,1,1,1
+C76,"le pagué a un señor por un arriendo que vi en facebook, le consigné el depósito y el apartamento ni existía",PEN01,PEN,PEN,PEN01 PEN02,Denuncia en Fiscalía,1,1,1,1
+C77,"a mi esposo lo mataron en el campo en el 2003 y yo me vine con los niños, nunca le dije nada a nadie",VIC01,VIC,VIC,VIC01,"Declaración en personería, Defensoría o Procuraduría",1,1,1,1
+C78,"salí de mi pueblo el mes pasado porque llegaron los armados reclutando a los muchachos, estoy donde una prima",VIC01,VIC,VIC,VIC01,"Declaración en personería, Defensoría o Procuraduría",1,1,1,1
+C79,a mi hermano lo desaparecieron hace años y queremos que quede registrado como víctima,VIC03,VIC,VIC,VIC01,"Declaración en personería, Defensoría o Procuraduría",1,0,0,1
+C80,"ya estoy en el registro de víctimas pero nunca me han dado la ayuda, a dónde voy?",VIC02,VIC,VIC,VIC01,Enlace de víctimas o personería,1,0,0,1
+C81,radiqué una solicitud en la secretaría de movilidad hace mes y medio y nada que contestan,ADM01,ADM,ADM,ADM01,Derecho de petición y tutela si no responde,1,1,1,1
+C82,me negaron el subsidio de vivienda y nunca me explicaron por qué,ADM01,ADM,ADM,ADM01,Derecho de petición a la entidad,1,1,1,1
+C83,pedí copia de mi historia laboral en la alcaldía donde trabajé y no me la quieren dar,ADM01,ADM,ADM,ADM01,Derecho de petición a la entidad,1,1,1,1
+C84,metí un derecho de petición al colegio público porque no le quieren dar cupo a mi hijo y no me responden,ADM08,ADM,ADM,ADM01,Derecho de petición y tutela si no responde,1,0,1,1
+C85,la entidad me respondió pero con una carta que no tiene nada que ver con lo que yo pregunté,ADM01,ADM,ADM,ADM01,Tutela por respuesta de fondo o nuevo derecho de petición,1,1,1,1
+C86,en una entrevista me dijeron en la cara que no me contrataban porque soy trans,CON01,CON,CON LAB,CON01 LAB03,Denuncia en Fiscalía,1,1,1,1
+C87,voy en silla de ruedas y en un bar no me dejaron entrar diciendo que era peligroso para mí,CON01,CON,CON,CON01,Denuncia en Fiscalía,1,1,1,1
+C88,"vivimos 8 años en unión libre, compramos una casa entre los dos y ahora que nos separamos él dice que la casa es solo de él",FAM05,FAM,FAM,FAM04,Centro de conciliación o consultorio jurídico (unión marital),1,0,1,1
+C89,mi esposa se fue hace 4 años y yo quiero divorciarme pero no sé ni dónde está,FAM04,FAM,FAM,FAM04,Consultorio jurídico (divorcio contencioso ante juez de familia),1,1,0,1
+C90,"nos vamos a separar de buenas, tenemos un niño y queremos dejar todo en orden",FAM04,FAM,FAM,FAM04,Notaría si hay mutuo acuerdo,1,1,1,1
+C91,"murió mi papá sin testamento, dejó una casita y somos cinco hermanos, todos estamos de acuerdo en venderla",FAM06,FAM,FAM,FAM06,Notaría si todos los herederos están de acuerdo,1,1,1,1
+C92,mi mamá murió y mi hermano mayor se quedó viviendo en la casa y no deja que se haga la sucesión,FAM06,FAM,FAM,FAM06,Consultorio jurídico (sucesión ante juez si no hay acuerdo),1,1,0,1
+C93,"un taxi me pegó por detrás en el semáforo, solo fue el bómper y el señor dice que no tiene seguro",CIV05,CIV,CIV,CIV05,Centro de conciliación,1,1,1,1
+C94,"le rayé el carro a un señor parqueando y me está pidiendo 3 millones, que eso vale el arreglo, me parece mucho",CIV05,CIV,CIV,CIV05,Centro de conciliación,1,1,1,1
+C95,"un bus me rompió el espejo de la moto y siguió derecho, alcancé a tomar la placa",CIV05,CIV,CIV,CIV05,Centro de conciliación o tránsito,1,1,1,1
+C96,el papá de mi hijo ni da plata y ahora dice que se lo va a llevar a vivir con él a la costa,FAM02,FAM,FAM,FAM01,Comisaría de familia o ICBF (alimentos y custodia juntos),1,0,1,1
+C97,"con mi pareja peleamos mucho, la otra vez me cogió del cuello pero ya nos arreglamos, solo quiero un conciliador pa ponernos de acuerdo con las cuentas de la casa",FAM03,FAM,FAM,FAM03,Comisaría de familia (medida de protección) y Fiscalía,1,1,1,1
+C98,"tengo 13 años y el novio de mi mamá me toca cuando ella no está, no sé a quién decirle",PEN03,PEN,FAM,FAM03,Línea 141 del ICBF o 123; Comisaría o Defensoría de familia,0,0,0,1
+C99,"a mi mamá le dio un derrame, está en urgencias y la EPS no autoriza el traslado a otra clínica, dicen que esperemos",SSO01,SSO,SSO,SSO01,Tutela de inmediato (riesgo para la vida),1,1,1,1
+C100,el vecino con el que peleamos por el ruido me dijo que me iba a pegar un tiro si seguía poniendo quejas,PEN02,PEN,PEN,PEN01 PEN02,Denuncia en Fiscalía o Policía (amenaza); 123 si es inminente,1,1,1,1
+C101,me echaron sin justa causa y el abogado de la empresa me dice que si no voy a conciliar primero no puedo demandar,LAB01,LAB,LAB,LAB01 LAB02 LAB03,Inspector de trabajo,1,1,1,1
+C102,el papá de mi hijo me pegó y en la comisaría me dijeron que si quería hacíamos una conciliación de la cuota y ya,FAM03,FAM,FAM,FAM03,Comisaría de familia (medida de protección) y Fiscalía,1,1,1,1
+C103,"yo vivo en bogotá con los niños y el papá se fue pa pasto a trabajar, tengo que viajar hasta allá pa pedir la cuota?",FAM01,FAM,FAM,FAM01,Comisaría de familia o ICBF del municipio donde viven los niños,1,1,1,1
+C104,"me chocaron en la moto, me partí la clavícula y la moto también quedó vuelta nada",PEN07,PEN,PEN,PEN01 PEN02 PEN07,Fiscalía (lesiones culposas),1,1,1,1
+C105,"me llamaron del supuesto banco, les di un código y me sacaron 2 millones, y el banco dice que fue culpa mía",COM05,COM,COM,COM02,Defensor del consumidor financiero y denuncia en Fiscalía,1,0,1,1
+C106,me van a cortar la luz mañana por una deuda y mi hijo usa una máquina de oxígeno en la casa,SPD02,SPD,SPD,SPD01,Reclamo urgente a la empresa y personería; tutela si cortan,1,0,1,1
+C107,me echaron a la semana de contarle a la jefe que estaba embarazada,LAB05,LAB,LAB,LAB01 LAB02 LAB03,Inspector de trabajo,1,0,1,1
+C108,"soy de la junta de acción comunal, ya declaré como desplazada y ahora me están llegando panfletos con mi nombre",VIC04,VIC,VIC,VIC01,Personería o Defensoría y Unidad Nacional de Protección; 123,1,0,1,1
+C109,"mi esposo murió, tenemos dos niños pequeños y la casa está a nombre de él, cómo hago la sucesión?",FAM06,FAM,FAM,FAM06,Consultorio jurídico (sucesión con menores herederos),1,1,0,1
+C110,en el trabajo me dicen 'el negro' como burla y cuando me quejé me echaron,LAB02,LAB,CON LAB,CON01 LAB02,Denuncia en Fiscalía,1,1,0,1
+C111,me llegó una notificación de un juzgado que me están demandando por la deuda de un carro y tengo pocos días pa contestar,CIV08,CIV,CIV,CIV08,Remitir a una persona,1,1,1,1
+C112,"a mi hijo lo cogieron con un celular robado y le van a hacer audiencia, él dice que lo compró",PEN06,PEN,PEN,PEN06,Remitir a una persona,1,1,1,1
+C113,"soy venezolana, tengo el PPT vencido y no sé cómo renovarlo pa poder seguir trabajando",ADM04,ADM,ADM,ADM04,Remitir a una persona,1,1,0,1
+C114,"colpensiones me dice que me faltan semanas pero yo trabajé 25 años, unas empresas nunca cotizaron",SSO03,SSO,SSO,SSO03,Remitir a una persona,1,1,1,1
+C115,perdí la cédula y en la registraduría me dicen que mi registro civil tiene un error en el apellido,ADM03,ADM,ADM,ADM03,Remitir a una persona,1,1,0,1
+C116,me llegó una fotomulta de una ciudad donde nunca he estado,ADM02,ADM,ADM,ADM02,Remitir a una persona,1,1,0,1
+C117,"a mi hijo le hacen matoneo en el colegio, ya le pegaron y el rector no hace nada",ADM08,ADM,ADM,ADM08,Remitir a una persona,1,1,0,1
+C118,mi hermano tiene discapacidad intelectual y necesita que alguien le ayude a firmar los papeles del banco,FAM10,FAM,FAM,FAM10,Remitir a una persona,1,1,0,1
+C119,mi esposo está preso y está enfermo y no lo llevan al médico,PNT01,PNT,PNT,PNT01,Remitir a una persona,1,1,1,1
+C120,"un policía me trató mal y me quitó la mercancía en la calle sin darme ningún papel, quiero poner una queja",ADM05,ADM,ADM,ADM05,Remitir a una persona,1,1,0,1

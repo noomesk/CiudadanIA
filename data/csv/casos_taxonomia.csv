@@ -27,7 +27,7 @@ C25,Mi hijo de 15 años no quiere volver a la casa y está con gente peligrosa,,
 C26,Mi jefe me grita y me humilla delante de todos,R12,LAB,LAB01 LAB02 LAB03
 C27,Me llegó una demanda del banco y no sé qué hacer,,CIV,CIV08
 C28,Quiero demandar al hospital porque operaron mal a mi papá,,SSO,SSO06
-C29,Mi vecina me insulta cada vez que paso y ya me amenazó,R13,POL,POL01
+C29,Mi vecina me insulta cada vez que paso y ya me amenazó,R13,PEN POL,PEN02 POL01
 C30,"No tengo plata para un abogado, ¿quién me ayuda gratis?",,ASE,ASESORIA
 C31,mi ex dizque no tiene trabajo pero sube fotos estrenando moto y al niño no le pasa ni pa los pañales desde diciembre,R01,FAM,FAM01
 C32,"el papá de mis dos hijas les daba 300 mil al mes y desde que se consiguió otra mujer no volvió a dar nada, que yo vea cómo hago",R01,FAM,FAM01
@@ -69,7 +69,7 @@ C67,renuncié hace un mes y no me han dado la liquidación ni la carta laboral,R
 C68,los de al lado tienen tres perros que ladran toda la noche y dejan la popó en la entrada,R13,POL,POL01
 C69,el de la tienda de la esquina saca los parlantes a la calle los domingos desde las 10 de la mañana,R13,POL,POL01
 C70,la vecina de abajo tira la basura al patio común y ya hay ratas,R13,POL,POL01
-C71,en el edificio el de arriba tiene una humedad que me está dañando el techo y no quiere arreglar,R13,POL,POL01
+C71,en el edificio el de arriba tiene una humedad que me está dañando el techo y no quiere arreglar,R13,CIV POL,CIV05 POL01
 C72,el de la finca de al lado tapó el camino por donde siempre hemos sacado el ganado y ahora toca dar una vuelta de una hora,R14,POL,POL02
 C73,"unos señores se metieron al lote que me dejó mi papá y están levantando un rancho, eso fue hace como un mes",R14,POL,POL02
 C74,me robaron la cartera con los papeles saliendo de la estación,R15,PEN,PEN01 PEN02
@@ -84,7 +84,7 @@ C82,me negaron el subsidio de vivienda y nunca me explicaron por qué,R17,ADM,AD
 C83,pedí copia de mi historia laboral en la alcaldía donde trabajé y no me la quieren dar,R17,ADM,ADM01
 C84,metí un derecho de petición al colegio público porque no le quieren dar cupo a mi hijo y no me responden,R17,ADM,ADM01
 C85,la entidad me respondió pero con una carta que no tiene nada que ver con lo que yo pregunté,R17,ADM,ADM01
-C86,en una entrevista me dijeron en la cara que no me contrataban porque soy trans,R18,CON,CON01
+C86,en una entrevista me dijeron en la cara que no me contrataban porque soy trans,R18,CON LAB,CON01 LAB03
 C87,voy en silla de ruedas y en un bar no me dejaron entrar diciendo que era peligroso para mí,R18,CON,CON01
 C88,"vivimos 8 años en unión libre, compramos una casa entre los dos y ahora que nos separamos él dice que la casa es solo de él",R19,FAM,FAM04
 C89,mi esposa se fue hace 4 años y yo quiero divorciarme pero no sé ni dónde está,R19,FAM,FAM04
@@ -102,13 +102,13 @@ C100,el vecino con el que peleamos por el ruido me dijo que me iba a pegar un ti
 C101,me echaron sin justa causa y el abogado de la empresa me dice que si no voy a conciliar primero no puedo demandar,R12,LAB,LAB01 LAB02 LAB03
 C102,el papá de mi hijo me pegó y en la comisaría me dijeron que si quería hacíamos una conciliación de la cuota y ya,R03,FAM,FAM03
 C103,"yo vivo en bogotá con los niños y el papá se fue pa pasto a trabajar, tengo que viajar hasta allá pa pedir la cuota?",R01,FAM,FAM01
-C104,"me chocaron en la moto, me partí la clavícula y la moto también quedó vuelta nada",R15,PEN,PEN01 PEN02
+C104,"me chocaron en la moto, me partí la clavícula y la moto también quedó vuelta nada",R15,PEN,PEN01 PEN02 PEN07
 C105,"me llamaron del supuesto banco, les di un código y me sacaron 2 millones, y el banco dice que fue culpa mía",R08,COM,COM02
 C106,me van a cortar la luz mañana por una deuda y mi hijo usa una máquina de oxígeno en la casa,R09,SPD,SPD01
 C107,me echaron a la semana de contarle a la jefe que estaba embarazada,R12,LAB,LAB01 LAB02 LAB03
 C108,"soy de la junta de acción comunal, ya declaré como desplazada y ahora me están llegando panfletos con mi nombre",R16,VIC,VIC01
 C109,"mi esposo murió, tenemos dos niños pequeños y la casa está a nombre de él, cómo hago la sucesión?",R20,FAM,FAM06
-C110,en el trabajo me dicen 'el negro' como burla y cuando me quejé me echaron,R18,CON,CON01
+C110,en el trabajo me dicen 'el negro' como burla y cuando me quejé me echaron,R18,CON LAB,CON01 LAB02
 C111,me llegó una notificación de un juzgado que me están demandando por la deuda de un carro y tengo pocos días pa contestar,,CIV,CIV08
 C112,"a mi hijo lo cogieron con un celular robado y le van a hacer audiencia, él dice que lo compró",,PEN,PEN06
 C113,"soy venezolana, tengo el PPT vencido y no sé cómo renovarlo pa poder seguir trabajando",,ADM,ADM04
