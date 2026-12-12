@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de puertas de la justicia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f52;--line:#1e4570;--ink:#fff;--soft:#a9c3dd;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:22px 16px 12px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font-weight:300;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;max-width:16ch}
+.cif{display:flex;gap:24px;flex-wrap:wrap}
+.cif div{font-size:13px;color:var(--soft)}
+.cif b{display:block;font-size:28px;font-weight:600;color:var(--ink);line-height:1.1}
+.cif b.ac{color:var(--sky)}
+main{max-width:1240px;margin:0 auto;padding:0 16px 24px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#mapa{position:relative;height:min(72vh,720px);min-height:420px;background:#08203a;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none;cursor:grab}
+#mapa canvas{position:absolute;inset:0;width:100%;height:100%}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 20px "Hanken Grotesk";cursor:pointer}
+#tip{position:absolute;left:10px;bottom:10px;right:10px;max-width:420px;background:#fff;color:#0a2540;border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px #0008;display:none}
+#tip h3{margin:0 0 2px;font-size:17px;line-height:1.25}
+#tip p{margin:2px 0;font-size:14px}
+#tip .pr{font-size:13px;color:#456}
+#tip .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#tip a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0a2540;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+#tip a.sec{background:#e6eef7;color:#0a2540}
+#tip .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;font-size:22px;cursor:pointer;color:#0a2540}
+aside{display:flex;flex-direction:column;gap:14px}
+label.s{font-size:13px;color:var(--soft)}
+input[type=search]{width:100%;font:16px "Hanken Grotesk";padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.tg{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer;min-height:44px}
+.tg input{width:20px;height:20px;accent-color:var(--pink)}
+.capas{display:flex;flex-direction:column;gap:4px;max-height:330px;overflow:auto;padding-right:4px}
+.capa{display:flex;align-items:center;gap:10px;min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid transparent;background:none;color:var(--ink);font:15px "Hanken Grotesk";text-align:left;cursor:pointer}
+.capa.off{opacity:.38}
+.capa i{width:12px;height:12px;border-radius:50%;flex:none}
+.capa span{flex:1}
+.capa em{font-style:normal;color:var(--soft);font-size:13px}
+#lista{display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto}
+#lista button{display:block;text-align:left;padding:8px 10px;border-radius:8px;border:0;background:var(--bg2);color:var(--ink);font:14px/1.3 "Hanken Grotesk";cursor:pointer}
+#lista small{color:var(--soft)}
+.ley{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.ley span{display:flex;align-items:center;gap:6px}
+.ley i{width:10px;height:10px;border-radius:50%;background:var(--sky)}
+.ley i.h{background:none;border:1.5px solid #7f96ad}
+footer{max-width:1240px;margin:0 auto;padding:6px 16px 32px;font-size:14px;color:var(--soft)}
+footer a{color:var(--sky)}
+#carga{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>¿Dónde queda la puerta que te toca?</h1>
+  <div class="cif">
+    <div><b id="nTot">…</b>sedes en el mapa</div>
+    <div><b id="nReal" class="ac">…</b>con ubicación de la sede</div>
+    <div><b id="nMun">…</b>municipios</div>
+  </div>
+</header>
+<main>
+  <section id="mapa" aria-label="Mapa de Colombia con las sedes">
+    <canvas id="cv"></canvas>
+    <div id="carga">Cargando el mapa…</div>
+    <div class="zoom"><button id="zi" aria-label="Acercar">+</button><button id="zo" aria-label="Alejar">−</button><button id="zr" aria-label="Ver todo el país">⌂</button></div>
+    <div id="tip" role="dialog" aria-live="polite"><button class="x" id="tx" aria-label="Cerrar">×</button><div id="tc"></div></div>
+  </section>
+  <aside>
+    <div>
+      <label class="s" for="q">Busca un municipio o una entidad</label>
+      <input id="q" type="search" placeholder="Ej.: Soacha, comisaría Kennedy" autocomplete="off">
+    </div>
+    <div id="lista"></div>
+    <label class="tg"><input type="checkbox" id="soloReal"> Solo sedes con ubicación exacta</label>
+    <div class="ley"><span><i></i> Sede ubicada</span><span><i class="h"></i> Aproximada: casco urbano o corregimiento</span></div>
+    <div>
+      <div class="s" style="font-size:13px;color:var(--soft);margin-bottom:4px">Capas (toca para ocultar o mostrar)</div>
+      <div class="capas" id="capas"></div>
+    </div>
+  </aside>
+</main>
+<footer>
+  <p>Cada punto abre la sede en Google Maps. Las sedes sin dirección exacta se muestran en el casco urbano o el corregimiento de su municipio; antes de ir, confirma la dirección con la entidad.</p>
+  <p>Fuentes: LegalApp (MinJusticia), datos.gov.co (MinJusticia, ICBF, MinTIC, INPEC, UNP), mapas de la Fiscalía, Datos Abiertos Bogotá, Alcaldía de Medellín, IDESC Cali, DANE (DIVIPOLA y Marco Geoestadístico 2023) y OpenStreetMap. Datos del 12 de diciembre de 2026.</p>
+</footer>
+<script>
+{
+const COL=["#8fd3ff","#ffd166","#ff5c8a","#c3a6ff","#6ee7b7","#9aa5b1","#ff9f6e","#7dd3fc","#f9a8d4","#a3e635","#fbbf24","#e2e8f0"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cv=$("cv"),ctx=cv.getContext("2d"),box=$("mapa");
+let APR=new Set([4]),D=null,B=null,off=new Set(),soloReal=false,sel=null,vis=[];
+// vista: centro lon/lat y escala (px por grado)
+let V={x:-73.3,y:4.2,k:40},W=0,H=0,dpr=1;
+const proj=(lon,lat)=>[W/2+(lon-V.x)*V.k,H/2-(lat-V.y)*V.k*1.0];
+const inv=(px,py)=>[V.x+(px-W/2)/V.k,V.y-(py-H/2)/V.k];
+function encuadre(){V.x=-73.3;V.y=4.4;V.k=Math.min(W/17,H/19)}
+function tam(){const r=box.getBoundingClientRect();dpr=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+function poly(rs){for(const r of rs){ctx.moveTo(...proj(r[0][0],r[0][1]));for(let i=1;i<r.length;i++)ctx.lineTo(...proj(r[i][0],r[i][1]));ctx.closePath()}}
+function dibujar(){
+  ctx.clearRect(0,0,W,H);
+  if(B){
+    ctx.beginPath();for(const d of B.dep)poly(d.r);ctx.fillStyle="#123a63";ctx.fill();
+    if(V.k>90){ctx.beginPath();for(const m of B.mun)poly(m.r);ctx.strokeStyle="#24507d";ctx.lineWidth=.6;ctx.stroke()}
+    ctx.beginPath();for(const d of B.dep)poly(d.r);ctx.strokeStyle="#3a6b9b";ctx.lineWidth=1;ctx.stroke();
+  }
+  if(!D)return;
+  vis=[];const r=V.k>400?4:V.k>120?3:2.2;
+  for(let i=0;i<D.filas.length;i++){
+    const f=D.filas[i],cap=D.entidades[f[2]][2];
+    if(off.has(cap))continue;const apr=APR.has(f[3]);if(soloReal&&apr)continue;
+    const [x,y]=proj(f[1],f[0]);if(x<-5||y<-5||x>W+5||y>H+5)continue;
+    vis.push(i);
+    if(apr){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.strokeStyle="#7f96ad";ctx.lineWidth=1;ctx.stroke()}
+    else{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=COL[cap%COL.length];ctx.fill()}
+  }
+  if(sel!=null){const f=D.filas[sel],[x,y]=proj(f[1],f[0]);ctx.beginPath();ctx.arc(x,y,9,0,7);ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke()}
+}
+let pend=false;const pintar=()=>{if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;dibujar()})}};
+const lugar=f=>[f[6],f[7]].filter((v,i,a)=>v&&!(i&&a[0]&&a[0].toLowerCase().includes(v.toLowerCase().replace(/,? d\.? ?c\.?/,"")))).join(", ");
+function gm(f){return "https://www.google.com/maps/search/?api=1&query="+f[0].toFixed(6)+"%2C"+f[1].toFixed(6)}
+function gb(f){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([f[4],f[5],f[6],f[7],"Colombia"].filter(Boolean).join(", "))}
+function mostrar(i){
+  sel=i;const f=D.filas[i],e=D.entidades[f[2]],apr=APR.has(f[3]);
+  $("tc").innerHTML=`<h3>${esc(f[4])}</h3><p>${esc(e[1])}</p><p>${esc(f[5])}${f[5]?" · ":""}${esc(lugar(f))}</p>`+
+   (f[8]?`<p>Tel.: ${esc(f[8])}</p>`:"")+(f[9]?`<p>${esc(f[9])}</p>`:"")+
+   `<p class="pr">Ubicación: ${esc(D.precisiones[f[3]])}</p><div class="acc">`+
+   (apr?"":`<a href="${gm(f)}" target="_blank" rel="noopener">Abrir en Google Maps</a>`)+
+   `<a class="${apr?"":"sec"}" href="${gb(f)}" target="_blank" rel="noopener">Buscar la dirección en Google Maps</a></div>`;
+  $("tip").style.display="block";pintar();
+}
+function irA(i){const f=D.filas[i];V.x=f[1];V.y=f[0];V.k=Math.max(V.k,900);mostrar(i)}
+$("tx").onclick=()=>{$("tip").style.display="none";sel=null;pintar()};
+// arrastre, rueda y pellizco
+let pts=new Map(),ini=null,mov=false;
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);mov=false;ini={v:{...V},p:[...pts.values()].map(p=>[...p])}});
+cv.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.offsetX,e.offsetY]);const p=[...pts.values()];
+  if(p.length===1&&ini.p.length===1){const dx=p[0][0]-ini.p[0][0],dy=p[0][1]-ini.p[0][1];if(Math.abs(dx)+Math.abs(dy)>4)mov=true;V.x=ini.v.x-dx/V.k;V.y=ini.v.y+dy/V.k;pintar()}
+  else if(p.length===2&&ini.p.length===2){mov=true;const d0=Math.hypot(ini.p[0][0]-ini.p[1][0],ini.p[0][1]-ini.p[1][1]),d1=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);V.k=Math.min(20000,Math.max(20,ini.v.k*d1/d0));pintar()}});
+const fin=e=>{pts.delete(e.pointerId);if(!mov&&pts.size===0)clic(e.offsetX,e.offsetY);ini={v:{...V},p:[...pts.values()].map(p=>[...p])}};
+cv.addEventListener("pointerup",fin);cv.addEventListener("pointercancel",e=>pts.delete(e.pointerId));
+cv.addEventListener("wheel",e=>{e.preventDefault();const [lx,ly]=inv(e.offsetX,e.offsetY),f=Math.exp(-e.deltaY*.0015);V.k=Math.min(20000,Math.max(20,V.k*f));const [nx,ny]=inv(e.offsetX,e.offsetY);V.x+=lx-nx;V.y+=ly-ny;pintar()},{passive:false});
+function zoom(f){V.k=Math.min(20000,Math.max(20,V.k*f));pintar()}
+$("zi").onclick=()=>zoom(1.8);$("zo").onclick=()=>zoom(1/1.8);$("zr").onclick=()=>{encuadre();pintar()};
+function clic(px,py){if(!D)return;let best=-1,bd=144;for(const i of vis){const f=D.filas[i],[x,y]=proj(f[1],f[0]),d=(x-px)**2+(y-py)**2;if(d<bd){bd=d;best=i}}if(best>=0)mostrar(best)}
+// capas y filtros
+function capas(){
+  const n=D.capas.map(()=>0);for(const f of D.filas)n[D.entidades[f[2]][2]]++;
+  $("capas").innerHTML=D.capas.map((c,i)=>n[i]?`<button class="capa${off.has(i)?" off":""}" data-i="${i}" aria-pressed="${!off.has(i)}"><i style="background:${COL[i%COL.length]}"></i><span>${esc(c)}</span><em>${n[i].toLocaleString("es-CO")}</em></button>`:"").join("");
+}
+$("capas").onclick=e=>{const b=e.target.closest(".capa");if(!b)return;const i=+b.dataset.i;off.has(i)?off.delete(i):off.add(i);capas();pintar()};
+$("soloReal").onchange=e=>{soloReal=e.target.checked;pintar()};
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+let idx=[];
+$("q").oninput=e=>{const t=norm(e.target.value).split(/\s+/).filter(Boolean);if(!t.length){$("lista").innerHTML="";return}
+  const r=[];for(let i=0;i<idx.length&&r.length<40;i++)if(t.every(w=>idx[i].includes(w)))r.push(i);
+  $("lista").innerHTML=r.length?r.map(i=>{const f=D.filas[i];return `<button data-i="${i}">${esc(f[4])}<br><small>${esc(D.entidades[f[2]][1])} · ${esc(lugar(f))}</small></button>`}).join(""):'<small style="color:var(--soft)">Sin resultados</small>'};
+$("lista").onclick=e=>{const b=e.target.closest("button");if(b)irA(+b.dataset.i)};
+new ResizeObserver(()=>{tam();pintar()}).observe(box);
+tam();encuadre();
+Promise.all([fetch("base.json").then(r=>r.json()),fetch("puntos.json").then(r=>r.json())]).then(([b,d])=>{
+  B=b;D=d;$("carga").remove();
+  if(d.aproximadas)APR=new Set(d.aproximadas);const real=d.filas.filter(f=>!APR.has(f[3])).length,mun=d.municipios;
+  $("nTot").textContent=d.filas.length.toLocaleString("es-CO");$("nReal").textContent=real.toLocaleString("es-CO");$("nMun").textContent=mun.toLocaleString("es-CO");
+  idx=d.filas.map(f=>norm([f[4],d.entidades[f[2]][1],f[6],f[7],f[5]].join(" ")));
+  capas();pintar();
+}).catch(()=>{$("carga").textContent="No se pudieron cargar los datos del mapa."});
+}
+</script>
+</body>
+</html>
