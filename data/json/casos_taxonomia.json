@@ -1,0 +1,842 @@
+[
+ {
+  "id": "C01",
+  "relato": "Mi ex no le da plata a la niña desde hace 4 meses y ya no me contesta",
+  "ruta_esperada": "R01",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM01"
+ },
+ {
+  "id": "C02",
+  "relato": "Le presté 3 millones a un compañero del trabajo y no me los quiere devolver",
+  "ruta_esperada": "R05",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV02"
+ },
+ {
+  "id": "C03",
+  "relato": "Me fui del apartamento hace un mes y el dueño no me devuelve el depósito",
+  "ruta_esperada": "R04",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV01"
+ },
+ {
+  "id": "C04",
+  "relato": "El vecino de arriba hace fiesta todos los fines de semana hasta las 4 am",
+  "ruta_esperada": "R13",
+  "rama_esperada": "POL",
+  "submaterias_validas": "POL01"
+ },
+ {
+  "id": "C05",
+  "relato": "Mi esposo me pegó anoche y dice que si lo denuncio me quita a los niños",
+  "ruta_esperada": "R03",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM03"
+ },
+ {
+  "id": "C06",
+  "relato": "Compré una nevera hace dos meses, se dañó y el almacén dice que no es garantía",
+  "ruta_esperada": "R07",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM01"
+ },
+ {
+  "id": "C07",
+  "relato": "La factura del agua me llegó de 600 mil y siempre pago 80",
+  "ruta_esperada": "R09",
+  "rama_esperada": "SPD",
+  "submaterias_validas": "SPD01"
+ },
+ {
+  "id": "C08",
+  "relato": "La EPS no me da la cita con el cardiólogo y ya van tres meses",
+  "ruta_esperada": "R11",
+  "rama_esperada": "SSO",
+  "submaterias_validas": "SSO01"
+ },
+ {
+  "id": "C09",
+  "relato": "Me despidieron y no me pagaron las vacaciones ni la prima",
+  "ruta_esperada": "R12",
+  "rama_esperada": "LAB",
+  "submaterias_validas": "LAB01 LAB02 LAB03"
+ },
+ {
+  "id": "C10",
+  "relato": "Me robaron el celular en el bus",
+  "ruta_esperada": "R15",
+  "rama_esperada": "PEN",
+  "submaterias_validas": "PEN01 PEN02"
+ },
+ {
+  "id": "C11",
+  "relato": "Debo en cinco bancos y ya no me alcanza para pagar ni el arriendo",
+  "ruta_esperada": "R06",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV03"
+ },
+ {
+  "id": "C12",
+  "relato": "Mi abuela murió y mis tíos no quieren repartir la casa",
+  "ruta_esperada": "R20",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM06"
+ },
+ {
+  "id": "C13",
+  "relato": "Me desplazaron de mi vereda en 2019 y nunca declaré",
+  "ruta_esperada": "R16",
+  "rama_esperada": "VIC",
+  "submaterias_validas": "VIC01"
+ },
+ {
+  "id": "C14",
+  "relato": "Le mandé una carta a la alcaldía hace dos meses y no me responden",
+  "ruta_esperada": "R17",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM01"
+ },
+ {
+  "id": "C15",
+  "relato": "En un restaurante no me dejaron entrar por ser venezolano",
+  "ruta_esperada": "R18",
+  "rama_esperada": "CON",
+  "submaterias_validas": "CON01"
+ },
+ {
+  "id": "C16",
+  "relato": "El vecino corrió la cerca dos metros dentro de mi finca",
+  "ruta_esperada": "R14",
+  "rama_esperada": "POL",
+  "submaterias_validas": "POL02"
+ },
+ {
+  "id": "C17",
+  "relato": "Me chocaron la moto, no hubo heridos y el otro no quiere pagar",
+  "ruta_esperada": "R21",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV05"
+ },
+ {
+  "id": "C18",
+  "relato": "Mi mamá no me deja ver a mi hijo los fines de semana como quedamos",
+  "ruta_esperada": "R02",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM02"
+ },
+ {
+  "id": "C19",
+  "relato": "El banco me cobró un seguro que nunca firmé",
+  "ruta_esperada": "R08",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM02"
+ },
+ {
+  "id": "C20",
+  "relato": "la empresa de celular me sigue cobrando un plan que cancelé",
+  "ruta_esperada": "R10",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM03"
+ },
+ {
+  "id": "C21",
+  "relato": "Mi pareja y yo queremos divorciarnos, estamos de acuerdo en todo",
+  "ruta_esperada": "R19",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM04"
+ },
+ {
+  "id": "C22",
+  "relato": "Mi inquilino no me paga hace cuatro meses y no se quiere ir",
+  "ruta_esperada": "R04",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV01"
+ },
+ {
+  "id": "C23",
+  "relato": "Me estafaron por internet con una compra que nunca llegó",
+  "ruta_esperada": "R15",
+  "rama_esperada": "PEN",
+  "submaterias_validas": "PEN01 PEN02"
+ },
+ {
+  "id": "C24",
+  "relato": "En el conjunto la administración me puso una multa injusta",
+  "ruta_esperada": "",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV07"
+ },
+ {
+  "id": "C25",
+  "relato": "Mi hijo de 15 años no quiere volver a la casa y está con gente peligrosa",
+  "ruta_esperada": "",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM08"
+ },
+ {
+  "id": "C26",
+  "relato": "Mi jefe me grita y me humilla delante de todos",
+  "ruta_esperada": "R12",
+  "rama_esperada": "LAB",
+  "submaterias_validas": "LAB01 LAB02 LAB03"
+ },
+ {
+  "id": "C27",
+  "relato": "Me llegó una demanda del banco y no sé qué hacer",
+  "ruta_esperada": "",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV08"
+ },
+ {
+  "id": "C28",
+  "relato": "Quiero demandar al hospital porque operaron mal a mi papá",
+  "ruta_esperada": "",
+  "rama_esperada": "SSO",
+  "submaterias_validas": "SSO06"
+ },
+ {
+  "id": "C29",
+  "relato": "Mi vecina me insulta cada vez que paso y ya me amenazó",
+  "ruta_esperada": "R13",
+  "rama_esperada": "PEN POL",
+  "submaterias_validas": "PEN02 POL01"
+ },
+ {
+  "id": "C30",
+  "relato": "No tengo plata para un abogado, ¿quién me ayuda gratis?",
+  "ruta_esperada": "",
+  "rama_esperada": "ASE",
+  "submaterias_validas": "ASESORIA"
+ },
+ {
+  "id": "C31",
+  "relato": "mi ex dizque no tiene trabajo pero sube fotos estrenando moto y al niño no le pasa ni pa los pañales desde diciembre",
+  "ruta_esperada": "R01",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM01"
+ },
+ {
+  "id": "C32",
+  "relato": "el papá de mis dos hijas les daba 300 mil al mes y desde que se consiguió otra mujer no volvió a dar nada, que yo vea cómo hago",
+  "ruta_esperada": "R01",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM01"
+ },
+ {
+  "id": "C33",
+  "relato": "quedamos de palabra en una cuota pero el man paga cuando le da la gana, un mes sí y tres no, eso se puede volver obligatorio?",
+  "ruta_esperada": "R01",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM01"
+ },
+ {
+  "id": "C34",
+  "relato": "yo soy el papá, la mamá se llevó al niño pa donde la abuela y yo quiero dejar la cuota fijada bien hecha pa que despues no digan que no doy",
+  "ruta_esperada": "R01",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM01"
+ },
+ {
+  "id": "C35",
+  "relato": "mi hijo ya tiene 19 y esta estudiando en el sena y el papá dice que como ya cumplió 18 no le toca dar mas",
+  "ruta_esperada": "R01",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM01"
+ },
+ {
+  "id": "C36",
+  "relato": "desde que nos dejamos ella no me deja ver al chino, me bloqueó de todo y en el colegio no me dan razón",
+  "ruta_esperada": "R02",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM02"
+ },
+ {
+  "id": "C37",
+  "relato": "el papá se lleva la niña el fin de semana y me la devuelve el martes, la niña pierde clase, quiero que quede un horario de visitas por escrito",
+  "ruta_esperada": "R02",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM02"
+ },
+ {
+  "id": "C38",
+  "relato": "mi nieto vive conmigo desde bebé porque mi hija se fue, ahora ella volvió y se lo quiere llevar y el niño no se quiere ir",
+  "ruta_esperada": "R02",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM02"
+ },
+ {
+  "id": "C39",
+  "relato": "mi marido no me pega pero me grita que no sirvo pa nada, me revisa el celular y no me deja salir sola ni donde mi mamá",
+  "ruta_esperada": "R03",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM03"
+ },
+ {
+  "id": "C40",
+  "relato": "mi hijo de 30 años consume y cuando no le doy plata me rompe las cosas y me empuja, ya me da miedo estar en mi propia casa",
+  "ruta_esperada": "R03",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM03"
+ },
+ {
+  "id": "C41",
+  "relato": "entregué el apartamento limpiecito y la señora me quiere descontar del depósito una pintura de toda la casa, me tiene el millón y medio retenido",
+  "ruta_esperada": "R04",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV01"
+ },
+ {
+  "id": "C42",
+  "relato": "el dueño del local donde tengo la peluquería me subió el arriendo al doble de un mes pa otro y dice que si no pago me saca",
+  "ruta_esperada": "R04",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV01"
+ },
+ {
+  "id": "C43",
+  "relato": "arriendo una pieza, me atrasé 15 dias y el dueño me quitó la luz y me cambió el candado con mis cosas adentro",
+  "ruta_esperada": "R04",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV01"
+ },
+ {
+  "id": "C44",
+  "relato": "le arrendé el segundo piso a una pareja y van 6 meses sin pagar, dicen que no tienen y tampoco se van",
+  "ruta_esperada": "R04",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV01"
+ },
+ {
+  "id": "C45",
+  "relato": "le hice una obra de enchape a un señor, quedamos en 4 millones, me dio 1 y lo demás nada, ya ni me contesta",
+  "ruta_esperada": "R05",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV02"
+ },
+ {
+  "id": "C46",
+  "relato": "le vendí la moto a un conocido a cuotas, me firmó una letra y dejó de pagar desde la tercera cuota",
+  "ruta_esperada": "R05",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV02"
+ },
+ {
+  "id": "C47",
+  "relato": "le presté plata a una vecina pa una cirugia, sin papeles, solo por whatsapp, y ahora dice que yo se la regalé",
+  "ruta_esperada": "R05",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV02"
+ },
+ {
+  "id": "C48",
+  "relato": "le compré un lote a plazos a un señor, le he pagado 8 millones y ahora no me quiere firmar la escritura ni devolverme la plata",
+  "ruta_esperada": "R05",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV02"
+ },
+ {
+  "id": "C49",
+  "relato": "tengo dos tarjetas, un credito de libre inversión y lo de un almacén, todo atrasado, me llaman todo el día, hay alguna forma legal de ordenar eso?",
+  "ruta_esperada": "R06",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV03"
+ },
+ {
+  "id": "C50",
+  "relato": "me quedé sin trabajo y debo como 40 millones entre bancos y una cooperativa, todavía no me han demandado pero ya no puedo con nada",
+  "ruta_esperada": "R06",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV03"
+ },
+ {
+  "id": "C51",
+  "relato": "compré un celular por internet en una tienda grande, a la semana no carga y me dicen que eso es por mal uso",
+  "ruta_esperada": "R07",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM01"
+ },
+ {
+  "id": "C52",
+  "relato": "llevé el carro al taller pa arreglar los frenos, me cobraron 900 mil y salió peor, no me quieren responder",
+  "ruta_esperada": "R07",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM01"
+ },
+ {
+  "id": "C53",
+  "relato": "me descontaron de la cuenta de ahorros una cuota de manejo que cuando la abrí me dijeron que era gratis de por vida",
+  "ruta_esperada": "R08",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM02"
+ },
+ {
+  "id": "C54",
+  "relato": "mi esposo murió y tenía un seguro de vida con el crédito, la aseguradora no quiere pagar y el banco me sigue cobrando a mí",
+  "ruta_esperada": "R08",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM02"
+ },
+ {
+  "id": "C55",
+  "relato": "en la casa vivimos dos personas y la factura de la luz llegó por 480 mil, como si tuvieramos una fábrica",
+  "ruta_esperada": "R09",
+  "rama_esperada": "SPD",
+  "submaterias_validas": "SPD01"
+ },
+ {
+  "id": "C56",
+  "relato": "la empresa del gas me cobró una revisión que nunca hicieron y dicen que si no pago me suspenden",
+  "ruta_esperada": "R09",
+  "rama_esperada": "SPD",
+  "submaterias_validas": "SPD01"
+ },
+ {
+  "id": "C57",
+  "relato": "me cambiaron el plan del celular sin preguntarme y ahora pago el doble, llamo y me pasan de un asesor a otro",
+  "ruta_esperada": "R10",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM03"
+ },
+ {
+  "id": "C58",
+  "relato": "cancelé el internet hace tres meses y me siguen llegando facturas y ya me reportaron en datacrédito",
+  "ruta_esperada": "R10",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM03"
+ },
+ {
+  "id": "C59",
+  "relato": "la EPS me mandó una resonancia hace dos meses y no hay agenda, que llame cada lunes a ver",
+  "ruta_esperada": "R11",
+  "rama_esperada": "SSO",
+  "submaterias_validas": "SSO01"
+ },
+ {
+  "id": "C60",
+  "relato": "a mi papá le formularon el medicamento de la tiroides y en la farmacia dicen que no hay, que vuelva el otro mes, y así van tres meses",
+  "ruta_esperada": "R11",
+  "rama_esperada": "SSO",
+  "submaterias_validas": "SSO01"
+ },
+ {
+  "id": "C61",
+  "relato": "me toca pagar copago en cada quimio de mi mamá y somos sisben, eso se puede quitar?",
+  "ruta_esperada": "R11",
+  "rama_esperada": "SSO",
+  "submaterias_validas": "SSO01"
+ },
+ {
+  "id": "C62",
+  "relato": "el neurologo me mandó un medicamento que no está en el plan y la EPS me lo niega",
+  "ruta_esperada": "R11",
+  "rama_esperada": "SSO",
+  "submaterias_validas": "SSO01"
+ },
+ {
+  "id": "C63",
+  "relato": "mi hija tiene autismo y la EPS no le da las terapias seguidas, le dan una al mes cuando le dan",
+  "ruta_esperada": "R11",
+  "rama_esperada": "SSO",
+  "submaterias_validas": "SSO01"
+ },
+ {
+  "id": "C64",
+  "relato": "trabajé dos años en una panadería sin contrato y me sacaron sin pagarme nada, ni la liquidación",
+  "ruta_esperada": "R12",
+  "rama_esperada": "LAB",
+  "submaterias_validas": "LAB01 LAB02 LAB03"
+ },
+ {
+  "id": "C65",
+  "relato": "me tienen trabajando de 6 de la mañana a 8 de la noche, sabados incluidos, y no me pagan horas extras",
+  "ruta_esperada": "R12",
+  "rama_esperada": "LAB",
+  "submaterias_validas": "LAB01 LAB02 LAB03"
+ },
+ {
+  "id": "C66",
+  "relato": "la empresa no me ha pagado el sueldo de dos meses y dicen que es que no hay plata",
+  "ruta_esperada": "R12",
+  "rama_esperada": "LAB",
+  "submaterias_validas": "LAB01 LAB02 LAB03"
+ },
+ {
+  "id": "C67",
+  "relato": "renuncié hace un mes y no me han dado la liquidación ni la carta laboral",
+  "ruta_esperada": "R12",
+  "rama_esperada": "LAB",
+  "submaterias_validas": "LAB01 LAB02 LAB03"
+ },
+ {
+  "id": "C68",
+  "relato": "los de al lado tienen tres perros que ladran toda la noche y dejan la popó en la entrada",
+  "ruta_esperada": "R13",
+  "rama_esperada": "POL",
+  "submaterias_validas": "POL01"
+ },
+ {
+  "id": "C69",
+  "relato": "el de la tienda de la esquina saca los parlantes a la calle los domingos desde las 10 de la mañana",
+  "ruta_esperada": "R13",
+  "rama_esperada": "POL",
+  "submaterias_validas": "POL01"
+ },
+ {
+  "id": "C70",
+  "relato": "la vecina de abajo tira la basura al patio común y ya hay ratas",
+  "ruta_esperada": "R13",
+  "rama_esperada": "POL",
+  "submaterias_validas": "POL01"
+ },
+ {
+  "id": "C71",
+  "relato": "en el edificio el de arriba tiene una humedad que me está dañando el techo y no quiere arreglar",
+  "ruta_esperada": "R13",
+  "rama_esperada": "CIV POL",
+  "submaterias_validas": "CIV05 POL01"
+ },
+ {
+  "id": "C72",
+  "relato": "el de la finca de al lado tapó el camino por donde siempre hemos sacado el ganado y ahora toca dar una vuelta de una hora",
+  "ruta_esperada": "R14",
+  "rama_esperada": "POL",
+  "submaterias_validas": "POL02"
+ },
+ {
+  "id": "C73",
+  "relato": "unos señores se metieron al lote que me dejó mi papá y están levantando un rancho, eso fue hace como un mes",
+  "ruta_esperada": "R14",
+  "rama_esperada": "POL",
+  "submaterias_validas": "POL02"
+ },
+ {
+  "id": "C74",
+  "relato": "me robaron la cartera con los papeles saliendo de la estación",
+  "ruta_esperada": "R15",
+  "rama_esperada": "PEN",
+  "submaterias_validas": "PEN01 PEN02"
+ },
+ {
+  "id": "C75",
+  "relato": "me llegan mensajes diciendo que saben donde vivo y que si no pago una vacuna me queman el negocio",
+  "ruta_esperada": "R15",
+  "rama_esperada": "PEN",
+  "submaterias_validas": "PEN01 PEN02"
+ },
+ {
+  "id": "C76",
+  "relato": "le pagué a un señor por un arriendo que vi en facebook, le consigné el depósito y el apartamento ni existía",
+  "ruta_esperada": "R15",
+  "rama_esperada": "PEN",
+  "submaterias_validas": "PEN01 PEN02"
+ },
+ {
+  "id": "C77",
+  "relato": "a mi esposo lo mataron en el campo en el 2003 y yo me vine con los niños, nunca le dije nada a nadie",
+  "ruta_esperada": "R16",
+  "rama_esperada": "VIC",
+  "submaterias_validas": "VIC01"
+ },
+ {
+  "id": "C78",
+  "relato": "salí de mi pueblo el mes pasado porque llegaron los armados reclutando a los muchachos, estoy donde una prima",
+  "ruta_esperada": "R16",
+  "rama_esperada": "VIC",
+  "submaterias_validas": "VIC01"
+ },
+ {
+  "id": "C79",
+  "relato": "a mi hermano lo desaparecieron hace años y queremos que quede registrado como víctima",
+  "ruta_esperada": "R16",
+  "rama_esperada": "VIC",
+  "submaterias_validas": "VIC01"
+ },
+ {
+  "id": "C80",
+  "relato": "ya estoy en el registro de víctimas pero nunca me han dado la ayuda, a dónde voy?",
+  "ruta_esperada": "R16",
+  "rama_esperada": "VIC",
+  "submaterias_validas": "VIC01"
+ },
+ {
+  "id": "C81",
+  "relato": "radiqué una solicitud en la secretaría de movilidad hace mes y medio y nada que contestan",
+  "ruta_esperada": "R17",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM01"
+ },
+ {
+  "id": "C82",
+  "relato": "me negaron el subsidio de vivienda y nunca me explicaron por qué",
+  "ruta_esperada": "R17",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM01"
+ },
+ {
+  "id": "C83",
+  "relato": "pedí copia de mi historia laboral en la alcaldía donde trabajé y no me la quieren dar",
+  "ruta_esperada": "R17",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM01"
+ },
+ {
+  "id": "C84",
+  "relato": "metí un derecho de petición al colegio público porque no le quieren dar cupo a mi hijo y no me responden",
+  "ruta_esperada": "R17",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM01"
+ },
+ {
+  "id": "C85",
+  "relato": "la entidad me respondió pero con una carta que no tiene nada que ver con lo que yo pregunté",
+  "ruta_esperada": "R17",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM01"
+ },
+ {
+  "id": "C86",
+  "relato": "en una entrevista me dijeron en la cara que no me contrataban porque soy trans",
+  "ruta_esperada": "R18",
+  "rama_esperada": "CON LAB",
+  "submaterias_validas": "CON01 LAB03"
+ },
+ {
+  "id": "C87",
+  "relato": "voy en silla de ruedas y en un bar no me dejaron entrar diciendo que era peligroso para mí",
+  "ruta_esperada": "R18",
+  "rama_esperada": "CON",
+  "submaterias_validas": "CON01"
+ },
+ {
+  "id": "C88",
+  "relato": "vivimos 8 años en unión libre, compramos una casa entre los dos y ahora que nos separamos él dice que la casa es solo de él",
+  "ruta_esperada": "R19",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM04"
+ },
+ {
+  "id": "C89",
+  "relato": "mi esposa se fue hace 4 años y yo quiero divorciarme pero no sé ni dónde está",
+  "ruta_esperada": "R19",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM04"
+ },
+ {
+  "id": "C90",
+  "relato": "nos vamos a separar de buenas, tenemos un niño y queremos dejar todo en orden",
+  "ruta_esperada": "R19",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM04"
+ },
+ {
+  "id": "C91",
+  "relato": "murió mi papá sin testamento, dejó una casita y somos cinco hermanos, todos estamos de acuerdo en venderla",
+  "ruta_esperada": "R20",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM06"
+ },
+ {
+  "id": "C92",
+  "relato": "mi mamá murió y mi hermano mayor se quedó viviendo en la casa y no deja que se haga la sucesión",
+  "ruta_esperada": "R20",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM06"
+ },
+ {
+  "id": "C93",
+  "relato": "un taxi me pegó por detrás en el semáforo, solo fue el bómper y el señor dice que no tiene seguro",
+  "ruta_esperada": "R21",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV05"
+ },
+ {
+  "id": "C94",
+  "relato": "le rayé el carro a un señor parqueando y me está pidiendo 3 millones, que eso vale el arreglo, me parece mucho",
+  "ruta_esperada": "R21",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV05"
+ },
+ {
+  "id": "C95",
+  "relato": "un bus me rompió el espejo de la moto y siguió derecho, alcancé a tomar la placa",
+  "ruta_esperada": "R21",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV05"
+ },
+ {
+  "id": "C96",
+  "relato": "el papá de mi hijo ni da plata y ahora dice que se lo va a llevar a vivir con él a la costa",
+  "ruta_esperada": "R01",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM01"
+ },
+ {
+  "id": "C97",
+  "relato": "con mi pareja peleamos mucho, la otra vez me cogió del cuello pero ya nos arreglamos, solo quiero un conciliador pa ponernos de acuerdo con las cuentas de la casa",
+  "ruta_esperada": "R03",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM03"
+ },
+ {
+  "id": "C98",
+  "relato": "tengo 13 años y el novio de mi mamá me toca cuando ella no está, no sé a quién decirle",
+  "ruta_esperada": "R03",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM03"
+ },
+ {
+  "id": "C99",
+  "relato": "a mi mamá le dio un derrame, está en urgencias y la EPS no autoriza el traslado a otra clínica, dicen que esperemos",
+  "ruta_esperada": "R11",
+  "rama_esperada": "SSO",
+  "submaterias_validas": "SSO01"
+ },
+ {
+  "id": "C100",
+  "relato": "el vecino con el que peleamos por el ruido me dijo que me iba a pegar un tiro si seguía poniendo quejas",
+  "ruta_esperada": "R15",
+  "rama_esperada": "PEN",
+  "submaterias_validas": "PEN01 PEN02"
+ },
+ {
+  "id": "C101",
+  "relato": "me echaron sin justa causa y el abogado de la empresa me dice que si no voy a conciliar primero no puedo demandar",
+  "ruta_esperada": "R12",
+  "rama_esperada": "LAB",
+  "submaterias_validas": "LAB01 LAB02 LAB03"
+ },
+ {
+  "id": "C102",
+  "relato": "el papá de mi hijo me pegó y en la comisaría me dijeron que si quería hacíamos una conciliación de la cuota y ya",
+  "ruta_esperada": "R03",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM03"
+ },
+ {
+  "id": "C103",
+  "relato": "yo vivo en bogotá con los niños y el papá se fue pa pasto a trabajar, tengo que viajar hasta allá pa pedir la cuota?",
+  "ruta_esperada": "R01",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM01"
+ },
+ {
+  "id": "C104",
+  "relato": "me chocaron en la moto, me partí la clavícula y la moto también quedó vuelta nada",
+  "ruta_esperada": "R15",
+  "rama_esperada": "PEN",
+  "submaterias_validas": "PEN01 PEN02 PEN07"
+ },
+ {
+  "id": "C105",
+  "relato": "me llamaron del supuesto banco, les di un código y me sacaron 2 millones, y el banco dice que fue culpa mía",
+  "ruta_esperada": "R08",
+  "rama_esperada": "COM",
+  "submaterias_validas": "COM02"
+ },
+ {
+  "id": "C106",
+  "relato": "me van a cortar la luz mañana por una deuda y mi hijo usa una máquina de oxígeno en la casa",
+  "ruta_esperada": "R09",
+  "rama_esperada": "SPD",
+  "submaterias_validas": "SPD01"
+ },
+ {
+  "id": "C107",
+  "relato": "me echaron a la semana de contarle a la jefe que estaba embarazada",
+  "ruta_esperada": "R12",
+  "rama_esperada": "LAB",
+  "submaterias_validas": "LAB01 LAB02 LAB03"
+ },
+ {
+  "id": "C108",
+  "relato": "soy de la junta de acción comunal, ya declaré como desplazada y ahora me están llegando panfletos con mi nombre",
+  "ruta_esperada": "R16",
+  "rama_esperada": "VIC",
+  "submaterias_validas": "VIC01"
+ },
+ {
+  "id": "C109",
+  "relato": "mi esposo murió, tenemos dos niños pequeños y la casa está a nombre de él, cómo hago la sucesión?",
+  "ruta_esperada": "R20",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM06"
+ },
+ {
+  "id": "C110",
+  "relato": "en el trabajo me dicen 'el negro' como burla y cuando me quejé me echaron",
+  "ruta_esperada": "R18",
+  "rama_esperada": "CON LAB",
+  "submaterias_validas": "CON01 LAB02"
+ },
+ {
+  "id": "C111",
+  "relato": "me llegó una notificación de un juzgado que me están demandando por la deuda de un carro y tengo pocos días pa contestar",
+  "ruta_esperada": "",
+  "rama_esperada": "CIV",
+  "submaterias_validas": "CIV08"
+ },
+ {
+  "id": "C112",
+  "relato": "a mi hijo lo cogieron con un celular robado y le van a hacer audiencia, él dice que lo compró",
+  "ruta_esperada": "",
+  "rama_esperada": "PEN",
+  "submaterias_validas": "PEN06"
+ },
+ {
+  "id": "C113",
+  "relato": "soy venezolana, tengo el PPT vencido y no sé cómo renovarlo pa poder seguir trabajando",
+  "ruta_esperada": "",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM04"
+ },
+ {
+  "id": "C114",
+  "relato": "colpensiones me dice que me faltan semanas pero yo trabajé 25 años, unas empresas nunca cotizaron",
+  "ruta_esperada": "",
+  "rama_esperada": "SSO",
+  "submaterias_validas": "SSO03"
+ },
+ {
+  "id": "C115",
+  "relato": "perdí la cédula y en la registraduría me dicen que mi registro civil tiene un error en el apellido",
+  "ruta_esperada": "",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM03"
+ },
+ {
+  "id": "C116",
+  "relato": "me llegó una fotomulta de una ciudad donde nunca he estado",
+  "ruta_esperada": "",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM02"
+ },
+ {
+  "id": "C117",
+  "relato": "a mi hijo le hacen matoneo en el colegio, ya le pegaron y el rector no hace nada",
+  "ruta_esperada": "",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM08"
+ },
+ {
+  "id": "C118",
+  "relato": "mi hermano tiene discapacidad intelectual y necesita que alguien le ayude a firmar los papeles del banco",
+  "ruta_esperada": "",
+  "rama_esperada": "FAM",
+  "submaterias_validas": "FAM10"
+ },
+ {
+  "id": "C119",
+  "relato": "mi esposo está preso y está enfermo y no lo llevan al médico",
+  "ruta_esperada": "",
+  "rama_esperada": "PNT",
+  "submaterias_validas": "PNT01"
+ },
+ {
+  "id": "C120",
+  "relato": "un policía me trató mal y me quitó la mercancía en la calle sin darme ningún papel, quiero poner una queja",
+  "ruta_esperada": "",
+  "rama_esperada": "ADM",
+  "submaterias_validas": "ADM05"
+ }
+]
