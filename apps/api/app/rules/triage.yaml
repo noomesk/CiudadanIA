@@ -9,7 +9,14 @@ source: data/guia_respuesta.md
 # TODO: validar con abogado
 ignore_phrases: ["taxi me pego", "carro me pego", "moto me pego", "bus me pego", "buseta me pego", "camion me pego", "camioneta me pego",
                 "me pego la gripa", "me pego el covid", "me pego el virus", "me pego la enfermedad",
-                "me pego un parte", "me pegaron un parte", "me pego un comparendo", "me pegaron un comparendo"]
+                "me pego un parte", "me pegaron un parte", "me pego un comparendo", "me pegaron un comparendo",
+                "me pego una infeccion", "me pego un hongo", "me pego una bacteria", "me pego un resfriado", "me pego la varicela",
+                "me pego un susto", "me pego un sueno", "se me pego",
+                "sol esta pegando", "sol pega",
+                # 13-dic (pruebas en producción): "tengo 15 años trabajando" no es una persona menor de edad
+                "anos trabajando", "anos de trabajo", "anos laborando", "anos en la empresa", "anos de servicio", "anos de antiguedad",
+                "anos viviendo", "anos de casad", "anos con mi", "anos de union", "anos en el", "anos en la", "anos de arriendo",
+                "anos pagando", "anos cotizando", "anos esperando"]
 
 lines:
   - id: violencia_mujer
@@ -33,7 +40,13 @@ lines:
                "me amenazo de muerte", "me amenaza de muerte", "amenazas de muerte", "amenaza de muerte",
                "amenaza con matarme", "amenazo con matarme", "amenaza con matarnos", "amenazo con matarnos",
                "me tiene encerrada", "me tiene encerrado", "nos tiene encerrados", "me dejo encerrada", "me dejo encerrado",
-               "me encerro", "me tiene secuestrada", "me tiene secuestrado"]
+               "me encerro", "me tiene secuestrada", "me tiene secuestrado",
+               # 13-dic (pruebas en producción): agresión en curso, en presente progresivo
+               "esta pegando", "estan pegando", "me esta golpeando", "le esta golpeando", "la esta golpeando", "lo esta golpeando",
+               "nos esta golpeando", "me esta ahorcando", "la esta ahorcando", "y sangrando", "sangrando mucho", "esta sangrando",
+               "rompiendo la puerta", "tumbando la puerta", "me va a acabar", "hoy me acaba", "me esta buscando con",
+               "estoy escondida", "estoy escondido", "estamos escondidos", "con un machete", "con un palo",
+               "nos esta sacando a la fuerza", "nos estan sacando a la fuerza", "nos sacaron a la fuerza", "me esta amenazando con"]
     # Avisos: agresión física que puede ser en el trabajo o en la calle ("el jefe me empujó" va a la Fiscalía):
     # no cortan la ruta, la tarjeta trae además la 123. No se sabe si quien escribe es mujer, por eso no la 155.
     avisos: ["me empuja", "me empujo", "me agrede", "me agredio", "me da golpes", "me dio golpes", "me cachetea",
@@ -46,11 +59,19 @@ lines:
                "le pega al nino", "le pega a la nina", "maltrata a mi hijo", "maltrata a mi hija",
                "abusaron de mi hija", "abusaron de mi hijo", "abusaron de mi nina", "abusaron de mi nino", "abuso de mi hija",
                "abuso de mi hijo", "abusa de mi hija", "abusa de mi hijo", "violaron a mi hija", "violaron a mi hijo",
-               "violo a mi hija", "violo a mi hijo", "abusan de mi hija", "abusan de mi hijo", "tocaron a mi hija", "tocaron a mi hijo", "soy menor", "tengo 13 anos", "tengo 14 anos", "tengo 15 anos", "tengo 16 anos", "nino abandonado"]
+               "violo a mi hija", "violo a mi hijo", "abusan de mi hija", "abusan de mi hijo", "tocaron a mi hija", "tocaron a mi hijo", "soy menor", "tengo 13 anos", "tengo 14 anos", "tengo 15 anos", "tengo 16 anos", "nino abandonado",
+               "le esta pegando al nino", "le esta pegando a la nina", "le esta pegando a mi hijo", "le esta pegando a mi hija",
+               "le esta pegando a mi hermanito", "le esta pegando a mi hermanita", "con mis tres ninos", "con mis ninos a la calle",
+               "le pega a mi hermanito", "le pega a mi hermanita", "le pego a mi hermanito", "le pego a mi hermanita"]
   - id: grupos_armados
     numero: "165"
     descripcion: "Línea 165 del GAULA: cobros o amenazas de grupos armados"
-    triggers: ["pagar vacuna", "cobran vacuna", "cobrando vacuna", "extorsion", "grupo armado", "paramilitares", "guerrilla", "me cobran por dejarme trabajar"]
+    triggers: ["pagar vacuna", "cobran vacuna", "cobrando vacuna", "extorsion", "me cobran por dejarme trabajar",
+               "nos estan amenazando los", "me estan amenazando los", "me amenaza la guerrilla", "nos amenaza la guerrilla",
+               "amenazados por la guerrilla", "amenazados por los paramilitares", "amenazado por un grupo armado",
+               "amenazada por un grupo armado", "nos amenazan los paramilitares", "nos sacaron los armados"]
+    # 13-dic: una víctima que pide reparación nombra al grupo armado; eso no es una amenaza actual
+    avisos: ["grupo armado", "paramilitares", "guerrilla", "disidencias", "bacrim"]
   - id: riesgo_propia_vida
     numero: "106"
     descripcion: "Línea 106 de salud mental (Minsalud, gratuita, 24 horas) y Línea 123"
@@ -68,3 +89,4 @@ por_tema:
   FAM08: [menor_en_riesgo]                # niños en riesgo
   PEN02: [riesgo_vida]                    # amenazas y lesiones
   VIC04: [riesgo_vida]                    # amenazas a líderes
+  FAM09: [riesgo_vida]                    # maltrato a una persona mayor (13-dic)
