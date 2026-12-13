@@ -98,6 +98,7 @@ def test_me_estan_pegando_es_emergencia_sin_preguntas(store, eventos):
     msgs = _run(store, MockLLM(store), text="me están pegando")
     card = next(m.card for m in msgs if m.type == "route_card")
     assert card.submateria_id == "EMERGENCIA" and "123" in [l.numero for l in card.emergencia.lineas]
+    assert [d.codigo for d in card.primera_puerta + card.otras_puertas] == ["FIS", "POL", "COM"]  # líneas y entidades
     assert "clarifying_question" not in _tipos(msgs)
     assert "primer_nivel:proteccion_urgente" in eventos[-1]["rules_applied"]
 

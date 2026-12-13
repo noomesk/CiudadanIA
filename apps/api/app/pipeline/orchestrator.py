@@ -266,7 +266,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     t = mark("triage", t)
     event.update(triage_triggered=tri.triggered, triage_reasons=tri.reasons)
     if tri.triggered and s.triage_stops_flow:
-        card = triage.emergency_card(deps.store, tri)
+        card = _con_puertas(triage.emergency_card(deps.store, tri), deps.store)
         if inp.codigo_dane or inp.lat is not None:
             dec = RouteDecision(submateria_id=card.submateria_id, submateria=card.submateria, rama=card.rama,
                                 certeza="alta", paso_previo=None, conciliacion_previa="",
@@ -480,10 +480,7 @@ def _croma_verificado(task: asyncio.Task, card: RouteCard) -> str:
 async def _proteccion_sin_ia(deps: Deps, inp: PipelineInput, relato: str, nivel: "primer_nivel.Decision", event: dict,
                              lat: dict, t0: float) -> AsyncIterator[BaseModel]:
     """Regla 2 cuando la IA no responde: tarjeta de protección (líneas y puertas del enfoque), sin LLM."""
-    card = triage.emergency_card(deps.store, nivel.lineas)
-    if not card.primera_puerta:  # señales sin enfoque (p. ej. amenazas): Fiscalía, Policía y comisaría de familia
-        doors = [Door(codigo=c, nombre=deps.store.door_name(c)) for c in ("FIS", "POL", "COM")]
-        card.primera_puerta, card.otras_puertas = doors[:1], doors[1:]
+    card = _con_puertas(triage.emergency_card(deps.store, nivel.lineas), deps.store)
     if inp.codigo_dane or inp.lat is not None:
         dec = RouteDecision(submateria_id=card.submateria_id, submateria=card.submateria, rama=card.rama,
                             certeza="alta", paso_previo=None, conciliacion_previa="",
@@ -498,3 +495,12 @@ async def _proteccion_sin_ia(deps: Deps, inp: PipelineInput, relato: str, nivel:
     lat["total"] = int((time.perf_counter() - t0) * 1000)
     verify_log.log_event({**event, "latency_ms": lat})
     yield DoneMsg()
+
+
+def _con_puertas(card: RouteCard, store: LocalStore) -> RouteCard:
+    """Regla 2: líneas Y entidades. Si el peligro no tiene enfoque (p. ej. "me están pegando" o amenazas, sin saber quién
+    escribe), además de las líneas se dan Fiscalía, Policía y comisaría de familia."""
+    if not card.primera_puerta:
+        doors = [Door(codigo=c, nombre=store.door_name(c)) for c in ("FIS", "POL", "COM")]
+        card.primera_puerta, card.otras_puertas = doors[:1], doors[1:]
+    return card
