@@ -55,7 +55,9 @@ if ($LASTEXITCODE -ne 0) {
 }
 $estado = docker inspect -f '{{.State.Status}}' $Nombre 2>$null
 $existe = $LASTEXITCODE -eq 0
-if ($existe -and (docker inspect -f '{{index .Config.Labels "ciudadania.voz"}}' $Nombre 2>$null) -ne $Version) {
+# Las etiquetas se leen en JSON: PowerShell 5.1 quita las comillas internas de los argumentos de docker.
+$etiqueta = if ($existe) { (docker inspect -f '{{json .Config.Labels}}' $Nombre 2>$null | ConvertFrom-Json).'ciudadania.voz' }
+if ($existe -and $etiqueta -ne $Version) {
     Write-Voz "Recreando el contenedor con la configuración $Version (los modelos y la licencia siguen en el volumen)"
     docker rm -f $Nombre | Out-Null
     $existe = $false
