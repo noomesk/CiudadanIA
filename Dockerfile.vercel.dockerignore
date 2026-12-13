@@ -8,6 +8,8 @@
 !data/geo/salida/matriz_puntos_*.csv
 !data/guia_respuesta.md
 !data/prompt_clasificador.md
+!data/entiapp/*.json
+!data/entiapp/motor_entiapp.py
 **/__pycache__
 **/*.py[cod]
 **/.env*

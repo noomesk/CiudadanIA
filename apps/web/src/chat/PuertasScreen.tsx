@@ -5,13 +5,15 @@ import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import type { Ubicacion } from "../hooks/usePrefs";
 import {
   AyudaGratis, Checklist, ConciliacionCard, Explicacion, FundamentoLegal, PorQue, SedeCard, TopBar,
-  UrgenciaBanner, conciliation, shareRoute, tipoRuta, type TipoRuta,
+  UrgenciaBanner, conciliation, shareRoute, speechSummary, tipoRuta, type TipoRuta,
 } from "./ruta";
+import { Seguimiento, type SeguirProps } from "./Seguimiento";
 
 type Props = {
   card: RouteCard; text: string; streaming: boolean;
   ubicacion: Ubicacion; onPickUbicacion: () => void;
   onBack: () => void; onRestart: () => void;
+  seguir: SeguirProps;
 };
 
 const TITULO: Record<TipoRuta, ReactNode> = {
@@ -144,15 +146,20 @@ function Step({ n, title, hint, last, active }: { n: number; title: string; hint
 }
 
 /** Pantalla 3 · Tus puertas: se dibuja según el tipo de ruta. */
-export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacion, onBack, onRestart }: Props) {
+/** "Volver a mi situación" por voz (en una emergencia, el botón de atrás lleva al chat). */
+const A_SITUACION = [/\b(volver|ver|regresar)\s+(a\s+)?(mi|la)\s+situacion\b/];
+
+export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacion, onBack, onRestart, seguir }: Props) {
   const tipo = tipoRuta(card);
+  // En voz, al llegar se dice la respuesta corta de la API (contrato §6.7); si no llegó, el resumen de la tarjeta.
+  const intro = !streaming && text.trim() ? text.trim() : speechSummary(card);
 
   return (
-    <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-3 pb-16 sm:gap-4 sm:px-10">
+    <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-3 pb-3 sm:gap-4 sm:px-10">
       <TopBar onBack={onBack} onRestart={onRestart} onShare={() => void shareRoute(card)} backLabel="Tu situación" />
       <UrgenciaBanner card={card} />
 
-      <header className="px-2 pb-2 pt-4 animate-fade-up">
+      <header id="puertas" className="scroll-mt-20 px-2 pb-2 pt-4 animate-fade-up">
         <Eyebrow>Tus puertas · {card.submateria}</Eyebrow>
         <h1 className="mt-3 text-[clamp(2.4rem,6vw,4.6rem)] font-normal leading-[0.98] tracking-[-0.04em]">{TITULO[tipo]}</h1>
       </header>
@@ -209,13 +216,15 @@ export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacio
       )}
 
       <div className="grid items-start gap-3 sm:gap-4 lg:grid-cols-2">
-        <ConciliacionCard card={card} />
+        <div id="conciliacion" className="scroll-mt-24 empty:hidden"><ConciliacionCard card={card} /></div>
         <Checklist card={card} id="checklist" />
       </div>
       <SedeCard card={card} ubicacion={ubicacion} onPickUbicacion={onPickUbicacion} id="sede" />
-      <Explicacion card={card} text={text} streaming={streaming} />
+      <div id="explicacion" className="scroll-mt-24 empty:hidden"><Explicacion card={card} text={text} streaming={streaming} habla={seguir.habla} /></div>
       <FundamentoLegal card={card} />
       <AyudaGratis card={card} />
+      <Seguimiento {...seguir} donde="puertas" intro={intro}
+        comandos={A_SITUACION.map((patron) => ({ patron, accion: onBack }))} />
     </div>
   );
 }

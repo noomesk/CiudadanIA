@@ -16,6 +16,10 @@ data/*
 !data/entidades
 !data/guia_respuesta.md
 !data/prompt_clasificador.md
+!data/entiapp
+data/entiapp/*
+!data/entiapp/*.json
+!data/entiapp/motor_entiapp.py
 !data/geo
 data/geo/*
 !data/geo/salida

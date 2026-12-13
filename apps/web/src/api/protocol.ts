@@ -1,5 +1,5 @@
 // Tipos del protocolo cliente/servidor. Espejo manual de los modelos Pydantic del backend
-// (apps/api/app/schemas, versión 1.4.0 de docs/contrato-api.md). Contrato del front: docs/contrato-front.md.
+// (apps/api/app/schemas, versión 1.8.0 de docs/contrato-api.md). Contrato del front: docs/contrato-front.md.
 // `npm run gen:api` genera los tipos oficiales.
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";
@@ -10,9 +10,12 @@ export const USE_MOCK: boolean = (import.meta.env.VITE_USE_MOCK as string | unde
 export type StartSession = { type: "start_session"; session_token?: string; mode?: "text" | "voice" };
 /** Cómo llegó el mensaje. En voz, el backend responde con una frase inmediata y un texto más corto. */
 export type Via = "texto" | "nota_voz" | "voz_tiempo_real";
+/** Región aproximada por la forma de hablar (llega en `route_card`); elige la voz en POST /v1/voz. No se guarda. */
+export type Habla = "neutro" | "rolo" | "cundiboyacense" | "paisa" | "costeno" | "santandereano" | "valluno" | "pastuso" | "llanero";
 /** Foto de un documento (máx. 1,5 MB). El backend la lee sin datos personales y la descarta. */
 export type Foto = { mime: "image/jpeg" | "image/png" | "image/webp"; base64: string };
-export type TextMessage = { type: "text"; text: string; foto?: Foto | null; answers?: string[]; via?: Via };
+/** `hechos`: datos del caso que el front ya conoce, como "clave=valor" (p. ej. "estado_vinculo=casados"). Activan las reglas de familia del motor. */
+export type TextMessage = { type: "text"; text: string; foto?: Foto | null; answers?: string[]; hechos?: string[]; via?: Via };
 export type AudioChunk = { type: "audio_chunk"; data: string; seq: number };
 export type AudioEnd = { type: "audio_end" };
 export type LocationMessage = { type: "location"; lat?: number; lon?: number; codigo_dane?: string };
@@ -136,6 +139,35 @@ export type RouteCard = {
   tipo_ruta?: "una" | "alternativas" | "secuencia" | "paralelo" | "persona";
   /** Opcional: explicación de la tabla `explicaciones_*.csv` (equipo de Derecho). Nunca la redacta la IA. */
   explicacion?: { titulo: string; texto: string; lo_que_puedes_solicitar?: string; norma?: string } | null;
+  /** Solo en un trámite sin conflicto (submateria_id "FUERA_DE_ALCANCE"): no hay puertas; mostrar `mensaje` y el enlace del trámite. */
+  alcance?: AlcanceInfo | null;
+  /** Ruta completa del motor de ENTIAPP con los datos del caso (pasos con por qué, para qué y norma verificada). */
+  ruta_entiapp?: RutaEntiapp | null;
+};
+export type AlcanceInfo = {
+  en_alcance: boolean;
+  motivo: "tramite_sin_conflicto" | string;
+  mensaje: string;
+  regla?: string;
+  tramite?: { entidad: string; nombre: string; tramite: string; url: string; norma?: string; norma_fuente?: string } | null;
+};
+export type PasoEntiapp = {
+  orden: number; puerta: string; alternativa: boolean; nombre_ciudadano: string; que_haces: string;
+  por_que_aqui: string; para_que: string; norma: string; norma_fuente: string; norma_verificada: boolean;
+  costo?: string; abogado?: string;
+};
+export type RutaEntiapp = {
+  id_situacion: string; nombre?: string; id_variante?: string;
+  tipo_ruta: "una" | "alternativas" | "secuencia" | "paralelo" | "persona" | "varios_temas" | string;
+  conciliar: "si" | "no" | "no_aplica" | string; remitir_a_persona: boolean; urgencia: boolean;
+  puerta_1: string | null; puertas_siguientes: string[]; pasos: PasoEntiapp[];
+  explicacion?: { titulo: string; texto: string; lo_que_puedes_solicitar?: string; norma?: string; norma_verificada?: boolean };
+  checklist?: { lleva?: string[]; ten_en_cuenta?: string[] };
+  reglas_aplicadas: string[];
+  /** Los "clave=valor" con que se decidió. */
+  hechos_usados: string[];
+  /** Si la ruta salió de una situación compleja de familia (FX), la situación de la API de donde partió. */
+  puente_desde?: string;
 };
 
 // ---------- Servidor → cliente ----------
@@ -150,7 +182,7 @@ export type TranscriptPartial = { type: "transcript_partial"; text: string };
 export type TranscriptFinal = { type: "transcript_final"; text: string };
 export type ClarifyingQuestion = { type: "clarifying_question"; questions: string[] };
 export type TokenEvent = { type: "token"; text: string };
-export type RouteCardEvent = { type: "route_card"; card: RouteCard };
+export type RouteCardEvent = { type: "route_card"; card: RouteCard; habla?: Habla };
 export type ErrorCode =
   | "rate_limited" | "bad_message" | "no_session" | "bad_audio" | "llm_unavailable"
   | "internal" | "bad_photo" | "photo_too_big" | "photo_unreadable";
@@ -177,6 +209,32 @@ export type ChatStreamRequest = {
   lon?: number;
   session_token?: string;
   answers?: string[];
+  /** Datos del caso como "clave=valor" (ver TextMessage). */
+  hechos?: string[];
   foto?: Foto | null;
   via?: Via;
+};
+
+// ---------- Preguntas de seguimiento (POST /v1/explicar, contrato §4.9) ----------
+export type TurnoExplicar = { pregunta: string; respuesta: string };
+export type ExplicarRequest = {
+  pregunta: string;
+  card: RouteCard;
+  historial?: TurnoExplicar[];
+  via?: Via;
+  habla?: Habla;
+  /** Cómo tratar a la persona; la app le habla de "tú". */
+  trato?: "usted" | "tu" | "sumerce";
+  session_token?: string;
+};
+/** Parte de "Tus puertas" donde se ve el dato (para llevar ahí a la persona). */
+export type SeccionRuta = "puertas" | "sede" | "checklist" | "conciliacion" | "explicacion";
+export type ExplicarResponse = {
+  respuesta: string;
+  /** La pregunta cuenta otro problema: se manda como relato nuevo al asistente. */
+  nuevo_caso: boolean;
+  /** Si la pregunta muestra peligro: las líneas para llamar. */
+  emergencia?: RouteCard["emergencia"];
+  /** Desde 1.8.0: dónde ve la persona ese dato en "Tus puertas". */
+  seccion?: SeccionRuta | null;
 };

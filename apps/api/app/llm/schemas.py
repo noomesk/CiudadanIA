@@ -9,6 +9,9 @@ from pydantic import BaseModel, Field
 
 from app.schemas.models import Extraction
 
+# Partes de "Tus puertas" a las que el front puede llevar a la persona (POST /v1/explicar).
+Seccion = Literal["puertas", "sede", "checklist", "conciliacion", "explicacion"]
+
 
 class ExtractionLLM(BaseModel):
     submateria_id: str = Field(description="Código de submateria (p. ej. FAM01), ASESORIA o FUERA_DE_ALCANCE")
@@ -36,3 +39,10 @@ class ExtractionLLM(BaseModel):
         data["submateria_id"] = data["submateria_id"].strip().upper()
         data["rama_id"] = data["rama_id"].strip().upper()
         return Extraction(**data)
+
+
+class ExplicacionLLM(BaseModel):
+    """Respuesta a una pregunta de seguimiento sobre la ruta ya entregada (POST /v1/explicar)."""
+    respuesta: str = Field(description="La respuesta para la persona, solo con datos de la tarjeta")
+    nuevo_caso: bool = Field(description="true si la pregunta cuenta un problema distinto al de la tarjeta")
+    seccion: Seccion | None = Field(default=None, description="La parte de la pantalla donde la persona ve ese dato")

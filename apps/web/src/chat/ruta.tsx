@@ -1,7 +1,7 @@
 // Piezas de la ruta reutilizadas por "Tu situación" y "Tus puertas".
 // Migradas de la antigua ResultScreen: mismo contenido, mismos datos, sin inventar nada.
 import { useEffect, useState, type ReactNode } from "react";
-import type { RouteCard } from "../api/protocol";
+import type { Habla, RouteCard } from "../api/protocol";
 import { Icon } from "../components/Icon";
 import { NormaDesplegable } from "../components/NormaDesplegable";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
@@ -23,7 +23,13 @@ export function tipoRuta(card: RouteCard): TipoRuta {
   return "una";
 }
 
-export const isEmergencia = (card: RouteCard) => Boolean(card.emergencia?.lineas.length);
+/**
+ * Emergencia: peligro claro; la tarjeta solo trae las líneas y las puertas de protección (contrato §7.6).
+ * Una tarjeta normal también puede traer líneas (`triggered: false`, p. ej. violencia en la familia):
+ * se muestra el aviso para llamar, pero la ruta sigue igual. Para el aviso, use `hayLineas`.
+ */
+export const isEmergencia = (card: RouteCard) => card.submateria_id === "EMERGENCIA";
+export const hayLineas = (card: RouteCard) => Boolean(card.emergencia?.lineas.length);
 
 export const CERTEZA = {
   alta: { label: "Certeza alta", tone: "success" as const },
@@ -258,13 +264,33 @@ export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: Route
   );
 }
 
+/**
+ * Casillas de "Qué llevar", guardadas solo en el teléfono. La misma lista se marca en el chat y en
+ * "Tus puertas": un evento avisa a las demás copias.
+ */
+export function useChecklist(card: RouteCard) {
+  const key = `entiapp.checklist.${card.submateria_id}`;
+  const leer = (): number[] => { try { return JSON.parse(localStorage.getItem(key) ?? "[]"); } catch { return []; } };
+  const [checked, setChecked] = useState<number[]>(leer);
+  useEffect(() => {
+    setChecked(leer());
+    const sync = (e: Event) => { if ((e as CustomEvent<string>).detail === key) setChecked(leer()); };
+    window.addEventListener("entiapp-checklist", sync);
+    return () => window.removeEventListener("entiapp-checklist", sync);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  const toggle = (i: number) => {
+    const next = checked.includes(i) ? checked.filter((x) => x !== i) : [...checked, i];
+    setChecked(next);
+    try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* sin espacio: queda en pantalla */ }
+    window.dispatchEvent(new CustomEvent("entiapp-checklist", { detail: key }));
+  };
+  return { checked, toggle };
+}
+
 /** Checklist de qué llevar: las casillas quedan guardadas solo en el teléfono. */
 export function Checklist({ card, id }: { card: RouteCard; id?: string }) {
-  const key = `entiapp.checklist.${card.submateria_id}`;
-  const [checked, setChecked] = useState<number[]>(() => {
-    try { return JSON.parse(localStorage.getItem(key) ?? "[]"); } catch { return []; }
-  });
-  useEffect(() => { localStorage.setItem(key, JSON.stringify(checked)); }, [key, checked]);
+  const { checked, toggle } = useChecklist(card);
   const conc = conciliation(card.conciliacion_previa);
   if (!card.que_llevar.length) return null;
   return (
@@ -278,7 +304,7 @@ export function Checklist({ card, id }: { card: RouteCard; id?: string }) {
               <li key={i} className="border-t border-night/10 first:border-t-0">
                 <label className="flex cursor-pointer items-start gap-3 py-3">
                   <input type="checkbox" className="mt-0.5 size-6 shrink-0 accent-night" checked={on}
-                    onChange={() => setChecked((s) => (on ? s.filter((x) => x !== i) : [...s, i]))} />
+                    onChange={() => toggle(i)} />
                   <span className={on ? "text-muted line-through" : ""}>{item}</span>
                 </label>
               </li>
@@ -341,7 +367,7 @@ export function ConciliacionCard({ card }: { card: RouteCard }) {
 }
 
 /** Explicación redactada (llega en streaming) con lectura en voz alta. */
-export function Explicacion({ card, text, streaming }: { card: RouteCard; text: string; streaming: boolean }) {
+export function Explicacion({ card, text, streaming, habla }: { card: RouteCard; text: string; streaming: boolean; habla?: Habla }) {
   const voice = useReadAloud();
   if (!text && !streaming) return null;
   return (
@@ -349,7 +375,7 @@ export function Explicacion({ card, text, streaming }: { card: RouteCard; text: 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <BlockTitle eyebrow="En palabras sencillas">Te lo <span className="serif-em">explicamos</span></BlockTitle>
         {voice.supported && (
-          <Button variant="secondary" icon={voice.speaking ? "stop" : "speaker"} onClick={() => (voice.speaking ? voice.cancel() : voice.speak(speechSummary(card)))} className="min-h-11 px-4 text-sm">
+          <Button variant="secondary" icon={voice.speaking ? "stop" : "speaker"} onClick={() => (voice.speaking ? voice.cancel() : voice.speak(speechSummary(card), habla))} className="min-h-11 px-4 text-sm">
             {voice.speaking ? "Detener" : "Escuchar"}
           </Button>
         )}
@@ -358,6 +384,28 @@ export function Explicacion({ card, text, streaming }: { card: RouteCard; text: 
         {text}
         {streaming && <span className="ml-0.5 inline-block h-5 w-2 animate-pulse bg-night align-middle" />}
       </p>
+    </Card>
+  );
+}
+
+/** Lo que se entendió de la foto del documento (sin datos personales, contrato §7.7). */
+export function Documento({ card }: { card: RouteCard }) {
+  const d = card.documento;
+  if (!d || !(d.tipo_documento || d.asunto_general)) return null;
+  return (
+    <Card tone="cream">
+      <Eyebrow>Tu documento</Eyebrow>
+      <p className="mt-3 text-xl leading-snug tracking-tight">
+        {d.tipo_documento || "Documento"}{d.entidad_emisora ? <span className="text-muted"> · {d.entidad_emisora}</span> : null}
+      </p>
+      {d.asunto_general && <p className="mt-2 text-lg leading-snug">{d.asunto_general}</p>}
+      {d.menciona_plazo && (
+        <p className="mt-4 flex items-start gap-2 rounded-2xl bg-white px-4 py-3 font-medium">
+          <Icon name="info" className="mt-0.5 size-5 shrink-0" strokeWidth={1.8} />
+          El documento menciona un plazo: revísalo con atención y no dejes pasar la fecha.
+        </p>
+      )}
+      <p className="mt-3 text-sm text-muted">La foto se leyó para orientarte y se descartó: no la guardamos.</p>
     </Card>
   );
 }

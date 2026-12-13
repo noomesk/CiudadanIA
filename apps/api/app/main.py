@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import chat_sse, checks, contract, health, monitor, offices, voz, ws
+from app.api import chat_sse, checks, contract, explicar, health, monitor, offices, voz, ws
 from app.config import get_settings
 from app.db import directorio, entities, turnos
 from app.db.local_store import get_store
@@ -57,6 +57,7 @@ def create_app() -> FastAPI:
     app.include_router(offices.router)
     app.include_router(monitor.router)
     app.include_router(voz.router)
+    app.include_router(explicar.router)
     contract.install(app)
     return app
 
