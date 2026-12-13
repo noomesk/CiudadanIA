@@ -177,6 +177,8 @@ body { @apply bg-canvas text-ink font-sans text-base antialiased; }
 
 :focus-visible { outline: 3px solid var(--color-night); outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: var(--color-lime); }
+/* La caja del chat ya marca el foco con su borde lima redondeado (focus-within): sin contorno cuadrado encima. */
+#chat-input:focus-visible { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
