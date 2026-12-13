@@ -12,6 +12,7 @@ Lo que el front puede esperar del backend (`apps/api`) por HTTP, SSE y WebSocket
 |---|---|---|
 | `GET /health` | Qué está configurado (proveedor de IA, base, sesiones) y versiones de datos | 200 |
 | `GET /health/deep` | Llama de verdad a cada servicio externo; guarda el resultado 60 s | 200 si todo responde, 503 si alguno falla |
+| `GET /v1/servicios` | Estado de cada servicio: `fuente` (`nube`, `local` o `apagado`), `estado`, `ms`, `usos` y `respaldos` desde que arrancó la API. Sin URLs, llaves ni textos de error | 200 si todo está en la nube, responde y no usó el respaldo en 5 min; si no, 503 con el mismo cuerpo |
 | `POST /v1/chat/stream` | Una consulta, respuesta en streaming (SSE) | 200 `text/event-stream`; 422 si el cuerpo no es válido |
 | `POST /v1/session/delete` | Borra la sesión anónima `{ "session_token": "…" }` | 200 `{ "type": "session_deleted" }` |
 | `GET /v1/offices?codigo=PER&lat=&lon=` o `&codigo_dane=` | Sedes cercanas de una puerta | 200 lista de `Office`; 404 código desconocido; 422 sin ubicación |

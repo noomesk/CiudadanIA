@@ -905,6 +905,101 @@
           }
         ]
       },
+      "Servicio": {
+        "properties": {
+          "estado": {
+            "enum": [
+              "ok",
+              "error",
+              "off"
+            ],
+            "title": "Estado",
+            "type": "string"
+          },
+          "fuente": {
+            "enum": [
+              "nube",
+              "local",
+              "apagado"
+            ],
+            "title": "Fuente",
+            "type": "string"
+          },
+          "ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ms"
+          },
+          "respaldos": {
+            "default": 0,
+            "title": "Respaldos",
+            "type": "integer"
+          },
+          "ultimo_respaldo_hace_s": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ultimo Respaldo Hace S"
+          },
+          "usos": {
+            "default": 0,
+            "title": "Usos",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "fuente",
+          "estado"
+        ],
+        "title": "Servicio",
+        "type": "object"
+      },
+      "Servicios": {
+        "properties": {
+          "activo_hace_s": {
+            "title": "Activo Hace S",
+            "type": "integer"
+          },
+          "servicios": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Servicio"
+            },
+            "title": "Servicios",
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "degradado"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "todos_en_nube": {
+            "title": "Todos En Nube",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "todos_en_nube",
+          "activo_hace_s",
+          "servicios"
+        ],
+        "title": "Servicios",
+        "type": "object"
+      },
       "SessionDeleted": {
         "description": "Confirmación de `delete_session`.",
         "properties": {
@@ -1453,6 +1548,38 @@
         "summary": "Offices",
         "tags": [
           "offices"
+        ]
+      }
+    },
+    "/v1/servicios": {
+      "get": {
+        "description": "Estado de cada servicio: de dónde sale la información (nube, local o apagado), si responde ahora y\ncuántas veces se usó el servicio o su alternativa local desde que arrancó la API. 503 si alguno no\nestá en la nube, no responde o usó la alternativa local en los últimos 5 minutos.",
+        "operationId": "services_v1_servicios_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Servicios"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Servicios"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Services",
+        "tags": [
+          "health"
         ]
       }
     },

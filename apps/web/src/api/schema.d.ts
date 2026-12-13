@@ -79,6 +79,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/servicios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Services
+         * @description Estado de cada servicio: de dónde sale la información (nube, local o apagado), si responde ahora y
+         *     cuántas veces se usó el servicio o su alternativa local desde que arrancó la API. 503 si alguno no
+         *     está en la nube, no responde o usó la alternativa local en los últimos 5 minutos.
+         */
+        get: operations["services_v1_servicios_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/session/delete": {
         parameters: {
             query?: never;
@@ -521,6 +543,49 @@ export interface components {
             type: "route_card";
         };
         ServerMessage: components["schemas"]["SessionMsg"] | components["schemas"]["StatusMsg"] | components["schemas"]["SessionDeleted"] | components["schemas"]["TranscriptPartial"] | components["schemas"]["TranscriptFinal"] | components["schemas"]["ClarifyingQuestion"] | components["schemas"]["TokenMsg"] | components["schemas"]["RouteCardMsg"] | components["schemas"]["ErrorMsg"] | components["schemas"]["DoneMsg"];
+        /** Servicio */
+        Servicio: {
+            /**
+             * Estado
+             * @enum {string}
+             */
+            estado: "ok" | "error" | "off";
+            /**
+             * Fuente
+             * @enum {string}
+             */
+            fuente: "nube" | "local" | "apagado";
+            /** Ms */
+            ms?: number | null;
+            /**
+             * Respaldos
+             * @default 0
+             */
+            respaldos?: number;
+            /** Ultimo Respaldo Hace S */
+            ultimo_respaldo_hace_s?: number | null;
+            /**
+             * Usos
+             * @default 0
+             */
+            usos?: number;
+        };
+        /** Servicios */
+        Servicios: {
+            /** Activo Hace S */
+            activo_hace_s: number;
+            /** Servicios */
+            servicios: {
+                [key: string]: components["schemas"]["Servicio"];
+            };
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ok" | "degradado";
+            /** Todos En Nube */
+            todos_en_nube: boolean;
+        };
         /**
          * SessionDeleted
          * @description Confirmación de `delete_session`.
@@ -819,6 +884,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    services_v1_servicios_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Servicios"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Servicios"];
                 };
             };
         };
