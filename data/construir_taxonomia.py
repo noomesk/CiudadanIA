@@ -450,6 +450,12 @@ for _sid, _tipo in [("FAM01","familia"),("FAM02","familia"),("CIV01","civil"),("
                     ("LAB01","laboral"),("LAB03","laboral"),("LAB04","laboral"),("LAB05","laboral")]:
     CORR.setdefault(_sid, {})[7] = _otras_mas(_sid, "PER", "JCM")
     CORR[_sid][10] = _nota_mas(_sid, _RESP[_tipo])
+# Laboral: solo se concilia lo que está en discusión (CST arts. 13 a 15, verificado en Croma, Función Pública 199983, 13-dic)
+_IRRENUNCIABLE = ("En una conciliación laboral solo se puede negociar lo que está en discusión: el Código Sustantivo del Trabajo "
+                  "(arts. 13, 14 y 15) dice que los derechos mínimos, ciertos e indiscutibles, como el salario mínimo o las "
+                  "prestaciones ya causadas, son irrenunciables y no se pueden rebajar ni perdonar en un acuerdo.")
+for _sid in ("LAB01", "LAB03", "LAB04", "LAB05"):
+    CORR[_sid][10] = (CORR[_sid][10] + " " + _IRRENUNCIABLE).strip()
 # Conciliar antes: depende (la ficha de requisitos ya lo explica)
 CORR["PEN01"][9] = "depende"
 CORR["CIV02"][9] = "depende"
