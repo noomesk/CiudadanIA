@@ -788,7 +788,7 @@
             "title": "Session Token"
           },
           "trato": {
-            "default": "usted",
+            "default": "tu",
             "enum": [
               "usted",
               "tu",
