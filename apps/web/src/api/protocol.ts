@@ -1,5 +1,5 @@
 // Tipos del protocolo cliente/servidor. Espejo manual de los modelos Pydantic del backend
-// (apps/api/app/schemas, versión 1.2.0 de /openapi.json). Contrato del front: docs/contrato-front.md.
+// (apps/api/app/schemas, versión 1.4.0 de docs/contrato-api.md). Contrato del front: docs/contrato-front.md.
 // `npm run gen:api` genera los tipos oficiales.
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";
@@ -21,16 +21,66 @@ export type ClientMessage = StartSession | TextMessage | AudioChunk | AudioEnd |
 
 // ---------- RouteCard ----------
 export type Certeza = "alta" | "media" | "baja";
+/** Canal oficial en línea de una puerta (§7.3). */
+export type Canal = {
+  nombre: string;
+  url: string;
+  tipo: "radicar" | "informacion" | string;
+  costo?: string;
+  requiere_abogado?: string;
+  verificado_en?: string;
+};
+/** Número listo para marcar, normalizado por el backend con el plan de la CRC (§7.4.1). */
+export type TelefonoApi = {
+  texto: string;
+  marcar: string;
+  ext: string;
+  tipo: "fijo" | "celular" | "linea_gratuita" | "corto";
+  tel_url: string;
+  whatsapp_url: string | null;
+};
+/** Rutas a la sede sin el origen de la persona (§7.4.2). */
+export type ComoLlegar = {
+  precision: "exacta" | "cuadra" | "aproximada" | "direccion";
+  nota: string;
+  ver_mapa: string;
+  carro: string;
+  transporte_publico: string;
+  a_pie: string;
+  bicicleta: string;
+  waze: string;
+};
+export type CentroConciliacion = {
+  nombre: string;
+  tipo?: string;
+  gratuito?: boolean;
+  direccion?: string;
+  telefono?: string;
+  correo?: string;
+  telefonos?: TelefonoApi[];
+  correo_url?: string;
+};
+/** Dónde conciliar gratis en el municipio (§7.5). */
+export type ConciliacionInfo = {
+  requisito: string;
+  municipio: string;
+  gratuitos: CentroConciliacion[];
+  total_en_municipio?: number;
+  gratuitos_en_municipio?: number;
+  nota?: string;
+  directorio_url?: string;
+};
 export type Puerta = {
   codigo: string;
   nombre: string;
+  en_linea?: Canal[];
   /** "Primera puerta", "Aplica", "Solo orienta"… */
   rol?: string;
   que_atiende?: string;
   norma?: string;
 };
 export type Fuente = { titulo: string; url?: string | null; ref: string };
-export type LineaEmergencia = { numero: string; descripcion: string };
+export type LineaEmergencia = { numero: string; descripcion: string; tel_url?: string };
 export type Sede = {
   nombre: string;
   tipo?: string;
@@ -45,6 +95,11 @@ export type Sede = {
   lat?: number | null;
   lon?: number | null;
   mapa_url?: string;
+  /** Para los botones de llamar (si viene vacía, no se pinta "Llamar"). `telefono` es solo texto. */
+  telefonos?: TelefonoApi[];
+  correo_url?: string;
+  como_llegar?: ComoLlegar | null;
+  vcard?: string;
 };
 /** Lo que el backend entendió de la foto de un documento (sin datos personales). */
 export type LecturaDocumento = { tipo_documento: string; entidad_emisora: string; asunto_general: string; menciona_plazo: boolean };
@@ -60,6 +115,7 @@ export type RouteCard = {
   paso_previo: string | null;
   /** Valor de la taxonomía: "requisito" | "opcional" | "depende" | "no aplica" | "no se concilia", o una frase de una regla. */
   conciliacion_previa: string;
+  conciliacion?: ConciliacionInfo | null;
   primera_puerta: Puerta[];
   otras_puertas: Puerta[];
   si_no_hay_acuerdo: string | null;
@@ -100,6 +156,7 @@ export type ErrorCode =
   | "internal" | "bad_photo" | "photo_too_big" | "photo_unreadable";
 export type ErrorEvent = { type: "error"; code: ErrorCode | string; message: string; fallback?: "guided_mode" | string | null };
 export type DoneEvent = { type: "done" };
+export type SessionDeletedEvent = { type: "session_deleted" };
 export type ServerEvent =
   | SessionEvent
   | StatusEvent
@@ -109,7 +166,8 @@ export type ServerEvent =
   | TokenEvent
   | RouteCardEvent
   | ErrorEvent
-  | DoneEvent;
+  | DoneEvent
+  | SessionDeletedEvent;
 
 // ---------- SSE ----------
 export type ChatStreamRequest = {

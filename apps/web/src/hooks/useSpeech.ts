@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+/** ¿El navegador reconoce voz? Firefox no: ahí se oculta el micrófono (contrato §10). */
+export const vozSoportada = typeof window !== "undefined" && Boolean(window.SpeechRecognition ?? window.webkitSpeechRecognition);
+
 /** Dictado con Web Speech API (gratis, es-CO). Chrome Android lo soporta. */
 export function useDictation(onFinal: (text: string) => void) {
   const Ctor = typeof window !== "undefined" ? window.SpeechRecognition ?? window.webkitSpeechRecognition : undefined;
@@ -55,7 +58,12 @@ export function useReadAloud() {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "es-CO";
       u.rate = 0.92;
-      const voice = window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("es"));
+      // Contrato §10: una voz local (localService) no saca el texto del teléfono; las "Google …" sí.
+      const es = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("es"));
+      const voice = es.find((v) => v.localService && v.lang === "es-CO")
+        ?? es.find((v) => v.localService && /es-(US|MX|419)/.test(v.lang))
+        ?? es.find((v) => v.localService)
+        ?? es[0];
       if (voice) u.voice = voice;
       u.onend = () => setSpeaking(false);
       u.onerror = () => setSpeaking(false);

@@ -9,7 +9,7 @@ import type { Ubicacion } from "../hooks/usePrefs";
 import { useReadAloud } from "../hooks/useSpeech";
 import { useLlamar } from "./llamar";
 import municipios from "../mocks/municipios.json";
-import { parseTelefono } from "../lib/telefono";
+import { fromApi, parseTelefono, type Telefono } from "../lib/telefono";
 
 export type TipoRuta = "una" | "alternativas" | "secuencia" | "paralelo" | "persona";
 
@@ -108,7 +108,7 @@ export function UrgenciaBanner({ card, compact }: { card: RouteCard; compact?: b
       </p>
       <div className={`mt-3 flex flex-wrap gap-2 ${compact ? "" : "sm:mt-5"}`}>
         {lineas.map((l) => (
-          <a key={l.numero} href={`tel:${parseTelefono(l.numero)?.tel ?? l.numero}`} onClick={onCall(parseTelefono(l.numero) ?? l.numero, l.descripcion)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-night transition hover:bg-lime">
+          <a key={l.numero} href={l.tel_url || `tel:${parseTelefono(l.numero)?.tel ?? l.numero}`} onClick={onCall(parseTelefono(l.numero) ?? l.numero, l.descripcion)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-night transition hover:bg-lime">
             <Icon name="phone" className="size-4" strokeWidth={1.8} />
             <span className="font-semibold">{l.numero}</span>
             {!compact && <span className="text-sm">{l.descripcion}</span>}
@@ -182,7 +182,12 @@ function daneDeSede(municipio: string, ubicacion: Ubicacion): string | null {
 /** ¿Dónde queda? — pregunta la ubicación antes de mostrar una sede. */
 export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: RouteCard; ubicacion: Ubicacion; onPickUbicacion: () => void; id?: string }) {
   const sede = card.sede;
-  const tel = sede ? parseTelefono(sede.telefono, daneDeSede(sede.municipio, ubicacion)) : null;
+  // Contrato 1.4.0: los botones usan `telefonos` del backend; si viene vacía, no hay botón "Llamar".
+  // Los datos de ejemplo (sin `telefonos`) pasan por el normalizador propio.
+  const tel: Telefono | null = !sede ? null
+    : sede.telefonos ? (sede.telefonos[0] ? fromApi(sede.telefonos[0]) : null)
+    : parseTelefono(sede.telefono, daneDeSede(sede.municipio, ubicacion));
+  const telTexto = sede?.telefonos ? sede.telefono : tel ? `${tel.display}${tel.ext ? ` · ext. ${tel.ext}` : ""}` : "";
   const { onCall, dialog } = useLlamar();
   const header = (
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -196,7 +201,7 @@ export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: Route
         <Card tone="cream">
           <Eyebrow>Antes de decirte dónde queda</Eyebrow>
           <h2 className="mt-3 text-2xl leading-tight tracking-tight sm:text-3xl">¿En qué <span className="serif-em">municipio</span> te encuentras?</h2>
-          <p className="mt-2 max-w-xl">Así te mostramos la sede más cercana a ti. Puedes elegirlo de la lista o usar tu ubicación; no la guardamos en el servidor.</p>
+          <p className="mt-2 max-w-xl">Así te mostramos la sede más cercana a ti. Puedes elegirlo de la lista o usar tu ubicación; no la guardamos: se olvida al cerrar la página.</p>
           <Button icon="pin" trailing="arrow" onClick={onPickUbicacion} className="mt-5">Ver sedes cerca de mí</Button>
         </Card>
       </div>
@@ -225,13 +230,27 @@ export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: Route
         <dl className="mt-3 grid gap-1.5 text-muted">
           {sede.direccion && <div className="flex gap-2"><dt className="sr-only">Dirección</dt><Icon name="pin" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{sede.direccion}, {sede.municipio}</dd></div>}
           {sede.horario && <div className="flex gap-2"><dt className="sr-only">Horario</dt><Icon name="clock" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{sede.horario}</dd></div>}
-          {tel && <div className="flex gap-2"><dt className="sr-only">Teléfono</dt><Icon name="phone" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{tel.display}{tel.ext && ` · ext. ${tel.ext}`}</dd></div>}
+          {telTexto && <div className="flex gap-2"><dt className="sr-only">Teléfono</dt><Icon name="phone" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{telTexto}</dd></div>}
+          {sede.correo_url && <div className="flex gap-2"><dt className="sr-only">Correo</dt><Icon name="send" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd><a href={sede.correo_url} className="link-line hover:opacity-70">{sede.correo_url.replace(/^mailto:/, "")}</a></dd></div>}
         </dl>
         {sede.nota && <p className="mt-3 rounded-xl bg-cream px-3 py-2 text-sm">{sede.nota}</p>}
+        {/* Con precisión aproximada o solo dirección, la nota va antes de los botones de ruta (§7.4.3). */}
+        {sede.como_llegar?.nota && <p className="mt-3 rounded-xl bg-mist px-3 py-2 text-sm">{sede.como_llegar.nota}</p>}
         <div className="mt-4 flex flex-wrap gap-2">
-          {sede.direccion && <Button href={mapsUrl(`${sede.direccion}, ${sede.municipio}, Colombia`)} trailing="arrow">Cómo llegar</Button>}
-          {tel && <Button href={`tel:${tel.tel}`} onClick={onCall(tel, sede.nombre)} icon="phone" variant="secondary">Llamar</Button>}
+          {sede.como_llegar ? (
+            <Button href={sede.como_llegar.transporte_publico} trailing="arrow">Cómo llegar</Button>
+          ) : sede.direccion && <Button href={mapsUrl(`${sede.direccion}, ${sede.municipio}, Colombia`)} trailing="arrow">Cómo llegar</Button>}
+          {tel && <Button href={tel.href ?? `tel:${tel.tel}`} onClick={onCall(tel, sede.nombre)} icon="phone" variant="secondary">Llamar</Button>}
         </div>
+        {sede.como_llegar && (
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <span className="text-muted">Otras rutas:</span>
+            <a href={sede.como_llegar.a_pie} target="_blank" rel="noreferrer" className="link-line hover:opacity-70">A pie</a>
+            <a href={sede.como_llegar.carro} target="_blank" rel="noreferrer" className="link-line hover:opacity-70">En carro</a>
+            <a href={sede.como_llegar.bicicleta} target="_blank" rel="noreferrer" className="link-line hover:opacity-70">En bicicleta</a>
+            <a href={sede.como_llegar.waze} target="_blank" rel="noreferrer" className="link-line hover:opacity-70">Waze</a>
+          </p>
+        )}
         <p className="mt-4 text-xs text-muted">Dato de: {sede.fuente}. Confírmalo antes de ir.</p>
         {dialog}
       </Card>
@@ -281,7 +300,9 @@ export function Checklist({ card, id }: { card: RouteCard; id?: string }) {
 
 export function ConciliacionCard({ card }: { card: RouteCard }) {
   const conc = conciliation(card.conciliacion_previa);
+  const { onCall, dialog } = useLlamar();
   if (!conc) return null;
+  const info = card.conciliacion;
   return (
     <Card tone="night">
       <Eyebrow className="text-white">¿Hay que conciliar antes?</Eyebrow>
@@ -289,6 +310,32 @@ export function ConciliacionCard({ card }: { card: RouteCard }) {
         {conc.tone === "warning" ? <span className="serif-em text-lime">{conc.label}</span> : conc.label}
       </p>
       {concDetail(card) && <p className="mt-3 text-white/65">{concDetail(card)}</p>}
+      {/* Dónde conciliar gratis en el municipio (contrato §7.5). */}
+      {info && info.gratuitos.length > 0 && (
+        <div className="mt-5 border-t border-white/15 pt-4">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/60">Dónde conciliar gratis{info.municipio ? ` en ${info.municipio.toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase())}` : ""}</p>
+          <ul className="mt-3 grid gap-3">
+            {info.gratuitos.map((c) => {
+              const t = c.telefonos?.[0] ? fromApi(c.telefonos[0]) : null;
+              return (
+                <li key={c.nombre} className="rounded-2xl bg-white/10 p-4">
+                  <p className="leading-snug">{c.nombre}</p>
+                  {c.direccion && <p className="mt-1 text-sm text-white/65">{c.direccion}</p>}
+                  {(t || c.correo_url) && (
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                      {t && <a href={t.href ?? `tel:${t.tel}`} onClick={onCall(t, c.nombre)} className="link-line text-lime hover:opacity-80">Llamar · {t.display}</a>}
+                      {c.correo_url && <a href={c.correo_url} className="link-line text-white/80 hover:opacity-80">Escribir correo</a>}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {info.nota && <p className="mt-3 text-sm text-white/65">{info.nota}</p>}
+          {info.directorio_url && <a href={info.directorio_url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm link-line hover:opacity-80">Ver todos los centros en el directorio oficial (SICAAC)</a>}
+        </div>
+      )}
+      {dialog}
     </Card>
   );
 }
