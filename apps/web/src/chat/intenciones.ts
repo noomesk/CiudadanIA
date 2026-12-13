@@ -154,7 +154,8 @@ const LISTA: Intencion[] = [
       const d = card.primera_puerta[0];
       if (!d) return null;
       const partes = [d.que_atiende ? `${d.nombre} atiende ${minus(punto(d.que_atiende))}` : `Tu primera puerta es ${d.nombre}.`];
-      if (d.rol) partes.push(`Para tu caso es: ${minus(punto(d.rol))}`);
+      // El rol de la taxonomía ("Aplica", "Primera puerta", "Solo orienta") es una etiqueta interna: solo se dice si explica algo.
+      if (d.rol && !/^(aplica|primera puerta|solo orienta|orienta)\.?$/i.test(d.rol.trim())) partes.push(`Para tu caso: ${minus(punto(d.rol))}`);
       return { texto: partes.join(" "), seccion: "puertas" };
     },
   },

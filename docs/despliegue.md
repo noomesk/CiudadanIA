@@ -1,4 +1,13 @@
-# Despliegue del backend
+# Despliegue
+
+| | App (front) | API (backend) |
+|---|---|---|
+| URL | https://enti-app.vercel.app | https://ciudadania-api.vercel.app |
+| Proyecto de Vercel | `enti-app` (equipo del front), conectado a GitHub | `ciudadania-api`, sin conexión a GitHub |
+| Cómo se publica | Solo: cada commit a `main` se publica; las otras ramas dan vistas previas | `scripts/desplegar_vercel.sh` desde `main` (abajo) |
+| Orden al cambiar el contrato | Después de la API | Primero |
+
+## Backend
 
 | | |
 |---|---|
@@ -7,7 +16,7 @@
 | SSE | `POST https://ciudadania-api.vercel.app/v1/chat/stream` |
 | Documentación interactiva | https://ciudadania-api.vercel.app/docs |
 | Estado de los servicios | https://ciudadania-api.vercel.app/v1/servicios |
-| Contrato | `docs/contrato-api.md` y `contracts/openapi.json` (versión 1.3.0) |
+| Contrato | `docs/contrato-api.md` y `contracts/openapi.json` (versión 1.9.0) |
 | Orígenes | Cualquiera (`ALLOWED_ORIGINS=*`) |
 | Dónde corre | Vercel, proyecto `ciudadania-api` (plan Hobby), imagen de contenedor `Dockerfile.vercel` con Fluid compute |
 
