@@ -856,6 +856,57 @@
         "title": "EmergencyLine",
         "type": "object"
       },
+      "Entidades": {
+        "properties": {
+          "datos": {
+            "$ref": "#/components/schemas/EntidadesDatos"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "meta",
+          "datos"
+        ],
+        "title": "Entidades",
+        "type": "object"
+      },
+      "EntidadesDatos": {
+        "properties": {
+          "pasos": {
+            "description": "[{de, de_nombre, a, a_nombre, consultas}]: primera puerta → siguiente",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Pasos",
+            "type": "array"
+          },
+          "primera": {
+            "description": "[{entidad, nombre, consultas}]: entidad en la primera puerta de la ruta",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Primera",
+            "type": "array"
+          },
+          "siguientes": {
+            "description": "[{entidad, nombre, consultas}]: entidad entre las puertas siguientes",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Siguientes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "primera",
+          "siguientes",
+          "pasos"
+        ],
+        "title": "EntidadesDatos",
+        "type": "object"
+      },
       "ErrorMsg": {
         "description": "Algo falló. El turno igual termina con `done`. `message` se puede mostrar tal cual.",
         "properties": {
@@ -905,6 +956,106 @@
           "fallback"
         ],
         "title": "ErrorMsg",
+        "type": "object"
+      },
+      "EventoInteraccion": {
+        "additionalProperties": false,
+        "description": "Lo mínimo de una interacción. Nada de texto libre, coordenadas de la persona ni el token de sesión.",
+        "properties": {
+          "codigo_dane": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{5}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Municipio (código DANE) de la sede o el elegido por la persona",
+            "title": "Codigo Dane"
+          },
+          "entidad": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z][A-Z0-9_]{0,11}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Código de la puerta (COM, FIS…)",
+            "title": "Entidad"
+          },
+          "linea": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Línea corta para llamar_linea",
+            "title": "Linea"
+          },
+          "sede_id": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9_-]{1,24}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`Office.id` de la tarjeta (desde 1.12.0); si viene, la entidad y el municipio salen de la sede",
+            "title": "Sede Id"
+          },
+          "sesion": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9_-]{16,128}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Id anónimo de la visita (p. ej. crypto.randomUUID() en sessionStorage). NO el session_token. Se guarda con hash y nunca se publica",
+            "title": "Sesion"
+          },
+          "tipo": {
+            "description": "clic_mapa: abrió el mapa; clic_sede: tocó una sede; como_llegar: pidió la ruta a la sede; abrir_puertas: abrió \"Tus puertas\"; llamar_linea: tocó una línea (155, 123…); llamar_sede: tocó el teléfono de una sede",
+            "enum": [
+              "clic_mapa",
+              "clic_sede",
+              "como_llegar",
+              "abrir_puertas",
+              "llamar_linea",
+              "llamar_sede"
+            ],
+            "title": "Tipo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tipo"
+        ],
+        "title": "EventoInteraccion",
+        "type": "object"
+      },
+      "EventoRegistrado": {
+        "properties": {
+          "registrado": {
+            "default": true,
+            "title": "Registrado",
+            "type": "boolean"
+          }
+        },
+        "title": "EventoRegistrado",
         "type": "object"
       },
       "Explicacion": {
@@ -1095,6 +1246,19 @@
           "nuevo_caso"
         ],
         "title": "ExplicarResponse",
+        "type": "object"
+      },
+      "Fila": {
+        "additionalProperties": true,
+        "description": "Una fila de una lista. `otros: true` es la fila que junta las celdas pequeñas.",
+        "properties": {
+          "otros": {
+            "default": false,
+            "title": "Otros",
+            "type": "boolean"
+          }
+        },
+        "title": "Fila",
         "type": "object"
       },
       "FraseEspera": {
@@ -1330,6 +1494,240 @@
         "title": "LocationMsg",
         "type": "object"
       },
+      "Mapa": {
+        "properties": {
+          "datos": {
+            "$ref": "#/components/schemas/MapaDatos"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "meta",
+          "datos"
+        ],
+        "title": "Mapa",
+        "type": "object"
+      },
+      "MapaDatos": {
+        "properties": {
+          "interacciones": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Entero, o \"<5\" (en general \"<k\") si es menor que k: suprimido",
+            "title": "Interacciones"
+          },
+          "lineas": {
+            "description": "[{linea, llamadas}]: líneas de atención (155, 123, 141…)",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Lineas",
+            "type": "array"
+          },
+          "por_entidad": {
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Por Entidad",
+            "type": "array"
+          },
+          "por_municipio": {
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Por Municipio",
+            "type": "array"
+          },
+          "por_periodo": {
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Por Periodo",
+            "type": "array"
+          },
+          "por_sede": {
+            "description": "[{sede_id, nombre, entidad, entidad_nombre, codigo_dane, municipio, departamento, lat, lon, interacciones}]: coordenadas de la sede (pública)",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Por Sede",
+            "type": "array"
+          },
+          "por_tipo": {
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Por Tipo",
+            "type": "array"
+          }
+        },
+        "required": [
+          "interacciones",
+          "por_tipo",
+          "por_entidad",
+          "por_sede",
+          "por_municipio",
+          "lineas",
+          "por_periodo"
+        ],
+        "title": "MapaDatos",
+        "type": "object"
+      },
+      "Materias": {
+        "properties": {
+          "datos": {
+            "$ref": "#/components/schemas/MateriasDatos"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "meta",
+          "datos"
+        ],
+        "title": "Materias",
+        "type": "object"
+      },
+      "MateriasDatos": {
+        "properties": {
+          "materias": {
+            "description": "[{materia, nombre, consultas}]: rama del derecho (FAM, LAB, PEN…)",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Materias",
+            "type": "array"
+          },
+          "submaterias": {
+            "description": "[{submateria, nombre, materia, consultas}]: código de la taxonomía",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Submaterias",
+            "type": "array"
+          }
+        },
+        "required": [
+          "materias",
+          "submaterias"
+        ],
+        "title": "MateriasDatos",
+        "type": "object"
+      },
+      "Meta": {
+        "properties": {
+          "desde": {
+            "format": "date",
+            "title": "Desde",
+            "type": "string"
+          },
+          "filtros": {
+            "additionalProperties": true,
+            "description": "Filtros aplicados (los que se mandaron)",
+            "title": "Filtros",
+            "type": "object"
+          },
+          "fuente": {
+            "description": "local o clickhouse",
+            "title": "Fuente",
+            "type": "string"
+          },
+          "generado": {
+            "format": "date-time",
+            "title": "Generado",
+            "type": "string"
+          },
+          "hasta": {
+            "format": "date",
+            "title": "Hasta",
+            "type": "string"
+          },
+          "k_minimo": {
+            "description": "Ningún conteo menor se publica (5; 10 si se piden solo casos de protección: proteccion=true, regla=proteccion*, EMERGENCIA)",
+            "title": "K Minimo",
+            "type": "integer"
+          },
+          "nota": {
+            "default": "Datos agregados y anónimos. Ningún conteo menor que k_minimo se publica: sale como \"<k\" o junto en \"otros\". Una consulta es un turno de conversación; una persona puede hacer varias. Ver docs/metricas-ciudadanas.md.",
+            "title": "Nota",
+            "type": "string"
+          }
+        },
+        "required": [
+          "desde",
+          "hasta",
+          "filtros",
+          "k_minimo",
+          "generado",
+          "fuente"
+        ],
+        "title": "Meta",
+        "type": "object"
+      },
+      "Municipios": {
+        "properties": {
+          "datos": {
+            "$ref": "#/components/schemas/MunicipiosDatos"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "meta",
+          "datos"
+        ],
+        "title": "Municipios",
+        "type": "object"
+      },
+      "MunicipiosDatos": {
+        "properties": {
+          "lugares": {
+            "description": "[{codigo_dane, municipio, departamento, consultas}] o [{departamento_codigo, departamento, consultas}]",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Lugares",
+            "type": "array"
+          },
+          "nivel": {
+            "enum": [
+              "municipio",
+              "departamento"
+            ],
+            "title": "Nivel",
+            "type": "string"
+          },
+          "sin_ubicacion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Entero, o \"<5\" (en general \"<k\") si es menor que k: suprimido",
+            "title": "Sin Ubicacion"
+          }
+        },
+        "required": [
+          "nivel",
+          "lugares",
+          "sin_ubicacion"
+        ],
+        "title": "MunicipiosDatos",
+        "type": "object"
+      },
       "NaturalezaLaboral": {
         "description": "Desde 1.11.0: si el asunto laboral se puede conciliar (art. 53 de la Constitución, arts. 13 a 15 del CST).",
         "properties": {
@@ -1429,6 +1827,12 @@
             "title": "Horario",
             "type": "string"
           },
+          "id": {
+            "default": "",
+            "description": "Desde 1.12.0: id de la sede en la matriz de sedes (p. ej. LA4680); vacío si viene del directorio municipal. El front lo manda en POST /v1/metricas/eventos al tocar la sede",
+            "title": "Id",
+            "type": "string"
+          },
           "lat": {
             "anyOf": [
               {
@@ -1515,7 +1919,8 @@
           "telefonos",
           "correo_url",
           "como_llegar",
-          "vcard"
+          "vcard",
+          "id"
         ],
         "title": "Office",
         "type": "object"
@@ -1630,6 +2035,135 @@
           "a_quien"
         ],
         "title": "Referral",
+        "type": "object"
+      },
+      "Resumen": {
+        "properties": {
+          "datos": {
+            "$ref": "#/components/schemas/ResumenDatos"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "meta",
+          "datos"
+        ],
+        "title": "Resumen",
+        "type": "object"
+      },
+      "ResumenDatos": {
+        "properties": {
+          "con_croma": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Turnos que consultaron fuentes oficiales con Croma",
+            "title": "Con Croma"
+          },
+          "con_municipio": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Entero, o \"<5\" (en general \"<k\") si es menor que k: suprimido",
+            "title": "Con Municipio"
+          },
+          "con_pregunta_de_aclaracion": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Entero, o \"<5\" (en general \"<k\") si es menor que k: suprimido",
+            "title": "Con Pregunta De Aclaracion"
+          },
+          "con_ruta": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Turnos que terminaron con una ruta de entidades",
+            "title": "Con Ruta"
+          },
+          "consultas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Entero, o \"<5\" (en general \"<k\") si es menor que k: suprimido",
+            "title": "Consultas"
+          },
+          "por_canal": {
+            "description": "[{canal: texto|voz, consultas}]",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Por Canal",
+            "type": "array"
+          },
+          "por_etapa": {
+            "description": "[{etapa: ninguna|acuerdo_incumplido|sin_acuerdo, consultas}]",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Por Etapa",
+            "type": "array"
+          },
+          "por_regla_primer_nivel": {
+            "description": "[{regla, consultas}]: saludo, vago, proteccion, relato…",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Por Regla Primer Nivel",
+            "type": "array"
+          },
+          "proteccion_o_emergencia": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Sin detalle del motivo. k = 10",
+            "title": "Proteccion O Emergencia"
+          }
+        },
+        "required": [
+          "consultas",
+          "con_ruta",
+          "con_pregunta_de_aclaracion",
+          "proteccion_o_emergencia",
+          "con_croma",
+          "con_municipio",
+          "por_canal",
+          "por_regla_primer_nivel",
+          "por_etapa"
+        ],
+        "title": "ResumenDatos",
         "type": "object"
       },
       "RouteCard": {
@@ -2047,6 +2581,50 @@
         "title": "Sentencia",
         "type": "object"
       },
+      "Serie": {
+        "properties": {
+          "datos": {
+            "$ref": "#/components/schemas/SerieDatos"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "meta",
+          "datos"
+        ],
+        "title": "Serie",
+        "type": "object"
+      },
+      "SerieDatos": {
+        "properties": {
+          "periodo": {
+            "description": "Con un filtro de protección, nunca por día",
+            "enum": [
+              "dia",
+              "semana",
+              "mes"
+            ],
+            "title": "Periodo",
+            "type": "string"
+          },
+          "puntos": {
+            "description": "[{inicio: AAAA-MM-DD, consultas}]; la semana empieza el lunes",
+            "items": {
+              "$ref": "#/components/schemas/Fila"
+            },
+            "title": "Puntos",
+            "type": "array"
+          }
+        },
+        "required": [
+          "periodo",
+          "puntos"
+        ],
+        "title": "SerieDatos",
+        "type": "object"
+      },
       "ServerMessage": {
         "discriminator": {
           "mapping": {
@@ -2229,7 +2807,7 @@
             "type": "string"
           },
           "version": {
-            "default": "1.11.0",
+            "default": "1.12.0",
             "description": "Versión del contrato de la API",
             "title": "Version",
             "type": "string"
@@ -2815,7 +3393,7 @@
   "info": {
     "description": "Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
     "title": "CiudadanIA · ¿A qué puerta toco?",
-    "version": "1.11.0"
+    "version": "1.12.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -2963,6 +3541,54 @@
         ]
       }
     },
+    "/v1/metricas/eventos": {
+      "post": {
+        "description": "Registra una interacción del front para las métricas públicas (ver docs/guia-front-metricas.md).",
+        "operationId": "registrar_evento_v1_metricas_eventos_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventoInteraccion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventoRegistrado"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "description": "Origen no permitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Límite por IP"
+          }
+        },
+        "summary": "Registrar Evento",
+        "tags": [
+          "métricas públicas"
+        ]
+      }
+    },
     "/v1/offices": {
       "get": {
         "operationId": "offices_v1_offices_get",
@@ -3074,6 +3700,1604 @@
         "summary": "Offices",
         "tags": [
           "offices"
+        ]
+      }
+    },
+    "/v1/publico/metricas/entidades": {
+      "get": {
+        "description": "A dónde se remite a la persona: entidades en la primera puerta, en las siguientes y los pasos entre ellas.",
+        "operationId": "entidades_v1_publico_metricas_entidades_get",
+        "parameters": [
+          {
+            "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+            "in": "query",
+            "name": "desde",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+              "title": "Desde"
+            }
+          },
+          {
+            "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+            "in": "query",
+            "name": "hasta",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+              "title": "Hasta"
+            }
+          },
+          {
+            "description": "Código DANE del municipio",
+            "in": "query",
+            "name": "municipio",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{5}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del municipio",
+              "title": "Municipio"
+            }
+          },
+          {
+            "description": "Código DANE del departamento",
+            "in": "query",
+            "name": "departamento",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del departamento",
+              "title": "Departamento"
+            }
+          },
+          {
+            "description": "Rama: FAM, LAB, PEN, CIV…",
+            "in": "query",
+            "name": "materia",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Rama: FAM, LAB, PEN, CIV…",
+              "title": "Materia"
+            }
+          },
+          {
+            "description": "Código: FAM01, LAB02…",
+            "in": "query",
+            "name": "submateria",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z0-9_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: FAM01, LAB02…",
+              "title": "Submateria"
+            }
+          },
+          {
+            "description": "Código: COM, FIS, PER…",
+            "in": "query",
+            "name": "entidad",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z][A-Z0-9_]{0,11}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: COM, FIS, PER…",
+              "title": "Entidad"
+            }
+          },
+          {
+            "in": "query",
+            "name": "canal",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "texto",
+                    "voz"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Canal"
+            }
+          },
+          {
+            "description": "Regla de primer nivel",
+            "in": "query",
+            "name": "regla",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "proteccion_urgente",
+                    "proteccion",
+                    "amenaza_sin_contexto",
+                    "saludo",
+                    "vago",
+                    "sin_sentido",
+                    "vago_llm",
+                    "ajeno",
+                    "ajeno_llm",
+                    "mecanismo",
+                    "abogado_gratis",
+                    "contraparte",
+                    "acuerdo",
+                    "relato"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Regla de primer nivel",
+              "title": "Regla"
+            }
+          },
+          {
+            "description": "Solo protección o emergencia (k = 10)",
+            "in": "query",
+            "name": "proteccion",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Solo protección o emergencia (k = 10)",
+              "title": "Proteccion"
+            }
+          },
+          {
+            "description": "Consultó fuentes oficiales con Croma",
+            "in": "query",
+            "name": "croma",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Consultó fuentes oficiales con Croma",
+              "title": "Croma"
+            }
+          },
+          {
+            "in": "query",
+            "name": "etapa",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ninguna",
+                    "acuerdo_incumplido",
+                    "sin_acuerdo"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Etapa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Entidades"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Límite por IP"
+          },
+          "503": {
+            "description": "Almacén de eventos sin respuesta"
+          }
+        },
+        "summary": "Entidades",
+        "tags": [
+          "métricas públicas"
+        ]
+      }
+    },
+    "/v1/publico/metricas/mapa": {
+      "get": {
+        "description": "Lo que la persona toca en la app: clics en el mapa o en una sede, \"Tus puertas\" y llamadas a una línea.\nLa sede trae su ubicación pública (municipio, departamento y coordenadas de la sede).",
+        "operationId": "mapa_v1_publico_metricas_mapa_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "desde",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Desde"
+            }
+          },
+          {
+            "in": "query",
+            "name": "hasta",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hasta"
+            }
+          },
+          {
+            "in": "query",
+            "name": "municipio",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{5}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Municipio"
+            }
+          },
+          {
+            "in": "query",
+            "name": "departamento",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Departamento"
+            }
+          },
+          {
+            "in": "query",
+            "name": "entidad",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z][A-Z0-9_]{0,11}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Entidad"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tipo",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "clic_mapa",
+                    "clic_sede",
+                    "como_llegar",
+                    "abrir_puertas",
+                    "llamar_linea",
+                    "llamar_sede"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tipo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mapa"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Límite por IP"
+          },
+          "503": {
+            "description": "Almacén de eventos sin respuesta"
+          }
+        },
+        "summary": "Mapa",
+        "tags": [
+          "métricas públicas"
+        ]
+      }
+    },
+    "/v1/publico/metricas/materias": {
+      "get": {
+        "description": "Rama del derecho (familia, laboral, penal…) y submateria de la taxonomía.",
+        "operationId": "materias_v1_publico_metricas_materias_get",
+        "parameters": [
+          {
+            "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+            "in": "query",
+            "name": "desde",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+              "title": "Desde"
+            }
+          },
+          {
+            "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+            "in": "query",
+            "name": "hasta",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+              "title": "Hasta"
+            }
+          },
+          {
+            "description": "Código DANE del municipio",
+            "in": "query",
+            "name": "municipio",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{5}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del municipio",
+              "title": "Municipio"
+            }
+          },
+          {
+            "description": "Código DANE del departamento",
+            "in": "query",
+            "name": "departamento",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del departamento",
+              "title": "Departamento"
+            }
+          },
+          {
+            "description": "Rama: FAM, LAB, PEN, CIV…",
+            "in": "query",
+            "name": "materia",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Rama: FAM, LAB, PEN, CIV…",
+              "title": "Materia"
+            }
+          },
+          {
+            "description": "Código: FAM01, LAB02…",
+            "in": "query",
+            "name": "submateria",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z0-9_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: FAM01, LAB02…",
+              "title": "Submateria"
+            }
+          },
+          {
+            "description": "Código: COM, FIS, PER…",
+            "in": "query",
+            "name": "entidad",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z][A-Z0-9_]{0,11}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: COM, FIS, PER…",
+              "title": "Entidad"
+            }
+          },
+          {
+            "in": "query",
+            "name": "canal",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "texto",
+                    "voz"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Canal"
+            }
+          },
+          {
+            "description": "Regla de primer nivel",
+            "in": "query",
+            "name": "regla",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "proteccion_urgente",
+                    "proteccion",
+                    "amenaza_sin_contexto",
+                    "saludo",
+                    "vago",
+                    "sin_sentido",
+                    "vago_llm",
+                    "ajeno",
+                    "ajeno_llm",
+                    "mecanismo",
+                    "abogado_gratis",
+                    "contraparte",
+                    "acuerdo",
+                    "relato"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Regla de primer nivel",
+              "title": "Regla"
+            }
+          },
+          {
+            "description": "Solo protección o emergencia (k = 10)",
+            "in": "query",
+            "name": "proteccion",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Solo protección o emergencia (k = 10)",
+              "title": "Proteccion"
+            }
+          },
+          {
+            "description": "Consultó fuentes oficiales con Croma",
+            "in": "query",
+            "name": "croma",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Consultó fuentes oficiales con Croma",
+              "title": "Croma"
+            }
+          },
+          {
+            "in": "query",
+            "name": "etapa",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ninguna",
+                    "acuerdo_incumplido",
+                    "sin_acuerdo"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Etapa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Materias"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Límite por IP"
+          },
+          "503": {
+            "description": "Almacén de eventos sin respuesta"
+          }
+        },
+        "summary": "Materias",
+        "tags": [
+          "métricas públicas"
+        ]
+      }
+    },
+    "/v1/publico/metricas/municipios": {
+      "get": {
+        "description": "Consultas por municipio o por departamento (código DANE). Nunca más fino que el municipio.",
+        "operationId": "municipios_v1_publico_metricas_municipios_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "nivel",
+            "required": false,
+            "schema": {
+              "default": "municipio",
+              "enum": [
+                "municipio",
+                "departamento"
+              ],
+              "title": "Nivel",
+              "type": "string"
+            }
+          },
+          {
+            "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+            "in": "query",
+            "name": "desde",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+              "title": "Desde"
+            }
+          },
+          {
+            "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+            "in": "query",
+            "name": "hasta",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+              "title": "Hasta"
+            }
+          },
+          {
+            "description": "Código DANE del municipio",
+            "in": "query",
+            "name": "municipio",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{5}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del municipio",
+              "title": "Municipio"
+            }
+          },
+          {
+            "description": "Código DANE del departamento",
+            "in": "query",
+            "name": "departamento",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del departamento",
+              "title": "Departamento"
+            }
+          },
+          {
+            "description": "Rama: FAM, LAB, PEN, CIV…",
+            "in": "query",
+            "name": "materia",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Rama: FAM, LAB, PEN, CIV…",
+              "title": "Materia"
+            }
+          },
+          {
+            "description": "Código: FAM01, LAB02…",
+            "in": "query",
+            "name": "submateria",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z0-9_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: FAM01, LAB02…",
+              "title": "Submateria"
+            }
+          },
+          {
+            "description": "Código: COM, FIS, PER…",
+            "in": "query",
+            "name": "entidad",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z][A-Z0-9_]{0,11}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: COM, FIS, PER…",
+              "title": "Entidad"
+            }
+          },
+          {
+            "in": "query",
+            "name": "canal",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "texto",
+                    "voz"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Canal"
+            }
+          },
+          {
+            "description": "Regla de primer nivel",
+            "in": "query",
+            "name": "regla",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "proteccion_urgente",
+                    "proteccion",
+                    "amenaza_sin_contexto",
+                    "saludo",
+                    "vago",
+                    "sin_sentido",
+                    "vago_llm",
+                    "ajeno",
+                    "ajeno_llm",
+                    "mecanismo",
+                    "abogado_gratis",
+                    "contraparte",
+                    "acuerdo",
+                    "relato"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Regla de primer nivel",
+              "title": "Regla"
+            }
+          },
+          {
+            "description": "Solo protección o emergencia (k = 10)",
+            "in": "query",
+            "name": "proteccion",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Solo protección o emergencia (k = 10)",
+              "title": "Proteccion"
+            }
+          },
+          {
+            "description": "Consultó fuentes oficiales con Croma",
+            "in": "query",
+            "name": "croma",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Consultó fuentes oficiales con Croma",
+              "title": "Croma"
+            }
+          },
+          {
+            "in": "query",
+            "name": "etapa",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ninguna",
+                    "acuerdo_incumplido",
+                    "sin_acuerdo"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Etapa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Municipios"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Límite por IP"
+          },
+          "503": {
+            "description": "Almacén de eventos sin respuesta"
+          }
+        },
+        "summary": "Municipios",
+        "tags": [
+          "métricas públicas"
+        ]
+      }
+    },
+    "/v1/publico/metricas/resumen": {
+      "get": {
+        "description": "Totales del periodo: consultas, rutas dadas, preguntas de aclaración, protección, Croma, canal, regla de\nprimer nivel y etapa del caso.",
+        "operationId": "resumen_v1_publico_metricas_resumen_get",
+        "parameters": [
+          {
+            "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+            "in": "query",
+            "name": "desde",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+              "title": "Desde"
+            }
+          },
+          {
+            "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+            "in": "query",
+            "name": "hasta",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+              "title": "Hasta"
+            }
+          },
+          {
+            "description": "Código DANE del municipio",
+            "in": "query",
+            "name": "municipio",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{5}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del municipio",
+              "title": "Municipio"
+            }
+          },
+          {
+            "description": "Código DANE del departamento",
+            "in": "query",
+            "name": "departamento",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del departamento",
+              "title": "Departamento"
+            }
+          },
+          {
+            "description": "Rama: FAM, LAB, PEN, CIV…",
+            "in": "query",
+            "name": "materia",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Rama: FAM, LAB, PEN, CIV…",
+              "title": "Materia"
+            }
+          },
+          {
+            "description": "Código: FAM01, LAB02…",
+            "in": "query",
+            "name": "submateria",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z0-9_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: FAM01, LAB02…",
+              "title": "Submateria"
+            }
+          },
+          {
+            "description": "Código: COM, FIS, PER…",
+            "in": "query",
+            "name": "entidad",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z][A-Z0-9_]{0,11}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: COM, FIS, PER…",
+              "title": "Entidad"
+            }
+          },
+          {
+            "in": "query",
+            "name": "canal",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "texto",
+                    "voz"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Canal"
+            }
+          },
+          {
+            "description": "Regla de primer nivel",
+            "in": "query",
+            "name": "regla",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "proteccion_urgente",
+                    "proteccion",
+                    "amenaza_sin_contexto",
+                    "saludo",
+                    "vago",
+                    "sin_sentido",
+                    "vago_llm",
+                    "ajeno",
+                    "ajeno_llm",
+                    "mecanismo",
+                    "abogado_gratis",
+                    "contraparte",
+                    "acuerdo",
+                    "relato"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Regla de primer nivel",
+              "title": "Regla"
+            }
+          },
+          {
+            "description": "Solo protección o emergencia (k = 10)",
+            "in": "query",
+            "name": "proteccion",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Solo protección o emergencia (k = 10)",
+              "title": "Proteccion"
+            }
+          },
+          {
+            "description": "Consultó fuentes oficiales con Croma",
+            "in": "query",
+            "name": "croma",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Consultó fuentes oficiales con Croma",
+              "title": "Croma"
+            }
+          },
+          {
+            "in": "query",
+            "name": "etapa",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ninguna",
+                    "acuerdo_incumplido",
+                    "sin_acuerdo"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Etapa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Resumen"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Límite por IP"
+          },
+          "503": {
+            "description": "Almacén de eventos sin respuesta"
+          }
+        },
+        "summary": "Resumen",
+        "tags": [
+          "métricas públicas"
+        ]
+      }
+    },
+    "/v1/publico/metricas/series": {
+      "get": {
+        "description": "Consultas por día, semana (desde el lunes) o mes. Con un filtro de protección, como mínimo por semana.",
+        "operationId": "series_v1_publico_metricas_series_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "periodo",
+            "required": false,
+            "schema": {
+              "default": "dia",
+              "enum": [
+                "dia",
+                "semana",
+                "mes"
+              ],
+              "title": "Periodo",
+              "type": "string"
+            }
+          },
+          {
+            "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+            "in": "query",
+            "name": "desde",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD (hora de Colombia). Por defecto, hace 29 días",
+              "title": "Desde"
+            }
+          },
+          {
+            "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+            "in": "query",
+            "name": "hasta",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "AAAA-MM-DD, incluido. Por defecto, hoy",
+              "title": "Hasta"
+            }
+          },
+          {
+            "description": "Código DANE del municipio",
+            "in": "query",
+            "name": "municipio",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{5}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del municipio",
+              "title": "Municipio"
+            }
+          },
+          {
+            "description": "Código DANE del departamento",
+            "in": "query",
+            "name": "departamento",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código DANE del departamento",
+              "title": "Departamento"
+            }
+          },
+          {
+            "description": "Rama: FAM, LAB, PEN, CIV…",
+            "in": "query",
+            "name": "materia",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Rama: FAM, LAB, PEN, CIV…",
+              "title": "Materia"
+            }
+          },
+          {
+            "description": "Código: FAM01, LAB02…",
+            "in": "query",
+            "name": "submateria",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z0-9_]{2,20}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: FAM01, LAB02…",
+              "title": "Submateria"
+            }
+          },
+          {
+            "description": "Código: COM, FIS, PER…",
+            "in": "query",
+            "name": "entidad",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z][A-Z0-9_]{0,11}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Código: COM, FIS, PER…",
+              "title": "Entidad"
+            }
+          },
+          {
+            "in": "query",
+            "name": "canal",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "texto",
+                    "voz"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Canal"
+            }
+          },
+          {
+            "description": "Regla de primer nivel",
+            "in": "query",
+            "name": "regla",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "proteccion_urgente",
+                    "proteccion",
+                    "amenaza_sin_contexto",
+                    "saludo",
+                    "vago",
+                    "sin_sentido",
+                    "vago_llm",
+                    "ajeno",
+                    "ajeno_llm",
+                    "mecanismo",
+                    "abogado_gratis",
+                    "contraparte",
+                    "acuerdo",
+                    "relato"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Regla de primer nivel",
+              "title": "Regla"
+            }
+          },
+          {
+            "description": "Solo protección o emergencia (k = 10)",
+            "in": "query",
+            "name": "proteccion",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Solo protección o emergencia (k = 10)",
+              "title": "Proteccion"
+            }
+          },
+          {
+            "description": "Consultó fuentes oficiales con Croma",
+            "in": "query",
+            "name": "croma",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Consultó fuentes oficiales con Croma",
+              "title": "Croma"
+            }
+          },
+          {
+            "in": "query",
+            "name": "etapa",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ninguna",
+                    "acuerdo_incumplido",
+                    "sin_acuerdo"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Etapa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Serie"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Límite por IP"
+          },
+          "503": {
+            "description": "Almacén de eventos sin respuesta"
+          }
+        },
+        "summary": "Series",
+        "tags": [
+          "métricas públicas"
         ]
       }
     },

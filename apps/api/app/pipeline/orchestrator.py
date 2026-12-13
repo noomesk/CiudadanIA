@@ -19,7 +19,7 @@ from app.config import get_settings
 from app.db import directorio, entities, turnos
 from app.db.local_store import LocalStore, get_store
 from app.llm.client import LLMClient, LLMError, get_llm
-from app.observability import meter, usage
+from app.observability import campos, meter, usage
 from app.observability.anonymize import hash_session
 from app.integrations import croma
 from app.integrations.croma import Procedure
@@ -241,6 +241,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         "has_location": inp.lat is not None or bool(inp.codigo_dane), "codigo_dane": inp.codigo_dane or "",
         "rules_version": default_rules().version, "verify_dropped": 0, "error_code": "",
     }
+    event.update(campos.ubicacion(inp.codigo_dane, inp.lat, inp.lon))  # métricas: municipio, nunca coordenadas
     stats = {"verify_dropped": 0}
 
     mem = await memoria.leer(event["session_hash"])
@@ -297,8 +298,9 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         yield TokenMsg(text=compose.template_text(card))
         event.update(submateria_id="EMERGENCIA", rama="Emergencia", certeza="alta", referred=True,
                      primary_doors=[d.codigo for d in card.primera_puerta], has_office=card.sede is not None,
-                     clarify_count=0, rules_applied=["triage", "primer_nivel:proteccion_urgente"],
-                     **primer_nivel.campos_evento(acciones=accs))
+                     clarify_count=0, rules_applied=["triage", "primer_nivel:proteccion_urgente"])
+        event.update(campos.de_la_tarjeta(card))
+        event.update(primer_nivel.campos_evento(acciones=accs))
         lat["total"] = int((time.perf_counter() - t0) * 1000)
         verify_log.log_event({**event, "latency_ms": lat})
         yield DoneMsg()
@@ -453,6 +455,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         event.update(submateria_id=decision.submateria_id, rama=decision.rama, certeza=decision.certeza,
                      primary_doors=[d.codigo for d in decision.primera_puerta], clarify_count=len(questions),
                      rules_applied=decision.reglas_aplicadas + [f"primer_nivel:{nivel.regla}"])
+        event.update(campos.de_la_tarjeta(decision))
         lat["total"] = int((time.perf_counter() - t0) * 1000)
         verify_log.log_event({**event, "latency_ms": lat})
         turnos.save_in_background(turnos.row(event["session_hash"], inp.via, None, relato,
@@ -543,6 +546,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         verify_dropped=stats["verify_dropped"],
         conciliacion=card.conciliacion is not None, canales=sum(len(d.en_linea) for d in card.primera_puerta),
     )
+    event.update(campos.de_la_tarjeta(card))
     lat["total"] = int((time.perf_counter() - t0) * 1000)
     verify_log.log_event({**event, "latency_ms": lat})
     answer = "".join(said)

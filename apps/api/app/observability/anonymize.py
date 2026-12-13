@@ -48,8 +48,9 @@ ALLOWED_FIELDS = {
     "codigo_dane", "has_office", "rules_applied", "verify_dropped", "error_code", "latency_ms",
     "rules_version", "jev_fit", "procedures_count", "tipo", "foto",
     "via", "tokens", "calls", "cost_usd", "conciliacion", "canales", "resultado",
-    # Capa de primer nivel (fase 3): categorías, nunca texto (ver app/pipeline/primer_nivel.py, CAMPOS_EVENTO)
-    "primer_nivel", "contraparte_rol", "croma", "acciones",
+    # métricas ciudadanas (app/observability/campos.py): solo códigos y banderas, nunca texto de la persona
+    "other_doors", "materia", "departamento", "ubicacion", "canal", "primer_nivel", "croma", "proteccion", "etapa",
+    "contraparte_rol", "acciones", "llm_calls", "calls_ms", "calls_err",
 }
 
 

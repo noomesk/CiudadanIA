@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 
 from app.observability.anonymize import safe_event
-from app.observability import meter
+from app.observability import campos, meter
 from app.pipeline import contacto
 from app.observability.clickhouse import get_sink
 from app.schemas.models import RouteCard
@@ -115,7 +115,9 @@ def afirmativo(texto: str) -> str:
 
 
 def log_event(event: dict) -> None:
-    """Emite el evento anonimizado, con los tokens, el costo y las llamadas del medidor del turno."""
+    """Emite el evento anonimizado, con los tokens, el costo y las llamadas del medidor del turno, y los campos de
+    métricas (materia, canal, regla de primer nivel, Croma, protección, departamento: app/observability/campos.py)."""
     if m := meter.current():
         event = {**event, **m.fields()}
+    event = {**event, **campos.derivar(event)}
     get_sink().emit(safe_event(event))
