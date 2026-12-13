@@ -43,6 +43,9 @@ def template_text(card: RouteCard) -> str:
         lines.append("Qué llevar: " + "; ".join(card.que_llevar) + ".")
     if card.si_no_hay_acuerdo:
         lines.append(f"Si no hay acuerdo: {card.si_no_hay_acuerdo}.")
+    for d in card.otras_puertas[:3]:  # competencia paralela: qué hace cada una, no solo el nombre
+        lines.append(f"También te puede atender {d.nombre}" + (f": {d.que_atiende.rstrip('.')}" if d.que_atiende else "")
+                     + (f" ({d.norma})" if d.norma else "") + ".")
     if card.normas:
         lines.append("Por qué esta puerta: " + "; ".join(card.normas) + ".")
     lines.append("Ayuda gratis: consultorio jurídico, personería o casa de justicia.")

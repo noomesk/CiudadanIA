@@ -39,16 +39,41 @@ DICHO: dict[str, str] = {
 
 
 _PREGUNTA = ("que ", "como ", "cual ", "donde ", "cuando ", "por que ", "quien ", "puedo ", "debo ", "tengo que ")
+# Marcas de algo que ya pasó: con ellas una pregunta ("¿qué hago si ya concilié y no paga?") sí cuenta como avance.
+_PASADO = ("ya ", "concilie", "conciliamos", "agote", "fuimos", "fui ", "tengo la constancia", "tengo el acta", "hicimos",
+           "firmamos", "me fijaron", "le fijaron", "no asistio", "no fue a", "no se presento", "no llego a")
+# Ya pasó por la conciliación (o por la entidad que concilia)…
+YA_CONCILIO = ["ya concilie", "ya conciliamos", "ya fui a conciliar", "ya fuimos a conciliar", "fui a conciliar",
+               "fuimos a conciliar", "ya hice la conciliacion", "ya hicimos la conciliacion", "ya intente conciliar",
+               "ya intentamos conciliar", "intentamos conciliar", "fuimos a conciliacion", "fui a conciliacion",
+               "fuimos al centro de conciliacion", "fui al centro de conciliacion", "ya fuimos a la inspeccion",
+               "fuimos a la inspeccion", "fui a la inspeccion", "ya fuimos a la comisaria", "fuimos a la comisaria",
+               "fuimos a la defensoria", "fuimos a la personeria", "fuimos donde el conciliador", "ya nos citaron"]
+# …y no hubo arreglo (dicho de muchas formas).
+NO_ARREGLO = ["no hubo", "no llegamos", "no nos arreglamos", "no nos pusimos de acuerdo", "no se pudo", "no quiso",
+              "no acepto", "no funciono", "y nada", "sin acuerdo", "sin arreglo", "no sirvio", "no asistio", "no fue",
+              "no se presento", "no llego"]
+# Dio por terminado el requisito: "agoté la conciliación" basta.
+AGOTO = ["agote la conciliacion", "agotamos la conciliacion", "agote el requisito", "agotamos el requisito",
+         "ya cumpli el requisito de conciliacion", "tengo la constancia de no acuerdo", "tengo constancia de no acuerdo",
+         "me dieron la constancia de no acuerdo", "me dieron constancia de no acuerdo"]
+_INCUMPLE_MAS = ["no esta pagando", "no quiso pagar", "no ha querido pagar", "no quiere pagar", "no esta cumpliendo",
+                 "no quiere cumplir", "no ha querido cumplir"]
 
 
 def detectar(texto: str) -> Etapa | None:
     t = norm(texto)
-    if t.strip(" ¿").startswith(_PREGUNTA) or ("?" in texto and len(t) < 120 and "concili" not in t):
-        return None  # "¿qué dice la sentencia si no pago?" es una pregunta, no el avance del caso
-    if any(f in t for f in SIN_ACUERDO) or ("no se presento" in t and any(w in t for w in ("audiencia", "conciliacion", "citaron", "citacion"))):
-        return "sin_acuerdo"
-    if any(f in t for f in HUBO_ACUERDO) and any(f in t for f in INCUMPLE):
+    if t.strip(" ¿").startswith(_PREGUNTA) and not any(m in t for m in _PASADO):
+        return None  # "¿qué dice la sentencia si no pago?" o "¿qué pasa si no hay acuerdo?": hipótesis, no avance
+    incumple = any(f in t for f in INCUMPLE + _INCUMPLE_MAS)
+    if any(f in t for f in HUBO_ACUERDO) and incumple and not any(f in t for f in SIN_ACUERDO):
         return "acuerdo_incumplido"
+    if any(f in t for f in SIN_ACUERDO + AGOTO) or ("no se presento" in t and any(w in t for w in ("audiencia", "conciliacion", "citaron", "citacion"))):
+        return "sin_acuerdo"
+    if any(f in t for f in ("no fue a la citacion", "no asistio a la citacion", "no llego a la citacion")):
+        return "sin_acuerdo"
+    if any(f in t for f in YA_CONCILIO) and (any(f in t for f in NO_ARREGLO) or incumple):
+        return "sin_acuerdo"
     return None
 
 
