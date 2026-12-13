@@ -87,7 +87,12 @@ export default function App() {
         </div>
       )}
 
-      <main id="main" className="mx-auto max-w-xl px-4 py-5">{content}</main>
+      <main
+        id="main"
+        className={state.phase === "idle" && !guided ? "mx-auto w-full max-w-[1280px] px-4 py-5 sm:px-8" : "mx-auto w-full max-w-xl px-4 py-5"}
+      >
+        {content}
+      </main>
 
       {state.phase === "idle" && (
         <footer className="mx-auto max-w-xl px-4 pb-8 text-center text-xs text-muted">
