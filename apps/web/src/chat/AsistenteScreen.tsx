@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent, type ReactN
 import taxonomia from "../mocks/taxonomia-guiada.json";
 import type { RouteCard } from "../api/protocol";
 import { Icon, type IconName } from "../components/Icon";
-import { Orb, type OrbState } from "../components/Orb";
+import type { OrbState } from "../components/Orb";
+import { PulseOrb } from "../components/PulseOrb";
 import { useDictation, useReadAloud } from "../hooks/useSpeech";
 import type { OrientationState } from "../hooks/useOrientation";
 import { DEMO_EXAMPLES } from "../mocks/mockStream";
@@ -270,9 +271,10 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
       {card && isEmergencia(card) && <div className="mx-auto w-full max-w-[900px] px-4 pt-3 sm:px-8"><UrgenciaBanner card={card} compact /></div>}
 
       {/* Esfera + conversación */}
-      <div ref={listRef} className="mx-auto flex w-full max-w-[900px] chat-scroll flex-1 flex-col overflow-y-auto px-4 pb-4 sm:px-8" aria-live="polite">
+      <div ref={listRef} className="chat-scroll w-full flex-1 overflow-y-auto" aria-live="polite">
+        <div className="mx-auto flex w-full max-w-[900px] flex-col px-4 pb-4 sm:px-8">
         <div className={`transition-all duration-500 ${msgs.length > 1 ? "pt-4" : "pt-10 sm:pt-16"}`}>
-          <Orb state={orbState} size={msgs.length > 1 ? "sm" : "lg"} />
+          <PulseOrb state={orbState} size={msgs.length > 1 ? "sm" : "lg"} />
           <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.2em] text-white/60">
             {mic.listening ? "Escuchando" : phase === "pensando" ? THINKING[thinkStep] : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono para hablar"}
           </p>
@@ -314,6 +316,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
             </div>
           </div>
         )}
+        </div>
       </div>
 
       {/* Teclado (modo Aa) */}
