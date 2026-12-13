@@ -1,6 +1,7 @@
 import taxonomia from "../mocks/taxonomia-guiada.json";
 import { BottomNav } from "../components/BottomNav";
 import { DoorArt } from "../components/DoorArt";
+import { LineasEmergencia } from "../components/LineasEmergencia";
 import { ArrowRow, Button, Eyebrow } from "../components/ui";
 import { openChat } from "../lib/router";
 import { vozSoportada } from "../hooks/useSpeech";
@@ -155,9 +156,10 @@ export function HomeScreen({ onGuided }: Props) {
           ¿No sabes a qué puerta tocar? <span className="serif-em">Empecemos.</span>
         </p>
         <p className="mt-6 max-w-lg text-lg text-white/85">
-          Si tu vida o la de alguien corre peligro, te mostramos primero las líneas de emergencia.
+          Si tu vida o la de alguien corre peligro, llama ya a una de estas líneas. Si nos cuentas tu caso, también te las mostramos primero.
         </p>
         <Button variant="light" icon={micIcon} trailing="arrow" onClick={hablar} className="mt-8 min-h-14 px-8 text-base">Contar mi caso</Button>
+        <LineasEmergencia />
       </section>
 
       <BottomNav
