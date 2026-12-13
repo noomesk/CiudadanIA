@@ -1,12 +1,10 @@
-import type { Via } from "../api/protocol";
+import type { Foto, Via } from "../api/protocol";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LocationSheet } from "../components/LocationSheet";
 import { useOrientation } from "../hooks/useOrientation";
 import type { Ubicacion } from "../hooks/usePrefs";
 import { navigate, type ChatEntry } from "../lib/router";
 import { AsistenteScreen } from "./AsistenteScreen";
-import type { Preguntar } from "./PreguntaRuta";
-import type { Seccion } from "./seguimiento";
 import { PuertasScreen } from "./PuertasScreen";
 import { SituacionScreen } from "./SituacionScreen";
 import { isEmergencia, sedeFor } from "./ruta";
@@ -27,6 +25,14 @@ type Props = {
 export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA11y }: Props) {
   const { state, run, reset, sessionToken } = useOrientation(ubicacion);
   const [sheet, setSheet] = useState(false);
+  // La conversación sigue en las tres pantallas: si va por voz, "Tu situación" y "Tus puertas" también hablan y escuchan.
+  const [modoVoz, setModoVoz] = useState(false);
+  const [nuevoRelato, setNuevoRelato] = useState<{ id: number; texto: string; via: Via } | null>(null);
+  const onModoVoz = useCallback((v: boolean) => setModoVoz(v), []);
+  const onNuevoCaso = (texto: string, via: Via) => {
+    setNuevoRelato((n) => ({ id: (n?.id ?? 0) + 1, texto, via }));
+    navigate("/chat");
+  };
   const [chatKey, setChatKey] = useState(0);
   const answersRef = useRef<string[]>([]);
   const card = state.card ? { ...state.card, sede: sedeFor(state.card, ubicacion) } : null;
@@ -39,25 +45,6 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, [step]);
 
-  // Hasta dónde llegó la persona en esta ruta: al volver al chat, el botón la lleva de regreso ahí.
-  const [visto, setVisto] = useState<"situacion" | "puertas" | null>(null);
-  useEffect(() => {
-    if (!state.card) setVisto(null);
-    else if (step === "puertas") setVisto("puertas");
-    else if (step === "situacion") setVisto((v) => v ?? "situacion");
-  }, [step, state.card]);
-
-  // Preguntas de seguimiento desde "Tu situación" y "Tus puertas": las responde el asistente
-  // (que queda montado) y quedan en la misma conversación.
-  const askRef = useRef<Preguntar | null>(null);
-  const ask: Preguntar = useCallback((pregunta, via) =>
-    askRef.current?.(pregunta, via) ?? Promise.resolve({ texto: "Vuelve al chat para preguntarme.", sinRespuesta: true }), []);
-  const toChat = useCallback(() => navigate("/chat"), []);
-  const toSeccion = useCallback((s: Seccion) => {
-    const id = { sede: "sede", checklist: "checklist", conciliacion: "conciliacion", puertas: "puertas", explicacion: "explicacion" }[s];
-    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
-  }, []);
-
   // Al elegir o cambiar la ubicación en "Tus puertas", se pide de nuevo la ruta para traer la sede que corresponde.
   const lastUbicacion = useRef(ubicacion);
   useEffect(() => {
@@ -67,13 +54,14 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ubicacion, run]);
 
-  const trackedRun = (relato: string, answers: string[] = [], opts: { via?: Via } = {}) => {
+  const trackedRun = (relato: string, answers: string[] = [], opts: { via?: Via; foto?: Foto | null } = {}) => {
     answersRef.current = answers;
     return run(relato, answers, opts);
   };
   const close = () => { reset(); navigate("/"); };
-  const restart = () => { reset(); setChatKey((k) => k + 1); navigate("/chat", null, true); };
-  const notMine = () => { reset(); setChatKey((k) => k + 1); navigate("/chat", null, true); };
+  const restart = () => { reset(); setNuevoRelato(null); setChatKey((k) => k + 1); navigate("/chat", null, true); };
+  const notMine = restart;
+  const seguir = { habla: state.habla, sessionToken, modoVoz, onModoVoz, onNuevoCaso };
 
   return (
     <>
@@ -86,28 +74,25 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
           reset={reset}
           initialRelato={entry?.relato}
           startWithVoice={entry?.voz}
-          onListo={() => navigate(visto === "puertas" || (card && isEmergencia(card)) ? "/chat#puertas" : "/chat#situacion")}
-          visto={visto}
-          activo={step === "asistente"}
-          followCard={card}
-          sessionToken={sessionToken}
-          registerAsk={(fn) => { askRef.current = fn; }}
+          onListo={() => navigate(card && isEmergencia(card) ? "/chat#puertas" : "/chat#situacion")}
           onClose={close}
           onTemas={() => { reset(); navigate("/#temas"); }}
           a11y={a11y}
           onToggleA11y={onToggleA11y}
+          onModoVoz={onModoVoz}
+          nuevoRelato={nuevoRelato}
         />
       </div>
 
       {step === "situacion" && card && (
         <SituacionScreen card={card} onNext={() => navigate("/chat#puertas")} onNotMine={notMine}
-          onBack={toChat} onRestart={restart} onAsk={ask} onChat={toChat} onVerOpciones={() => navigate("/chat#puertas")} />
+          onBack={() => navigate("/chat")} onRestart={restart} seguir={seguir} />
       )}
 
       {step === "puertas" && card && (
         <PuertasScreen card={card} text={state.text} streaming={state.streaming} ubicacion={ubicacion}
           onPickUbicacion={() => setSheet(true)} onBack={() => navigate(isEmergencia(card) ? "/chat" : "/chat#situacion")} onRestart={restart}
-          onAsk={ask} onChat={toChat} onSeccion={toSeccion} />
+          seguir={seguir} />
       )}
 
       {sheet && <LocationSheet onClose={() => setSheet(false)} onPick={(u) => { setUbicacion(u); setSheet(false); }} />}

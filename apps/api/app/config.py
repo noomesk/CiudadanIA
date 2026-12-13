@@ -89,6 +89,7 @@ class Settings(BaseSettings):
     voz_max_caracteres: int = 1500
     voz_por_minuto: int = 10              # por IP: cada audio usa la GPU del PC
     voz_global_por_minuto: int = 40       # entre todas las personas: protege la GPU aunque usen muchas IP
+    explicar_por_minuto: int = 20         # preguntas de seguimiento por IP (POST /v1/explicar)
 
     # Seguridad
     allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

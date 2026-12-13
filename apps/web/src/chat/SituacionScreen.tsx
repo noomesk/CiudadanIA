@@ -3,8 +3,8 @@ import type { RouteCard } from "../api/protocol";
 import { Orb } from "../components/Orb";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import { useReadAloud } from "../hooks/useSpeech";
-import { PreguntaRuta, type Preguntar } from "./PreguntaRuta";
-import { CERTEZA, Normas, TopBar, UrgenciaBanner, shareRoute, tipoRuta, type TipoRuta } from "./ruta";
+import { CERTEZA, Documento, Normas, TopBar, UrgenciaBanner, shareRoute, tipoRuta, type TipoRuta } from "./ruta";
+import { Seguimiento, type SeguirProps } from "./Seguimiento";
 
 type Rama = { id: string; rama: string; que_cubre: string };
 const RAMAS = (taxonomia as { ramas: Rama[] }).ramas;
@@ -17,16 +17,19 @@ const PREVIEW: Record<TipoRuta, (c: RouteCard) => string> = {
   persona: () => "Una persona te acompaña y tu ruta",
 };
 
-type Props = {
-  card: RouteCard; onNext: () => void; onNotMine: () => void; onBack: () => void; onRestart: () => void;
-  onAsk: Preguntar; onChat: () => void; onVerOpciones: () => void;
-};
+type Props = { card: RouteCard; onNext: () => void; onNotMine: () => void; onBack: () => void; onRestart: () => void; seguir: SeguirProps };
+
+/** En voz pasan a "Tus puertas": una respuesta corta ("sí", "dale", "sigamos") o pedirlo ("ver mis opciones"). */
+const A_PUERTAS = [
+  /^(si|dale|listo|bueno|ok|okey|sigamos|seguir|continuar|continuemos|siguiente)\b[^?]{0,15}$/,
+  /\b(ver|muestrame|mostrar|ir a|vamos a)\s+(mis\s+|las\s+)?(opciones|puertas)\b/,
+];
 
 /**
  * Pantalla 2 · Tu situación. Explicación imparcial: dice en qué figura se puede
  * enmarcar lo que contó, sin calificar los hechos. Solo usa datos verificados.
  */
-export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, onAsk, onChat, onVerOpciones }: Props) {
+export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, seguir }: Props) {
   const voice = useReadAloud();
   const tipo = tipoRuta(card);
   const rama = RAMAS.find((r) => r.id === card.submateria_id.slice(0, 3)) ?? RAMAS.find((r) => r.rama === card.rama);
@@ -48,11 +51,10 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, on
   const leer = [titulo, texto, exp?.lo_que_puedes_solicitar ? `Lo que puedes solicitar: ${exp.lo_que_puedes_solicitar}` : ""].filter(Boolean).join(" ");
 
   return (
-    <div className="mx-auto flex max-w-[900px] flex-col gap-3 px-3 pb-16 sm:gap-4 sm:px-10">
+    <div className="mx-auto flex max-w-[900px] flex-col gap-3 px-3 pb-3 sm:gap-4 sm:px-10">
       <TopBar onBack={onBack} onRestart={onRestart} onShare={() => void shareRoute(card)} backLabel="Volver al asistente" />
       <UrgenciaBanner card={card} compact />
       <Orb size="xs" />
-      <PreguntaRuta onAsk={onAsk} onChat={onChat} onVerOpciones={onVerOpciones} className="justify-center" />
 
       <Card tone="night" className="sm:!p-10">
         <div className="flex flex-wrap items-center gap-2">
@@ -71,6 +73,8 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, on
         )}
       </Card>
 
+      <Documento card={card} />
+
       {card.normas.length > 0 && (
         <Card>
           <Normas card={card} />
@@ -85,12 +89,14 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, on
       <div className="flex flex-wrap justify-center gap-2 pt-2">
         <Button variant="secondary" onClick={onNotMine} className="min-h-11 text-sm">No es mi caso</Button>
         {voice.supported && (
-          <Button variant="secondary" icon={voice.speaking ? "stop" : "speaker"} onClick={() => (voice.speaking ? voice.cancel() : voice.speak(leer))} className="min-h-11 text-sm">
+          <Button variant="secondary" icon={voice.speaking ? "stop" : "speaker"} onClick={() => (voice.speaking ? voice.cancel() : voice.speak(leer, seguir.habla))} className="min-h-11 text-sm">
             {voice.speaking ? "Detener" : "Leer en voz alta"}
           </Button>
         )}
       </div>
       <p className="px-2 pt-2 text-center text-sm text-muted">EntiApp no da asesoría legal ni califica conductas: te dice a qué puerta ir.</p>
+      <Seguimiento card={card} {...seguir} intro={`${leer} Para ver a dónde ir, di: ver mis opciones.`}
+        comandos={A_PUERTAS.map((patron) => ({ patron, accion: onNext }))} siguiente={{ label: "Ver mis opciones", onClick: onNext }} />
     </div>
   );
 }
