@@ -115,10 +115,13 @@ def _verificada(texto: str, card: RouteCard) -> str:
 _CALIFICAR = re.compile(
     r"\b(es|seria|sera|fue|esta|eso es|esto es|no es)\s+(algo\s+)?(un\s+|una\s+)?"
     r"(legal|ilegal|delito|crimen|estafa|permitido|prohibido|justo|injusto|correcto|normal)\b"
-    r"|\b(es|son|seria) (legal|ilegal)(es)?\b|\b(comet\w*|cometi\w*)\s+(un\s+)?delito\b|\bdelito\b"
+    r"|\b(es|son|seria) (legal|ilegal)(es)?\b|\b(comet\w*|cometi\w*)\s+(un\s+)?delito\b"
     r"|\b(voy|vamos|va|van) a (ganar|perder)\b|\b(tengo|tiene|tenemos|quien tiene) (la )?razon\b"
     r"|\b(es|soy) culpable\b|\bde quien es la culpa\b|\bpuede(n)? (meterlo|meterla|meterme) (preso|a la carcel)\b"
     r"|\b(lo|la|me) pueden (demandar|denunciar) y ganar\b|\bque probabilidad\b|\bcuanto me van a dar\b")
+
+
+# "delito" suelto no: "¿qué dice la ley sobre el delito de inasistencia alimentaria?" pide fuentes, no un juicio.
 
 
 def pide_calificar(pregunta: str) -> bool:

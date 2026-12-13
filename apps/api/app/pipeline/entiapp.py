@@ -208,7 +208,9 @@ def aplicar_puente(decision, r: dict | None, store):
     upd = decision.model_copy(deep=True)
     upd.primera_puerta, upd.otras_puertas = primera, otras
     upd.conciliacion_previa = _CONCILIAR.get(r.get("conciliar", ""), upd.conciliacion_previa)
-    upd.si_no_hay_acuerdo = None
+    # La puerta siguiente si no hay acuerdo: la del motor ("si_no_te_resuelven") o, si no la trae, la de la taxonomía.
+    # Sin ella el avance del caso ("ya concilié y no cumplió") no tendría a dónde mover la ruta (rehacer_ruta).
+    upd.si_no_hay_acuerdo = (r.get("checklist") or {}).get("si_no_te_resuelven") or upd.si_no_hay_acuerdo
     if r.get("remitir_a_persona") and upd.remitir_a_persona is None:
         upd.remitir_a_persona = Referral(motivo="La ruta puede terminar ante un juez: un consultorio jurídico o la Defensoría "
                                                 "del Pueblo asesoran gratis.",

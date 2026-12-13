@@ -59,7 +59,8 @@ def test_conflicto_sigue_en_el_alcance(relato):
 # ---------------------------------------------------------------- Datos del caso
 def test_hechos_salen_del_relato_con_palabras_claras():
     hs = entiapp.hechos("Mi esposo y yo queremos divorciarnos de mutuo acuerdo, no tenemos hijos")
-    assert {"acuerdo_en_todo=si", "estado_vinculo=casados", "hijos_menores=no", "quiere=terminar"} <= set(hs)
+    # "de mutuo acuerdo" también da acuerdo=si (señal de hechos_api.json); la lista es exacta: nada inventado.
+    assert hs == ["acuerdo=si", "acuerdo_en_todo=si", "estado_vinculo=casados", "hijos_menores=no", "quiere=terminar"]
 
 
 def test_una_negacion_no_se_vuelve_hecho():
@@ -122,7 +123,9 @@ def test_con_puente_la_tarjeta_muestra_las_puertas_del_motor(client):
     assert r["puente_desde"] and card["primera_puerta"][0]["codigo"] == r["puerta_1"]
     assert "NOT" not in [d["codigo"] for d in card["primera_puerta"]]  # sin acuerdo no va a notaría
     assert card["conciliacion_previa"] == "requisito"
-    assert any(x.startswith("entiapp:") for x in card["fuentes"][-1]["titulo"].split(", ")) or True
+    assert "entiapp:" in card["fuentes"][-1]["titulo"]  # "Reglas aplicadas: …, entiapp:FX-R09,…"
+    # El puente conserva a dónde ir si no hay acuerdo: sin eso el avance del caso no podría mover la ruta.
+    assert card["si_no_hay_acuerdo"]
 
 
 def test_sin_puente_la_tarjeta_no_cambia():

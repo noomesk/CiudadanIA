@@ -68,9 +68,9 @@ class _Fake:
         return ExplicacionLLM(respuesta="Ve al juzgado de familia.", nuevo_caso=False)
 
 
-@pytest.mark.parametrize("texto", ["Quedamos en que me pagaba y no ha pagado", "¿Qué dice la sentencia si no pago?",
+@pytest.mark.parametrize("texto", ["¿Qué dice la sentencia si no pago?", "¿Qué pasa si no hay acuerdo?",
                                    "Mi hermano no se presentó a trabajar y no le pagan"])
-def test_tratos_de_palabra_y_preguntas_no_son_avance_del_caso(texto):
+def test_preguntas_hipoteticas_no_son_avance_del_caso(texto):
     from app.pipeline.etapa import detectar
     assert detectar(texto) is None
 
@@ -103,3 +103,35 @@ def test_plantilla_desarrolla_las_puertas_paralelas():
                      primera_puerta=[Door(codigo="CC", nombre="Centro de conciliación")],
                      otras_puertas=[Door(codigo="CF", nombre="Comisaría de familia", que_atiende="Alimentos, custodia y visitas")])
     assert "Comisaría de familia: Alimentos, custodia y visitas" in template_text(card)
+
+
+@pytest.mark.parametrize("texto,esperado", [
+    # Una pregunta corta delante no borra el hecho que viene después (regresión del corte por pregunta).
+    ("¿Qué hago? No hubo acuerdo en la conciliación con el papá de mi hijo", "sin_acuerdo"),
+    ("¿Cómo cobro? En la conciliación acordamos la cuota y no paga", "acuerdo_incumplido"),
+    ("que hago no hubo acuerdo en la conciliacion", "sin_acuerdo"),  # sin signos, como llega de la voz
+    # Frases restauradas (Edwin, 13-dic). TODO Derecho: ¿un trato de palabra cuenta como acuerdo?
+    ("Acordamos que me pagaba 300 mil y no ha pagado", "acuerdo_incumplido"),
+    ("Quedamos en que me pagaba y no ha pagado", "acuerdo_incumplido"),
+    ("La sentencia fijó la cuota y no paga", "acuerdo_incumplido"),
+    ("El acuerdo dice que paga cada mes y no cumple", "acuerdo_incumplido"),
+])
+def test_pregunta_con_hechos_y_frases_restauradas(texto, esperado):
+    assert etapa.detectar(texto) == esperado
+
+
+def test_con_puente_del_motor_el_avance_igual_mueve_la_ruta():
+    """El puente FAM04 -> FX04 cambia las puertas; el avance ("no hubo acuerdo") se aplica encima y no se pierde."""
+    from app.pipeline import entiapp
+    store = get_store()
+    ext = Extraction(submateria_id="FAM04", rama_id="FAM", confianza=0.9, hechos=["divorcio"], busqueda="divorcio")
+    texto = "Mi esposo y yo queremos divorciarnos. Fuimos a conciliar y no hubo acuerdo"
+    hs = ["estado_vinculo=casados", "quiere=terminar", "acuerdo_en_todo=no"]
+    paso = etapa.detectar(texto)
+    d = etapa.aplicar(store, route.run(store, ext, texto), paso)
+    r = entiapp.ruta("FAM04", texto, hs)
+    d = entiapp.aplicar_puente(d, r, store)
+    assert r["puente_desde"] and d.si_no_hay_acuerdo  # el puente ya no lo borra
+    d = etapa.aplicar(store, d, paso)
+    assert [p.codigo for p in d.primera_puerta] == ["JFA"] and d.etapa == "sin_acuerdo"
+    assert len([n for n in d.notas if n.startswith("Con la constancia")]) == 1  # aplicar dos veces no repite la nota

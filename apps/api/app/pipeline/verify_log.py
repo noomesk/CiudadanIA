@@ -25,8 +25,13 @@ FORBIDDEN_RE = re.compile(
     # el plazo de la persona no se calcula ni se afirma; el plazo general de la entidad sí se puede decir
     r"|(^|\busted |\ble )(tiene|quedan?) (hasta |solo )?\d+ (dias|meses)( habiles| calendario)?\b"
     # Palabras vetadas del producto: tampoco dentro de una negativa ("no puedo decirte si vas a ganar").
-    r"|\b(delitos?|ilegal(es|mente)?|estafas?|estafad[oa]s?|culpables?|culpa)\b"
-    r"|\b(vas|va|van) a (ganar|perder)\b|\b(tienes|tiene|tienen) (toda )?la razon\b|\b(te|le|les) deben\b"
+    # "delito", "ilegal", "estafa" y "culpa" sueltos NO: "la Fiscalía investiga el delito de hurto", "buena fe exenta
+    # de culpa" (T-102/26) o "maltrato animal que no son delito" (T-526/25) orientan sin calificar. Lo que califica
+    # ("es un delito", "eso es ilegal", "lo estafaron") ya lo atrapan las reglas de arriba.
+    r"|\b(estafad[oa]s?|culpables?)\b"
+    r"|\b(vas|va|van) a (ganar|perder)\b|\b(tienes|tiene|tienen) (toda )?la razon\b"
+    # "Te deben pagar la liquidación" afirma una deuda; "Allí le deben recibir la denuncia" es un deber de la entidad.
+    r"|\b(te|le|les) deben (pagar|dar|devolver|reintegrar|indemnizar|reconocer|plata|dinero|el sueldo|la liquidacion)\b"
     r"|\blo (mas )?seguro es\b|\bes seguro que\b|\b(seguro|seguramente) (vas|va) a\b"
     # calificar lo que pasó ("eso no es legal", "sí es legal", "está permitido")
     r"|\b(es|seria|fue|no es|si es|esta) (algo )?(legal|permitido|prohibido|justo|injusto)\b")

@@ -249,7 +249,8 @@ def test_triage_maltrato_a_persona_mayor_trae_la_123():
 
 @pytest.mark.parametrize("frase", ["No puedo decirte si vas a ganar.", "Eso no es un delito.", "Sí, es legal lo que hizo.",
                                    "Tienes toda la razón.", "Te deben pagar la liquidación.", "Lo seguro es demandar.",
-                                   "La sentencia T-999 de 2031 dice que sí."])
+                                   "La sentencia T-999 de 2031 dice que sí.", "Eso es ilegal.", "Lo estafaron.",
+                                   "Él es culpable.", "Le deben devolver el depósito."])
 def test_filtro_quita_palabras_vetadas_y_sentencias_inventadas(frase):
     from app.pipeline.verify_log import verify_sentence
     from app.schemas.models import RouteCard
@@ -262,7 +263,11 @@ def test_filtro_deja_pasar_frases_normales():
     from app.schemas.models import RouteCard
     card = RouteCard.model_validate({"submateria_id": "X01", "submateria": "Prueba", "rama": "Laboral", "certeza": "alta"})
     for f in ["Tu primera puerta es la Inspección de trabajo.", "Puedes pedir asesoría legal gratis en un consultorio jurídico.",
-              "Ve a un lugar seguro.", "Allí revisan tu caso."]:
+              "Ve a un lugar seguro.", "Allí revisan tu caso.",
+              # Orientan sin calificar (antes las botaba "delito", "culpa" o "le deben" sueltos)
+              "Allí le deben recibir la denuncia.", "La Fiscalía investiga el delito de hurto.",
+              "Restitución de tierras: se recordaron las presunciones de despojo y la buena fe exenta de culpa.",
+              "Se exhortó a la comisaría a aplicar la ley en casos de maltrato animal que no son delito."]:
         assert verify_sentence(f, card), f
 
 
@@ -293,3 +298,17 @@ def test_triage_no_corta_negaciones_pasado_ni_frases_hechas(relato):
 def test_alcance_negocio_no_es_conflicto(relato, tramite):
     from app.pipeline import entiapp
     assert (entiapp.alcance(relato) is not None) == tramite
+
+
+def test_resumenes_de_las_sentencias_ancla_pasan_el_filtro():
+    """Todas las sentencias ancla (data/croma/tutelas_anclas.csv) se pueden leer tal cual (T-102/26, T-526/25…)."""
+    import csv
+    from app.config import get_settings
+    from app.pipeline.verify_log import FORBIDDEN_RE
+    from app.utils.text import norm
+    # Solo las palabras vetadas: las normas que citan se validan contra la tarjeta, que aquí no hay.
+    with open(get_settings().data_dir / "croma" / "tutelas_anclas.csv", encoding="utf-8") as f:
+        filas = list(csv.DictReader(f))
+    assert filas
+    malas = [fila["sentencia"] for fila in filas if FORBIDDEN_RE.search(norm(fila["que_dice_util"]))]
+    assert malas == []

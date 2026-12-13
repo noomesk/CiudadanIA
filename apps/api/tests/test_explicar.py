@@ -156,6 +156,8 @@ def test_pedir_que_califique_da_respuesta_fija_sin_ia(client, monkeypatch, pregu
 
 
 @pytest.mark.parametrize("pregunta", ["¿Qué tengo que llevar?", "¿Qué ley me respalda?", "¿Necesito asesoría legal?",
-                                      "¿Dónde queda la inspección?"])
+                                      "¿Dónde queda la inspección?",
+                                      "¿Qué dice la ley sobre el delito de inasistencia alimentaria?",
+                                      "¿Dónde denuncio el delito de hurto?"])
 def test_preguntas_normales_no_se_toman_como_calificar(pregunta):
     assert not explicar.pide_calificar(pregunta)

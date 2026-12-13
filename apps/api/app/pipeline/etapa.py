@@ -7,6 +7,7 @@ Las frases son reglas del producto. TODO: validar con abogado.
 """
 from __future__ import annotations
 
+import re
 from typing import Literal
 
 from app.db.local_store import LocalStore
@@ -20,8 +21,10 @@ Etapa = Literal["acuerdo_incumplido", "sin_acuerdo"]
 HUBO_ACUERDO = ["concilie", "conciliamos", "conciliaron", "hicimos un acuerdo", "firmamos un acuerdo", "hubo un acuerdo",
                 "llegamos a un acuerdo", "hicimos la conciliacion", "en la conciliacion quedamos", "en la conciliacion acordamos",
                 "lo acordado en la conciliacion", "acta de conciliacion", "el acta", "me fijaron", "le fijaron", "fijaron la cuota",
-                "fijo la cuota", "cuota fijada", "ya hay una cuota", "el juez fijo", "el juez ordeno", "en la audiencia quedamos"]
-# "quedamos en que me pagaba" o "lo acordado" sueltos son tratos de palabra: el caso sigue en la primera puerta.
+                "fijo la cuota", "cuota fijada", "ya hay una cuota", "el juez fijo", "el juez ordeno", "en la audiencia quedamos",
+                # Restauradas (Edwin, 13-dic): "acordamos la cuota y no paga" ya es un acuerdo incumplido.
+                # TODO: Derecho decide si un trato de palabra ("quedamos en que me pagaba") cuenta como acuerdo.
+                "acordamos", "quedamos en", "la sentencia", "el acuerdo"]
 # …y no se cumple.
 INCUMPLE = ["no cumple", "no cumplio", "no ha cumplido", "incumpl", "no paga", "no pago", "no ha pagado", "dejo de pagar",
             "sigue sin pagar", "no ha vuelto a pagar", "no le da", "no me da", "no respeta", "no lo respeta", "no lo cumple"]
@@ -61,9 +64,30 @@ _INCUMPLE_MAS = ["no esta pagando", "no quiso pagar", "no ha querido pagar", "no
                  "no quiere cumplir", "no ha querido cumplir"]
 
 
+_FRASES = re.compile(r"¿[^?]*\?|[^.!?¿\n]+[.!?]*")
+
+
+def _afirmado(texto: str) -> str:
+    """Lo que la persona afirma: quita las preguntas hipotéticas y deja los hechos que vienen al lado.
+
+    "¿Qué hago? No hubo acuerdo en la conciliación" -> "no hubo acuerdo en la conciliacion" (la pregunta corta no
+    borra el hecho). "¿Qué dice la sentencia si no pago?" -> "" (hipótesis). "¿Qué hago si ya concilié y no paga?"
+    se queda: la pregunta trae una marca de algo que ya pasó."""
+    partes = []
+    for m in _FRASES.finditer(texto):
+        frase = norm(m.group(0))
+        pregunta = m.group(0).lstrip().startswith("¿") or m.group(0).rstrip().endswith("?") or \
+            frase.strip(" ¿").startswith(_PREGUNTA)
+        # Sin signos (voz, chat rápido) "que hago no hubo acuerdo..." es una sola frase: lo dicho en pasado cuenta.
+        pasado = any(x in frase for x in _PASADO + tuple(SIN_ACUERDO) + tuple(AGOTO))
+        if frase.strip(" ¿?.!") and (not pregunta or pasado):
+            partes.append(frase)
+    return " ".join(partes)
+
+
 def detectar(texto: str) -> Etapa | None:
-    t = norm(texto)
-    if t.strip(" ¿").startswith(_PREGUNTA) and not any(m in t for m in _PASADO):
+    t = _afirmado(texto)
+    if not t:
         return None  # "¿qué dice la sentencia si no pago?" o "¿qué pasa si no hay acuerdo?": hipótesis, no avance
     incumple = any(f in t for f in INCUMPLE + _INCUMPLE_MAS)
     if any(f in t for f in HUBO_ACUERDO) and incumple and not any(f in t for f in SIN_ACUERDO):
@@ -115,4 +139,7 @@ def aplicar(store: LocalStore, d: RouteDecision, etapa: Etapa | None) -> RouteDe
         llevar = "Constancia de no acuerdo (o el acta de la audiencia)"
     upd.que_llevar = [llevar] + [x for x in d.que_llevar if x != llevar][:3]
     upd.reglas_aplicadas.append(f"etapa:{etapa} (pendiente validar con abogado)")
+    # Se puede aplicar dos veces (antes y después del puente del motor): la nota y la regla no se repiten.
+    upd.notas = list(dict.fromkeys(upd.notas))
+    upd.reglas_aplicadas = list(dict.fromkeys(upd.reglas_aplicadas))
     return upd
