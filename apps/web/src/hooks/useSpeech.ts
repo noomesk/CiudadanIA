@@ -82,10 +82,15 @@ export function createSpeakQueue() {
   const supported = typeof window !== "undefined" && "speechSynthesis" in window;
   let pending = "";
 
-  const say = (text: string) => {
+  /** `onEnd` corre cuando esa frase termina de sonar (o si no se pudo decir). */
+  const say = (text: string, onEnd?: () => void) => {
     const clean = text.replace(/\s+/g, " ").trim();
-    if (!supported || !clean) return;
+    if (!supported || !clean) return onEnd?.();
     const u = new SpeechSynthesisUtterance(clean);
+    if (onEnd) {
+      u.onend = onEnd;
+      u.onerror = onEnd;
+    }
     u.lang = "es-CO";
     u.rate = 1;
     const voice = window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("es"));
@@ -96,12 +101,14 @@ export function createSpeakQueue() {
   return {
     supported,
     say,
+    /** Lee una frase y avisa cuando termina: sirve para encadenar frases sin cortarlas. */
+    sayThen: (text: string, onEnd: () => void) => say(text, onEnd),
     /** Suma texto que llega en trozos y lee cada frase completa apenas termina. */
     push(chunk: string) {
       pending += chunk;
       const parts = pending.split(/(?<=[.!?¿¡:])\s+|\n+/);
       pending = parts.pop() ?? "";
-      parts.forEach(say);
+      parts.forEach((p) => say(p));
     },
     /** Lee lo que quedó sin punto final. */
     flush() {

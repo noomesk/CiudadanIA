@@ -4,6 +4,23 @@ import type { ChatStreamRequest, RouteCard, ServerEvent, StatusEvent } from "../
 import { createSpeakQueue } from "./useSpeech";
 import type { Ubicacion } from "./usePrefs";
 
+/**
+ * Mientras llega la respuesta en modo voz se cuenta qué es la app, frase por frase y sin cortar ninguna.
+ * Al terminar cada frase: si ya hay respuesta, se lee; si no, sigue otra frase corta que conecta.
+ */
+const NARRATION = [
+  "Con EntiApp puedes saber a dónde acudir cuando tienes un problema.",
+  "Te decimos cuál es tu primera puerta, la entidad que te atiende.",
+  "También te contamos si debes intentar conciliar antes de ir.",
+  "Y qué documentos te conviene llevar.",
+  "No necesitas registrarte ni darnos datos personales.",
+  "Si no estamos seguros de la ruta, te decimos con quién hablar.",
+];
+const CONSULTING = "Estamos consultando las fuentes para darte una mejor respuesta.";
+const GAVE_UP = "Lo siento, no pudimos procesar tu solicitud. Intenta de nuevo o usa el modo guiado.";
+const CONSULT_AT_MS = 30_000;
+const GIVE_UP_AT_MS = 60_000;
+
 /** Cómo llegó el mensaje: en voz, la respuesta se lee en voz alta frase a frase. */
 export type Via = NonNullable<ChatStreamRequest["via"]>;
 
@@ -38,6 +55,38 @@ export function useOrientation(ubicacion: Ubicacion) {
       const voice = voiceRef.current;
       voice.cancel();
       const speaking = via !== "texto" && voice.supported;
+      const started = Date.now();
+      let answered = false; // ya llegó algo que leer: la respuesta, una pregunta o un error
+      let consulted = false;
+      let line = 0;
+      const giveUp = () => {
+        ctrl.abort();
+        setState((s) => ({ ...s, phase: "error", streaming: false, error: { message: GAVE_UP, guided: true } }));
+      };
+      // Respaldo si el navegador no avisa el fin de una frase: a los 60 s se cancela igual.
+      const hardStop = window.setTimeout(() => {
+        if (!answered && !ctrl.signal.aborted) {
+          answered = true;
+          voice.say(GAVE_UP);
+          giveUp();
+        }
+      }, GIVE_UP_AT_MS + 5_000);
+      const narrate = () => {
+        if (answered || ctrl.signal.aborted) return;
+        const waited = Date.now() - started;
+        if (waited >= GIVE_UP_AT_MS) {
+          answered = true;
+          voice.say(GAVE_UP);
+          return giveUp();
+        }
+        let next = NARRATION[line++ % NARRATION.length];
+        if (waited >= CONSULT_AT_MS && !consulted) {
+          consulted = true;
+          next = CONSULTING;
+        }
+        voice.sayThen(next, narrate);
+      };
+      if (speaking) narrate();
       const ctrl = new AbortController();
       abortRef.current = ctrl;
       setState({ ...INITIAL, phase: "thinking", relato, streaming: true });
@@ -50,8 +99,9 @@ export function useOrientation(ubicacion: Ubicacion) {
       const onEvent = (ev: ServerEvent) => {
         if (speaking) {
           // Aviso inmediato al recibir y respuesta frase a frase; los demás avisos solo se muestran.
-          if (ev.type === "status" && ev.stage === "recibido") voice.say(ev.text);
-          else if (ev.type === "clarifying_question") ev.questions.forEach(voice.say);
+          // Lo que llega se encola detrás de la frase que esté sonando: nunca la corta.
+          if (ev.type === "clarifying_question" || ev.type === "token" || ev.type === "error") answered = true;
+          if (ev.type === "clarifying_question") ev.questions.forEach((q) => voice.say(q));
           else if (ev.type === "token") voice.push(ev.text);
           else if (ev.type === "error") voice.say(ev.message);
           else if (ev.type === "done") voice.flush();
@@ -83,10 +133,12 @@ export function useOrientation(ubicacion: Ubicacion) {
         await orient({ text: relato, answers, via, session_token: sessionRef.current, ...loc }, onEvent, ctrl.signal);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
-        setState((s) => ({
-          ...s, phase: "error", streaming: false,
-          error: { message: "No pudimos conectarnos. Revisa tu conexión o usa el modo guiado.", guided: true },
-        }));
+        const message = "No pudimos conectarnos. Revisa tu conexión o usa el modo guiado.";
+        if (speaking && !answered) voice.say(message);
+        setState((s) => ({ ...s, phase: "error", streaming: false, error: { message, guided: true } }));
+      } finally {
+        answered = true; // el turno terminó: no hay más narración
+        window.clearTimeout(hardStop);
       }
     },
     [ubicacion],
