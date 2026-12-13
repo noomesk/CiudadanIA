@@ -22,8 +22,8 @@ from psycopg_pool import PoolTimeout
 
 from app.config import get_settings
 from app.db import turnos
-from app.observability import tablero
-from app.observability.almacen import get_almacen
+from app.observability import agregados, tablero
+from app.observability.almacen import BOGOTA, get_almacen
 from app.observability.campos import MODOS_NO_TURNO
 
 log = logging.getLogger(__name__)
@@ -144,6 +144,28 @@ def _tablero(horas: int) -> dict[str, Any] | None:
     return {"fuente": almacen.nombre, **tablero.calcular(filas)}
 
 
+def _impacto(dias: int) -> dict[str, Any] | None:
+    """Lo mismo que /v1/publico/metricas/* (mismas funciones), pero con conteos exactos (k = 1): es interno.
+    Incluye los toques del front (POST /v1/metricas/eventos). None si el almacén no respondió."""
+    from datetime import datetime, timedelta
+
+    hasta = datetime.now(BOGOTA).date()
+    f = agregados.Filtros(desde=hasta - timedelta(days=dias - 1), hasta=hasta)
+    almacen = get_almacen()
+    turnos_, toques = almacen.turnos(f.desde, f.hasta), almacen.interacciones(f.desde, f.hasta)
+    if turnos_ is None:
+        return None
+    return {
+        "desde": f.desde.isoformat(), "hasta": f.hasta.isoformat(), "fuente": almacen.nombre,
+        "resumen": agregados.resumen(turnos_, 1, 1),
+        "series": agregados.series(turnos_, f, "dia", 1),
+        "entidades": agregados.entidades(turnos_, 1),
+        "materias": agregados.materias(turnos_, 1, 1),
+        "municipios": agregados.municipios(turnos_, 1, "municipio"),
+        "toques": None if toques is None else agregados.mapa(toques, f, 1),
+    }
+
+
 @router.get("/monitor/datos", dependencies=[Depends(require_monitor)])
 async def datos(horas: Annotated[int, Query(ge=1, le=720)] = 24):
     names = list(QUERIES)
@@ -154,9 +176,10 @@ async def datos(horas: Annotated[int, Query(ge=1, le=720)] = 24):
             row["cupo_diario"] = CROMA_DAILY_LIMIT
     pg = await asyncio.to_thread(_postgres)
     tab = await asyncio.to_thread(_tablero, horas)
+    imp = await asyncio.to_thread(_impacto, max(1, -(-horas // 24)))  # días completos que cubre la ventana
     from fastapi.responses import JSONResponse
 
-    return JSONResponse({"horas": horas, "clickhouse": ch, "postgres": pg, "tablero": tab,
+    return JSONResponse({"horas": horas, "clickhouse": ch, "postgres": pg, "tablero": tab, "impacto": imp,
                          "clickhouse_configurado": bool(get_settings().clickhouse_url),
                          "notas": {"costo": "Estimado con los precios de app/observability/meter.py; la factura real "
                                             "está en la consola de Anthropic.",
