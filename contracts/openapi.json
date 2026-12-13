@@ -98,6 +98,12 @@
             "title": "Correo",
             "type": "string"
           },
+          "correo_url": {
+            "default": "",
+            "description": "mailto: del primer correo válido; vacío si no hay",
+            "title": "Correo Url",
+            "type": "string"
+          },
           "direccion": {
             "default": "",
             "title": "Direccion",
@@ -113,8 +119,17 @@
           },
           "telefono": {
             "default": "",
+            "description": "Texto original de la fuente",
             "title": "Telefono",
             "type": "string"
+          },
+          "telefonos": {
+            "description": "Teléfonos listos para marcar (máximo 3)",
+            "items": {
+              "$ref": "#/components/schemas/Telefono"
+            },
+            "title": "Telefonos",
+            "type": "array"
           },
           "tipo": {
             "description": "Consultorio jurídico (gratis), Entidad pública (gratis), Centro privado (puede cobrar)…",
@@ -128,7 +143,9 @@
           "gratuito",
           "direccion",
           "telefono",
-          "correo"
+          "correo",
+          "telefonos",
+          "correo_url"
         ],
         "title": "CentroConciliacion",
         "type": "object"
@@ -315,6 +332,70 @@
           }
         ]
       },
+      "ComoLlegar": {
+        "description": "Enlaces de ruta (Google Maps y Waze). No llevan el origen: la app de mapas usa la ubicación del teléfono.",
+        "properties": {
+          "a_pie": {
+            "description": "Ruta caminando (Google Maps)",
+            "title": "A Pie",
+            "type": "string"
+          },
+          "bicicleta": {
+            "description": "Ruta en bicicleta (Google Maps)",
+            "title": "Bicicleta",
+            "type": "string"
+          },
+          "carro": {
+            "description": "Ruta en carro (Google Maps)",
+            "title": "Carro",
+            "type": "string"
+          },
+          "nota": {
+            "default": "",
+            "description": "Advertencia para mostrar junto a los botones; vacía si la ubicación es exacta",
+            "title": "Nota",
+            "type": "string"
+          },
+          "precision": {
+            "description": "exacta: punto oficial de la sede; cuadra: cuadra o punto cercano; aproximada: solo el municipio (la ruta usa la dirección escrita); direccion: sin coordenadas, la ruta usa la dirección escrita",
+            "enum": [
+              "exacta",
+              "cuadra",
+              "aproximada",
+              "direccion"
+            ],
+            "title": "Precision",
+            "type": "string"
+          },
+          "transporte_publico": {
+            "description": "Ruta en transporte público (Google Maps; en Bogotá incluye TransMilenio y SITP)",
+            "title": "Transporte Publico",
+            "type": "string"
+          },
+          "ver_mapa": {
+            "description": "Ver el lugar en Google Maps",
+            "title": "Ver Mapa",
+            "type": "string"
+          },
+          "waze": {
+            "description": "Navegar con Waze",
+            "title": "Waze",
+            "type": "string"
+          }
+        },
+        "required": [
+          "precision",
+          "nota",
+          "ver_mapa",
+          "carro",
+          "transporte_publico",
+          "a_pie",
+          "bicicleta",
+          "waze"
+        ],
+        "title": "ComoLlegar",
+        "type": "object"
+      },
       "ConciliacionInfo": {
         "description": "Dónde conciliar en el municipio de la persona (directorio SICAAC).",
         "properties": {
@@ -496,11 +577,18 @@
           "numero": {
             "title": "Numero",
             "type": "string"
+          },
+          "tel_url": {
+            "default": "",
+            "description": "Enlace para llamar: 'tel:155'",
+            "title": "Tel Url",
+            "type": "string"
           }
         },
         "required": [
           "numero",
-          "descripcion"
+          "descripcion",
+          "tel_url"
         ],
         "title": "EmergencyLine",
         "type": "object"
@@ -627,9 +715,27 @@
       },
       "Office": {
         "properties": {
+          "como_llegar": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComoLlegar"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Rutas en carro, transporte público, a pie, bicicleta y Waze; null si no hay ni coordenadas ni dirección"
+          },
           "correo": {
             "default": "",
             "title": "Correo",
+            "type": "string"
+          },
+          "correo_url": {
+            "default": "",
+            "description": "mailto: del primer correo válido; vacío si no hay",
+            "title": "Correo Url",
             "type": "string"
           },
           "direccion": {
@@ -684,6 +790,7 @@
           },
           "mapa_url": {
             "default": "",
+            "description": "Ver el lugar en Google Maps (igual a como_llegar.ver_mapa)",
             "title": "Mapa Url",
             "type": "string"
           },
@@ -706,8 +813,22 @@
             "title": "Telefono",
             "type": "string"
           },
+          "telefonos": {
+            "description": "Teléfonos listos para marcar (máximo 3); vacía si el texto no trae un número válido",
+            "items": {
+              "$ref": "#/components/schemas/Telefono"
+            },
+            "title": "Telefonos",
+            "type": "array"
+          },
           "tipo": {
             "title": "Tipo",
+            "type": "string"
+          },
+          "vcard": {
+            "default": "",
+            "description": "Tarjeta de contacto vCard 3.0 para 'Agregar a contactos' (descargar como .vcf)",
+            "title": "Vcard",
             "type": "string"
           }
         },
@@ -724,7 +845,11 @@
           "correo",
           "lat",
           "lon",
-          "mapa_url"
+          "mapa_url",
+          "telefonos",
+          "correo_url",
+          "como_llegar",
+          "vcard"
         ],
         "title": "Office",
         "type": "object"
@@ -1226,7 +1351,7 @@
             "type": "string"
           },
           "version": {
-            "default": "1.3.0",
+            "default": "1.4.0",
             "description": "Versión del contrato de la API",
             "title": "Version",
             "type": "string"
@@ -1339,6 +1464,65 @@
           "text"
         ],
         "title": "StatusMsg",
+        "type": "object"
+      },
+      "Telefono": {
+        "description": "Un teléfono listo para marcar (normalizado del texto de la fuente con el plan de marcación de la CRC).",
+        "properties": {
+          "ext": {
+            "default": "",
+            "description": "Extensión, solo dígitos; vacía si no hay",
+            "title": "Ext",
+            "type": "string"
+          },
+          "marcar": {
+            "description": "Número para marcar: +57 y 10 dígitos (fijo 60X o celular 3XX), 018000… o línea corta (123)",
+            "title": "Marcar",
+            "type": "string"
+          },
+          "tel_url": {
+            "description": "Enlace para el botón Llamar: 'tel:+576015941000' o 'tel:+576015941000,67520' (la coma marca la extensión)",
+            "title": "Tel Url",
+            "type": "string"
+          },
+          "texto": {
+            "description": "Para mostrar: '(601) 594 1000 ext. 67520', '300 123 4567', '01 8000 912 345'",
+            "title": "Texto",
+            "type": "string"
+          },
+          "tipo": {
+            "enum": [
+              "fijo",
+              "celular",
+              "linea_gratuita",
+              "corto"
+            ],
+            "title": "Tipo",
+            "type": "string"
+          },
+          "whatsapp_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "https://wa.me/57… solo si es celular; null en fijos",
+            "title": "Whatsapp Url"
+          }
+        },
+        "required": [
+          "texto",
+          "marcar",
+          "ext",
+          "tipo",
+          "tel_url",
+          "whatsapp_url"
+        ],
+        "title": "Telefono",
         "type": "object"
       },
       "TextMsg": {
@@ -1542,7 +1726,7 @@
   "info": {
     "description": "Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
     "title": "CiudadanIA · ¿A qué puerta toco?",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "openapi": "3.1.0",
   "paths": {

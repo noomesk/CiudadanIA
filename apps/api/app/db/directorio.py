@@ -32,6 +32,7 @@ from pydantic import BaseModel, Field, ValidationError
 from app.config import get_settings
 from app.integrations.croma import is_official
 from app.observability import usage
+from app.pipeline import contacto
 
 log = logging.getLogger(__name__)
 CENTROS_FILE = "centros_conciliacion_sicaac_datosgovco.json"
@@ -318,6 +319,8 @@ def annotate(card, codigo_dane: str | None):
         update["conciliacion"] = ConciliacionInfo(
             requisito=requisito, municipio=here[0].municipio if here else "",
             gratuitos=[CentroConciliacion(nombre=c.nombre, tipo=CLASE_LEGIBLE[c.clase], gratuito=True,
-                                          direccion=c.direccion, telefono=c.telefono, correo=c.correo) for c in free[:3]],
+                                          direccion=c.direccion, telefono=c.telefono, correo=c.correo,
+                                          telefonos=contacto.telefonos(c.telefono, dane), correo_url=contacto.correo_url(c.correo))
+                       for c in free[:3]],
             total_en_municipio=len(here), gratuitos_en_municipio=len(free), nota=nota, directorio_url=SICAAC_URL)
     return card.model_copy(update=update)

@@ -11,6 +11,7 @@ from typing import Any
 
 import yaml
 
+from app.pipeline import contacto
 from app.db.local_store import LocalStore
 from app.schemas.models import Door, EmergencyLine, Referral, RouteCard, Source, TriageResult
 from app.utils.text import contains_any, norm
@@ -32,7 +33,8 @@ def run(relato: str, rules: dict[str, Any] | None = None) -> TriageResult:
     for line in rules["lines"]:
         if contains_any(relato, line["triggers"]):
             reasons.append(line["id"])
-            lines.append(EmergencyLine(numero=line["numero"], descripcion=line["descripcion"]))
+            lines.append(EmergencyLine(numero=line["numero"], descripcion=line["descripcion"],
+                                       tel_url=contacto.tel_url_corto(line["numero"])))
             if line.get("enfoque"):
                 enfoques.append(line["enfoque"])
     return TriageResult(triggered=bool(reasons), reasons=reasons, lineas=lines, enfoques=enfoques,
