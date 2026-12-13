@@ -62,8 +62,11 @@ def purge() -> int:
     from app.db.postgres import get_pool
 
     with get_pool().connection() as conn:
-        cur = conn.execute("delete from turnos where creado < now() - make_interval(days => %s)", (RETENCION_DIAS,))
-        return cur.rowcount
+        n = conn.execute("delete from turnos where creado < now() - make_interval(days => %s)",
+                         (RETENCION_DIAS,)).rowcount
+        n += conn.execute("delete from regresion_prompts where creado < now() - make_interval(days => %s)",
+                          (RETENCION_DIAS,)).rowcount
+        return n
 
 
 async def purge_every_hour() -> None:

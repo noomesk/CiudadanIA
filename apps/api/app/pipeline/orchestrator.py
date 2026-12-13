@@ -24,7 +24,7 @@ from app.observability.anonymize import hash_session
 from app.integrations import croma
 from app.integrations.croma import Procedure
 from app.pipeline import (
-    clarify, compose, contrast, enrich, extract, locate, photo, refine, retrieve, route, triage, verify_log,
+    clarify, compose, contrast, curate, enrich, extract, locate, photo, refine, retrieve, route, triage, verify_log,
 )
 from app.rag.retriever import Doc, LexicalRetriever, Retriever, get_retriever
 from app.rules.engine import default_rules, rescue
@@ -342,5 +342,10 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     )
     lat["total"] = int((time.perf_counter() - t0) * 1000)
     verify_log.log_event({**event, "latency_ms": lat})
-    turnos.save_in_background(turnos.row(event["session_hash"], inp.via, card, relato, "".join(said), lat["total"]))
+    answer = "".join(said)
+    turnos.save_in_background(turnos.row(event["session_hash"], inp.via, card, relato, answer, lat["total"]))
+    # Curaduría (spec 06): solo se ofrece retirar la entrada automática si fue ella la que armó la ruta
+    used_case = ev.case.id if ev.case and decision.submateria_id == "FUERA_DE_ALCANCE" else None
+    curate.in_background(deps.llm, card, relato, answer, event["session_hash"], used_case,
+                         reenrich=lambda: enrich.in_background(ext, deps.llm, deps.store))
     yield DoneMsg()
