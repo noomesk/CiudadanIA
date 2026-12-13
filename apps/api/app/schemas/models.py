@@ -153,6 +153,14 @@ class Source(BaseModel):
     url: str | None = None
 
 
+class Sentencia(BaseModel):
+    """Sentencia ancla de la Corte Constitucional para el tema (data/croma/tutelas_anclas.csv, revisada por el equipo)."""
+    numero: str
+    fecha: str = ""
+    resumen: str = Field(default="", description="Qué dice que sirve para la persona, en palabras sencillas")
+    url: str
+
+
 class Office(BaseModel):
     nombre: str
     tipo: str
@@ -252,6 +260,8 @@ class RouteCard(BaseModel):
     notas: list[str] = Field(default_factory=list)
     preguntas: list[str] = Field(default_factory=list, max_length=3)
     fuentes: list[Source] = Field(default_factory=list)
+    jurisprudencia: list[Sentencia] = Field(
+        default_factory=list, description="Desde 1.9.0: sentencias ancla de la Corte Constitucional para el tema, con enlace oficial")
     sede: Office | None = None
     remitir_a_persona: Referral | None = None
     estado_validacion: str = ""

@@ -20,6 +20,9 @@ data/*
 data/entiapp/*
 !data/entiapp/*.json
 !data/entiapp/motor_entiapp.py
+!data/croma
+data/croma/*
+!data/croma/tutelas_anclas.csv
 !data/geo
 data/geo/*
 !data/geo/salida

@@ -17,7 +17,9 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.api.security import client_ip, sessions
 from app.config import get_settings
+from app.llm import fuentes_mcp
 from app.llm.client import LLMError, get_llm
+from app.llm.fuentes_mcp import FuenteOficial
 from app.llm.schemas import Seccion
 from app.pipeline import triage, verify_log
 from app.schemas.models import RouteCard, TriageResult, Via
@@ -58,14 +60,36 @@ class ExplicarResponse(BaseModel):
     respuesta: str = Field(description="Lista para mostrar o leer en voz alta")
     nuevo_caso: bool = Field(description="La pregunta cuenta otro problema: mándela como un relato nuevo al chat")
     emergencia: TriageResult | None = Field(default=None, description="Si la pregunta muestra peligro: las líneas")
+    fuentes: list[FuenteOficial] = Field(default_factory=list, description=(
+        "Desde 1.9.0: normas y sentencias oficiales (enlaces gov.co) que cita la respuesta, cuando la pregunta es sobre "
+        "leyes o jurisprudencia y se consultó Croma"))
     seccion: Seccion | None = Field(default=None, description=(
         "Dónde ve la persona ese dato en \"Tus puertas\": `puertas` (a qué entidad ir), `sede` (dirección, teléfono, horario), "
         "`checklist` (qué llevar, plazo, abogado), `conciliacion` (si hay que conciliar antes) o `explicacion` (qué es su caso)"))
 
 
+def _con_fuentes(card: RouteCard, fuentes: list[FuenteOficial]) -> RouteCard:
+    """La tarjeta más las normas oficiales que se encontraron: así la verificación también las acepta."""
+    return card.model_copy(update={"normas": card.normas + [f.titulo for f in fuentes if f.tipo == "norma"]})
+
+
+# "Ley 1122 de 2007 art. 41", "(Código General del Proceso), artículo 384": el artículo sobra después del nombre de la norma.
+_ARTICULO = re.compile(r"(\d{4}|\))\s*,?\s*\b(?:art[ií]culos?|arts?\.)\s*\d+[\w\s,y-]*?(?=[,.;:)]|\s(?:de|del|que|y)\b|$)", re.IGNORECASE)
+
+
+def _limpia(texto: str) -> str:
+    """Texto corrido para el chat y la voz: sin markdown (negritas, viñetas, títulos) ni números de artículos."""
+    lineas = []
+    for linea in texto.splitlines():
+        linea = re.sub(r"^\s*(?:[-*•]|\d+[.)]|#+)\s+", "", linea).replace("**", "").replace("__", "").strip()
+        if linea:
+            lineas.append(linea if re.search(r"[.!?:]$", linea) else f"{linea}.")
+    return _ARTICULO.sub(r"\1", " ".join(lineas)).replace(" ,", ",").strip()
+
+
 def _verificada(texto: str, card: RouteCard) -> str:
     """Quita las frases que citan normas o teléfonos que no están en la tarjeta."""
-    return " ".join(f for f in _FRASE.split(texto.strip()) if f and verify_log.verify_sentence(f, card))
+    return " ".join(f for f in _FRASE.split(_limpia(texto)) if f and verify_log.verify_sentence(f, card))
 
 
 @router.post("/explicar", response_model=ExplicarResponse,
@@ -84,8 +108,22 @@ async def explicar(req: ExplicarRequest, request: Request):
                                 nuevo_caso=True, emergencia=tri)
 
     habla = f"{req.habla or 'neutro'}; trato: {req.trato}"
+    llm = get_llm()
+    if fuentes_mcp.pide_fuentes(req.pregunta) and fuentes_mcp.disponible() and hasattr(llm, "client"):
+        try:
+            texto, encontradas = await fuentes_mcp.explicar(llm, req.card, req.pregunta,
+                                                           [t.model_dump() for t in req.historial[-6:]],
+                                                           voice=req.via != "texto", habla=habla)
+            respuesta = _verificada(texto, _con_fuentes(req.card, encontradas))
+            if req.via != "texto":
+                respuesta = " ".join(_FRASE.split(respuesta)[:4])
+            if respuesta:
+                return ExplicarResponse(respuesta=respuesta, nuevo_caso=False, seccion="explicacion",
+                                        fuentes=fuentes_mcp.citadas(respuesta, encontradas))
+        except LLMError:
+            pass  # sin Croma o sin respuesta: se responde con la tarjeta, como cualquier pregunta
     try:
-        out = await get_llm().explain(req.card, req.pregunta, [t.model_dump() for t in req.historial[-6:]],
+        out = await llm.explain(req.card, req.pregunta, [t.model_dump() for t in req.historial[-6:]],
                                       voice=req.via != "texto", habla=habla)
     except LLMError:
         return JSONResponse({"detail": NO_PUDE}, status_code=503)

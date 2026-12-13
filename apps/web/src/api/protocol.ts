@@ -1,5 +1,5 @@
 // Tipos del protocolo cliente/servidor. Espejo manual de los modelos Pydantic del backend
-// (apps/api/app/schemas, versión 1.8.0 de docs/contrato-api.md). Contrato del front: docs/contrato-front.md.
+// (apps/api/app/schemas, versión 1.9.0 de docs/contrato-api.md). Contrato del front: docs/contrato-front.md.
 // `npm run gen:api` genera los tipos oficiales.
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";
@@ -143,7 +143,12 @@ export type RouteCard = {
   alcance?: AlcanceInfo | null;
   /** Ruta completa del motor de ENTIAPP con los datos del caso (pasos con por qué, para qué y norma verificada). */
   ruta_entiapp?: RutaEntiapp | null;
+  /** Desde 1.9.0: sentencias ancla de la Corte Constitucional para el tema, con enlace oficial. */
+  jurisprudencia?: Sentencia[];
 };
+export type Sentencia = { numero: string; fecha?: string; resumen?: string; url: string };
+/** Norma o sentencia oficial (enlace gov.co) que cita una respuesta de seguimiento. */
+export type FuenteOficial = { titulo: string; url: string; tipo: "norma" | "sentencia" | "tramite" | "pagina" | string };
 export type AlcanceInfo = {
   en_alcance: boolean;
   motivo: "tramite_sin_conflicto" | string;
@@ -237,4 +242,6 @@ export type ExplicarResponse = {
   emergencia?: RouteCard["emergencia"];
   /** Desde 1.8.0: dónde ve la persona ese dato en "Tus puertas". */
   seccion?: SeccionRuta | null;
+  /** Desde 1.9.0: normas y sentencias oficiales que cita la respuesta (preguntas sobre leyes o jurisprudencia). */
+  fuentes?: FuenteOficial[];
 };

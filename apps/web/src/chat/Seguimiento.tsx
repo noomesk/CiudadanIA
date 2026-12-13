@@ -3,16 +3,22 @@
 // chat (useHilo). Si va por voz, la app le habla y la vuelve a escuchar; en "Tus puertas" lleva a la
 // parte de la pantalla que responde. "Volver al chat" retoma la conversación donde iba.
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Habla, SeccionRuta, Via } from "../api/protocol";
+import type { Habla, RouteCard, SeccionRuta, Via } from "../api/protocol";
 import { Icon } from "../components/Icon";
 import { useDictation, useReadAloud } from "../hooks/useSpeech";
-import { UrgenciaBanner } from "./ruta";
-import type { Hilo } from "./useHilo";
+import { abrirMapa, pideMapa } from "./mapa";
+import { FuentesCitadas, UrgenciaBanner } from "./ruta";
+import { MiniTarjeta } from "./TarjetasChat";
+import { PIDE_FUENTES, type Hilo } from "./useHilo";
 
 /** Un comando de voz de la pantalla, p. ej. "ver mis opciones". */
 export type ComandoVoz = { patron: RegExp; accion: () => void };
 
 type Props = {
+  /** La tarjeta con la sede de la ubicación elegida (para "abre el mapa"). */
+  card: RouteCard;
+  /** Elegir el municipio (cuando aún no hay sede). */
+  onUbicacion: () => void;
   hilo: Hilo;
   donde: "situacion" | "puertas";
   habla?: Habla;
@@ -33,13 +39,15 @@ type Props = {
 };
 
 /** Lo que ChatPage pasa a "Tu situación" y "Tus puertas" para seguir la conversación. */
-export type SeguirProps = Pick<Props, "hilo" | "habla" | "modoVoz" | "onModoVoz" | "onNuevoCaso" | "onChat" | "onIrSeccion">;
+export type SeguirProps = Pick<Props, "card" | "onUbicacion" | "hilo" | "habla" | "modoVoz" | "onModoVoz" | "onNuevoCaso" | "onChat" | "onIrSeccion">;
 
+/** Se agrega a la intro de cada pantalla (exportado para precargar el audio con el mismo texto). */
+export const SUFIJO_INTRO = " Si algo no lo entiendes, pregúntame. Para seguir en el chat, di: volver al chat.";
 const RAPIDAS = ["Explícamelo más fácil", "¿Qué tengo que llevar?", "¿Dónde queda?", "¿Qué hago primero?"];
 const VOLVER_CHAT = /\b(volver|vuelve|regresar|regresa|ir|vamos)\s+(al\s+)?(chat|asistente)\b|^(al\s+)?chat$/;
 const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[¿?¡!.,]/g, "").trim();
 
-export function Seguimiento({ hilo, donde, habla, modoVoz, onModoVoz, intro, comandos = [], siguiente, onNuevoCaso, onChat, onIrSeccion }: Props) {
+export function Seguimiento({ card, onUbicacion, hilo, donde, habla, modoVoz, onModoVoz, intro, comandos = [], siguiente, onNuevoCaso, onChat, onIrSeccion }: Props) {
   const [abierto, setAbierto] = useState(false);
   const [draft, setDraft] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
@@ -49,6 +57,7 @@ export function Seguimiento({ hilo, donde, habla, modoVoz, onModoVoz, intro, com
   const nuevoPendiente = useRef<{ texto: string; via: Via } | null>(null);
   const alTerminar = useRef<() => void>(() => {});
   const voice = useReadAloud(() => alTerminar.current());
+  const aviso = useReadAloud(); // frases de espera: al terminar no se abre el micrófono
 
   // La barra va fija abajo: un espacio del mismo alto al final de la página deja ver todo lo de arriba.
   const barRef = useRef<HTMLDivElement>(null);
@@ -75,7 +84,16 @@ export function Seguimiento({ hilo, donde, habla, modoVoz, onModoVoz, intro, com
     }
     setAbierto(true);
     voice.cancel();
+    if (pideMapa(q)) { // se abre aquí mismo, antes de esperar nada: así cuenta como el toque de la persona
+      const m = abrirMapa(card);
+      hilo.anotar(q, m.texto, donde, "sede");
+      if (m.estado === "sin_sede") onUbicacion();
+      else onIrSeccion("sede");
+      if (deVoz || modoVozRef.current) void voice.speak(m.texto, habla);
+      return;
+    }
     const via: Via = deVoz ? "voz_tiempo_real" : "texto";
+    if ((deVoz || modoVozRef.current) && PIDE_FUENTES.test(q)) void aviso.speak("Déjame buscarlo en fuentes oficiales.", habla);
     const r = await hilo.preguntar(q, via, donde);
     if (!r) return;
     nuevoPendiente.current = r.nuevoCaso ? { texto: q, via } : null;
@@ -83,7 +101,7 @@ export function Seguimiento({ hilo, donde, habla, modoVoz, onModoVoz, intro, com
     if (r.seccion && donde === "puertas") onIrSeccion(r.seccion);
     if (deVoz || modoVozRef.current) void voice.speak(r.texto, habla);
     else if (r.nuevoCaso) setTimeout(() => alTerminar.current(), 2500); // en texto: se lee el aviso y se pasa
-  }, [comandos, donde, habla, hilo, irAlChat, onIrSeccion, onModoVoz, voice]);
+  }, [aviso, card, comandos, donde, habla, hilo, irAlChat, onIrSeccion, onModoVoz, onUbicacion, voice]);
 
   const onFinal = useCallback((t: string) => void preguntar(t, true), [preguntar]);
   const mic = useDictation(onFinal);
@@ -99,7 +117,7 @@ export function Seguimiento({ hilo, donde, habla, modoVoz, onModoVoz, intro, com
   useEffect(() => {
     if (dicho.current || !modoVoz || !intro) return;
     dicho.current = true;
-    void voice.speak(`${intro} Si algo no lo entiendes, pregúntame. Para seguir en el chat, di: volver al chat.`, habla);
+    void voice.speak(`${intro}${SUFIJO_INTRO}`, habla);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -119,7 +137,7 @@ export function Seguimiento({ hilo, donde, habla, modoVoz, onModoVoz, intro, com
     setDraft("");
     void preguntar(t, false);
   };
-  const estado = mic.listening ? "Te escucho…" : hilo.pensando ? "Buscando en tu ruta…" : voice.speaking ? "Hablando…" : "";
+  const estado = mic.listening ? "Te escucho…" : hilo.pensando ? (hilo.buscandoFuentes ? "Buscando en fuentes oficiales…" : "Buscando en tu ruta…") : voice.speaking ? "Hablando…" : "";
 
   return (
     <>
@@ -138,7 +156,12 @@ export function Seguimiento({ hilo, donde, habla, modoVoz, onModoVoz, intro, com
                 {hilo.turnos.map((t) => (
                   <div key={t.id} className={`max-w-[88%] rounded-[1.1rem] px-4 py-2.5 leading-snug ${t.who === "tu" ? "self-end bg-lime text-night" : "self-start bg-white/10"}`}>
                     {t.texto}
+                    <FuentesCitadas fuentes={t.fuentes} oscuro />
                     {t.lineas && <div className="mt-2"><UrgenciaBanner card={t.lineas} compact /></div>}
+                    {/* En "Tu situación" la respuesta trae su tarjeta; en "Tus puertas" se lleva a la parte de la pantalla. */}
+                    {donde === "situacion" && t.who === "asistente" && t.seccion && !t.lineas && (
+                      <div className="mt-2 text-night"><MiniTarjeta card={card} seccion={t.seccion} onVer={onIrSeccion} onUbicacion={onUbicacion} /></div>
+                    )}
                     {t.who === "asistente" && !t.lineas && (
                       <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                         {voice.supported && (
@@ -155,7 +178,7 @@ export function Seguimiento({ hilo, donde, habla, modoVoz, onModoVoz, intro, com
                     )}
                   </div>
                 ))}
-                {hilo.pensando && <div className="self-start rounded-[1.1rem] bg-white/10 px-4 py-2.5 text-white/60">Buscando en tu ruta…</div>}
+                {hilo.pensando && <div className="self-start rounded-[1.1rem] bg-white/10 px-4 py-2.5 text-white/60">{hilo.buscandoFuentes ? "Buscando en fuentes oficiales…" : "Buscando en tu ruta…"}</div>}
                 {mic.listening && mic.interim && <div className="max-w-[88%] self-end rounded-[1.1rem] bg-lime/70 px-4 py-2.5 text-night">{mic.interim}</div>}
               </div>
               {!hilo.pensando && (

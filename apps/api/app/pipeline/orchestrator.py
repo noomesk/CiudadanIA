@@ -160,6 +160,7 @@ def assemble_card(decision: RouteDecision, ev: Evidence, office) -> RouteCard:
         fuentes=found.all_sources() + suit + [Source(titulo="Reglas aplicadas: " + ", ".join(decision.reglas_aplicadas),
                                         ref="apps/api/app/rules/*.yaml")],
         sede=office, remitir_a_persona=decision.remitir_a_persona, estado_validacion=decision.estado_validacion,
+        jurisprudencia=found.jurisprudencia,
     )
 
 

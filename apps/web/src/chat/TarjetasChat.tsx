@@ -171,6 +171,12 @@ function Caso({ card }: { card: RouteCard }) {
       <p className="mt-1 text-lg font-medium leading-snug">{card.submateria}</p>
       <p className="text-sm text-night/70">{card.rama}</p>
       {exp?.texto && <p className="mt-1.5 line-clamp-4 text-[0.95rem] leading-snug">{exp.texto}</p>}
+      {card.jurisprudencia?.[0] && (
+        <p className="mt-1.5 text-sm">
+          La Corte Constitucional ya resolvió un caso parecido:{" "}
+          <a href={card.jurisprudencia[0].url} target="_blank" rel="noreferrer" className="link-line hover:opacity-70">sentencia {card.jurisprudencia[0].numero}</a>.
+        </p>
+      )}
       {card.documento && <p className="mt-1.5 text-sm">Tu documento: {card.documento.tipo_documento}{card.documento.entidad_emisora ? ` de ${card.documento.entidad_emisora}` : ""}.</p>}
       <p className="mt-2 text-xs text-night/60">Te oriento a dónde ir; no es asesoría legal.</p>
     </>

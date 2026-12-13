@@ -29,13 +29,10 @@ const A_PUERTAS = [
  * Pantalla 2 · Tu situación. Explicación imparcial: dice en qué figura se puede
  * enmarcar lo que contó, sin calificar los hechos. Solo usa datos verificados.
  */
-export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, seguir }: Props) {
-  const voice = useReadAloud();
-  const tipo = tipoRuta(card);
+/** Lo que se lee de "Tu situación" (también se precarga su audio apenas llega la ruta). */
+export function textoSituacion(card: RouteCard) {
   const rama = RAMAS.find((r) => r.id === card.submateria_id.slice(0, 3)) ?? RAMAS.find((r) => r.rama === card.rama);
   const exp = card.explicacion;
-  const cert = CERTEZA[card.certeza];
-  // FUERA_DE_ALCANCE: no es un tema que se oriente aquí. mas_cercano: mostrar con cautela (contrato §7.1).
   const fuera = card.submateria_id === "FUERA_DE_ALCANCE";
   const cercano = !fuera && card.tipo === "mas_cercano";
   const sub = card.submateria.toLowerCase();
@@ -49,6 +46,23 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, se
       : cercano ? `Es lo más parecido que encontramos: confírmalo con quien te atienda. ${deRama}`.trim()
       : deRama);
   const leer = [titulo, texto, exp?.lo_que_puedes_solicitar ? `Lo que puedes solicitar: ${exp.lo_que_puedes_solicitar}` : ""].filter(Boolean).join(" ");
+  return { titulo, texto, leer };
+}
+
+/** La intro que se dice al llegar a "Tu situación" en una conversación por voz. */
+export const introSituacion = (card: RouteCard) => `${textoSituacion(card).leer} Para ver a dónde ir, di: ver mis opciones.`;
+
+export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, seguir }: Props) {
+  const voice = useReadAloud();
+  const tipo = tipoRuta(card);
+  const rama = RAMAS.find((r) => r.id === card.submateria_id.slice(0, 3)) ?? RAMAS.find((r) => r.rama === card.rama);
+  const exp = card.explicacion;
+  const cert = CERTEZA[card.certeza];
+  // FUERA_DE_ALCANCE: no es un tema que se oriente aquí. mas_cercano: mostrar con cautela (contrato §7.1).
+  const fuera = card.submateria_id === "FUERA_DE_ALCANCE";
+  const cercano = !fuera && card.tipo === "mas_cercano";
+  const { titulo, texto, leer } = textoSituacion(card);
+  const sub = card.submateria.toLowerCase();
 
   return (
     <div className="mx-auto flex max-w-[900px] flex-col gap-3 px-3 pb-3 sm:gap-4 sm:px-10">
@@ -95,7 +109,7 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, se
         )}
       </div>
       <p className="px-2 pt-2 text-center text-sm text-muted">EntiApp no da asesoría legal ni califica conductas: te dice a qué puerta ir.</p>
-      <Seguimiento {...seguir} donde="situacion" intro={`${leer} Para ver a dónde ir, di: ver mis opciones.`}
+      <Seguimiento {...seguir} donde="situacion" intro={introSituacion(card)}
         comandos={A_PUERTAS.map((patron) => ({ patron, accion: onNext }))} siguiente={{ label: "Ver mis opciones", onClick: onNext }} />
     </div>
   );

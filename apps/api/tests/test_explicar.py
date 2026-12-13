@@ -39,7 +39,7 @@ def test_responde_con_la_tarjeta_y_pasa_voz_habla_e_historial(client, monkeypatc
                                           "historial": [{"pregunta": "¿Dónde?", "respuesta": "En el centro."}]})
     assert r.status_code == 200
     assert r.json() == {"respuesta": "Conciliar es sentarse a hablar con un conciliador. Lleve el contrato.",
-                        "nuevo_caso": False, "emergencia": None, "seccion": "conciliacion"}
+                        "nuevo_caso": False, "emergencia": None, "seccion": "conciliacion", "fuentes": []}
     c = llm.calls[0]
     assert c["pregunta"] == "¿Qué es conciliar?" and c["voice"] and c["habla"] == "paisa; trato: tu"
     assert c["historial"] == [{"pregunta": "¿Dónde?", "respuesta": "En el centro."}]
@@ -96,3 +96,48 @@ def test_caso_nuevo_no_lleva_a_ninguna_seccion(client, monkeypatch):
     monkeypatch.setattr(explicar, "get_llm", lambda: llm)
     body = client.post("/v1/explicar", json={"pregunta": "Y mi jefe no me paga", "card": _card()}).json()
     assert body["nuevo_caso"] and body["seccion"] is None
+
+
+class _ConCliente(FakeLLM):
+    client = object()
+
+
+def test_pregunta_por_leyes_consulta_croma_por_mcp_y_devuelve_las_fuentes_citadas(client, monkeypatch):
+    from app.llm import fuentes_mcp
+    from app.llm.fuentes_mcp import FuenteOficial
+
+    async def mcp(llm, card, pregunta, historial, voice, habla):
+        return ("Tu caso se rige por la Ley 820 de 2003, sobre arrendamiento de vivienda urbana. "
+                "También la sentencia T-153 de 2026 habla del tema. La Ley 999 de 2020 dice otra cosa."), [
+            FuenteOficial(titulo="Ley 820 de 2003", url="https://www.funcionpublica.gov.co/n?i=1", tipo="norma"),
+            FuenteOficial(titulo="T-153/26", url="https://www.corteconstitucional.gov.co/relatoria/2026/T-153-26.htm", tipo="sentencia"),
+            FuenteOficial(titulo="Ley 1708 de 2014", url="https://www.funcionpublica.gov.co/n?i=2", tipo="norma")]
+    monkeypatch.setattr(fuentes_mcp, "disponible", lambda: True)
+    monkeypatch.setattr(fuentes_mcp, "explicar", mcp)
+    monkeypatch.setattr(explicar, "get_llm", lambda: _ConCliente(ExplicacionLLM(respuesta="no", nuevo_caso=False)))
+    body = client.post("/v1/explicar", json={"pregunta": "¿Qué ley me respalda?", "card": _card()}).json()
+    # La frase con una norma que no salió de las fuentes oficiales se quita; solo se devuelven las citadas.
+    assert "999" not in body["respuesta"] and "Ley 820 de 2003" in body["respuesta"]
+    assert [f["titulo"] for f in body["fuentes"]] == ["Ley 820 de 2003", "T-153/26"]
+    assert body["seccion"] == "explicacion" and not body["nuevo_caso"]
+
+
+def test_si_croma_falla_responde_con_la_tarjeta(client, monkeypatch):
+    from app.llm import fuentes_mcp
+    from app.llm.client import LLMError
+
+    async def falla(*a, **k):
+        raise LLMError("TimeoutError")
+    monkeypatch.setattr(fuentes_mcp, "disponible", lambda: True)
+    monkeypatch.setattr(fuentes_mcp, "explicar", falla)
+    llm = _ConCliente(ExplicacionLLM(respuesta="Tu ruta trae la Ley 820 de 2003.", nuevo_caso=False))
+    monkeypatch.setattr(explicar, "get_llm", lambda: llm)
+    card = {**_card(), "normas": ["Ley 820 de 2003"]}
+    r = client.post("/v1/explicar", json={"pregunta": "¿Qué norma aplica?", "card": card})
+    assert r.status_code == 200 and r.json()["fuentes"] == [] and llm.calls
+
+
+def test_respuesta_sin_markdown_ni_articulos():
+    from app.api.explicar import _limpia
+    assert _limpia("Normas:\n\n- **Ley 1751 de 2015**: salud.\n- Ley 1122 de 2007 art. 41, modificada.") == \
+        "Normas: Ley 1751 de 2015: salud. Ley 1122 de 2007, modificada."

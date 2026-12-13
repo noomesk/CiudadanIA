@@ -3,7 +3,7 @@
 // Nada se guarda: vive en memoria mientras la conversación está abierta.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ExplicarError, explicar } from "../api/client";
-import { USE_MOCK, type Habla, type RouteCard, type SeccionRuta, type TurnoExplicar, type Via } from "../api/protocol";
+import { USE_MOCK, type FuenteOficial, type Habla, type RouteCard, type SeccionRuta, type TurnoExplicar, type Via } from "../api/protocol";
 import { responderLocal } from "./intenciones";
 
 /** Dónde hizo la pregunta la persona. */
@@ -19,9 +19,14 @@ export type TurnoHilo = {
   /** La pregunta mostró peligro: tarjeta con las líneas para llamar. */
   lineas?: RouteCard;
   nuevoCaso?: boolean;
+  /** Normas y sentencias oficiales que cita la respuesta (con enlace). */
+  fuentes?: FuenteOficial[];
 };
 
-export type RespuestaHilo = { texto: string; seccion?: SeccionRuta; nuevoCaso: boolean; lineas?: RouteCard };
+export type RespuestaHilo = { texto: string; seccion?: SeccionRuta; nuevoCaso: boolean; lineas?: RouteCard; fuentes?: FuenteOficial[] };
+
+/** "¿Qué ley…?", "¿hay sentencias?": la API busca en fuentes oficiales con Croma (tarda más; se avisa). */
+export const PIDE_FUENTES = /\b(ley(es)?|norma(s|tiva)?|decreto|art[ií]culo|c[oó]digo|jurisprudencia|sentencias?|fallos?|corte constitucional|corte suprema|consejo de estado|constituci[oó]n|fundamento legal|base legal|qu[eé] dice la ley)\b/i;
 
 /**
  * Reglas que bastan para responder al instante con la tarjeta (son datos, no explicaciones).
@@ -37,6 +42,8 @@ type Opciones = { card: RouteCard | null; habla?: Habla; sessionToken: () => str
 export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opciones) {
   const [turnos, setTurnos] = useState<TurnoHilo[]>([]);
   const [pensando, setPensando] = useState(false);
+  // Pregunta por leyes o sentencias en curso: la pantalla dice "Buscando en fuentes oficiales…".
+  const [buscandoFuentes, setBuscandoFuentes] = useState(false);
   const turnosRef = useRef(turnos);
   turnosRef.current = turnos;
   const idRef = useRef(1);
@@ -57,6 +64,12 @@ export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opci
   /** Una frase del asistente que no es respuesta a una pregunta (p. ej. "Aquí sigo con tu caso"). */
   const decir = useCallback((texto: string, donde: Donde) => agregar({ who: "asistente", texto, donde }), []);
 
+  /** Una pregunta que la app resolvió sola (p. ej. "abre el mapa"): queda en el hilo con su respuesta. */
+  const anotar = useCallback((pregunta: string, texto: string, donde: Donde, seccion?: SeccionRuta) => {
+    agregar({ who: "tu", texto: pregunta, donde });
+    agregar({ who: "asistente", texto, donde, seccion });
+  }, []);
+
   const preguntar = useCallback(async (pregunta: string, via: Via, donde: Donde): Promise<RespuestaHilo | null> => {
     const q = pregunta.trim();
     const { card, habla, sessionToken, explicacion } = ctx.current;
@@ -70,9 +83,10 @@ export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opci
     agregar({ who: "tu", texto: q, donde });
 
     const local = responderLocal(q, { card, explicacion });
-    const basta = local.cierre || (DATOS.has(local.intencion ?? "") && q.length <= 90 && !PELIGRO.test(norm(q)));
+    const fuentes = PIDE_FUENTES.test(q);
+    const basta = !fuentes && (local.cierre || (DATOS.has(local.intencion ?? "") && q.length <= 90 && !PELIGRO.test(norm(q))));
     const responder = (r: RespuestaHilo) => {
-      agregar({ who: "asistente", texto: r.texto, donde, seccion: r.seccion, lineas: r.lineas, nuevoCaso: r.nuevoCaso });
+      agregar({ who: "asistente", texto: r.texto, donde, seccion: r.seccion, lineas: r.lineas, nuevoCaso: r.nuevoCaso, fuentes: r.fuentes });
       return r;
     };
     if (basta || (USE_MOCK && !local.sinRespuesta)) return responder({ texto: local.texto, seccion: local.seccion, nuevoCaso: false });
@@ -81,12 +95,13 @@ export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opci
     const ctrl = new AbortController();
     pedido.current = ctrl;
     setPensando(true);
+    setBuscandoFuentes(fuentes);
     try {
       const r = await explicar({ pregunta: q, card, historial: historial.slice(-6), via, habla, trato: "tu", session_token: sessionToken() }, ctrl.signal);
       if (pedido.current !== ctrl) return null;
       const lineas = r.emergencia?.lineas.length ? { ...card, emergencia: r.emergencia } : undefined;
       const seccion = r.nuevo_caso ? undefined : (r.seccion ?? (local.sinRespuesta ? undefined : local.seccion));
-      return responder({ texto: r.respuesta, seccion, nuevoCaso: r.nuevo_caso, lineas });
+      return responder({ texto: r.respuesta, seccion, nuevoCaso: r.nuevo_caso, lineas, fuentes: r.fuentes?.length ? r.fuentes : undefined });
     } catch (e) {
       if ((e as Error).name === "AbortError" || pedido.current !== ctrl) return null;
       // Sin la API: lo que sí está en la tarjeta se responde igual.
@@ -94,11 +109,11 @@ export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opci
       const texto = e instanceof ExplicarError ? e.message : "No pude conectarme. Revisa tu conexión y vuelve a preguntar.";
       return responder({ texto, nuevoCaso: false });
     } finally {
-      if (pedido.current === ctrl) { pedido.current = null; setPensando(false); }
+      if (pedido.current === ctrl) { pedido.current = null; setPensando(false); setBuscandoFuentes(false); }
     }
   }, []);
 
-  return { turnos, pensando, preguntar, decir };
+  return { turnos, pensando, buscandoFuentes, preguntar, decir, anotar };
 }
 
 export type Hilo = ReturnType<typeof useHilo>;

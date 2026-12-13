@@ -122,3 +122,24 @@ def test_route_card_trae_la_habla_para_elegir_la_voz(client):
             msgs.append(json.loads(ws.receive_text()))
     card = next(m for m in msgs if m["type"] == "route_card")
     assert card["habla"] == "paisa" and "habla" not in card["card"]  # va en el mensaje, no en la tarjeta
+
+
+def test_gpu_ocupada_se_reintenta(client, pc, monkeypatch):
+    import asyncio
+    estados = iter([429, 429, 200])
+    monkeypatch.setattr(voicestudio, "REINTENTOS_S", (0.0, 0.0, 0.0, None))
+    real = pc["status"]
+
+    def siguiente():
+        pc["status"] = next(estados, real)
+    orig_sleep = asyncio.sleep
+    calls = []
+
+    async def dormir(t):
+        calls.append(t)
+        siguiente()
+        await orig_sleep(0)
+    pc["status"] = 429
+    monkeypatch.setattr(voicestudio.asyncio, "sleep", dormir)
+    r = client.post("/v1/voz", json={"texto": "Hola de nuevo"})
+    assert r.status_code == 200 and len(calls) >= 1

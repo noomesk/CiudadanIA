@@ -5,16 +5,22 @@ la respuesta que se va a leer. Los errores se informan por tipo, nunca con la UR
 """
 from __future__ import annotations
 
+import asyncio
+import base64
 import re
 import time
 
 import httpx
 
 from app.config import get_settings
+from app.integrations.redis_store import digest, get_redis
 from app.observability import meter
 
 MEDIA = {"mp3": "audio/mpeg", "opus": "audio/ogg", "aac": "audio/aac", "wav": "audio/wav"}
 ESTADO_CACHE_S = 30.0
+AUDIO_TTL_S = 3600   # frases que se repiten ("Aquí sigo con tu caso", la intro de una ruta): sin volver a la GPU
+AUDIO_MAX_BYTES = 600_000
+REINTENTOS_S = (1.0, 2.0, 3.0, None)  # esperas entre intentos cuando la GPU está ocupada (429)
 _estado: tuple[float, bool, int | None] | None = None
 
 
@@ -67,14 +73,26 @@ async def sintetizar(texto: str, habla: str | None = None) -> tuple[bytes, str]:
     s = get_settings()
     if not configurada():
         raise VozNoDisponible("sin configurar")
+    body = cuerpo(texto, habla)
+    cache, key = get_redis(), f"voz:{digest(body)}"
+    if cache and (hit := await cache.get_json(key)):
+        return base64.b64decode(hit), MEDIA[s.voz_formato]
     try:
         async with httpx.AsyncClient(timeout=s.voz_timeout_s) as client:
-            r = await client.post(f"{s.voz_url.rstrip('/')}/v1/audio/speech", json=cuerpo(texto, habla), headers=_headers())
+            # La GPU del PC genera un audio a la vez y deja uno en espera; con más, VoiceStudio responde 429
+            # ("no se empezó nada, reintente en ~5 s"). Se reintenta en vez de fallar.
+            for espera in REINTENTOS_S:
+                r = await client.post(f"{s.voz_url.rstrip('/')}/v1/audio/speech", json=body, headers=_headers())
+                if r.status_code != 429 or espera is None:
+                    break
+                await asyncio.sleep(espera)
     except httpx.HTTPError as exc:
         raise VozNoDisponible(type(exc).__name__) from None
     if r.status_code != 200 or not r.content:
         raise VozNoDisponible(f"HTTP {r.status_code}")
     meter.call("voicestudio")
+    if cache and len(r.content) <= AUDIO_MAX_BYTES:
+        await cache.set_json(key, base64.b64encode(r.content).decode(), AUDIO_TTL_S)
     return r.content, MEDIA[s.voz_formato]
 
 

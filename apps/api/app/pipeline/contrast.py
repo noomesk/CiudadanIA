@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+from app.config import get_settings
 from app.integrations import jev
 from app.integrations.croma import Procedure
 from app.pipeline.retrieve import Retrieved
@@ -60,7 +61,13 @@ def cap_confidence(ext: Extraction, fit: float | None) -> Extraction:
 
 
 def needs_official(ext: Extraction, fit: float | None) -> bool:
-    return ext.submateria_id == "FUERA_DE_ALCANCE" or (fit is not None and fit < FIT_MEDIUM)
+    """Fuera de la taxonomía, encaje bajo según Jev, o Jev sin responder con una confianza que no es alta."""
+    s = get_settings()
+    if ext.submateria_id == "FUERA_DE_ALCANCE":
+        return True
+    if fit is None:
+        return ext.confianza < s.croma_confianza_min
+    return fit < s.croma_encaje_min
 
 
 async def official(ext: Extraction, docs: list[Doc], procs: list[Procedure]) -> tuple[list[Doc], list[Procedure]]:

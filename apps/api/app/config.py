@@ -42,6 +42,15 @@ class Settings(BaseSettings):
     jev_timeout_s: float = 2.5
     croma_api_key: str = ""
     croma_timeout_s: float = 6.0
+    # Cuándo se buscan fuentes oficiales (casos verificados y SUIT con Croma) además de la taxonomía:
+    # si Jev dice que el tema encaja por debajo de este valor, o si Jev no responde y la confianza es menor
+    # que `croma_confianza_min`. Antes era 0,50 fijo y sin Jev nunca se consultaba.
+    croma_encaje_min: float = 0.65
+    croma_confianza_min: float = 0.80
+    # Preguntas sobre leyes o sentencias en /v1/explicar: Claude consulta Croma por MCP (solo herramientas públicas).
+    croma_mcp: bool = True
+    croma_mcp_url: str = "https://api.croma.run/mcp"
+    croma_mcp_timeout_s: float = 30.0
 
     # Observabilidad
     observability_backend: Literal["jsonl", "clickhouse", "none"] = "jsonl"

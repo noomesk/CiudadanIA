@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import taxonomia from "../mocks/taxonomia-guiada.json";
-import type { Foto, RouteCard, SeccionRuta, Via } from "../api/protocol";
+import type { FuenteOficial, Foto, RouteCard, SeccionRuta, Via } from "../api/protocol";
 import { Icon, type IconName } from "../components/Icon";
 import type { OrbState } from "../components/Orb";
 import { PulseOrb } from "../components/PulseOrb";
@@ -9,7 +9,9 @@ import type { OrientationState } from "../hooks/useOrientation";
 import { DEMO_EXAMPLES } from "../mocks/mockStream";
 import { prepararFoto } from "../lib/foto";
 import { responderLocal, resumen } from "./intenciones";
-import { UrgenciaBanner, isEmergencia } from "./ruta";
+import { abrirMapa, pideMapa } from "./mapa";
+import { FuentesCitadas, UrgenciaBanner, isEmergencia } from "./ruta";
+import { PIDE_FUENTES } from "./useHilo";
 import { AccesosRuta, MiniTarjeta } from "./TarjetasChat";
 import type { Hilo } from "./useHilo";
 
@@ -17,7 +19,7 @@ type Sub = { id: string; nombre: string; ejemplos: string };
 const RAMAS = (taxonomia as { ramas: { id: string; submaterias: Sub[] }[] }).ramas;
 
 /** `seccion` y `tarjeta`: la respuesta trae una tarjeta pequeña de esa parte de la ruta. `lineas`: aviso para llamar. */
-type Msg = { id: number; who: "asistente" | "tu" | "nota"; node: ReactNode; speak?: string; seccion?: SeccionRuta; tarjeta?: RouteCard; lineas?: RouteCard };
+type Msg = { id: number; who: "asistente" | "tu" | "nota"; node: ReactNode; speak?: string; seccion?: SeccionRuta; tarjeta?: RouteCard; lineas?: RouteCard; fuentes?: FuenteOficial[] };
 type Phase = "contar" | "pensando" | "pregunta" | "confirmar" | "no-es" | "listo" | "error";
 
 const MUNICIPIO_Q = "¿En qué municipio vive?";
@@ -114,6 +116,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   const avanzarRef = useRef(false);
   const alTerminarDeHablar = useRef<() => void>(() => {});
   const voice = useReadAloud(() => alTerminarDeHablar.current());
+  const aviso = useReadAloud(); // frases de espera: al terminar no se abre el micrófono
 
   const autoSpeakRef = useRef(autoSpeak);
   autoSpeakRef.current = autoSpeak;
@@ -262,7 +265,17 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
       if (OTRO_PROBLEMA.test(n)) return otroProblema();
     }
     avanzarRef.current = false;
+    const c = cardVista ?? state.card;
+    if (c && pideMapa(t)) { // se abre aquí mismo, antes de esperar nada: así cuenta como el toque de la persona
+      const m = abrirMapa(c);
+      hilo.anotar(t, m.texto, "chat", "sede");
+      if (m.estado === "sin_sede") onUbicacion?.();
+      if (autoSpeakRef.current) void speakOut(m.texto, hablaRef.current);
+      return;
+    }
     setChips([]);
+    // Buscar en leyes y sentencias tarda unos segundos: en voz se avisa (sin abrir el micrófono al terminar).
+    if (autoSpeakRef.current && PIDE_FUENTES.test(t)) void aviso.speak("Déjame buscarlo en fuentes oficiales.", hablaRef.current);
     const r = await hilo.preguntar(t, via, "chat");
     setChips(chipsListo());
     if (!r) return;
@@ -285,7 +298,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         if (t.donde !== "chat") add.push({ id: idRef.current++, who: "nota", node: `Preguntaste en ${t.donde === "puertas" ? "Tus puertas" : "Tu situación"}:` });
         ultimoDonde.current = t.donde;
       }
-      add.push({ id: idRef.current++, who: t.who, node: t.texto, seccion: t.seccion, tarjeta: state.card ?? undefined, lineas: t.lineas });
+      add.push({ id: idRef.current++, who: t.who, node: t.texto, seccion: t.seccion, tarjeta: state.card ?? undefined, lineas: t.lineas, fuentes: t.fuentes });
     }
     setMsgs((m) => [...m, ...add]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -463,7 +476,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         <div className={`transition-all duration-500 ${msgs.length > 1 ? "pt-4" : "pt-10 sm:pt-16"}`}>
           <PulseOrb state={orbState} size={msgs.length > 1 ? "sm" : "lg"} />
           <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.2em] text-white/60">
-            {mic.listening ? "Escuchando" : buscando ? "Buscando en tu ruta" : leyendoFoto ? "Preparando la foto…" : phase === "pensando" ? (state.status || THINKING[thinkStep]) : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono o escribe abajo"}
+            {mic.listening ? "Escuchando" : buscando ? (hilo?.buscandoFuentes ? "Buscando en fuentes oficiales" : "Buscando en tu ruta") : leyendoFoto ? "Preparando la foto…" : phase === "pensando" ? (state.status || THINKING[thinkStep]) : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono o escribe abajo"}
           </p>
         </div>
 
@@ -474,7 +487,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
               const t = m.tarjeta && cardVista?.submateria_id === m.tarjeta.submateria_id ? cardVista : m.tarjeta;
               return (
                 <div key={m.id} className="contents">
-                  <Bubble who={m.who}>{m.node}</Bubble>
+                  <Bubble who={m.who}>{m.node}{m.fuentes && <FuentesCitadas fuentes={m.fuentes} oscuro />}</Bubble>
                   {m.lineas && <div className="w-full max-w-[560px] self-center"><UrgenciaBanner card={m.lineas} compact /></div>}
                   {m.seccion && t && onIrSeccion && (
                     <div className="w-full max-w-[560px] self-center">

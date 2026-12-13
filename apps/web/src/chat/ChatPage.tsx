@@ -9,6 +9,9 @@ import { PuertasScreen } from "./PuertasScreen";
 import { SituacionScreen } from "./SituacionScreen";
 import { isEmergencia, sedeFor } from "./ruta";
 import { useHilo } from "./useHilo";
+import { precargarVoz } from "../hooks/useSpeech";
+import { introSituacion } from "./SituacionScreen";
+import { SUFIJO_INTRO } from "./Seguimiento";
 
 type Props = {
   hash: string;
@@ -45,6 +48,14 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
   }, [hash, state.card]);
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, [step]);
+
+  // En voz, el audio de lo que se dirá al pasar a "Tu situación" se pide apenas llega la ruta: suena sin esperar.
+  useEffect(() => {
+    if (!modoVoz || !state.card || state.card.submateria_id === "EMERGENCIA") return;
+    precargarVoz("Listo. Ya sé a dónde puedes ir. Te muestro tu situación, y si algo no lo entiendes, me preguntas.", state.habla);
+    precargarVoz(`${introSituacion(state.card)}${SUFIJO_INTRO}`, state.habla);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.card?.submateria_id, modoVoz]);
 
   // Un solo hilo de preguntas sobre la ruta para el chat, "Tu situación" y "Tus puertas".
   const hilo = useHilo({ card, habla: state.habla, sessionToken, relato: state.relato, explicacion: state.text });
@@ -84,7 +95,7 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
   const close = () => { reset(); navigate("/"); };
   const restart = () => { reset(); setNuevoRelato(null); setChatKey((k) => k + 1); navigate("/chat", null, true); };
   const notMine = restart;
-  const seguir = { hilo, habla: state.habla, modoVoz, onModoVoz, onNuevoCaso, onChat: toChat, onIrSeccion: irSeccion };
+  const seguir = { card: card!, onUbicacion: () => setSheet(true), hilo, habla: state.habla, modoVoz, onModoVoz, onNuevoCaso, onChat: toChat, onIrSeccion: irSeccion };
 
   return (
     <>

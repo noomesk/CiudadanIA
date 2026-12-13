@@ -1,7 +1,7 @@
 // Piezas de la ruta reutilizadas por "Tu situación" y "Tus puertas".
 // Migradas de la antigua ResultScreen: mismo contenido, mismos datos, sin inventar nada.
 import { useEffect, useState, type ReactNode } from "react";
-import type { Habla, RouteCard } from "../api/protocol";
+import type { FuenteOficial, Habla, RouteCard } from "../api/protocol";
 import { Icon } from "../components/Icon";
 import { NormaDesplegable } from "../components/NormaDesplegable";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
@@ -55,6 +55,21 @@ export function concDetail(card: RouteCard): string {
   if (card.requisito_previo?.trim()) return card.requisito_previo.trim();
   const raw = card.conciliacion_previa.trim();
   return CONC_CODES.includes(raw.toLowerCase()) ? "" : raw;
+}
+
+/** Enlace de una entidad del Estado colombiano (gov.co). */
+export const esOficial = (url?: string | null) => {
+  try { const h = new URL(url ?? "").hostname; return h === "gov.co" || h.endsWith(".gov.co"); } catch { return false; }
+};
+
+/**
+ * Las fuentes que ve la persona: primero las oficiales. LegalApp solo si no hay ninguna oficial;
+ * las referencias internas (reglas aplicadas, archivos de la taxonomía sin enlace) no se muestran.
+ */
+export function fuentesVisibles(card: RouteCard) {
+  const conEnlace = card.fuentes.filter((f) => f.url && !f.titulo.startsWith("Reglas aplicadas"));
+  const oficiales = conEnlace.filter((f) => esOficial(f.url) && !f.titulo.startsWith("LegalApp"));
+  return oficiales.length || card.jurisprudencia?.length ? oficiales : conEnlace;
 }
 
 export const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
@@ -128,7 +143,7 @@ export function UrgenciaBanner({ card, compact }: { card: RouteCard; compact?: b
 
 /** "¿Por qué esta puerta?": razón, notas, normas desplegables, remisión y fuente. */
 export function PorQue({ card }: { card: RouteCard }) {
-  const src = card.fuentes.find((f) => f.url);
+  const src = fuentesVisibles(card)[0];
   return (
     <div className="rounded-[1.25rem] bg-white p-5 sm:p-6">
       <h3 className="text-xl font-medium tracking-tight sm:text-2xl">¿Por qué <span className="serif-em">esta puerta</span>?</h3>
@@ -410,22 +425,61 @@ export function Documento({ card }: { card: RouteCard }) {
   );
 }
 
+/** "Lo que ha dicho la Corte": sentencias ancla de la Corte Constitucional para el tema (contrato 1.9.0). */
+export function Jurisprudencia({ card, id }: { card: RouteCard; id?: string }) {
+  const js = card.jurisprudencia ?? [];
+  if (!js.length) return null;
+  return (
+    <div id={id} className="scroll-mt-24">
+      <Card>
+        <BlockTitle eyebrow="Jurisprudencia">Lo que ha dicho <span className="serif-em">la Corte</span></BlockTitle>
+        <p className="mt-2 text-sm text-muted">Casos parecidos que resolvió la Corte Constitucional. Te ayudan a entender tu situación; cada caso se decide por separado.</p>
+        <ul className="mt-4 grid gap-3">
+          {js.map((j) => (
+            <li key={j.numero} className="border-t border-night/10 pt-3 first:border-t-0 first:pt-0">
+              <p className="font-medium">Sentencia {j.numero}{j.fecha ? <span className="font-normal text-muted"> · {j.fecha.slice(0, 4)}</span> : null}</p>
+              {j.resumen && <p className="mt-1 leading-snug">{j.resumen}</p>}
+              <a href={j.url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm link-line hover:opacity-70">Leerla en la Corte Constitucional</a>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  );
+}
+
+/** Enlaces oficiales que cita una respuesta del asistente. */
+export function FuentesCitadas({ fuentes, oscuro }: { fuentes?: FuenteOficial[]; oscuro?: boolean }) {
+  if (!fuentes?.length) return null;
+  return (
+    <ul className={`mt-2 grid gap-1 text-left text-sm ${oscuro ? "text-white/80" : "text-night/80"}`} aria-label="Fuentes oficiales">
+      {fuentes.map((f) => (
+        <li key={f.url} className="flex gap-1.5">
+          <Icon name="scale" className="mt-0.5 size-4 shrink-0" strokeWidth={1.6} />
+          <a href={f.url} target="_blank" rel="noreferrer" className="link-line hover:opacity-70">{f.tipo === "sentencia" ? `Sentencia ${f.titulo}` : f.titulo}</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function FundamentoLegal({ card }: { card: RouteCard }) {
-  if (!card.fuentes.length && !card.notas.length) return null;
+  const fuentes = fuentesVisibles(card);
+  if (!fuentes.length && !card.notas.length) return null;
   return (
     <details className="on-dark group rounded-card bg-night p-6 text-white sm:p-8">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
         <span>
-          <Eyebrow className="text-white">Fuentes</Eyebrow>
+          <Eyebrow className="text-white">Fuentes oficiales</Eyebrow>
           <span className="mt-2 block text-2xl tracking-tight sm:text-3xl">¿De dónde sale <span className="serif-em text-lime">esta ruta</span>?</span>
         </span>
         <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/30 transition group-open:rotate-45 group-open:bg-lime group-open:text-night">
           <Icon name="plus" className="size-5" strokeWidth={1.6} />
         </span>
       </summary>
-      {card.fuentes.length > 0 && (
+      {fuentes.length > 0 && (
         <ul className="mt-6 flex flex-col gap-1 text-sm">
-          {card.fuentes.map((f) => (
+          {fuentes.map((f) => (
             <li key={f.ref + f.titulo} className="border-t border-white/15 py-2">
               {f.url ? <a href={f.url} target="_blank" rel="noreferrer" className="link-line hover:text-lime">{f.titulo}</a> : <span>{f.titulo}</span>}
             </li>
