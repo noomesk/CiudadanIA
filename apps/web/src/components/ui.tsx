@@ -35,10 +35,10 @@ type ButtonProps = {
 
 export function Button({ children, onClick, icon, variant = "primary", className = "", disabled, type = "button", href }: ButtonProps) {
   const styles = {
-    primary: "bg-primary text-primary-fg hover:bg-primary-strong",
+    primary: "bg-[#E4E4E7] text-[#09090B] hover:bg-white",
     secondary: "bg-surface text-primary ring-2 ring-inset ring-primary/25 hover:bg-primary-soft",
     ghost: "text-primary hover:bg-primary-soft",
-    danger: "bg-danger text-white hover:brightness-110",
+    danger: "border border-danger/30 bg-[#3B181A] text-[#FCA5A5] hover:brightness-125",
   };
   const cls = `inline-flex min-h-12 items-center justify-center gap-2 rounded-button px-5 font-semibold transition disabled:opacity-40 ${styles[variant]} ${className}`;
   const content = (

@@ -69,7 +69,7 @@ export function ResultScreen({ card, text, streaming, relato, onRestart, onEdit 
     <div className="flex flex-col gap-4 pb-28">
       {/* Emergencia: siempre primero */}
       {emergency.length > 0 && (
-        <section className="rounded-card bg-danger p-5 text-white shadow-card animate-fade-up" role="alert">
+        <section className="rounded-card border border-danger/30 bg-[#3B181A] p-5 text-white shadow-card animate-fade-up" role="alert">
           <p className="flex items-center gap-2 text-lg font-extrabold">
             <Icon name="alert" /> Si estás en peligro, llama ya
           </p>
