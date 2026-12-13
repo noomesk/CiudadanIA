@@ -1,6 +1,51 @@
 {
   "components": {
     "schemas": {
+      "AlcanceInfo": {
+        "description": "Regla de alcance: ENTIAPP orienta cuando hay un conflicto o un derecho en juego.",
+        "properties": {
+          "en_alcance": {
+            "default": false,
+            "title": "En Alcance",
+            "type": "boolean"
+          },
+          "mensaje": {
+            "description": "Texto para la persona: por qué no hay ruta de puertas",
+            "title": "Mensaje",
+            "type": "string"
+          },
+          "motivo": {
+            "description": "tramite_sin_conflicto",
+            "title": "Motivo",
+            "type": "string"
+          },
+          "regla": {
+            "default": "",
+            "title": "Regla",
+            "type": "string"
+          },
+          "tramite": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TramiteInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "en_alcance",
+          "motivo",
+          "mensaje",
+          "regla",
+          "tramite"
+        ],
+        "title": "AlcanceInfo",
+        "type": "object"
+      },
       "AudioChunk": {
         "description": "Trozo de audio para dictado en el servidor. El audio nunca se guarda.",
         "properties": {
@@ -181,6 +226,15 @@
                 "type": "null"
               }
             ]
+          },
+          "hechos": {
+            "description": "Datos del caso que ya conoce el front, como \"clave=valor\" (p. ej. estado_vinculo=casados, hijos_menores=si). Las claves son las de data/entiapp/reglas.json; sin ellos las reglas de familia del motor no se disparan",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Hechos",
+            "type": "array"
           },
           "lat": {
             "anyOf": [
@@ -644,6 +698,38 @@
         "title": "ErrorMsg",
         "type": "object"
       },
+      "Explicacion": {
+        "description": "Explicación de la situación escrita por el equipo de Derecho (data/entiapp/situaciones.json). Nunca la redacta la IA.",
+        "properties": {
+          "lo_que_puedes_solicitar": {
+            "default": "",
+            "title": "Lo Que Puedes Solicitar",
+            "type": "string"
+          },
+          "norma": {
+            "default": "",
+            "description": "Solo si la norma está verificada; si no, vacía",
+            "title": "Norma",
+            "type": "string"
+          },
+          "texto": {
+            "title": "Texto",
+            "type": "string"
+          },
+          "titulo": {
+            "title": "Titulo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "titulo",
+          "texto",
+          "lo_que_puedes_solicitar",
+          "norma"
+        ],
+        "title": "Explicacion",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -938,6 +1024,18 @@
             "title": "Abogado",
             "type": "string"
           },
+          "alcance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AlcanceInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Solo cuando el relato es un trámite sin conflicto (submateria_id FUERA_DE_ALCANCE): no hay ruta de puertas, se muestra el mensaje y el enlace oficial del trámite"
+          },
           "aviso": {
             "default": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir.",
             "title": "Aviso",
@@ -995,6 +1093,18 @@
             "default": "",
             "title": "Estado Validacion",
             "type": "string"
+          },
+          "explicacion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Explicacion"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Qué es la situación, en palabras sencillas (equipo de Derecho, data/entiapp). Solo cuando el motor confirma la misma situación que eligió la API"
           },
           "fuentes": {
             "items": {
@@ -1085,6 +1195,20 @@
             "title": "Requisito Previo",
             "type": "string"
           },
+          "ruta_entiapp": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Ruta del motor de ENTIAPP (data/entiapp/motor_entiapp.py) para esta situación, con los datos del caso (`hechos_usados`): explicación, tipo de ruta, pasos con por qué, para qué y norma verificada, conciliación, remisión, checklist y reglas aplicadas. Esquema en data/entiapp/esquemas. null si el motor no conoce la situación",
+            "title": "Ruta Entiapp"
+          },
           "sede": {
             "anyOf": [
               {
@@ -1153,6 +1277,9 @@
           "remitir_a_persona",
           "estado_validacion",
           "conciliacion",
+          "explicacion",
+          "alcance",
+          "ruta_entiapp",
           "aviso"
         ],
         "title": "RouteCard",
@@ -1370,7 +1497,7 @@
             "type": "string"
           },
           "version": {
-            "default": "1.6.1",
+            "default": "1.7.0",
             "description": "Versión del contrato de la API",
             "title": "Version",
             "type": "string"
@@ -1566,6 +1693,15 @@
             ],
             "default": null
           },
+          "hechos": {
+            "description": "Datos del caso que ya conoce el front, como \"clave=valor\" (p. ej. estado_vinculo=casados, hijos_menores=si). Las claves son las de data/entiapp/reglas.json; sin ellos las reglas de familia del motor no se disparan",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Hechos",
+            "type": "array"
+          },
           "text": {
             "default": "",
             "maxLength": 4000,
@@ -1613,6 +1749,50 @@
           "text"
         ],
         "title": "TokenMsg",
+        "type": "object"
+      },
+      "TramiteInfo": {
+        "description": "Trámite oficial para lo que no tiene conflicto (data/entiapp/alcance.json).",
+        "properties": {
+          "entidad": {
+            "description": "Código de la entidad, p. ej. SIC o DNDA",
+            "title": "Entidad",
+            "type": "string"
+          },
+          "nombre": {
+            "description": "Nombre de la entidad",
+            "title": "Nombre",
+            "type": "string"
+          },
+          "norma": {
+            "default": "",
+            "description": "Norma que le da la función a la entidad; vacía si no está verificada",
+            "title": "Norma",
+            "type": "string"
+          },
+          "norma_fuente": {
+            "default": "",
+            "title": "Norma Fuente",
+            "type": "string"
+          },
+          "tramite": {
+            "title": "Tramite",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entidad",
+          "nombre",
+          "tramite",
+          "url",
+          "norma",
+          "norma_fuente"
+        ],
+        "title": "TramiteInfo",
         "type": "object"
       },
       "TranscriptFinal": {
@@ -1838,7 +2018,7 @@
   "info": {
     "description": "Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
     "title": "CiudadanIA · ¿A qué puerta toco?",
-    "version": "1.6.1"
+    "version": "1.7.0"
   },
   "openapi": "3.1.0",
   "paths": {
