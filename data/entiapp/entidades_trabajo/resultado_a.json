@@ -1077,7 +1077,8 @@
    "Decide como juez reclamos de consumidores por garantía, productos y servicios.",
    "Vigila a las centrales de riesgo y el manejo de tus datos personales.",
    "Atiende quejas de usuarios de celular, internet y televisión después de reclamar a la empresa.",
-   "Puede sancionar a empresas que incumplan las normas de consumo o de datos."
+   "Puede sancionar a empresas que incumplan las normas de consumo o de datos.",
+   "Actúa como juez en procesos por infracción de propiedad industrial (marcas y patentes)."
   ],
   "atribuciones": [
    "decide",
@@ -1097,7 +1098,8 @@
    "COM06",
    "CP14",
    "CP16",
-   "CP27"
+   "CP27",
+   "COM07"
   ],
   "palabras_clave": [
    "SIC",
@@ -1108,7 +1110,9 @@
    "datos personales",
    "operador de celular",
    "internet",
-   "publicidad engañosa"
+   "publicidad engañosa",
+   "marca",
+   "patente"
   ],
   "norma": "Ley 1564 de 2012 art. 24 num. 1; Ley 1480 de 2011 art. 59; Ley 1266 de 2008 art. 17; Ley 1581 de 2012 art. 21",
   "norma_verificada": true,

@@ -1,0 +1,37 @@
+[
+ {
+  "codigo": "DNDA",
+  "nombre": "Dirección Nacional de Derecho de Autor",
+  "naturaleza": "pública nacional (unidad administrativa especial adscrita al Ministerio del Interior)",
+  "funciones": [
+   "Lleva el Registro Nacional de Derecho de Autor, donde se inscriben obras y software.",
+   "Actúa como juez en procesos sobre derechos de autor y derechos conexos.",
+   "Orienta sobre derechos de autor."
+  ],
+  "atribuciones": [
+   "registra",
+   "decide",
+   "orienta"
+  ],
+  "no_hace": [
+   "No registra marcas ni patentes: eso es de la SIC.",
+   "No registra empresas: eso es de la cámara de comercio."
+  ],
+  "temas": [
+   "COM07"
+  ],
+  "palabras_clave": [
+   "derechos de autor",
+   "canción",
+   "obra",
+   "libro",
+   "software",
+   "plagio",
+   "registro de obra"
+  ],
+  "norma": "Decreto 4835 de 2008 art. 1 num. 10; Ley 1564 de 2012 art. 24 num. 3 lit. b",
+  "norma_verificada": true,
+  "fuente": "Función Pública 66376; SIDN N5838",
+  "nota": "Ficha hecha el 13-dic con la verificación de propiedad intelectual."
+ }
+]
