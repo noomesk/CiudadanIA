@@ -35,7 +35,21 @@ Todo es opcional menos tener `text` o `foto`. Cada evento llega como `data: <Ser
 
 ## WebSocket `/v1/ws`
 
-Se abre con el header `Origin` de un dominio permitido (`ALLOWED_ORIGINS`). Si no, el servidor cierra con 1008.
+URL en producción: `wss://ciudadania-api.vercel.app/v1/ws` (local: `ws://localhost:8000/v1/ws`).
+
+Se abre con el header `Origin` de un dominio permitido (`ALLOWED_ORIGINS`); si no, el servidor rechaza la conexión (HTTP 403). **En producción `ALLOWED_ORIGINS=*`: se acepta cualquier origen**, y HTTP/SSE responden CORS para cualquier origen. La API no usa cookies ni credenciales, así que abrirla no expone datos de nadie; el abuso lo frenan los límites por sesión y por IP.
+
+### Duración de la conexión y reconexión
+
+- **Vercel cierra toda conexión WebSocket a los 300 s** (máximo del plan Hobby), aunque haya actividad. También puede cerrarse por un despliegue nuevo o una falla de red.
+- Al cerrarse (`close`), el cliente **reconecta con espera creciente** (1 s, 2 s, 4 s… máximo 30 s) y envía `start_session` **con el mismo `session_token`**. La sesión vive en Redis 2 horas, así que el servidor la reconoce y no crea otra. Si la sesión ya expiró, llega un `session` con un token nuevo: el cliente lo reemplaza.
+- Si había `location`, se envía otra vez después de reconectar (la ubicación no sobrevive a la conexión).
+- **Un turno en curso no se recupera** si la conexión se cae antes de `done`: el cliente reenvía el último `text` tras reconectar, o muestra el error y ofrece reintentar. Para no perder turnos, conviene reconectar de forma preventiva cuando la conexión lleve ~280 s abierta y no haya un turno en curso.
+- Si el WebSocket no abre después de 3 intentos, use `POST /v1/chat/stream` (SSE): es el mismo turno y los mismos mensajes, y no tiene este límite.
+
+### Arranque en frío
+
+Tras ~5 minutos sin tráfico Vercel apaga la instancia; la primera petición siguiente espera a que arranque (ver `docs/despliegue.md` para la cifra medida). **El front debe llamar `GET /health` al abrir la app** (sin esperar la respuesta): así la instancia está lista cuando la persona termina de hablar o escribir.
 
 ```
 cliente  → start_session {session_token?, mode?}
@@ -64,6 +78,7 @@ Un mensaje que no cumple el contrato responde `error` con `bad_message` y la con
 
 | Versión | Qué cambió |
 |---|---|
+| 1.3.0 (despliegue) | Sin cambios de mensajes: producción en `https://ciudadania-api.vercel.app`, cualquier origen permitido, reconexión del WebSocket (corte a los 300 s) y arranque en frío |
 | 1.3.0 | Cada puerta trae `en_linea`: canales oficiales para radicar o informarse (`tipo` radicar o informacion, costo, si pide abogado, fecha de verificación). La tarjeta trae `conciliacion` cuando la submateria se concilia (requisito, opcional o depende): hasta 3 centros gratuitos del municipio, cuántos hay, una nota y el enlace al directorio SICAAC; es `null` si no aplica. Sugerencia para el front: mostrar `conciliacion` junto al paso previo y los canales como botones en cada puerta |
 | 1.2.0 | Cada puerta (`Door`) trae `rol`, `que_atiende` y `norma` según la matriz de materias por entidades (vacíos si la matriz no la cubre). En voz, la primera frase y la respuesta usan el trato de la persona (usted, tú o sumercé) |
 | 1.1.0 | `via` en `POST /v1/chat/stream` y en el mensaje WS `text`; regla 7 (voz); `GET /v1/servicios` |
@@ -93,7 +108,7 @@ El servidor envía todos los campos, aunque estén vacíos (`""`, `[]` o `null`)
 
 | Código | Cuándo | Qué hacer en el front |
 |---|---|---|
-| `rate_limited` | Más de 20 consultas por minuto en la sesión, o el límite por IP | Pedir que espere un minuto |
+| `rate_limited` | Más consultas por minuto de las permitidas en la sesión o en la IP (producción: 60 por sesión y 240 por IP) | Pedir que espere un minuto |
 | `bad_message` | Mensaje WS fuera del contrato | Error de programación del front |
 | `no_session` | `text` sin `start_session` | Enviar `start_session` |
 | `bad_audio` | Audio inválido | Pedir que escriba |

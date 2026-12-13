@@ -102,6 +102,10 @@ Redis, Postgres (pgvector), Voyage, Jev, Croma y ClickHouse se activan con varia
 
 ---
 
+## Desplegado
+
+API en producción: **https://ciudadania-api.vercel.app** (WebSocket `wss://ciudadania-api.vercel.app/v1/ws`, documentación en `/docs`). Acepta cualquier origen. Contrato 1.3.0. Cómo se despliega, cómo se conecta el front y cómo calentarla: [docs/despliegue.md](docs/despliegue.md).
+
 ## Cómo correrlo
 
 Requisitos: Python 3.12, [uv](https://docs.astral.sh/uv/) y Node 20 o superior.
