@@ -5,12 +5,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import chat_sse, checks, health, offices, ws
+from app.api import chat_sse, checks, contract, health, offices, ws
 from app.config import get_settings
 from app.db.local_store import get_store
 from app.db.postgres import get_pool
 from app.observability.clickhouse import ClickHouseSink, get_sink
 from app.rules.engine import default_rules
+from app.schemas.ws import CONTRACT_VERSION
 
 
 @asynccontextmanager
@@ -33,7 +34,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="CiudadanIA · ¿A qué puerta toco?",
         description="Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
-        version="0.1.0",
+        version=CONTRACT_VERSION,
         lifespan=lifespan,
     )
     app.add_middleware(
@@ -46,6 +47,7 @@ def create_app() -> FastAPI:
     app.include_router(chat_sse.router)
     app.include_router(ws.router)
     app.include_router(offices.router)
+    contract.install(app)
     return app
 
 
