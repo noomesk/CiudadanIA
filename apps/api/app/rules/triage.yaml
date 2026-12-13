@@ -4,11 +4,12 @@
 # TODO: validar con abogado (y con el equipo de Derecho) las palabras disparadoras.
 
 source: data/guia_respuesta.md
-# Choques de tránsito y contagios ("me pegó la gripa"): se borran antes de buscar señales, así "un taxi me pegó" no activa violencia,
+# Choques de tránsito, contagios ("me pegó la gripa") y comparendos ("me pegó un parte"): se borran antes de buscar señales, así "un taxi me pegó" no activa violencia,
 # pero cualquier otra señal del mismo relato sí cuenta.
 # TODO: validar con abogado
 ignore_phrases: ["taxi me pego", "carro me pego", "moto me pego", "bus me pego", "buseta me pego", "camion me pego", "camioneta me pego",
-                "me pego la gripa", "me pego el covid", "me pego el virus", "me pego la enfermedad"]
+                "me pego la gripa", "me pego el covid", "me pego el virus", "me pego la enfermedad",
+                "me pego un parte", "me pegaron un parte", "me pego un comparendo", "me pegaron un comparendo"]
 
 lines:
   - id: violencia_mujer
@@ -18,10 +19,12 @@ lines:
     triggers: ["me pega", "me pego", "me golpea", "me golpeo", "me maltrata", "me ahorca", "me violo", "abuso sexual", "me obliga a tener relaciones",
                "me pegan", "me golpean", "me violaron", "me violan", "me forzo",
                "le pega a mi mama", "le pego a mi mama", "golpea a mi mama", "le pega a mi hermana", "le pego a mi hermana",
-               "le pega a mi abuela", "maltrata a mi mama"]
-    # Avisos: no cortan la ruta (puede ser en el trabajo o en la calle); la tarjeta trae además esta línea.
-    avisos: ["me empuja", "me empujo", "me agrede", "me agredio", "me da golpes", "me dio golpes", "me cachetea",
-             "me cacheteo", "no me deja salir"]
+               "le pega a mi abuela", "maltrata a mi mama",
+               "abusaron de mi hija", "abusaron de mi hijo", "abusaron de mi nina", "abusaron de mi nino", "abuso de mi hija",
+               "abuso de mi hijo", "abusa de mi hija", "abusa de mi hijo", "violaron a mi hija", "violaron a mi hijo",
+               "violo a mi hija", "violo a mi hijo"]
+    # Avisos: no cortan la ruta; la tarjeta trae además esta línea. Control de la pareja.
+    avisos: ["no me deja salir"]
   - id: riesgo_vida
     numero: "123"
     descripcion: "Línea 123: emergencias, riesgo inmediato para la vida"
@@ -31,12 +34,19 @@ lines:
                "amenaza con matarme", "amenazo con matarme", "amenaza con matarnos", "amenazo con matarnos",
                "me tiene encerrada", "me tiene encerrado", "nos tiene encerrados", "me dejo encerrada", "me dejo encerrado",
                "me encerro", "me tiene secuestrada", "me tiene secuestrado"]
+    # Avisos: agresión física que puede ser en el trabajo o en la calle ("el jefe me empujó" va a la Fiscalía):
+    # no cortan la ruta, la tarjeta trae además la 123. No se sabe si quien escribe es mujer, por eso no la 155.
+    avisos: ["me empuja", "me empujo", "me agrede", "me agredio", "me da golpes", "me dio golpes", "me cachetea",
+             "me cacheteo"]
   - id: menor_en_riesgo
     numero: "141"
     descripcion: "Línea 141 del ICBF: un niño, niña o adolescente en riesgo"
     enfoque: NNA
     triggers: ["le pegan al nino", "le pegan a la nina", "le pega a mi hijo", "le pega a mi hija", "le pego a mi hijo", "le pego a mi hija",
-               "le pega al nino", "le pega a la nina", "maltrata a mi hijo", "maltrata a mi hija", "abusan de mi hija", "abusan de mi hijo", "tocaron a mi hija", "tocaron a mi hijo", "soy menor", "tengo 13 anos", "tengo 14 anos", "tengo 15 anos", "tengo 16 anos", "nino abandonado"]
+               "le pega al nino", "le pega a la nina", "maltrata a mi hijo", "maltrata a mi hija",
+               "abusaron de mi hija", "abusaron de mi hijo", "abusaron de mi nina", "abusaron de mi nino", "abuso de mi hija",
+               "abuso de mi hijo", "abusa de mi hija", "abusa de mi hijo", "violaron a mi hija", "violaron a mi hijo",
+               "violo a mi hija", "violo a mi hijo", "abusan de mi hija", "abusan de mi hijo", "tocaron a mi hija", "tocaron a mi hijo", "soy menor", "tengo 13 anos", "tengo 14 anos", "tengo 15 anos", "tengo 16 anos", "nino abandonado"]
   - id: grupos_armados
     numero: "165"
     descripcion: "Línea 165 del GAULA: cobros o amenazas de grupos armados"

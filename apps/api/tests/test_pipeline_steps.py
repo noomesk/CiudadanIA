@@ -43,6 +43,8 @@ def test_triage_child_and_self_harm_lines():
     ("Mi papá le pega a mi mamá", "155"),
     ("Mi pareja me golpea y me empujó", "155"),
     ("El padrastro le pega a mi hija", "141"),
+    ("Abusaron de mi hija de 12 años", "141"),
+    ("Abusaron de mi hija de 12 años", "155"),
 ])
 def test_triage_frases_de_peligro_de_la_prueba_en_produccion(relato, linea):
     tri = triage.run(relato)
@@ -55,7 +57,7 @@ def test_triage_amenaza_de_otro_no_es_riesgo_de_la_propia_vida():
     assert "106" in {l.numero for l in triage.run("a veces pienso matarme").lineas}
 
 
-@pytest.mark.parametrize("relato", ["Se me quemó la nevera cuando se fue la luz", "Me demandaron por una deuda y me amenazan con embargarme",
+@pytest.mark.parametrize("relato", ["Un agente me pegó un parte por ir hablando por celular", "Abusaron de mi confianza en el negocio", "Se me quemó la nevera cuando se fue la luz", "Me demandaron por una deuda y me amenazan con embargarme",
                                     "Estoy encerrado en un problema con el banco", "El vecino me pegó la gripa"])
 def test_triage_sin_falsas_alarmas(relato):
     assert not triage.run(relato).triggered
@@ -70,7 +72,7 @@ def test_lineas_sin_corte_por_tema_y_por_avisos():
     # "me empujó" en el trabajo no corta la ruta (va a la Fiscalía), pero ofrece las líneas
     jefe = "El jefe de bodega me empujó contra la pared y me amenazó si contaba algo."
     assert not triage.run(jefe).triggered
-    assert {"155", "123"} <= {l.numero for l in triage.lineas_sin_corte(jefe, "PEN02").lineas}
+    assert [l.numero for l in triage.lineas_sin_corte(jefe, "LAB02").lineas] == ["123"]  # casos.jsonl LAB02-05
     assert not triage.run("Mi esposo me grita y no me deja salir sola").triggered
     assert [l.numero for l in triage.lineas_sin_corte("Mi esposo me grita y no me deja salir sola", "FAM03").lineas] == ["155", "123"]
 
