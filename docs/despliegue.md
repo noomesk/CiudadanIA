@@ -7,6 +7,8 @@
 | Cómo se publica | Solo: cada commit a `main` se publica; las otras ramas dan vistas previas | `scripts/desplegar_vercel.sh` desde `main` (abajo) |
 | Orden al cambiar el contrato | Después de la API | Primero |
 
+La app se llama **EntiApp**. El proyecto de la API conserva el nombre inicial del proyecto (`ciudadania-api`), igual que su URL y la carpeta `CiudadanIA-pruebas`: no se renombran para no romper el despliegue ni los enlaces.
+
 ## Backend
 
 | | |
@@ -16,7 +18,7 @@
 | SSE | `POST https://ciudadania-api.vercel.app/v1/chat/stream` |
 | Documentación interactiva | https://ciudadania-api.vercel.app/docs |
 | Estado de los servicios | https://ciudadania-api.vercel.app/v1/servicios |
-| Contrato | `docs/contrato-api.md` y `contracts/openapi.json` (versión 1.9.0) |
+| Contrato | `docs/contrato-api.md` y `contracts/openapi.json` (versión 1.9.1) |
 | Orígenes | Cualquiera (`ALLOWED_ORIGINS=*`) |
 | Dónde corre | Vercel, proyecto `ciudadania-api` (plan Hobby), imagen de contenedor `Dockerfile.vercel` con Fluid compute |
 

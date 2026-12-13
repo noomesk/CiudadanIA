@@ -1,4 +1,4 @@
-# Directorio de plataformas de radicación - CiudadanIA
+# Directorio de plataformas de radicación - EntiApp
 
 Actualizado el 2026-12-13. 21 plataformas.
 

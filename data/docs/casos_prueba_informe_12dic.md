@@ -1,6 +1,6 @@
 # Banco de prueba ampliado: "¿A qué puerta toco?"
 
-Equipo CiudadanIA · 12-dic-2026 · Archivo nuevo: `kit/justicia/casos_prueba_ampliados.csv` (C31 a C120). No se tocaron `casos_prueba.csv` ni `rutas.csv`.
+Equipo EntiApp · 12-dic-2026 · Archivo nuevo: `kit/justicia/casos_prueba_ampliados.csv` (C31 a C120). No se tocaron `casos_prueba.csv` ni `rutas.csv`.
 
 Fuentes locales (en `datos/tracks/datosgov/`):
 

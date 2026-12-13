@@ -627,7 +627,7 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 | `estado_validacion` | string | Estado de validación jurídica (p. ej. "verificada (taxonomia.json)"). Informativo |
 | `explicacion` | `{titulo, texto, lo_que_puedes_solicitar, norma}` \| null | Qué es la situación, escrito por el equipo de Derecho (`data/entiapp`). `norma` solo si está verificada. Viene cuando el motor confirma la misma situación que la API |
 | `alcance` | `AlcanceInfo` \| null | Solo en un trámite sin conflicto (`submateria_id` = `FUERA_DE_ALCANCE`, §7.10): `{en_alcance: false, motivo, mensaje, tramite: {entidad, nombre, tramite, url, norma}}`. No hay puertas: mostrar `mensaje` y un botón al `tramite.url` |
-| `ruta_entiapp` | object \| null | Ruta completa del motor de ENTIAPP con los datos del caso (§7.10): `tipo_ruta`, `pasos` (cada uno con `que_haces`, `por_que_aqui`, `para_que` y `norma` verificada), `conciliar`, `remitir_a_persona`, `checklist`, `reglas_aplicadas` y `hechos_usados`. `null` si el motor no conoce la situación |
+| `ruta_entiapp` | object \| null | Ruta completa del motor de EntiApp con los datos del caso (§7.10): `tipo_ruta`, `pasos` (cada uno con `que_haces`, `por_que_aqui`, `para_que` y `norma` verificada), `conciliar`, `remitir_a_persona`, `checklist`, `reglas_aplicadas` y `hechos_usados`. `null` si el motor no conoce la situación |
 | `aviso` | string | Aviso legal: **mostrar siempre** |
 
 ### 7.2 `Door` (una puerta)
@@ -839,7 +839,7 @@ function AccionesSede({ sede }: { sede: Office }) {
 8. Normas, notas, fuentes (plegables).
 9. `aviso`, siempre al final y visible.
 
-### 7.10 Regla de alcance y datos del caso (motor de ENTIAPP)
+### 7.10 Regla de alcance y datos del caso (motor de EntiApp)
 
 La API usa el motor de `data/entiapp` (`apps/api/app/pipeline/entiapp.py`) en dos momentos:
 
@@ -1151,7 +1151,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 | 1.9.1 | Sin campos nuevos (§7.10). Con `puente_desde`, la tarjeta toma las puertas, la conciliación y la remisión de `ruta_entiapp`; la redacción ya no recibe `ruta_entiapp`; todo `FUERA_DE_ALCANCE` trae `alcance` (`motivo` = `sin_conflicto` si no hay trámite). Datos: regla de alcance por inicio de palabra y con más señales de conflicto (herencia, socio, "a su nombre"); triage con agresión en curso ("le está pegando", "estoy escondida") y sin las falsas alarmas "tengo 15 años trabajando", "me pegó una infección" y la mención de un grupo armado sin amenaza actual (pasa a líneas sin corte); textos de la taxonomía sin palabras vetadas |
 | 1.9.0 | Fuentes oficiales: la tarjeta trae `jurisprudencia` (sentencias ancla de la Corte Constitucional) y en `fuentes` las normas con enlace oficial que el equipo verificó con Croma; las guías de LegalApp solo se citan si no hay ninguna fuente oficial. `POST /v1/explicar` responde preguntas sobre leyes y sentencias consultando Croma por MCP y devuelve `fuentes` (§4.9); esas respuestas se guardan 30 días por tema y pregunta (la misma pregunta dicha distinto no vuelve a Croma). Avance del caso: `etapa` en la tarjeta y `rehacer_ruta` en `/v1/explicar`; las `answers` cuentan para las reglas. Sin Jev, un caso guardado en la base se usa si su similitud es ≥ 0,85 (`BASE_SIMILITUD_MIN`) en vez de volver a Croma. Voz: si la GPU está ocupada, el servidor reintenta; el audio de frases repetidas se guarda una hora. Croma se consulta también con encaje de Jev menor que 0,65 (antes 0,50) o sin Jev con confianza menor que 0,80 (`CROMA_ENCAJE_MIN`, `CROMA_CONFIANZA_MIN`) |
 | 1.8.0 | Nuevo `POST /v1/explicar`: preguntas de seguimiento sobre la ruta ya entregada, por texto o voz, solo con los datos de la tarjeta; marca `nuevo_caso`, sugiere la `seccion` de la pantalla y responde con las líneas si hay peligro (§4.9). Nada cambia en los endpoints anteriores |
-| 1.7.0 | Motor de ENTIAPP en la API (§7.10): regla de alcance antes de clasificar (un trámite sin conflicto responde `FUERA_DE_ALCANCE` con `alcance` y el enlace oficial, sin IA); `hechos` ("clave=valor") en `POST /v1/chat/stream` y en el mensaje WS `text`; la tarjeta trae `explicacion`, `alcance` y `ruta_entiapp`. Solo se agregan campos opcionales |
+| 1.7.0 | Motor de EntiApp en la API (§7.10): regla de alcance antes de clasificar (un trámite sin conflicto responde `FUERA_DE_ALCANCE` con `alcance` y el enlace oficial, sin IA); `hechos` ("clave=valor") en `POST /v1/chat/stream` y en el mensaje WS `text`; la tarjeta trae `explicacion`, `alcance` y `ruta_entiapp`. Solo se agregan campos opcionales |
 | 1.6.1 | Sin campos nuevos. Triage: más frases de peligro claro (amenazas de muerte, "me quiere matar", encierro, violación, golpes a la mamá); y `emergencia` con `triggered: false` en tarjetas normales de violencia en la familia, violencia sexual, amenazas y niños en riesgo, o con señales como "me empujó", para ofrecer las líneas sin cambiar la ruta (§7.6, §12.1 B) |
 | 1.6.0 | Voz colombiana por región: `route_card` trae `habla`; `POST /v1/voz` acepta `habla` y elige la voz de esa región (si no hay, la colombiana neutra); `GET /v1/voz/estado` trae `regiones`. Solo se agregan campos opcionales |
 | 1.5.0 | Lectura en voz alta: `GET /v1/voz/estado` y `POST /v1/voz` (§4.8). Opcional: sin el PC de la voz, responde 503 y la app sigue igual |

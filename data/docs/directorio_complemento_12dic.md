@@ -1,6 +1,6 @@
 # Complemento del directorio de puertas (12-dic-2026)
 
-Equipo CiudadanIA · reto MinJusticia "¿A qué puerta toco?"
+Equipo EntiApp · reto MinJusticia "¿A qué puerta toco?"
 
 Este trabajo deja dos archivos nuevos en `kit/justicia/` y no modifica `directorio_puertas.csv`:
 

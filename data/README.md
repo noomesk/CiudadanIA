@@ -1,6 +1,6 @@
-# Datos · ENTIAPP "¿A qué puerta toco?"
+# Datos · EntiApp "¿A qué puerta toco?"
 
-Datos de ENTIAPP, la herramienta del equipo CiudadanIA para el reto de MinJusticia de la Hackatón GovTech 2026 (12-13 dic). La persona cuenta su problema y la herramienta le dice a qué autoridad acudir, con la norma y si debe conciliar antes.
+Datos de EntiApp, la app del equipo para el reto de MinJusticia de la Hackatón GovTech 2026 (12-13 dic). La persona cuenta su problema y la herramienta le dice a qué autoridad acudir, con la norma y si debe conciliar antes.
 
 **Criterio:** la herramienta orienta. No da asesoría legal ni califica conductas como legales o ilegales: solo da la vía correcta. Ver `guia_respuesta.md`.
 
