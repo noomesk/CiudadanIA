@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2"><Document>
-<name>CiudadanIA · Familia</name>
+<name>ENTIAPP · Familia</name>
 <Style id="sede_oficial"><IconStyle><color>ff2e8b57</color></IconStyle></Style>
 <Style id="geocodificado_direccion"><IconStyle><color>ffd18b2e</color></IconStyle></Style>
 <Style id="legalapp_sede"><IconStyle><color>ffb07a2e</color></IconStyle></Style>
