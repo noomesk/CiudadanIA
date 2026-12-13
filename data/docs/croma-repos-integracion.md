@@ -1,4 +1,4 @@
-# Repositorios de Croma: qué tomar para CiudadanIA
+# Repositorios de Croma: qué tomar para ENTIAPP
 
 Revisado el 12-dic-2026 en github.com/orgs/croma-labs (16 repositorios). Todos tienen licencia MIT: se pueden usar dando crédito a Croma.
 

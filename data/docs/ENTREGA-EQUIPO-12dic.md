@@ -1,4 +1,4 @@
-# CiudadanIA · Qué está listo para arrancar (12-dic-2026, actualizado en la tarde)
+# ENTIAPP · Qué está listo para arrancar (12-dic-2026, actualizado en la tarde)
 
 Reto: Justicia 2, "¿A qué puerta toco?" (MinJusticia). Entrega: video de máximo 2 minutos y link del producto antes de las 13:00 del domingo 13-dic.
 Criterios de evaluación: Pertinencia 30 %, Viabilidad 25 %, Impacto 25 %, Ejecución 20 %.
