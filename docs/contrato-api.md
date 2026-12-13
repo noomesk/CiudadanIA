@@ -150,6 +150,12 @@ Esas cifras son con la redacción en esfuerzo por defecto. Con `COMPOSE_EFFORT=l
 
 Con esfuerzo bajo, Sonnet empieza a escribir en ~0,5 s en lugar de ~5 s. En 16 casos del equipo los textos tienen unas 309 palabras de media (263–377), todas las secciones y 0 frases bloqueadas por el verificador.
 
+## Fuentes de verdad
+
+- **Backend:** el contrato refleja siempre lo último de `feat/backend`. Se regenera desde el código (paso 2 de abajo); no se copia de otra rama. Si el código cambia y el contrato no, `tests/test_contract.py` falla.
+- **Front:** la fuente de verdad es el front de noomesk en `main`. Un front de prueba en otra rama no manda; en conflictos de `apps/web` gana `main`.
+- **Producción** (`https://ciudadania-api.vercel.app`) se despliega desde `main` (ver `docs/despliegue.md`).
+
 ## Cambiar el contrato
 
 1. Cambie los modelos en `apps/api/app/schemas/` y, si rompe compatibilidad, `CONTRACT_VERSION`.

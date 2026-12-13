@@ -8,6 +8,7 @@ from __future__ import annotations
 import re
 
 from app.observability.anonymize import safe_event
+from app.observability import meter
 from app.observability.clickhouse import get_sink
 from app.schemas.models import RouteCard
 from app.utils.text import norm
@@ -58,4 +59,7 @@ def verify_sentence(sentence: str, card: RouteCard) -> bool:
 
 
 def log_event(event: dict) -> None:
+    """Emite el evento anonimizado, con los tokens, el costo y las llamadas del medidor del turno."""
+    if m := meter.current():
+        event = {**event, **m.fields()}
     get_sink().emit(safe_event(event))

@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from app.schemas.caso import Caso
 
 from app.config import get_settings
-from app.observability import usage
+from app.observability import meter, usage
 from app.integrations.redis_store import digest, get_redis
 
 log = logging.getLogger(__name__)
@@ -55,8 +55,10 @@ async def _post(path: str, body: dict, key: str, timeout_s: float | None = None)
     except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
         log.warning("Croma no disponible (%s): %s", path, type(exc).__name__)
         usage.fallback("croma")
+        meter.call(f"croma:{path}")  # la llamada fallida también gasta cupo
         return None
     usage.ok("croma")
+    meter.call(f"croma:{path}")
     if cache:
         await cache.set_json(key, rows, TTL_S)
     return rows
