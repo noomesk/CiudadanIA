@@ -1,5 +1,5 @@
 // Tipos del protocolo cliente/servidor. Espejo manual de los modelos Pydantic del backend
-// (apps/api/app/schemas, versión 1.4.0 de docs/contrato-api.md). Contrato del front: docs/contrato-front.md.
+// (apps/api/app/schemas, versión 1.7.0 de docs/contrato-api.md). Contrato del front: docs/contrato-front.md.
 // `npm run gen:api` genera los tipos oficiales.
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";
@@ -10,6 +10,8 @@ export const USE_MOCK: boolean = (import.meta.env.VITE_USE_MOCK as string | unde
 export type StartSession = { type: "start_session"; session_token?: string; mode?: "text" | "voice" };
 /** Cómo llegó el mensaje. En voz, el backend responde con una frase inmediata y un texto más corto. */
 export type Via = "texto" | "nota_voz" | "voz_tiempo_real";
+/** Región aproximada por la forma de hablar (llega en `route_card`); elige la voz en POST /v1/voz. No se guarda. */
+export type Habla = "neutro" | "rolo" | "cundiboyacense" | "paisa" | "costeno" | "santandereano" | "valluno" | "pastuso" | "llanero";
 /** Foto de un documento (máx. 1,5 MB). El backend la lee sin datos personales y la descarta. */
 export type Foto = { mime: "image/jpeg" | "image/png" | "image/webp"; base64: string };
 export type TextMessage = { type: "text"; text: string; foto?: Foto | null; answers?: string[]; via?: Via };
@@ -150,7 +152,7 @@ export type TranscriptPartial = { type: "transcript_partial"; text: string };
 export type TranscriptFinal = { type: "transcript_final"; text: string };
 export type ClarifyingQuestion = { type: "clarifying_question"; questions: string[] };
 export type TokenEvent = { type: "token"; text: string };
-export type RouteCardEvent = { type: "route_card"; card: RouteCard };
+export type RouteCardEvent = { type: "route_card"; card: RouteCard; habla?: Habla };
 export type ErrorCode =
   | "rate_limited" | "bad_message" | "no_session" | "bad_audio" | "llm_unavailable"
   | "internal" | "bad_photo" | "photo_too_big" | "photo_unreadable";
@@ -179,4 +181,22 @@ export type ChatStreamRequest = {
   answers?: string[];
   foto?: Foto | null;
   via?: Via;
+};
+
+// ---------- Preguntas de seguimiento (POST /v1/explicar, contrato §4.9) ----------
+export type TurnoExplicar = { pregunta: string; respuesta: string };
+export type ExplicarRequest = {
+  pregunta: string;
+  card: RouteCard;
+  historial?: TurnoExplicar[];
+  via?: Via;
+  habla?: Habla;
+  session_token?: string;
+};
+export type ExplicarResponse = {
+  respuesta: string;
+  /** La pregunta cuenta otro problema: se manda como relato nuevo al asistente. */
+  nuevo_caso: boolean;
+  /** Si la pregunta muestra peligro: las líneas para llamar. */
+  emergencia?: RouteCard["emergencia"];
 };

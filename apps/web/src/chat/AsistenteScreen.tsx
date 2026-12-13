@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import taxonomia from "../mocks/taxonomia-guiada.json";
-import type { RouteCard, Via } from "../api/protocol";
+import type { Foto, RouteCard, Via } from "../api/protocol";
 import { Icon, type IconName } from "../components/Icon";
 import type { OrbState } from "../components/Orb";
 import { PulseOrb } from "../components/PulseOrb";
 import { useDictation, useReadAloud } from "../hooks/useSpeech";
 import type { OrientationState } from "../hooks/useOrientation";
 import { DEMO_EXAMPLES } from "../mocks/mockStream";
+import { prepararFoto } from "../lib/foto";
 import { UrgenciaBanner, isEmergencia } from "./ruta";
 
 type Sub = { id: string; nombre: string; ejemplos: string };
@@ -35,7 +36,7 @@ function parecidas(card: RouteCard): Sub[] {
 
 type Props = {
   state: OrientationState;
-  run: (relato: string, answers?: string[], opts?: { via?: Via }) => Promise<void>;
+  run: (relato: string, answers?: string[], opts?: { via?: Via; foto?: Foto | null }) => Promise<void>;
   reset: () => void;
   initialRelato?: string;
   startWithVoice?: boolean;
@@ -44,9 +45,16 @@ type Props = {
   onTemas: () => void;
   a11y: boolean;
   onToggleA11y: () => void;
+  /** La conversación va por voz: las otras pantallas siguen hablando y escuchando. */
+  onModoVoz?: (voz: boolean) => void;
+  /** Un problema nuevo contado desde "Tu situación" o "Tus puertas" (POST /v1/explicar con nuevo_caso). */
+  nuevoRelato?: { id: number; texto: string; via: Via } | null;
 };
 
-export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoice, onListo, onClose, onTemas, a11y, onToggleA11y }: Props) {
+/** Momentos en que la app espera que la persona hable: al terminar de hablar, se vuelve a abrir el micrófono. */
+const ESPERA_RESPUESTA: Phase[] = ["contar", "pregunta", "confirmar", "no-es", "error"];
+
+export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoice, onListo, onClose, onTemas, a11y, onToggleA11y, onModoVoz, nuevoRelato }: Props) {
   const greeting: Msg = { id: 0, who: "asistente", node: "Hola. Cuéntame qué te pasó, con tus palabras. No necesitas saber de leyes.", speak: "Hola. Cuéntame qué te pasó, con tus palabras. No necesitas saber de leyes." };
   const [msgs, setMsgs] = useState<Msg[]>([greeting]);
   const [phase, setPhase] = useState<Phase>("contar");
@@ -71,14 +79,22 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   const lastPhase = useRef<OrientationState["phase"]>("idle");
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const voice = useReadAloud();
+  const [leyendoFoto, setLeyendoFoto] = useState(false);
+  // Al terminar de hablar: si la app espera una respuesta, se vuelve a escuchar; si la ruta quedó lista, se avanza.
+  const phaseRef = useRef<Phase>("contar");
+  const avanzarRef = useRef(false);
+  const alTerminarDeHablar = useRef<() => void>(() => {});
+  const voice = useReadAloud(() => alTerminarDeHablar.current());
 
   const autoSpeakRef = useRef(autoSpeak);
   autoSpeakRef.current = autoSpeak;
+  useEffect(() => { onModoVoz?.(autoSpeak); }, [autoSpeak, onModoVoz]);
+  const hablaRef = useRef(state.habla);
+  hablaRef.current = state.habla;
   const speakOut = voice.speak;
   const say = useCallback((who: Msg["who"], node: ReactNode, speak?: string) => {
     setMsgs((m) => [...m, { id: idRef.current++, who, node, speak }]);
-    if (who === "asistente" && speak && autoSpeakRef.current) speakOut(speak);
+    if (who === "asistente" && speak && autoSpeakRef.current) void speakOut(speak, hablaRef.current);
   }, [speakOut]);
 
   // ---- Enviar el relato y responder a lo que devuelve la orientación ----
@@ -102,7 +118,10 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   const confirmYes = useCallback(() => {
     say("tu", "Sí, es eso");
     if (state.card?.certeza === "baja") say("nota", "No estoy del todo seguro de la ruta: también te diré a quién preguntarle gratis.");
-    const t = "Listo. Ya sé a dónde puedes ir. Te preparé los pasos y una lista de lo que necesitas llevar.";
+    const t = autoSpeakRef.current
+      ? "Listo. Ya sé a dónde puedes ir. Te muestro tu situación, y si algo no lo entiendes, me preguntas."
+      : "Listo. Ya sé a dónde puedes ir. Te preparé los pasos y una lista de lo que necesitas llevar.";
+    avanzarRef.current = autoSpeakRef.current; // en voz, al terminar de decirlo se pasa a "Tu situación"
     say("asistente", t, t);
     setPhase("listo");
   }, [say, state.card]);
@@ -142,7 +161,11 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
     } else if (state.phase === "result" && state.card) {
       const card = state.card;
       if (isEmergencia(card)) {
-        const t = "Gracias por contarlo. Te muestro a dónde ir para que te protejan.";
+        const lineas = card.emergencia?.lineas.map((l) => l.numero).join(" o al ") ?? "";
+        const t = autoSpeakRef.current && lineas
+          ? `Gracias por contarlo. Si estás en peligro ahora, llama ya al ${lineas}. Te muestro a dónde ir para que te protejan.`
+          : "Gracias por contarlo. Te muestro a dónde ir para que te protejan.";
+        avanzarRef.current = autoSpeakRef.current;
         say("asistente", t, t);
         setPhase("listo");
       } else if (card.submateria_id === "FUERA_DE_ALCANCE") {
@@ -150,13 +173,18 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         const t = "No encontré una ruta clara para lo que me cuentas. Te muestro dónde te pueden orientar gratis, o cuéntamelo con otras palabras.";
         say("asistente", t, t);
         setPhase("listo");
-      } else if (card.tipo === "mas_cercano") {
-        say("asistente", <>Lo más parecido que encontré es <strong className="font-medium">{card.submateria.toLowerCase()}</strong>. ¿Es eso?</>,
-          `Lo más parecido que encontré es ${card.submateria.toLowerCase()}. ¿Es eso?`);
-        setPhase("confirmar");
       } else {
-        say("asistente", <>Entiendo: tu caso es sobre <strong className="font-medium">{card.submateria.toLowerCase()}</strong>. ¿Es eso?</>,
-          `Entiendo: tu caso es sobre ${card.submateria.toLowerCase()}. ¿Es eso?`);
+        // Tema de violencia sin peligro claro: el aviso para llamar está arriba; en voz, también se dice.
+        const numeros = card.emergencia?.lineas.map((l) => l.numero) ?? [];
+        const aviso = numeros.length ? `Si estás en peligro ahora, puedes llamar ya al ${numeros.join(" o al ")}. ` : "";
+        const sub = card.submateria.toLowerCase();
+        if (card.tipo === "mas_cercano") {
+          say("asistente", <>Lo más parecido que encontré es <strong className="font-medium">{sub}</strong>. ¿Es eso?</>,
+            `${aviso}Lo más parecido que encontré es ${sub}. ¿Es eso?`);
+        } else {
+          say("asistente", <>Entiendo: tu caso es sobre <strong className="font-medium">{sub}</strong>. ¿Es eso?</>,
+            `${aviso}Entiendo: tu caso es sobre ${sub}. ¿Es eso?`);
+        }
         setPhase("confirmar");
       }
     } else if (state.phase === "error") {
@@ -177,6 +205,12 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
     if (phase === "listo") setChips([{ label: "↺ Contar otro problema", onClick: () => { setMsgs([greeting]); startAgain("Cuéntame el otro problema."); } }]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
+
+  phaseRef.current = phase;
+  alTerminarDeHablar.current = () => {
+    if (avanzarRef.current) { avanzarRef.current = false; onListo(); return; }
+    if (autoSpeakRef.current && ESPERA_RESPUESTA.includes(phaseRef.current) && !mic.listening) mic.start();
+  };
 
   // Pasos de "pensando" (migrado de la antigua pantalla de espera).
   useEffect(() => {
@@ -221,6 +255,17 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Un problema nuevo contado en "Tu situación" o "Tus puertas": se cuenta aquí como un relato más.
+  const ultimoNuevo = useRef<number | null>(null);
+  useEffect(() => {
+    if (!nuevoRelato || ultimoNuevo.current === nuevoRelato.id) return;
+    ultimoNuevo.current = nuevoRelato.id;
+    viaRef.current = nuevoRelato.via;
+    if (nuevoRelato.via !== "texto") setAutoSpeak(true);
+    say("nota", "Otro problema: lo reviso como un caso nuevo.");
+    send(nuevoRelato.texto);
+  }, [nuevoRelato, say, send]);
+
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [msgs, chips, mic.interim, phase]);
@@ -230,6 +275,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   const card = state.card;
   const toggleMic = () => {
     if (mic.listening) return mic.stop();
+    avanzarRef.current = false;
     voice.cancel();
     setMode("voz");
     mic.start();
@@ -240,17 +286,32 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
     setDraft("");
     onVoice.current(t, false);
   };
-  // La foto se muestra solo en este dispositivo (URL local); no se envía ni se guarda.
-  const onFoto = (e: ChangeEvent<HTMLInputElement>) => {
+  // La foto se envía a la API para leer qué documento es (contrato §4.4) y se descarta; aquí se muestra con una URL local.
+  const onFoto = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
     setFoto(false);
-    if (!file || !file.type.startsWith("image/")) return;
+    if (!file || !file.type.startsWith("image/") || phase === "pensando") return;
     const url = URL.createObjectURL(file);
     fotoUrls.current.push(url);
     setMsgs((m) => [...m, { id: idRef.current++, who: "tu", node: <img src={url} alt="Foto que adjuntaste" onLoad={() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" })} className="mt-1 max-h-60 rounded-xl object-cover" /> }]);
-    say("asistente", "Recibí la foto. Por ahora no leo fotos: cuéntame con tus palabras qué dice o qué muestra, sin nombres ni números de documento.",
-      "Recibí la foto. Por ahora no leo fotos: cuéntame con tus palabras qué dice o qué muestra.");
+    setLeyendoFoto(true);
+    let lista: Foto;
+    try {
+      lista = await prepararFoto(file);
+    } catch (err) {
+      setLeyendoFoto(false);
+      const t = (err as Error).message || "No pude abrir esa foto. Prueba con otra.";
+      say("asistente", t, t);
+      return;
+    }
+    setLeyendoFoto(false);
+    // Si ya contó algo, la foto acompaña ese relato; si no, se pregunta por el documento.
+    const relato = relatoRef.current || "Me llegó este documento. ¿Qué hago?";
+    relatoRef.current = relato;
+    setChips([]);
+    setPhase("pensando");
+    void run(relato, [], { via: takeVia(), foto: lista });
   };
   useEffect(() => () => fotoUrls.current.forEach((u) => URL.revokeObjectURL(u)), []);
 
@@ -282,7 +343,8 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         </div>
       </div>
 
-      {card && isEmergencia(card) && <div className="mx-auto w-full max-w-[900px] px-4 pt-3 sm:px-8"><UrgenciaBanner card={card} compact /></div>}
+      {/* Aviso para llamar: en emergencias y también en temas de violencia sin peligro claro (contrato §7.6). */}
+      {card && card.emergencia?.lineas.length ? <div className="mx-auto w-full max-w-[900px] px-4 pt-3 sm:px-8"><UrgenciaBanner card={card} compact /></div> : null}
 
       {/* Esfera + conversación */}
       <div ref={listRef} className="chat-scroll w-full flex-1 overflow-y-auto" aria-live="polite">
@@ -290,7 +352,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         <div className={`transition-all duration-500 ${msgs.length > 1 ? "pt-4" : "pt-10 sm:pt-16"}`}>
           <PulseOrb state={orbState} size={msgs.length > 1 ? "sm" : "lg"} />
           <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.2em] text-white/60">
-            {mic.listening ? "Escuchando" : phase === "pensando" ? (state.status || THINKING[thinkStep]) : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono o escribe abajo"}
+            {mic.listening ? "Escuchando" : leyendoFoto ? "Preparando la foto…" : phase === "pensando" ? (state.status || THINKING[thinkStep]) : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono o escribe abajo"}
           </p>
         </div>
 
@@ -370,7 +432,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
 
       {foto && (
         <Sheet onClose={() => setFoto(false)} title="Adjuntar una foto">
-          <p className="mb-2 text-sm text-white/65">Por ejemplo, una carta, una orden médica o un contrato. La foto se queda en tu celular: no la enviamos ni la guardamos.</p>
+          <p className="mb-2 text-sm text-white/65">Por ejemplo, una carta, una citación, una orden médica o un contrato. La foto se lee para orientarte y se descarta: no la guardamos. Si puedes, tapa o recorta nombres y números de documento.</p>
           <MenuItem icon="camera" onClick={() => camaraRef.current?.click()}>Tomar foto</MenuItem>
           <MenuItem icon="image" onClick={() => galeriaRef.current?.click()}>Subir foto de la galería</MenuItem>
         </Sheet>

@@ -5,13 +5,15 @@ import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import type { Ubicacion } from "../hooks/usePrefs";
 import {
   AyudaGratis, Checklist, ConciliacionCard, Explicacion, FundamentoLegal, PorQue, SedeCard, TopBar,
-  UrgenciaBanner, conciliation, shareRoute, tipoRuta, type TipoRuta,
+  UrgenciaBanner, conciliation, shareRoute, speechSummary, tipoRuta, type TipoRuta,
 } from "./ruta";
+import { Seguimiento, type SeguirProps } from "./Seguimiento";
 
 type Props = {
   card: RouteCard; text: string; streaming: boolean;
   ubicacion: Ubicacion; onPickUbicacion: () => void;
   onBack: () => void; onRestart: () => void;
+  seguir: SeguirProps;
 };
 
 const TITULO: Record<TipoRuta, ReactNode> = {
@@ -144,11 +146,13 @@ function Step({ n, title, hint, last, active }: { n: number; title: string; hint
 }
 
 /** Pantalla 3 · Tus puertas: se dibuja según el tipo de ruta. */
-export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacion, onBack, onRestart }: Props) {
+export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacion, onBack, onRestart, seguir }: Props) {
   const tipo = tipoRuta(card);
+  // En voz, al llegar se dice la respuesta corta de la API (contrato §6.7); si no llegó, el resumen de la tarjeta.
+  const intro = !streaming && text.trim() ? text.trim() : speechSummary(card);
 
   return (
-    <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-3 pb-16 sm:gap-4 sm:px-10">
+    <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-3 pb-3 sm:gap-4 sm:px-10">
       <TopBar onBack={onBack} onRestart={onRestart} onShare={() => void shareRoute(card)} backLabel="Tu situación" />
       <UrgenciaBanner card={card} />
 
@@ -213,9 +217,10 @@ export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacio
         <Checklist card={card} id="checklist" />
       </div>
       <SedeCard card={card} ubicacion={ubicacion} onPickUbicacion={onPickUbicacion} id="sede" />
-      <Explicacion card={card} text={text} streaming={streaming} />
+      <Explicacion card={card} text={text} streaming={streaming} habla={seguir.habla} />
       <FundamentoLegal card={card} />
       <AyudaGratis card={card} />
+      <Seguimiento card={card} {...seguir} intro={intro} />
     </div>
   );
 }

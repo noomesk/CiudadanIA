@@ -1,5 +1,5 @@
-import type { Via } from "../api/protocol";
-import { useEffect, useRef, useState } from "react";
+import type { Foto, Via } from "../api/protocol";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { LocationSheet } from "../components/LocationSheet";
 import { useOrientation } from "../hooks/useOrientation";
 import type { Ubicacion } from "../hooks/usePrefs";
@@ -23,8 +23,16 @@ type Props = {
  * La conversación vive solo en memoria: al cerrar se borra.
  */
 export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA11y }: Props) {
-  const { state, run, reset } = useOrientation(ubicacion);
+  const { state, run, reset, sessionToken } = useOrientation(ubicacion);
   const [sheet, setSheet] = useState(false);
+  // La conversación sigue en las tres pantallas: si va por voz, "Tu situación" y "Tus puertas" también hablan y escuchan.
+  const [modoVoz, setModoVoz] = useState(false);
+  const [nuevoRelato, setNuevoRelato] = useState<{ id: number; texto: string; via: Via } | null>(null);
+  const onModoVoz = useCallback((v: boolean) => setModoVoz(v), []);
+  const onNuevoCaso = (texto: string, via: Via) => {
+    setNuevoRelato((n) => ({ id: (n?.id ?? 0) + 1, texto, via }));
+    navigate("/chat");
+  };
   const [chatKey, setChatKey] = useState(0);
   const answersRef = useRef<string[]>([]);
   const card = state.card ? { ...state.card, sede: sedeFor(state.card, ubicacion) } : null;
@@ -46,13 +54,14 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ubicacion, run]);
 
-  const trackedRun = (relato: string, answers: string[] = [], opts: { via?: Via } = {}) => {
+  const trackedRun = (relato: string, answers: string[] = [], opts: { via?: Via; foto?: Foto | null } = {}) => {
     answersRef.current = answers;
     return run(relato, answers, opts);
   };
   const close = () => { reset(); navigate("/"); };
-  const restart = () => { reset(); setChatKey((k) => k + 1); navigate("/chat", null, true); };
-  const notMine = () => { reset(); setChatKey((k) => k + 1); navigate("/chat", null, true); };
+  const restart = () => { reset(); setNuevoRelato(null); setChatKey((k) => k + 1); navigate("/chat", null, true); };
+  const notMine = restart;
+  const seguir = { habla: state.habla, sessionToken, modoVoz, onModoVoz, onNuevoCaso };
 
   return (
     <>
@@ -70,17 +79,20 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
           onTemas={() => { reset(); navigate("/#temas"); }}
           a11y={a11y}
           onToggleA11y={onToggleA11y}
+          onModoVoz={onModoVoz}
+          nuevoRelato={nuevoRelato}
         />
       </div>
 
       {step === "situacion" && card && (
         <SituacionScreen card={card} onNext={() => navigate("/chat#puertas")} onNotMine={notMine}
-          onBack={() => navigate("/chat")} onRestart={restart} />
+          onBack={() => navigate("/chat")} onRestart={restart} seguir={seguir} />
       )}
 
       {step === "puertas" && card && (
         <PuertasScreen card={card} text={state.text} streaming={state.streaming} ubicacion={ubicacion}
-          onPickUbicacion={() => setSheet(true)} onBack={() => navigate(isEmergencia(card) ? "/chat" : "/chat#situacion")} onRestart={restart} />
+          onPickUbicacion={() => setSheet(true)} onBack={() => navigate(isEmergencia(card) ? "/chat" : "/chat#situacion")} onRestart={restart}
+          seguir={seguir} />
       )}
 
       {sheet && <LocationSheet onClose={() => setSheet(false)} onPick={(u) => { setUbicacion(u); setSheet(false); }} />}

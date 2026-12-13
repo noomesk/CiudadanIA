@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { endSession, orient } from "../api/client";
-import type { RouteCard, ServerEvent, Via } from "../api/protocol";
+import type { Foto, Habla, RouteCard, ServerEvent, Via } from "../api/protocol";
 import type { Ubicacion } from "./usePrefs";
 
 export type Phase = "idle" | "thinking" | "clarifying" | "result" | "error";
@@ -10,6 +10,8 @@ export type OrientationState = {
   relato: string;
   questions: string[];
   card: RouteCard | null;
+  /** Región aproximada por la forma de hablar (del `route_card`): elige la voz. Solo en memoria. */
+  habla: Habla | undefined;
   text: string;
   /** Último aviso de espera del backend ("Estoy buscando en las rutas…"). */
   status: string;
@@ -18,7 +20,7 @@ export type OrientationState = {
 };
 
 const INITIAL: OrientationState = {
-  phase: "idle", relato: "", questions: [], card: null, text: "", status: "", streaming: false, error: null,
+  phase: "idle", relato: "", questions: [], card: null, habla: undefined, text: "", status: "", streaming: false, error: null,
 };
 
 export function useOrientation(ubicacion: Ubicacion) {
@@ -29,7 +31,7 @@ export function useOrientation(ubicacion: Ubicacion) {
 
   const run = useCallback(
     /** `silent`: vuelve a pedir la ruta (p. ej. al cambiar la ubicación) sin salir de la pantalla de resultado. */
-    async (relato: string, answers: string[] = [], opts: { silent?: boolean; via?: Via } = {}) => {
+    async (relato: string, answers: string[] = [], opts: { silent?: boolean; via?: Via; foto?: Foto | null } = {}) => {
       abortRef.current?.abort();
       const ctrl = new AbortController();
       abortRef.current = ctrl;
@@ -52,8 +54,11 @@ export function useOrientation(ubicacion: Ubicacion) {
               return { ...s, status: ev.text };
             case "clarifying_question":
               return silent ? s : { ...s, phase: "clarifying", questions: ev.questions };
-            case "route_card":
-              return { ...s, phase: "result", card: ev.card };
+            case "route_card": {
+              // Al repetir la ruta por la ubicación no se reenvía la foto: se conserva lo que se entendió de ella.
+              const documento = ev.card.documento ?? (silent ? s.card?.documento : null) ?? null;
+              return { ...s, phase: "result", card: { ...ev.card, documento }, habla: ev.habla ?? s.habla };
+            }
             case "token":
               return { ...s, text: s.text + ev.text };
             case "error":
@@ -68,7 +73,7 @@ export function useOrientation(ubicacion: Ubicacion) {
 
       try {
         await orient(
-          { text: relato, answers, via: opts.via ?? "texto", session_token: sessionRef.current ?? undefined, ...loc },
+          { text: relato, answers, via: opts.via ?? "texto", foto: opts.foto ?? null, session_token: sessionRef.current ?? undefined, ...loc },
           onEvent,
           ctrl.signal,
         );
@@ -94,5 +99,6 @@ export function useOrientation(ubicacion: Ubicacion) {
     setState(INITIAL);
   }, []);
 
-  return { state, run, reset };
+  const sessionToken = useCallback(() => sessionRef.current ?? undefined, []);
+  return { state, run, reset, sessionToken };
 }

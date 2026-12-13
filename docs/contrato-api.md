@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.6.1
+# Contrato de la API · versión 1.7.0
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -89,6 +89,7 @@ Vercel apaga la instancia tras ~5 minutos sin tráfico. **La primera petición e
 | Consultas por minuto por IP | 240 (IP real de `x-forwarded-for`; solo se usa con hash) |
 | Duración máxima de un turno | 55 s (las fuentes externas tienen 30 s; si no responden, llega `tipo: "mas_cercano"`) |
 | Duración máxima de una conexión WebSocket | **300 s** (límite de Vercel; ver §4.5.5) |
+| Preguntas de seguimiento (`/v1/explicar`) | 20 por minuto por IP |
 | Tamaño máximo de una petición HTTP | 4,5 MB (límite de Vercel; la foto ya está limitada a 1,5 MB) |
 
 ## 4. Endpoints
@@ -104,6 +105,7 @@ Vercel apaga la instancia tras ~5 minutos sin tráfico. **La primera petición e
 | [`GET /v1/offices`](#47-get-v1offices) | Sedes de una puerta cerca de la persona | 200 / 404 / 422 |
 | [`GET /v1/voz/estado`](#48-voz-get-v1vozestado-y-post-v1voz) | ¿Está disponible la lectura en voz alta? | 200 |
 | [`POST /v1/voz`](#48-voz-get-v1vozestado-y-post-v1voz) | Leer en voz alta el texto de una respuesta (audio) | 200 audio / 422 / 429 / 503 |
+| [`POST /v1/explicar`](#49-post-v1explicar-preguntas-de-seguimiento) | Seguir conversando sobre la ruta ya entregada ("no entiendo qué es conciliar") | 200 / 422 / 429 / 503 |
 | `GET /docs`, `GET /openapi.json` | Documentación interactiva y esquema | 200 |
 | `GET /monitor` | Tablero interno (HTTP Basic). **No es para el front**; está fuera del contrato | 200 / 401 / 404 |
 
@@ -204,7 +206,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 `200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
 
 ```
-data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.6.1"}
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.7.0"}
 
 data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
 
@@ -487,6 +489,60 @@ export function useReadAloud() {
 Donde se llama: `voice.speak(speechSummary(card), habla)` en `chat/ruta.tsx` y `voice.speak(leer, habla)` en `chat/SituacionScreen.tsx`, con la `habla` del `route_card` que se está mostrando (sin ella, la voz neutra).
 
 La voz por región, la velocidad y las etiquetas de estilo se ajustan en el servidor (`VOZ_VOCES`, `VOZ_VELOCIDAD`, `VOZ_INSTRUCCIONES`), sin cambiar el front.
+
+### 4.9 `POST /v1/explicar` (preguntas de seguimiento)
+
+Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y "Tus puertas": qué es una palabra, qué llevar, qué hacer primero, "explícamelo más fácil". Si la conversación va por voz, la app lee la respuesta y vuelve a escuchar. El modelo responde **solo con los datos de la tarjeta** que manda el front: no busca puertas nuevas, no da asesoría legal y no cita artículos. Cada frase pasa la misma verificación de normas y teléfonos que la explicación del chat (§6). Ni la pregunta ni la respuesta se guardan.
+
+#### Petición
+
+```json
+{
+  "pregunta": "No entiendo qué es conciliar",
+  "card": { "...": "la tarjeta del último route_card, tal cual llegó" },
+  "historial": [{ "pregunta": "¿Qué tengo que llevar?", "respuesta": "Lleve su documento de identidad…" }],
+  "via": "voz_tiempo_real",
+  "habla": "neutro",
+  "trato": "usted",
+  "session_token": "kvJO…"
+}
+```
+
+| Campo | Obligatorio | Qué es |
+|---|---|---|
+| `pregunta` | sí | 1 a 500 caracteres (se quitan los espacios de los extremos) |
+| `card` | sí | La `RouteCard` que se está mostrando (§7) |
+| `historial` | no | Hasta 6 pares anteriores de esta conversación, los más recientes al final (`pregunta` ≤ 500, `respuesta` ≤ 1.500). Sin la pregunta actual |
+| `via` | no | `texto` (por defecto) o `voz_tiempo_real` / `nota_voz` si la respuesta se va a escuchar: así llega en 1 a 4 frases cortas |
+| `habla` | no | La `habla` del último `route_card` (§4.8) |
+| `trato` | no | `usted` (por defecto), `tu` o `sumerce` |
+| `session_token` | no | El de la sesión, si hay |
+
+#### Respuesta 200
+
+```json
+{
+  "respuesta": "Conciliar es sentarse con la otra persona, con alguien neutral que los ayuda a llegar a un acuerdo…",
+  "nuevo_caso": false,
+  "emergencia": null
+}
+```
+
+| Campo | Qué hacer |
+|---|---|
+| `respuesta` | Mostrarla y, en modo voz, leerla con `POST /v1/voz` (con la misma `habla`) y reabrir el micrófono al terminar |
+| `nuevo_caso` | `true` si la pregunta cuenta **otro** problema ("y además mi jefe no me paga"): diga la respuesta (una frase corta) y mande la pregunta como relato nuevo a `POST /v1/chat/stream` |
+| `emergencia` | Si la pregunta muestra peligro claro ("me quiere matar"): llega un `TriageResult` (§7.6) con `lineas`, la respuesta es fija ("Si estás en peligro ahora, llama ya a la línea…"), no pasa por el modelo y `nuevo_caso` es `true`. Muestre el aviso con los botones de llamar |
+
+#### Errores
+
+| Código | Cuándo | Qué hacer |
+|---|---|---|
+| 422 | Falta la pregunta, pasa de 500 caracteres, más de 6 turnos o una tarjeta inválida | Corregir la petición |
+| 429 | Más de 20 preguntas por minuto desde la misma IP | Mostrar `detail` |
+| 503 | El modelo no respondió o ninguna frase pasó la verificación | Mostrar `detail` (sugiere consultorio jurídico, personería o Defensoría) y dejar volver a preguntar |
+
+El front de noomesk ya lo usa en `chat/Seguimiento.tsx` (barra fija "¿Tienes dudas? Pregúntame" con micrófono, preguntas rápidas y comandos de voz como "ver mis opciones").
 
 ## 5. Mensajes del servidor
 
@@ -825,7 +881,7 @@ Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
 Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
 
 ```
-0,6 s  session      {"session_token":"kvJO…","version":"1.6.1"}
+0,6 s  session      {"session_token":"kvJO…","version":"1.7.0"}
 0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
        status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
 2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
@@ -912,6 +968,7 @@ session → error {"code":"rate_limited","message":"Recibimos muchas consultas s
   - ocultar el micrófono y el modo conversación si el navegador no soporta `SpeechRecognition`.
 - **La lectura en voz alta** (`speechSynthesis`): con una voz local del teléfono (`voice.localService === true`) el texto no sale del dispositivo; las voces "Google …" de Chrome se generan en servidores de Google. Prefiera una voz local en español y use la de Google solo si no hay otra.
 - **La voz colombiana** (`POST /v1/voz`): el texto de la respuesta (no el relato) viaja al PC del equipo, que genera el audio y no lo guarda; tampoco nuestra API. `habla` es una aproximación por palabras de la persona: no la muestre ni la guarde en el navegador más allá de la conversación.
+- **Las preguntas de seguimiento** (`POST /v1/explicar`): la pregunta, el historial y la tarjeta van al modelo para responder y no se guardan. El historial vive solo en la pantalla y se pierde al salir.
 - La foto se lee y se descarta; nunca se guarda.
 - **Ubicación:** pídala solo cuando haga falta (al tocar "Cómo llegar" o "Ver sede") y **no la guarde** en `localStorage` ni en cookies. Use el municipio (`codigo_dane`) cuando baste.
 - **No envíe datos personales en otros campos** (por ejemplo, no ponga el nombre de la persona en `answers`).
@@ -933,10 +990,13 @@ session → error {"code":"rate_limited","message":"Recibimos muchas consultas s
 | WebSocket | 300 s por conexión |
 | Petición HTTP | 4,5 MB |
 | Consultas | 60/min por sesión y 240/min por IP |
+| `/v1/explicar` | `pregunta` hasta 500 caracteres, `historial` hasta 6 turnos, 20 preguntas/min por IP |
 
 ## 12. Front de `main` frente al contrato: pendientes
 
 Revisión del 13-dic-2026 de `apps/web/src/api/protocol.ts` y los clientes de `main` (front de noomesk, la fuente de verdad del front) contra este contrato. Son los ajustes para conectar la API real:
+
+> Hechas en la rama `feat/front-voz-fotos-peligro` (1.7.0): lectura en voz alta con `POST /v1/voz`, `habla`, fotos, aviso de peligro, conversación por voz, `protocol.ts` y las preguntas de seguimiento (§4.9). Las demás filas siguen pendientes.
 
 | Dónde | Qué falta |
 |---|---|
@@ -956,12 +1016,14 @@ Revisión del 13-dic-2026 de `apps/web/src/api/protocol.ts` y los clientes de `m
 | Fotos | `onFoto` no envía la foto ("Por ahora no leo fotos"); la API sí la lee. Ver §12.1 A |
 | Aviso de peligro | Mostrar "¿Estás en peligro ahora?" con `lineas` también cuando `triggered` es `false`, sin cortar la ruta. Ver §12.1 B |
 | Conversación por voz | Reabrir el micrófono al terminar de hablar y leer la respuesta de la API. Ver §12.1 C |
-| `protocol.ts` | Dice versión 1.4.0; el contrato va en 1.6.0 (`npm run gen:api` trae `habla`, `VozRequest` y `VozEstado`) |
+| `protocol.ts` | Debe ir en 1.7.0 (`npm run gen:api` trae `habla`, `VozRequest`, `VozEstado`, `ExplicarRequest` y `ExplicarResponse`) |
 | Campos solo del front | `tipo_ruta` y `explicacion` de `RouteCard` no los envía la API: el front debe deducirlos o dejarlos opcionales |
 
 La forma más rápida: `VITE_API_URL=https://ciudadania-api.vercel.app npm run gen:api` y usar los tipos de `src/api/schema.d.ts` en lugar del espejo manual.
 
 ### 12.1 Ajustes pedidos el 13-dic-2026: fotos, aviso de peligro y conversación por voz
+
+> **Estado (1.7.0):** el front de la rama `feat/front-voz-fotos-peligro` ya hace A, B y C, y además sigue la conversación en "Tu situación" y "Tus puertas" con `POST /v1/explicar` (§4.9). Lo de abajo queda como referencia de qué se pidió.
 
 Revisión de la app publicada (enti-app.vercel.app) contra la API en producción. La API ya hace las tres cosas; falta conectarlas en el front.
 
@@ -1059,6 +1121,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.7.0 | Nuevo `POST /v1/explicar`: preguntas de seguimiento sobre la ruta ya entregada, por texto o voz, solo con los datos de la tarjeta; marca `nuevo_caso` y responde con las líneas si hay peligro (§4.9). Nada cambia en los endpoints anteriores |
 | 1.6.1 | Sin campos nuevos. Triage: más frases de peligro claro (amenazas de muerte, "me quiere matar", encierro, violación, golpes a la mamá); y `emergencia` con `triggered: false` en tarjetas normales de violencia en la familia, violencia sexual, amenazas y niños en riesgo, o con señales como "me empujó", para ofrecer las líneas sin cambiar la ruta (§7.6, §12.1 B) |
 | 1.6.0 | Voz colombiana por región: `route_card` trae `habla`; `POST /v1/voz` acepta `habla` y elige la voz de esa región (si no hay, la colombiana neutra); `GET /v1/voz/estado` trae `regiones`. Solo se agregan campos opcionales |
 | 1.5.0 | Lectura en voz alta: `GET /v1/voz/estado` y `POST /v1/voz` (§4.8). Opcional: sin el PC de la voz, responde 503 y la app sigue igual |
