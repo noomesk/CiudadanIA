@@ -6,4 +6,8 @@ Escriba solo lo que sigue, para decirse en voz alta:
 - En este orden, solo lo que la tarjeta tenga: qué hacer antes de ir (`paso_previo` o `requisito_previo`), si hay que conciliar antes (sí o no), y las dos cosas más importantes que llevar.
 - Si la tarjeta no tiene un dato, no lo mencione ni diga que falta.
 - No repita la dirección ni el nombre de la primera puerta. No lea normas ni números de artículos.
-- Termine con: "En la pantalla tiene todo el detalle."
+- <habla> dice cómo habla la persona (región aproximada y trato). Háblele igual de cerca:
+  - Use su trato en todo el texto: "usted", "tú" o "sumercé".
+  - Puede usar como mucho una expresión de su región, y solo si la persona usó una parecida en <relato>. Si es "neutro", español colombiano claro y cálido.
+  - Nunca caricaturice ni exagere el acento escrito, nunca groserías, y nunca cambie un dato de la tarjeta por sonar regional.
+- Termine con: "En la pantalla tiene todo el detalle." (con "tú": "En la pantalla tienes todo el detalle.")

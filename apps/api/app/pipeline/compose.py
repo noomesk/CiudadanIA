@@ -48,31 +48,41 @@ CUT_TEXT = "\nEn la tarjeta está la ruta completa.\n"
 VOICE_END = "En la pantalla tiene todo el detalle.\n"
 
 
-def spoken_lead(card: RouteCard) -> str:
+_LEAD = {  # el mismo contenido en el trato de la persona
+    "usted": ("Le recomendamos hablar con una persona. Puede acudir a", "confírmela", "Su primera puerta es", "Puede ir a", "Su caso"),
+    "tu": ("Te recomendamos hablar con una persona. Puedes acudir a", "confírmala", "Tu primera puerta es", "Puedes ir a", "Tu caso"),
+    "sumerce": ("Sumercé, le recomendamos hablar con una persona. Puede acudir a", "confírmela",
+                "Sumercé, su primera puerta es", "Puede ir a", "Su caso"),
+}
+
+
+def spoken_lead(card: RouteCard, trato: str = "usted") -> str:
     """Primera frase en modo voz, solo con datos de la tarjeta (sin IA): sale apenas está la tarjeta."""
+    refer, confirm, first, go, case = _LEAD.get(trato, _LEAD["usted"])
     if card.remitir_a_persona:
-        return f"Le recomendamos hablar con una persona. Puede acudir a: {card.remitir_a_persona.a_quien}.\n"
+        return f"{refer}: {card.remitir_a_persona.a_quien}.\n"
     parts = []
     if card.certeza == "baja":
-        parts.append("No tenemos certeza de la ruta; confírmela en la personería o en un consultorio jurídico.")
+        parts.append(f"No tenemos certeza de la ruta; {confirm} en la personería o en un consultorio jurídico.")
     if card.primera_puerta:
-        parts.append("Su primera puerta es " + " o ".join(d.nombre for d in card.primera_puerta) + ".")
+        parts.append(f"{first} " + " o ".join(d.nombre for d in card.primera_puerta) + ".")
     s = card.sede
     if s and s.direccion and not s.nota:  # con nota, la sede es de otra puerta: no se presenta como la primera
-        parts.append(f"Puede ir a {s.nombre}, en {s.direccion}.")
-    return (" ".join(parts) or f"Su caso es sobre {card.submateria.lower()}.") + "\n"
+        parts.append(f"{go} {s.nombre}, en {s.direccion}.")
+    return (" ".join(parts) or f"{case} es sobre {card.submateria.lower()}.") + "\n"
 
 
 async def run(llm: LLMClient, card: RouteCard, relato: str, budget_s: float = 55.0,
-              voice: bool = False) -> AsyncIterator[str]:
+              voice: bool = False, habla: str = "neutro", trato: str = "usted") -> AsyncIterator[str]:
     """Emite trozos de texto. Si el LLM falla o se acaba el tiempo antes de empezar, usa la plantilla.
     En voz: primero una frase inmediata con la puerta y la sede, y luego un texto corto para escuchar."""
     emitted, end = False, time.monotonic() + budget_s
     said = ""
     if voice:
-        said = spoken_lead(card)
+        said = spoken_lead(card, trato)
         yield said
-    stream = llm.compose_stream(card, relato, voice=True, said=said) if voice else llm.compose_stream(card, relato)
+    stream = (llm.compose_stream(card, relato, voice=True, said=said, habla=f"{habla}; trato: {trato}") if voice
+              else llm.compose_stream(card, relato))
     try:
         while True:
             chunk = await asyncio.wait_for(anext(stream), max(0.01, end - time.monotonic()))

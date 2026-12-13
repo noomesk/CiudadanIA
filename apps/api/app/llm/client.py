@@ -18,6 +18,7 @@ from app.llm.schemas import ExtractionLLM
 from app.observability import usage
 from app.schemas.caso import AutoridadPropuesta, CasoPropuesta
 from app.schemas.models import Extraction, Photo, PhotoReading, RouteCard
+from app.utils.habla import checked_trato, detect as detect_habla
 from app.utils.text import roots
 
 PROMPTS = Path(__file__).parent / "prompts"
@@ -34,7 +35,8 @@ class LLMClient(Protocol):
 
     async def read_photo(self, photo: Photo) -> PhotoReading: ...
 
-    def compose_stream(self, card: RouteCard, relato: str, voice: bool = False, said: str = "") -> AsyncIterator[str]: ...
+    def compose_stream(self, card: RouteCard, relato: str, voice: bool = False, said: str = "",
+                       habla: str = "") -> AsyncIterator[str]: ...
 
     async def structure_case(self, consulta: dict, evidencia: dict) -> CasoPropuesta: ...
 
@@ -107,7 +109,8 @@ class AnthropicLLM:
         usage.ok("anthropic")
         if resp.stop_reason == "refusal" or resp.parsed_output is None:
             raise LLMError(f"extracción sin resultado (stop_reason={resp.stop_reason})")
-        return resp.parsed_output.to_extraction()
+        ext = resp.parsed_output.to_extraction()
+        return ext.model_copy(update={"trato": checked_trato(ext.trato, relato)})
 
     async def read_photo(self, photo: Photo) -> PhotoReading:
         a = self._anthropic
@@ -150,12 +153,14 @@ class AnthropicLLM:
         return resp.parsed_output
 
     async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
-                             said: str = "") -> AsyncIterator[str]:
+                             said: str = "", habla: str = "") -> AsyncIterator[str]:
         a = self._anthropic
         payload = card.model_dump(exclude={"aviso"}, exclude_none=True)
         content = f"<relato>\n{relato}\n</relato>\n<tarjeta>\n{json.dumps(payload, ensure_ascii=False)}\n</tarjeta>"
         if voice:
             content += f"\n<ya_dicho>\n{said}\n</ya_dicho>"
+            if habla:
+                content += f"\n<habla>\n{habla}\n</habla>"
         try:
             async with self.client.messages.stream(
                 model=self.model_smart,
@@ -201,7 +206,8 @@ class MockLLM:
         margin = best_score - second_score
         conf = min(0.95, 0.45 + 0.1 * best_score + 0.1 * margin)
         rama = "ASESORIA" if best == "ASESORIA" else self.store.submaterias[best]["id_rama"]
-        return Extraction(submateria_id=best, rama_id=rama, confianza=round(conf, 2))
+        habla, trato = detect_habla(relato)
+        return Extraction(submateria_id=best, rama_id=rama, confianza=round(conf, 2), habla=habla, trato=trato)
 
     async def read_photo(self, photo: Photo) -> PhotoReading:
         return PhotoReading(tipo_documento="documento", asunto_general="un asunto por aclarar")
@@ -219,7 +225,7 @@ class MockLLM:
         )
 
     async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
-                             said: str = "") -> AsyncIterator[str]:
+                             said: str = "", habla: str = "") -> AsyncIterator[str]:
         from app.pipeline.compose import template_text
 
         if voice:

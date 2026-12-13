@@ -74,6 +74,8 @@ class Extraction(BaseModel):
     confianza: float = Field(ge=0, le=1, description="0 a 1: qué tan seguro está de la submateria")
     pregunta_si_dudas: str = Field(default="", description="Una pregunta corta si duda entre dos submaterias")
     busqueda: str = Field(default="", description="2 a 4 palabras del trámite, sin datos personales")
+    habla: str = Field(default="neutro", description="Región aproximada por la forma de hablar (no se guarda)")
+    trato: Literal["usted", "tu", "sumerce"] = Field(default="usted", description="Cómo se dirige la persona (no se guarda)")
 
 
 class Door(BaseModel):
