@@ -23,7 +23,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 05347,ANTIOQUIA,HELICONIA,POL,Policía Nacional,solo ubicación aproximada
 05347,ANTIOQUIA,HELICONIA,REG,Registraduría,solo ubicación aproximada
 05360,ANTIOQUIA,ITAGÜÍ,REG,Registraduría,solo ubicación aproximada
-05390,ANTIOQUIA,LA PINTADA,COM,Comisaría de familia,sin sede en las fuentes
 05390,ANTIOQUIA,LA PINTADA,REG,Registraduría,solo ubicación aproximada
 05400,ANTIOQUIA,LA UNIÓN,REG,Registraduría,solo ubicación aproximada
 05425,ANTIOQUIA,MACEO,REG,Registraduría,solo ubicación aproximada
@@ -31,7 +30,7 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 05475,ANTIOQUIA,MURINDÓ,REG,Registraduría,solo ubicación aproximada
 05483,ANTIOQUIA,NARIÑO,REG,Registraduría,solo ubicación aproximada
 05490,ANTIOQUIA,NECOCLÍ,POL,Policía Nacional,solo ubicación aproximada
-05501,ANTIOQUIA,OLAYA,POL,Policía Nacional,sin sede en las fuentes
+05501,ANTIOQUIA,OLAYA,POL,Policía Nacional,solo ubicación aproximada
 05541,ANTIOQUIA,PEÑOL,REG,Registraduría,solo ubicación aproximada
 05576,ANTIOQUIA,PUEBLORRICO,REG,Registraduría,solo ubicación aproximada
 05579,ANTIOQUIA,PUERTO BERRÍO,COM,Comisaría de familia,solo ubicación aproximada
@@ -187,21 +186,16 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 18247,CAQUETÁ,EL DONCELLO,POL,Policía Nacional,solo ubicación aproximada
 18460,CAQUETÁ,MILÁN,POL,Policía Nacional,solo ubicación aproximada
 18460,CAQUETÁ,MILÁN,REG,Registraduría,solo ubicación aproximada
-18860,CAQUETÁ,VALPARAÍSO,INS,Inspección de policía,sin sede en las fuentes
 19022,CAUCA,ALMAGUER,REG,Registraduría,solo ubicación aproximada
 19050,CAUCA,ARGELIA,INS,Inspección de policía,sin sede en las fuentes
 19050,CAUCA,ARGELIA,REG,Registraduría,solo ubicación aproximada
-19100,CAUCA,BOLÍVAR,INS,Inspección de policía,sin sede en las fuentes
 19100,CAUCA,BOLÍVAR,REG,Registraduría,solo ubicación aproximada
 19137,CAUCA,CALDONO,INS,Inspección de policía,solo ubicación aproximada
 19137,CAUCA,CALDONO,POL,Policía Nacional,solo ubicación aproximada
 19137,CAUCA,CALDONO,REG,Registraduría,solo ubicación aproximada
-19290,CAUCA,FLORENCIA,ALC,Alcaldía,sin sede en las fuentes
-19290,CAUCA,FLORENCIA,INS,Inspección de policía,sin sede en las fuentes
 19355,CAUCA,INZÁ,REG,Registraduría,solo ubicación aproximada
 19392,CAUCA,LA SIERRA,POL,Policía Nacional,solo ubicación aproximada
 19397,CAUCA,LA VEGA,REG,Registraduría,solo ubicación aproximada
-19473,CAUCA,MORALES,INS,Inspección de policía,sin sede en las fuentes
 19473,CAUCA,MORALES,REG,Registraduría,solo ubicación aproximada
 19513,CAUCA,PADILLA,REG,Registraduría,solo ubicación aproximada
 19532,CAUCA,PATÍA,REG,Registraduría,solo ubicación aproximada
@@ -211,7 +205,7 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 19548,CAUCA,PIENDAMÓ - TUNÍA,REG,Registraduría,solo ubicación aproximada
 19693,CAUCA,SAN SEBASTIÁN,POL,Policía Nacional,solo ubicación aproximada
 19693,CAUCA,SAN SEBASTIÁN,REG,Registraduría,solo ubicación aproximada
-19701,CAUCA,SANTA ROSA,INS,Inspección de policía,sin sede en las fuentes
+19701,CAUCA,SANTA ROSA,INS,Inspección de policía,solo ubicación aproximada
 19701,CAUCA,SANTA ROSA,REG,Registraduría,solo ubicación aproximada
 19743,CAUCA,SILVIA,REG,Registraduría,solo ubicación aproximada
 19785,CAUCA,SUCRE,POL,Policía Nacional,solo ubicación aproximada
@@ -232,7 +226,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 20383,CESAR,LA GLORIA,POL,Policía Nacional,solo ubicación aproximada
 20400,CESAR,LA JAGUA DE IBIRICO,POL,Policía Nacional,solo ubicación aproximada
 20400,CESAR,LA JAGUA DE IBIRICO,REG,Registraduría,solo ubicación aproximada
-20443,CESAR,MANAURE BALCÓN DEL CESAR,INS,Inspección de policía,sin sede en las fuentes
 20517,CESAR,PAILITAS,POL,Policía Nacional,solo ubicación aproximada
 20550,CESAR,PELAYA,POL,Policía Nacional,solo ubicación aproximada
 20570,CESAR,PUEBLO BELLO,REG,Registraduría,solo ubicación aproximada
@@ -271,7 +264,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 25168,CUNDINAMARCA,CHAGUANÍ,POL,Policía Nacional,solo ubicación aproximada
 25224,CUNDINAMARCA,CUCUNUBÁ,REG,Registraduría,solo ubicación aproximada
 25245,CUNDINAMARCA,EL COLEGIO,REG,Registraduría,solo ubicación aproximada
-25258,CUNDINAMARCA,EL PEÑÓN,PER,Personería,sin sede en las fuentes
 25258,CUNDINAMARCA,EL PEÑÓN,INS,Inspección de policía,sin sede en las fuentes
 25293,CUNDINAMARCA,GACHALÁ,REG,Registraduría,solo ubicación aproximada
 25312,CUNDINAMARCA,GRANADA,COM,Comisaría de familia,sin sede en las fuentes
@@ -287,7 +279,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 25394,CUNDINAMARCA,LA PALMA,REG,Registraduría,solo ubicación aproximada
 25398,CUNDINAMARCA,LA PEÑA,POL,Policía Nacional,solo ubicación aproximada
 25398,CUNDINAMARCA,LA PEÑA,REG,Registraduría,solo ubicación aproximada
-25402,CUNDINAMARCA,LA VEGA,INS,Inspección de policía,sin sede en las fuentes
 25436,CUNDINAMARCA,MANTA,REG,Registraduría,solo ubicación aproximada
 25483,CUNDINAMARCA,NARIÑO,INS,Inspección de policía,sin sede en las fuentes
 25506,CUNDINAMARCA,VENECIA,INS,Inspección de policía,sin sede en las fuentes
@@ -398,9 +389,7 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 41319,HUILA,GUADALUPE,REG,Registraduría,solo ubicación aproximada
 41359,HUILA,ISNOS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 41359,HUILA,ISNOS,REG,Registraduría,solo ubicación aproximada
-41530,HUILA,PALESTINA,INS,Inspección de policía,sin sede en las fuentes
 41676,HUILA,SANTA MARÍA,COM,Comisaría de familia,solo ubicación aproximada
-41676,HUILA,SANTA MARÍA,INS,Inspección de policía,sin sede en las fuentes
 41676,HUILA,SANTA MARÍA,REG,Registraduría,solo ubicación aproximada
 41770,HUILA,SUAZA,POL,Policía Nacional,solo ubicación aproximada
 41770,HUILA,SUAZA,REG,Registraduría,solo ubicación aproximada
@@ -415,7 +404,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 44420,LA GUAJIRA,LA JAGUA DEL PILAR,REG,Registraduría,solo ubicación aproximada
 44847,LA GUAJIRA,URIBIA,REG,Registraduría,solo ubicación aproximada
 44855,LA GUAJIRA,URUMITA,REG,Registraduría,solo ubicación aproximada
-44874,LA GUAJIRA,VILLANUEVA,INS,Inspección de policía,sin sede en las fuentes
 47030,MAGDALENA,ALGARROBO,POL,Policía Nacional,solo ubicación aproximada
 47030,MAGDALENA,ALGARROBO,REG,Registraduría,solo ubicación aproximada
 47058,MAGDALENA,ARIGUANÍ,COM,Comisaría de familia,solo ubicación aproximada
@@ -447,7 +435,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 47980,MAGDALENA,ZONA BANANERA,POL,Policía Nacional,solo ubicación aproximada
 50223,META,CUBARRAL,REG,Registraduría,solo ubicación aproximada
 50270,META,EL DORADO,REG,Registraduría,solo ubicación aproximada
-50313,META,GRANADA,INS,Inspección de policía,sin sede en las fuentes
 50313,META,GRANADA,REG,Registraduría,solo ubicación aproximada
 50318,META,GUAMAL,COM,Comisaría de familia,sin sede en las fuentes
 50318,META,GUAMAL,INS,Inspección de policía,sin sede en las fuentes
@@ -457,26 +444,23 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 50330,META,MESETAS,REG,Registraduría,solo ubicación aproximada
 50450,META,PUERTO CONCORDIA,POL,Policía Nacional,solo ubicación aproximada
 50590,META,PUERTO RICO,COM,Comisaría de familia,sin sede en las fuentes
-50590,META,PUERTO RICO,INS,Inspección de policía,sin sede en las fuentes
+50590,META,PUERTO RICO,INS,Inspección de policía,solo ubicación aproximada
 50590,META,PUERTO RICO,REG,Registraduría,solo ubicación aproximada
 50686,META,SAN JUANITO,COM,Comisaría de familia,solo ubicación aproximada
 50689,META,SAN MARTÍN,COM,Comisaría de familia,sin sede en las fuentes
 50689,META,SAN MARTÍN,INS,Inspección de policía,sin sede en las fuentes
 50689,META,SAN MARTÍN,POL,Policía Nacional,solo ubicación aproximada
 50689,META,SAN MARTÍN,REG,Registraduría,solo ubicación aproximada
-52019,NARIÑO,ALBÁN,INS,Inspección de policía,sin sede en las fuentes
 52019,NARIÑO,ALBÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52019,NARIÑO,ALBÁN,REG,Registraduría,solo ubicación aproximada
 52022,NARIÑO,ALDANA,POL,Policía Nacional,solo ubicación aproximada
 52051,NARIÑO,ARBOLEDA,POL,Policía Nacional,solo ubicación aproximada
 52051,NARIÑO,ARBOLEDA,REG,Registraduría,solo ubicación aproximada
 52079,NARIÑO,BARBACOAS,REG,Registraduría,solo ubicación aproximada
-52083,NARIÑO,BELÉN,ALC,Alcaldía,sin sede en las fuentes
-52083,NARIÑO,BELÉN,INS,Inspección de policía,sin sede en las fuentes
 52083,NARIÑO,BELÉN,POL,Policía Nacional,solo ubicación aproximada
 52083,NARIÑO,BELÉN,REG,Registraduría,solo ubicación aproximada
 52207,NARIÑO,CONSACÁ,REG,Registraduría,solo ubicación aproximada
-52215,NARIÑO,CÓRDOBA,INS,Inspección de policía,sin sede en las fuentes
+52215,NARIÑO,CÓRDOBA,INS,Inspección de policía,solo ubicación aproximada
 52215,NARIÑO,CÓRDOBA,POL,Policía Nacional,solo ubicación aproximada
 52215,NARIÑO,CÓRDOBA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52215,NARIÑO,CÓRDOBA,REG,Registraduría,solo ubicación aproximada
@@ -489,7 +473,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 52256,NARIÑO,EL ROSARIO,COM,Comisaría de familia,solo ubicación aproximada
 52256,NARIÑO,EL ROSARIO,INS,Inspección de policía,solo ubicación aproximada
 52256,NARIÑO,EL ROSARIO,REG,Registraduría,solo ubicación aproximada
-52260,NARIÑO,EL TAMBO,INS,Inspección de policía,sin sede en las fuentes
 52260,NARIÑO,EL TAMBO,POL,Policía Nacional,solo ubicación aproximada
 52287,NARIÑO,FUNES,POL,Policía Nacional,solo ubicación aproximada
 52320,NARIÑO,GUAITARILLA,REG,Registraduría,solo ubicación aproximada
@@ -501,10 +484,10 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 52390,NARIÑO,LA TOLA,COM,Comisaría de familia,solo ubicación aproximada
 52390,NARIÑO,LA TOLA,POL,Policía Nacional,solo ubicación aproximada
 52390,NARIÑO,LA TOLA,REG,Registraduría,solo ubicación aproximada
-52399,NARIÑO,LA UNIÓN,PER,Personería,sin sede en las fuentes
-52399,NARIÑO,LA UNIÓN,COM,Comisaría de familia,sin sede en las fuentes
-52399,NARIÑO,LA UNIÓN,INS,Inspección de policía,sin sede en las fuentes
-52399,NARIÑO,LA UNIÓN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+52399,NARIÑO,LA UNIÓN,PER,Personería,solo ubicación aproximada
+52399,NARIÑO,LA UNIÓN,COM,Comisaría de familia,solo ubicación aproximada
+52399,NARIÑO,LA UNIÓN,INS,Inspección de policía,solo ubicación aproximada
+52399,NARIÑO,LA UNIÓN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52399,NARIÑO,LA UNIÓN,REG,Registraduría,solo ubicación aproximada
 52411,NARIÑO,LINARES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52411,NARIÑO,LINARES,REG,Registraduría,solo ubicación aproximada
@@ -514,7 +497,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 52473,NARIÑO,MOSQUERA,INS,Inspección de policía,sin sede en las fuentes
 52473,NARIÑO,MOSQUERA,POL,Policía Nacional,solo ubicación aproximada
 52473,NARIÑO,MOSQUERA,REG,Registraduría,solo ubicación aproximada
-52480,NARIÑO,NARIÑO,INS,Inspección de policía,sin sede en las fuentes
 52490,NARIÑO,OLAYA HERRERA,INS,Inspección de policía,solo ubicación aproximada
 52490,NARIÑO,OLAYA HERRERA,POL,Policía Nacional,solo ubicación aproximada
 52490,NARIÑO,OLAYA HERRERA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
@@ -522,21 +504,19 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 52506,NARIÑO,OSPINA,REG,Registraduría,solo ubicación aproximada
 52520,NARIÑO,FRANCISCO PIZARRO,INS,Inspección de policía,solo ubicación aproximada
 52520,NARIÑO,FRANCISCO PIZARRO,POL,Policía Nacional,solo ubicación aproximada
-52565,NARIÑO,PROVIDENCIA,INS,Inspección de policía,sin sede en las fuentes
+52565,NARIÑO,PROVIDENCIA,INS,Inspección de policía,solo ubicación aproximada
 52565,NARIÑO,PROVIDENCIA,REG,Registraduría,solo ubicación aproximada
 52585,NARIÑO,PUPIALES,REG,Registraduría,solo ubicación aproximada
-52612,NARIÑO,RICAURTE,INS,Inspección de policía,sin sede en las fuentes
 52621,NARIÑO,ROBERTO PAYÁN,REG,Registraduría,solo ubicación aproximada
 52678,NARIÑO,SAMANIEGO,REG,Registraduría,solo ubicación aproximada
-52685,NARIÑO,SAN BERNARDO,INS,Inspección de policía,sin sede en las fuentes
 52685,NARIÑO,SAN BERNARDO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52685,NARIÑO,SAN BERNARDO,REG,Registraduría,solo ubicación aproximada
-52693,NARIÑO,SAN PABLO,INS,Inspección de policía,sin sede en las fuentes
+52693,NARIÑO,SAN PABLO,INS,Inspección de policía,solo ubicación aproximada
 52693,NARIÑO,SAN PABLO,POL,Policía Nacional,solo ubicación aproximada
 52693,NARIÑO,SAN PABLO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52693,NARIÑO,SAN PABLO,REG,Registraduría,solo ubicación aproximada
 52694,NARIÑO,SAN PEDRO DE CARTAGO,REG,Registraduría,solo ubicación aproximada
-52696,NARIÑO,SANTA BÁRBARA,INS,Inspección de policía,sin sede en las fuentes
+52696,NARIÑO,SANTA BÁRBARA,INS,Inspección de policía,solo ubicación aproximada
 52696,NARIÑO,SANTA BÁRBARA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52696,NARIÑO,SANTA BÁRBARA,REG,Registraduría,solo ubicación aproximada
 52699,NARIÑO,SANTACRUZ,REG,Registraduría,solo ubicación aproximada
@@ -568,14 +548,12 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 63302,QUINDÍO,GÉNOVA,COM,Comisaría de familia,solo ubicación aproximada
 63302,QUINDÍO,GÉNOVA,REG,Registraduría,solo ubicación aproximada
 66001,RISARALDA,PEREIRA,REG,Registraduría,solo ubicación aproximada
-66075,RISARALDA,BALBOA,INS,Inspección de policía,sin sede en las fuentes
 66075,RISARALDA,BALBOA,REG,Registraduría,solo ubicación aproximada
 66088,RISARALDA,BELÉN DE UMBRÍA,COM,Comisaría de familia,solo ubicación aproximada
-66687,RISARALDA,SANTUARIO,COM,Comisaría de familia,solo ubicación aproximada
 68020,SANTANDER,ALBANIA,INS,Inspección de policía,sin sede en las fuentes
 68020,SANTANDER,ALBANIA,REG,Registraduría,solo ubicación aproximada
 68077,SANTANDER,BARBOSA,INS,Inspección de policía,sin sede en las fuentes
-68092,SANTANDER,BETULIA,INS,Inspección de policía,sin sede en las fuentes
+68092,SANTANDER,BETULIA,INS,Inspección de policía,solo ubicación aproximada
 68092,SANTANDER,BETULIA,REG,Registraduría,solo ubicación aproximada
 68101,SANTANDER,BOLÍVAR,REG,Registraduría,solo ubicación aproximada
 68121,SANTANDER,CABRERA,INS,Inspección de policía,sin sede en las fuentes
@@ -599,7 +577,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 68397,SANTANDER,LA PAZ,REG,Registraduría,solo ubicación aproximada
 68406,SANTANDER,LEBRIJA,REG,Registraduría,solo ubicación aproximada
 68432,SANTANDER,MÁLAGA,REG,Registraduría,solo ubicación aproximada
-68615,SANTANDER,RIONEGRO,PER,Personería,sin sede en las fuentes
 68615,SANTANDER,RIONEGRO,INS,Inspección de policía,sin sede en las fuentes
 68615,SANTANDER,RIONEGRO,REG,Registraduría,solo ubicación aproximada
 68669,SANTANDER,SAN ANDRÉS,INS,Inspección de policía,sin sede en las fuentes
@@ -607,7 +584,6 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 68686,SANTANDER,SAN MIGUEL,INS,Inspección de policía,sin sede en las fuentes
 68705,SANTANDER,SANTA BÁRBARA,INS,Inspección de policía,sin sede en las fuentes
 68773,SANTANDER,SUCRE,INS,Inspección de policía,sin sede en las fuentes
-68872,SANTANDER,VILLANUEVA,INS,Inspección de policía,sin sede en las fuentes
 70110,SUCRE,BUENAVISTA,INS,Inspección de policía,sin sede en las fuentes
 70221,SUCRE,COVEÑAS,REG,Registraduría,solo ubicación aproximada
 70235,SUCRE,GALERAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
@@ -643,40 +619,27 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 73622,TOLIMA,RONCESVALLES,POL,Policía Nacional,solo ubicación aproximada
 73622,TOLIMA,RONCESVALLES,REG,Registraduría,solo ubicación aproximada
 73675,TOLIMA,SAN ANTONIO,POL,Policía Nacional,solo ubicación aproximada
-73678,TOLIMA,SAN LUIS,INS,Inspección de policía,sin sede en las fuentes
-73770,TOLIMA,SUÁREZ,INS,Inspección de policía,sin sede en las fuentes
 76036,VALLE DEL CAUCA,ANDALUCÍA,REG,Registraduría,solo ubicación aproximada
-76054,VALLE DEL CAUCA,ARGELIA,INS,Inspección de policía,sin sede en las fuentes
+76054,VALLE DEL CAUCA,ARGELIA,INS,Inspección de policía,solo ubicación aproximada
 76100,VALLE DEL CAUCA,BOLÍVAR,POL,Policía Nacional,solo ubicación aproximada
 76100,VALLE DEL CAUCA,BOLÍVAR,REG,Registraduría,solo ubicación aproximada
 76109,VALLE DEL CAUCA,BUENAVENTURA,COM,Comisaría de familia,solo ubicación aproximada
 76126,VALLE DEL CAUCA,CALIMA,POL,Policía Nacional,solo ubicación aproximada
 76126,VALLE DEL CAUCA,CALIMA,REG,Registraduría,solo ubicación aproximada
-76130,VALLE DEL CAUCA,CANDELARIA,INS,Inspección de policía,sin sede en las fuentes
 76364,VALLE DEL CAUCA,JAMUNDÍ,COM,Comisaría de familia,solo ubicación aproximada
 76377,VALLE DEL CAUCA,LA CUMBRE,REG,Registraduría,solo ubicación aproximada
-76400,VALLE DEL CAUCA,LA UNIÓN,INS,Inspección de policía,sin sede en las fuentes
-76403,VALLE DEL CAUCA,LA VICTORIA,INS,Inspección de policía,sin sede en las fuentes
-76606,VALLE DEL CAUCA,RESTREPO,ALC,Alcaldía,sin sede en las fuentes
-76606,VALLE DEL CAUCA,RESTREPO,COM,Comisaría de familia,sin sede en las fuentes
-76606,VALLE DEL CAUCA,RESTREPO,INS,Inspección de policía,sin sede en las fuentes
 76606,VALLE DEL CAUCA,RESTREPO,REG,Registraduría,solo ubicación aproximada
-76670,VALLE DEL CAUCA,SAN PEDRO,INS,Inspección de policía,sin sede en las fuentes
 76670,VALLE DEL CAUCA,SAN PEDRO,POL,Policía Nacional,solo ubicación aproximada
 76670,VALLE DEL CAUCA,SAN PEDRO,REG,Registraduría,solo ubicación aproximada
 81220,ARAUCA,CRAVO NORTE,REG,Registraduría,solo ubicación aproximada
-81591,ARAUCA,PUERTO RONDÓN,REG,Registraduría,solo ubicación aproximada
-85001,CASANARE,YOPAL,COM,Comisaría de familia,solo ubicación aproximada
 85136,CASANARE,LA SALINA,COM,Comisaría de familia,solo ubicación aproximada
 85136,CASANARE,LA SALINA,POL,Policía Nacional,solo ubicación aproximada
 85136,CASANARE,LA SALINA,REG,Registraduría,solo ubicación aproximada
 85230,CASANARE,OROCUÉ,POL,Policía Nacional,solo ubicación aproximada
 85230,CASANARE,OROCUÉ,REG,Registraduría,solo ubicación aproximada
 85250,CASANARE,PAZ DE ARIPORO,POL,Policía Nacional,solo ubicación aproximada
-85300,CASANARE,SABANALARGA,INS,Inspección de policía,sin sede en las fuentes
-85440,CASANARE,VILLANUEVA,INS,Inspección de policía,sin sede en las fuentes
+85440,CASANARE,VILLANUEVA,INS,Inspección de policía,solo ubicación aproximada
 85440,CASANARE,VILLANUEVA,REG,Registraduría,solo ubicación aproximada
-86219,PUTUMAYO,COLÓN,INS,Inspección de policía,sin sede en las fuentes
 86219,PUTUMAYO,COLÓN,REG,Registraduría,solo ubicación aproximada
 86320,PUTUMAYO,ORITO,POL,Policía Nacional,solo ubicación aproximada
 86320,PUTUMAYO,ORITO,REG,Registraduría,solo ubicación aproximada
@@ -684,17 +647,16 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 86571,PUTUMAYO,PUERTO GUZMÁN,REG,Registraduría,solo ubicación aproximada
 86749,PUTUMAYO,SIBUNDOY,POL,Policía Nacional,solo ubicación aproximada
 86749,PUTUMAYO,SIBUNDOY,REG,Registraduría,solo ubicación aproximada
-86755,PUTUMAYO,SAN FRANCISCO,INS,Inspección de policía,sin sede en las fuentes
+86755,PUTUMAYO,SAN FRANCISCO,INS,Inspección de policía,solo ubicación aproximada
 86755,PUTUMAYO,SAN FRANCISCO,POL,Policía Nacional,solo ubicación aproximada
 86755,PUTUMAYO,SAN FRANCISCO,REG,Registraduría,solo ubicación aproximada
-86760,PUTUMAYO,SANTIAGO,PER,Personería,sin sede en las fuentes
 86760,PUTUMAYO,SANTIAGO,INS,Inspección de policía,sin sede en las fuentes
 86760,PUTUMAYO,SANTIAGO,POL,Policía Nacional,solo ubicación aproximada
 86760,PUTUMAYO,SANTIAGO,REG,Registraduría,solo ubicación aproximada
 86865,PUTUMAYO,VALLE DEL GUAMUEZ,REG,Registraduría,solo ubicación aproximada
-88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,ALC,Alcaldía,sin sede en las fuentes
+88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,ALC,Alcaldía,solo ubicación aproximada
 88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,PER,Personería,sin sede en las fuentes
-88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,COM,Comisaría de familia,sin sede en las fuentes
+88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,COM,Comisaría de familia,solo ubicación aproximada
 88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,INS,Inspección de policía,sin sede en las fuentes
 88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,REG,Registraduría,solo ubicación aproximada
 88564,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",PROVIDENCIA,COM,Comisaría de familia,solo ubicación aproximada
@@ -703,10 +665,9 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 94343,GUAINÍA,BARRANCOMINAS,INS,Inspección de policía,sin sede en las fuentes
 94343,GUAINÍA,BARRANCOMINAS,POL,Policía Nacional,sin sede en las fuentes
 94343,GUAINÍA,BARRANCOMINAS,REG,Registraduría,solo ubicación aproximada
-95015,GUAVIARE,CALAMAR,INS,Inspección de policía,sin sede en las fuentes
+95015,GUAVIARE,CALAMAR,INS,Inspección de policía,solo ubicación aproximada
 95015,GUAVIARE,CALAMAR,POL,Policía Nacional,solo ubicación aproximada
 95015,GUAVIARE,CALAMAR,REG,Registraduría,solo ubicación aproximada
-95200,GUAVIARE,MIRAFLORES,INS,Inspección de policía,sin sede en las fuentes
 95200,GUAVIARE,MIRAFLORES,POL,Policía Nacional,solo ubicación aproximada
 95200,GUAVIARE,MIRAFLORES,REG,Registraduría,solo ubicación aproximada
 97161,VAUPÉS,CARURÚ,POL,Policía Nacional,solo ubicación aproximada

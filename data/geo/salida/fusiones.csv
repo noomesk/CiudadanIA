@@ -151,6 +151,7 @@ POL,05055,ESTACIÓN DE POLICÍA DE ARGELIA,ESTACIÓN DE POLICÍA DE ARGELIA,Lega
 POL,05055,ESTACIÓN DE POLICÍA DE ARGELIA,ESTACIÓN DE POLICÍA ARGELIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,05045,ESTACIÓN DE POLICÍA DE APARTADÓ,SUBESTACIÓN DE POLICÍA SAN JOSE DE APARTADÓ,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,05837,DISTRITO DE POLICÍA DE TURBO,CASA DE JUSTICIA TURBO,LegalApp (MinJusticia),FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),1.0
+POL,05837,Estación de Policia de Currulao,SUBESTACIÓN DE POLICÍA CURRULAO,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,05001,ESTACIÓN DE POLICÍA DE ARANJUEZ,Inspeccion de policia de aranjuez,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,05001,ESTACIÓN DE POLICÍA DE BUENOS AIRES,Estación de Policía Buenos Aires,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,05001,ESTACIÓN DE POLICÍA DE LAURELES,policia metropolitana - laureles,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
@@ -645,6 +646,8 @@ POL,11001,ESTACIÓN DE POLICÍA CIUDAD BOLÍVAR,Estación de Policía Ciudad Bol
 POL,11001,ESTACIÓN DE POLICÍA AEROPUERTO,Estación de Policía Aeropuerto,LegalApp (MinJusticia),Datos Abiertos Bogotá - SDSCJ,1.0
 POL,11001,ESTACIÓN DE POLICÍA TERMINAL DE TRANSPORTES,Estación de Policía Terminal,LegalApp (MinJusticia),Datos Abiertos Bogotá - SDSCJ,1.0
 POL,11001,"Dirección General de la Policía Nacional - DIPON, Bogotá D.C.",DIPON,datos.gov.co kqut-4h4r Directorio Georreferenciado de Entidades Públicas (MinTIC),OpenStreetMap vía Overpass API,1.0
+POL,11001,CAI El Virrey,CAI Distrital,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI El Virrey,CAI La Estación,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,11001,CAI Villas de Granada,CAI Villas De Granada,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,11001,CAI Macarena,CAI Macarena,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,11001,CAI Hayuelos,CAI Hayuelos,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
@@ -684,6 +687,16 @@ POL,11001,CAI,CAI Telecom,OpenStreetMap vía Overpass API,"Policía Nacional - D
 POL,11001,CAI,CAI Timiza,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,11001,CAI,CAI Torres Blancas,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,11001,CAI,CAI Verbenal,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
+POL,11001,CAI,CAI Guaymaral,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI,CAI Los Molinos,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI,CAI Paraiso,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI,CAI Restrepo,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI,CAI Rosario,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI,CAI San Francisco,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI,CAI San José,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI,CAI Santa Librada,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI,CAI Santa Martha,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,11001,CAI,CAI Villa Claudia,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,11001,CAI La Soledad,CAI La Soledad,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 POL,11001,CAI La Soledad,CAI La Soledad,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 POL,11001,Departamento de Policía de Bogotá,Departamento de Policía de Bogotá,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
@@ -921,6 +934,9 @@ POL,25612,ESTACIÓN DE POLICÍA DE RICAURTE,ESTACIÓN DE POLICÍA RICAURTE,Legal
 POL,13268,ESTACIÓN DE POLICÍA EL PEÑÓN,ESTACIÓN DE POLICÍA EL PEÑÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,25040,Subestación de Policía La Florida,SUBESTACION DE POLICIA LA FLORIDA,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (por tipo, única en el municipio: Anolaima)",1.0
 POL,25269,CAI Santa Rita,CAI Santa Rita,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
+POL,25269,CAI Santa Rita,Cai Santa Rita,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,25269,CAI Tisquesusa,Cai Tisquesusa,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,25269,CAI San Benito,Cai San Benito,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,25269,Escuela Nacional De Carabineros,Oficina De Atención Al Ciudadano - Escuela Nacional De Carabineros,OpenStreetMap vía Overpass API,OpenStreetMap/Geofabrik (por nombre: Escuela Nacional De Carabineros); dirección de datos.gov.co wh4c-p92i,1.0
 POL,25473,ESTACIÓN POLICÍA MOSQUERA,ESTACIÓN DE POLICÍA MOSQUERA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,25473,CAI Porvenir Río,Cai Porvenir Rio,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
@@ -929,6 +945,12 @@ POL,25662,SUBESTACIÓN DE POLICÍA CAMBAO,Subestación Cambao,LegalApp (MinJusti
 POL,25867,ESTACIÓN DE POLICÍA VIANÍ,Estación de Policía de Vianí,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,25328,ESTACIÓN DE POLICÍA GUAYABAL DE SIQUIMA,Estación de Policía de Guayabal de Siquima,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,19397,ESTACIÓN DE POLICÍA DE LA VEGA,ESTACIÓN DE POLICÍA DE LA VEGA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+POL,25572,PTO SALGAR,PTO SALGAR,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,25572,PTO SALGAR,PTO SALGAR,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,25572,PTO SALGAR,PTO SALGAR,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,25572,PTO SALGAR,PTO SALGAR,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,25572,PTO SALGAR,PTO SALGAR,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,25572,PTO SALGAR,PTO SALGAR,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,25377,ESTACIÓN DE POLICÍA LA CALERA,CAI La Calera,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,25758,Subestación de Policía Briceño,Subestacion De Policia Briceño,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,25899,CAI Centro de Atención Inmediata - Barandillas,SUBESTACIÓN DE POLICÍA DE BARANDILLAS,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),0.5
@@ -945,6 +967,7 @@ POL,25151,DISTRITO DE POLICÍA CÁQUEZA,XI CAQUEZA,LegalApp (MinJusticia),"Polic
 POL,25151,ESTACIÓN DE POLICÍA CÁQUEZA,XI CAQUEZA,LegalApp (MinJusticia),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,25151,ESTACIÓN DE POLICÍA CÁQUEZA,XI CAQUEZA,LegalApp (MinJusticia),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,25151,ESTACIÓN DE POLICÍA CÁQUEZA,XI CAQUEZA,LegalApp (MinJusticia),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
+POL,25754,CAI Ciudad Verde,Cai Ciudad Verde,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,25754,CAI San Mateo,ESTACIÓN DE POLICÍA SAN MATEO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
 POL,25754,CAI Chicó Sur,ESTACIÓN DE POLICÍA CHICO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
 ICBF,25754,CENTRO ZONAL DE SOACHA,CZ SOACHA CENTRO,LegalApp (MinJusticia),datos.gov.co tkbc-zme7 Georreferenciación de Centros Zonales ICBF,1.0
@@ -1252,6 +1275,7 @@ INS,68895,INSPECCIÓN DE POLICÍA DE ZAPATOCA,INSPECCIÓN DE POLICÍA MUNICIPAL 
 POL,19075,ESTACIÓN DE POLICÍA DE BALBOA,ESTACIÓN DE POLICÍA DE BALBOA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,19517,ESTACIÓN DE POLICÍA DE BELALCÁZAR,Estación de Policía Belalcázar,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,19001,ESTACIÓN DE POLICÍA DE BOLÍVAR,Barrio Bolivar,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
+POL,19001,ESTACIÓN DE POLICÍA NORTE POPAYAN,Estación de Policía Norte,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,19001,Cai,Cai,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 POL,19001,Cai,Cai,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 POL,19001,Cai,CAI,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
@@ -1422,14 +1446,18 @@ COM,88564,COMISARÍA DE FAMILIA DE PROVIDENCIA,COMISARÍA DE FAMILIA PROVIDENCIA
 COM,25612,COMISARÍA DE FAMILIA DE RICAURTE,COMISARÍA DE FAMILIA DE RICAURTE,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 COM,25649,COMISARÍA DE FAMILIA DE SAN BERNARDO,COMISARÍA DE FAMILIA DE SAN BERNARDO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 COM,13670,COMISARÍA DE FAMILIA DE SAN PABLO,COMISARÍA DE FAMILIA DE SAN PABLO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+POL,76109,CAI Alberto Lleras Camargo,CAI ALBERTO LLERAS,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,76147,ESTACIÓN DE POLICÍA CARTAGO,Estacion de policia de Cartago El Berlin,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,76243,SUBESTACIÓN DE POLICÍA VILANUEVA,SUBESTACION VILLANUEVA,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),0.5
 POL,76306,SUBESTACIÓN DE POLICÍA COSTARICA,SUBESTACION COSTA RICA,LegalApp (MinJusticia),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",0.5
 POL,76520,ESTACIÓN DE POLICÍA PALMIRA,CASA DE JUSTICIA PALMIRA,LegalApp (MinJusticia),FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),1.0
+POL,76520,Estación de Policía Aeropuerto Internacional Alfonso Bonilla Aragón,ESTACION AEROPUERTO ALFONSO BONILLA ARAGON DEVAL,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),0.8
 POL,50606,ESTACIÓN DE POLICÍA DE  RESTREPO,ESTACIÓN DE POLICÍA RESTREPO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,76622,ESTACIÓN DE POLICÍA ROLDANILLO,E.S.P. Roldanillo,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,76622,ESTACIÓN DE POLICÍA ROLDANILLO,Estacion Roldanillo,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,76828,SUBESTACIÓN DE POLICÍA ANDINÁPOLIS,SUBESTACION HUASANO,LegalApp (MinJusticia),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (por tipo, única en el municipio: Estación de Policía - Trujillo)",0.5
+POL,76834,CAI Tres Esquinas,CAI TRES ESQUINAS,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,SUBESTACIÓN DE POLICÍA DE MONTEBELLO,Subestación La Vorágine,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),0.5
 POL,76001,ESTACIÓN DE POLICÍA DE LA FLORA,Estación La Flora,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,76001,ESTACIÓN DE POLICÍA DE GUABAL,Policia Nacional Estacion el Guabal,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,76001,ESTACIÓN DE POLICÍA DE GUABAL,SUB ESTACION DE POLICIA DEL GUABAL,LegalApp (MinJusticia),IDESC Cali (geoserver ws-idesc.cali.gov.co) - POT 2014 equipamientos,1.0
@@ -1463,6 +1491,22 @@ POL,76001,CAI,CASETA C.V.C CAI AMBIENTAL,OpenStreetMap vía Overpass API,IDESC C
 POL,76001,CAI,CAI Chipichape,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,76001,CAI,CAI Cortijo,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, separación 52 m)",1.0
 POL,76001,CAI,CAI Valle de Lili,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
+POL,76001,CAI,CAI Los Cerros,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Ambiental,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Bellavista,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Charco Azul,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Cristo Rey,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Forestal,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Galerias,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Jardín Botánico,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Metropolitano,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Obrero,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Paso del Comercio,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Petar,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Pondaje,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Potrero Grande,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Salomia,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,76001,CAI,CAI Terminal,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,76001,Cai Villa del Sur,Cai villa del sur,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 POL,76001,Sijin,SIJIN,OpenStreetMap vía Overpass API,IDESC Cali (geoserver ws-idesc.cali.gov.co) - POT 2014 equipamientos,1.0
 POL,08141,ESTACIÓN DE POLICÍA DE CANDELARIA,ESTACIÓN DE POLICÍA CANDELARIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
@@ -1631,6 +1675,8 @@ INS,41770,INSPECCIÓN DE POLICÍA DE SUAZA,INSPECCIÓN DE POLICÍA MUNICIPAL DE 
 INS,41797,INSPECCIÓN DE POLICÍA DE TESALIA,INSPECCIÓN DE POLICÍA MUNICIPAL DE TESALIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 INS,41872,INSPECCIÓN DE POLICÍA MUNICIPAL DE VILLAVIEJA,INSPECCIÓN DE POLICÍA DE VILLAVIEJA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 INS,41885,INSPECCIÓN DE POLICÍA DE YAGUARÁ,INSPECCIÓN DE POLICÍA MUNICIPAL DE YAGUARÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+POL,17524,Policía Nacional Subestación La Plata,Subestación de Policía La Plata,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,17524,Subestación de Arauca,Subestación de Policía Arauca,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,41001,ESTACIÓN DE POLICÍA DE NEIVA,Policía Metropolitana de Neiva,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,41001,Cai timanco,Cai Timanco.,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,41615,ESTACIÓN DE POLICÍA DE RIVERA,Estación de Policia Rivera,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
@@ -1669,6 +1715,8 @@ POL,54245,Estación de Policía de Guamalito,Subestación Guamalito,OpenStreetMa
 POL,54680,ESTACIÓN DE POLICÍA DE SANTIAGO,ESTACIÓN DE POLICÍA DE SANTIAGO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,54810,Petrolea,SUBESTACIÓN DE POLICÍA PETROLEA,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
 POL,54001,Estacion Escobal,CAI EL ESCOBAL,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
+POL,54001,CAI Nacional,CAI NACIONAL,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,54001,ESTACION DE POLICIA QUINTA ORIENTAL,CAI QUINTA ORIENTAL,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 ICBF,54001,DEFENSORÍA DEL CENTRO ZONAL CÚCUTA 2,DEFENSORÍA DEL CENTRO ZONAL CÚCUTA 2,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 ICBF,54001,DEFENSORÍA DEL CENTRO ZONAL CÚCUTA 2,DEFENSORÍA DEL CENTRO ZONAL CÚCUTA 2,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 ICBF,54001,DEFENSORÍA DEL CENTRO ZONAL CÚCUTA 2,DEFENSORÍA DEL CENTRO ZONAL CÚCUTA 2,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
@@ -1743,9 +1791,22 @@ POL,47660,SUBESTACIÓN DE POLICÍA MONTERRUBIO,Monterrubio,LegalApp (MinJusticia
 POL,47245,PUESTO DE POLICÍA EL CABRITO,El Cabrito,LegalApp (MinJusticia),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (por tipo, única en el municipio: Estacion de Policía El Banco)",1.0
 POL,47318,ESTACIÓN DE POLICÍA GUAMAL,ESTACIÓN DE POLICÍA DE  GUAMAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,47692,ESTACIÓN DE POLICÍA SAN SEBASTIÁN,San Sebastián de Buena Vista,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,ESTACIÓN DE POLICÍA DE LA PAZ,"ESTACIÓN DE POLICIA LA PAZ, METROPOLITANA DE SANTA MARTA",LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,SUBESTACIÓN DE POLICÍA DE GAIRA,"SUBESTACION DE POLICIA GAIRA, METROPOLITANA DE SANTA MARTA",LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,SUBESTACIÓN DE POLICÍA BONDA,"ESTACIÓN DE POLICIA BONDA, METROPOLITANA DE SANTA MARTA",LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),0.5
+POL,47001,SUBESTACIÓN DE POLICÍA BONDA,"SUBESTACION DE POLICIA BONDA, METROPOLITANA DE SANTA MARTA",LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,Policia Metropolitana,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),OpenStreetMap vía Overpass API,1.0
 POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,Policia Metropolitana de Santa Marta,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),OpenStreetMap vía Overpass API,1.0
 POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,"ESTACIÓN DE POLICIA TAGANGA, METROPOLITANA DE SANTA MARTA",FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, separación 40 m)",1.0
+POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,"CAI ANGELES, METROPOLITANA DE SANTA MARTA",FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,"CAI MERCADO, METROPOLITANA DE SANTA MARTA",FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,"CAI SAN JORGE, METROPÓLITANA DE SANTA MARTA",FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,"BASTIDAS, METROPOLITANA DE SANTA MARTA",FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,"DISTRITO DE POLICIA CIENAGA, METROPOLITANA DE SANTA MARTA",FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,"ESTACIÓN DE POLICIA AEREOPUERTO, METROPOLITANA DE SANTA MARTA",FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,"ESTACIÓN DE POLICIA GAIRA, METROPOLITANA DE SANTA MARTA",FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,"ESTACION DE POLICIA SITIO NUEVO, METROPOLITANA DE SANTA MARTA",FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,47001,POLICÍA METROPOLITANA DE SANTA MARTA,SUBESTACIÓN PALERMO METROPOLITANA DE SANTA MARTA,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 ICBF,47189,DEFENSORÍA DE FAMILIA DEL CENTRO ZONAL CIÉNAGA,DEFENSORÍA DE FAMILIA DEL CENTRO ZONAL CIÉNAGA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 ICBF,47189,DEFENSORÍA DE FAMILIA DEL CENTRO ZONAL CIÉNAGA,DEFENSORÍA DE FAMILIA DEL CENTRO ZONAL CIÉNAGA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 ICBF,47245,CZ EL BANCO,DEFENSORÍA DE FAMILIA DEL CENTRO ZONAL EL BANCO,datos.gov.co tkbc-zme7 Georreferenciación de Centros Zonales ICBF,LegalApp (MinJusticia),1.0
@@ -1781,7 +1842,21 @@ FIS,20001,Fiscalía - DIRECCIÓN SECCIONAL DE CESAR - VALLEDUPAR,Fiscalía - DIR
 FIS,20001,Fiscalía - DIRECCIÓN SECCIONAL DE CESAR - VALLEDUPAR,Fiscalía - DIRECCIÓN SECCIONAL DE CESAR - VALLEDUPAR,FGN ArcGIS DirectorioFiscaliaCompleto (agregado por sede),FGN ArcGIS DirectorioFiscaliaCompleto (agregado por sede),1.0
 FIS,20001,Fiscalía - DIRECCIÓN SECCIONAL DE CESAR - VALLEDUPAR,Fiscalía - DIRECCIÓN SECCIONAL DE CESAR - VALLEDUPAR,FGN ArcGIS DirectorioFiscaliaCompleto (agregado por sede),FGN ArcGIS DirectorioFiscaliaCompleto (agregado por sede),1.0
 POL,17614,ESTACIÓN DE POLICÍA DE RIOSUCIO,ESTACIÓN DE POLICÍA DE RIOSUCIO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+POL,23001,Cai Granada,Cai Granada,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI Segundo Centenario,Cai Segundo Centenario,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI Comunitario,Cai Comunitario,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI Turistico,Cai Turistico,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI Rancho grande,Cai Rancho Grande,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,23001,Cai Garzones,Caí Garzones,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
+POL,23001,Cai Garzones,Cai Los Garzones,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,Caí Villa melisa,Cai Villa Melisa,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,Cai Los Robles,Cai Los Robles,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI,Cai Recreo,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI,Cai La Castellana,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI,Cai Santafe,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI,Cai Galilea,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI,Cai Canta Claro,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,23001,CAI,Cai Villa Del Rio,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 FIS,23001,UNIDAD DE REACCIÓN INMEDIATA - URI DE MONTERÍA,CAF MONTERIA,LegalApp (MinJusticia),FGN ArcGIS capa CAF,0.5
 FIS,23001,Fiscalía - DIRECCIÓN SECCIONAL DE CÓRDOBA - MONTERÍA,Fiscalía - DIRECCIÓN SECCIONAL DE CÓRDOBA - MONTERÍA,FGN ArcGIS DirectorioFiscaliaCompleto (agregado por sede),FGN ArcGIS DirectorioFiscaliaCompleto (agregado por sede),1.0
 FIS,23001,Fiscalía - DIRECCIÓN SECCIONAL DE CÓRDOBA - MONTERÍA,Fiscalía - DIRECCIÓN SECCIONAL DE CÓRDOBA - MONTERÍA,FGN ArcGIS DirectorioFiscaliaCompleto (agregado por sede),FGN ArcGIS DirectorioFiscaliaCompleto (agregado por sede),1.0
@@ -1915,10 +1990,15 @@ INS,50370,INSPECCIÓN DE POLICÍA DE URIBE,INSPECCIÓN DE POLICÍA MUNICIPAL DE 
 INS,50001,INSPECCIÓN DE POLICÍA DE VILLAVICENCIO,INSPECCIÓN DE POLICÍA MUNICIPAL DE VILLAVICENCIO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 INS,50711,INSPECCIÓN DE POLICÍA DE VISTAHERMOSA,INSPECCIÓN DE POLICÍA MUNICIPAL DE VISTAHERMOSA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,50001,ESTACIÓN DE POLICÍA DE VILLAVICENCIO,Policía Metropolitana de Villavicencio MEVIL,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
+POL,50001,CAI Guatiquia,Guatiquia,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,50001,Cai Caudal,Caudal,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,50001,CAI Barzal,Barzal,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,50001,CAI Buque,Buque,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,50001,ESTACIÓN DE POLICÍA DE  AEROPUERTO VANGUARDIA,Vanguardia,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (por nombre: CAI vanguardia),1.0
+POL,50001,SUBESTACIÓN DE POLICÍA DE ES APIAY,APIAY,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,50001,SUBESTACIÓN DE POLICÍA DE ES SURIA,SURIA,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,50001,SUBESTACIÓN DE POLICÍA DE ES REFORMA,Reforma,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,50001,SUBESTACIÓN DE POLICÍA DE ES POMPEYA,Pompeya,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,50226,SUBESTACIÓN DE POLICÍA DE  BALASTRERA,Balastrera,LegalApp (MinJusticia),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (por tipo, única en el municipio: Estacion de Policia Cumaral)",1.0
 POL,50226,SUBESTACIÓN DE POLICÍA DE  VERACRUZ,Veracruz,LegalApp (MinJusticia),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (por tipo, única en el municipio: Estacion de Policia Cumaral)",1.0
 ICBF,50001,CZ VILLAVICENCIO 1,CENTRO ZONAL VILLAVICENCIO 1,datos.gov.co tkbc-zme7 Georreferenciación de Centros Zonales ICBF,LegalApp (MinJusticia),1.0
@@ -1964,6 +2044,8 @@ FIS,50330,UNIDAD DE POLICÍA  JUDICIAL DE MESETAS,UNIDAD DE POLICÍA JUDICIAL DE
 ALC,05400,ALCALDÍA MUNICIPAL DE LA UNIÓN,ALCALDÍA MUNICIPAL DE LA UNIÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 ALC,05400,ALCALDÍA MUNICIPAL DE LA UNIÓN,ALCALDÍA MUNICIPAL DE LA UNIÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 ALC,05400,ALCALDÍA MUNICIPAL DE LA UNIÓN,ALCALDÍA MUNICIPAL DE LA UNIÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+POL,70001,Caí Policía Nacional Cruz de Mayo,Cai Cruz De Mayo,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,70001,CAI Florencia,Cai Florencia,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,70215,Escuela de Carabineros Rafael Núñez,Oficina De Atención Al Ciudadano - Escuela De Carabineros Rafael Núñez,OpenStreetMap vía Overpass API,OpenStreetMap/Geofabrik (por nombre: Escuela de Carabineros Rafael Núñez); dirección de datos.gov.co wh4c-p92i,1.0
 ICBF,70001,DEFENSORÍA DE FAMILIA DEL CENTRO ZONAL BOSTON,DEFENSORÍA DE FAMILIA DEL CENTRO ZONAL BOSTON,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 ICBF,70001,DEFENSORÍA DE FAMILIA DEL CENTRO ZONAL BOSTON,DEFENSORÍA DE FAMILIA DEL CENTRO ZONAL BOSTON,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
@@ -2178,6 +2260,7 @@ INS,66682,INSPECCIÓN DE POLICÍA SANTA ROSA DE CABAL,INSPECCIÓN DE POLICÍA MU
 INS,66687,INSPECCIÓN DE POLICÍA SANTUARIO,INSPECCIÓN DE POLICÍA MUNICIPAL DE SANTUARIO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,66440,La Oriental,SUBESTACIÓN DE POLICÍA DE LA ORIENTAL,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
 POL,66001,CAI San Joaquín,CAI San Joaquín,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, separación 52 m)",1.0
+POL,66001,CAI Belmonte,CAI Belmonte,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,66383,ESTACIÓN DE POLICÍA DE LA CELIA,Estación de Policía La Celia,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,66572,ESTACIÓN DE POLICÍA DE PUEBLO RICO,Estacion de Policia Pueblo Rico,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 POL,66318,ESTACIÓN DE POLICÍA DE GUATICA,Estación de Policía Guática,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
@@ -2633,6 +2716,9 @@ CJU,11001,CONSULTORIO JURÍDICO PONTIFICIA UNIVERSIDAD JAVERIANA - BOGOTÁ,CONSU
 CJU,11001,CONSULTORIO JURÍDICO UNIVERSIDAD CENTRAL - BOGOTÁ,CONSULTORIO JURIDICO DE LA UNIVERSIDAD CENTRAL DE BOGOTÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 CJU,11001,"Consultorio jurídico CORPORACIÓN UNIFICADA NACIONAL DE EDUCACIÓN SUPERIOR DE BTA, antes en convenio con CORPORACION UNIVERSITARIA DE SABANETA - UNISABANETA-CUN.",CONSULTORIO JURÍDICO FUNDACIÓN UNIVERSITARIA CERVANTES - BOGOTÁ,"OpenStreetMap/Geofabrik (cruce de vías, nodo compartido); dirección de datos.gov.co 4cym-4b76",LegalApp (MinJusticia),0.5
 CJU,11001,CONSULTORIO JURÍDICO UNIVERSIDAD DE SAN BUENAVENTURA - BOGOTÁ,CONSULTORIO JURIDICO DE LA UNIVERSIDAD SAN BUENAVENTURA DE BOGOTÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,11001,NOTARÍA DIECISÉIS DEL CIRCULO DE BOGOTÁ D.C.,Notaría Veintiuna Bogota,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),0.5
+NOT,11001,NOTARÍA DIECISIETE DEL CIRCULO DE BOGOTÁ D.C.,Notaría Diecisiete Bogota,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),1.0
+NOT,11001,NOTARÍA NOVENA DEL CIRCULO DE BOGOTÁ D.C.,Notaría Novena Bogota,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),1.0
 TTO,52001,INSTITUTO DPTAL DE TRANSITO Y TRANSPORTE DE NARIÑO,INSTITUTO DPTAL DE TRANSITO Y TRANSPORTE DE NARIÑO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 TTO,25899,SECRETARIA DE TRANSITO Y TRANSPORTE DE C/MARCA,SECRETARIA DE TRANSITO Y TRANSPORTE DE C/MARCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 SSM,05664,SECRETARIA DE SALUD MUNICIPAL DE SAN PEDRO,SECRETARÍA DE SALUD MUNICIPAL DE SAN PEDRO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
@@ -3146,6 +3232,7 @@ JCM,91001,JUZGADO 001 CIVIL MUNICIPAL DE LETICIA,JUZGADO 001 CIVIL DEL CIRCUITO 
 JEP,05001,JUZGADO 001 DE EJECUCIÓN DE PENAS Y MEDIDAS DE SEGURIDAD DE MEDELLÍN,JUZGADO 001 DE EJECUCIÓN DE PENAS Y MEDIDAS DE SEGURIDAD DE ANTIOQUIA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",0.83
 JEP,05001,JUZGADO 003 DE EJECUCIÓN DE PENAS Y MEDIDAS DE SEGURIDAD DE MEDELLÍN,JUZGADO 003 DE EJECUCIÓN DE PENAS Y MEDIDAS DE SEGURIDAD DE ANTIOQUIA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",0.83
 JEP,05001,JUZGADO 004 DE EJECUCIÓN DE PENAS Y MEDIDAS DE SEGURIDAD DE MEDELLÍN,JUZGADO 004 DE EJECUCIÓN DE PENAS Y MEDIDAS DE SEGURIDAD DE ANTIOQUIA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",0.83
+ORIP,17042,OFICINA DE INSTRUMENTOS PÚBLICOS DE ANSERMA,OFICINA DE INSTRUMENTOS PÚBLICOS DE ANSERMA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 INPEC,76111,EPMSC BUGA - VALLE DEL CAUCA,INPEC Establecimiento Penitenciario de Mediana Seguridad Carcelario (EPMSC Buga),LegalApp (MinJusticia),OpenStreetMap vía Overpass API,0.5
 JCM,05679,JUZGADO 001 PROMISCUO MUNICIPAL DE SANTA BÁRBARA,JUZGADO 001 PROMISCUO MUNICIPAL DE SANTA BÁRBARA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JCM,05209,JUZGADO 001 PROMISCUO MUNICIPAL DE CONCORDIA,JUZGADO 001 PROMISCUO MUNICIPAL DE CONCORDIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
@@ -3160,16 +3247,7 @@ JCM,47318,JUZGADO 001 PROMISCUO MUNICIPAL DE GUAMAL,JUZGADO 001 PROMISCUO MUNICI
 JFA,15001,JUZGADO 003 DE FAMILIA DE TUNJA,JUZGADO 003 DE FAMILIA DE TUNJA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JFA,17614,JUZGADO 001 PROMISCUO DE FAMILIA DEL CIRCUITO DE RIOSUCIO,JUZGADO 001 PROMISCUO DE FAMILIA DEL CIRCUITO DE RIOSUCIO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JCM,13473,JUZGADO 001 PROMISCUO MUNICIPAL DE MORALES,JUZGADO 001 PROMISCUO MUNICIPAL DE MORALES,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA PALMA,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA PALMA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ Z.N.,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ Z.S.,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE FUSAGASUGÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE FUSAGASUGÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE GACHETA,OFICINA DE INSTRUMENTOS PÚBLICOS DE GACHETA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE GIRARDOT,OFICINA DE INSTRUMENTOS PÚBLICOS DE GIRARDOT,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUADUAS,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUADUAS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE LORICA,OFICINA DE INSTRUMENTOS PÚBLICOS DE LORICA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAHAGÚN,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAHAGÚN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE SALAMINA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SALAMINA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE VALLEDUPAR,OFICINA DE INSTRUMENTOS PÚBLICOS DE VALLEDUPAR,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05001,OFICINA DE INSTRUMENTOS PÚBLICOS DE MEDELLÍN ZONA NORTE,OFICINA DE INSTRUMENTOS PÚBLICOS DE MEDELLÍN ZONA NORTE,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JPE,05266,JUZGADO 002 PENAL MUNICIPAL DE ENVIGADO,JUZGADO 002 PENAL MUNICIPAL CON FUNCIONES MIXTAS DE ENVIGADO,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,81001,JUZGADO 001 LABORAL DE ARAUCA,JUZGADO 001 LABORAL MUNICIPAL DE ARAUCA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,08001,JUZGADO 001 LABORAL DE BARRANQUILLA,JUZGADO 001 LABORAL MUNICIPAL DE BARRANQUILLA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
@@ -3184,6 +3262,8 @@ JLA,11001,JUZGADO 006 LABORAL DE BOGOTÁ,JUZGADO 006 LABORAL MUNICIPAL DE BOGOT�
 JLA,11001,JUZGADO 010 LABORAL DE BOGOTÁ,JUZGADO 010 LABORAL MUNICIPAL DE BOGOTÁ,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,11001,JUZGADO 011 LABORAL DE BOGOTÁ,JUZGADO 011 LABORAL MUNICIPAL DE BOGOTÁ,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,11001,JUZGADO 012 LABORAL DE BOGOTÁ,JUZGADO 012 LABORAL MUNICIPAL DE BOGOTÁ,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
+JLA,11001,JUZGADO 801 LABORAL TRANSITORIO DE BOGOTÁ,JUZGADO 801 LABORAL MUNICIPAL TRANSITORIO DE BOGOTÁ,"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa); punto: casco urbano (DANE)","Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa); punto: casco urbano (DANE)",1.0
+JLA,11001,JUZGADO 802 LABORAL TRANSITORIO DE BOGOTÁ,JUZGADO 802 LABORAL MUNICIPAL TRANSITORIO DE BOGOTÁ,"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa); punto: casco urbano (DANE)","Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa); punto: casco urbano (DANE)",1.0
 JLA,68001,JUZGADO 001 LABORAL DE BUCARAMANGA,JUZGADO 001 LABORAL MUNICIPAL DE BUCARAMANGA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,68001,JUZGADO 002 LABORAL DE BUCARAMANGA,JUZGADO 002 LABORAL MUNICIPAL DE BUCARAMANGA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,68001,JUZGADO 003 LABORAL DE BUCARAMANGA,JUZGADO 003 LABORAL MUNICIPAL DE BUCARAMANGA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
@@ -3204,6 +3284,7 @@ JLA,73001,JUZGADO 001 LABORAL DE IBAGUÉ,JUZGADO 001 LABORAL MUNICIPAL DE IBAGU�
 JLA,73001,JUZGADO 002 LABORAL DE IBAGUÉ,JUZGADO 002 LABORAL MUNICIPAL DE IBAGUÉ,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,17001,JUZGADO 001 LABORAL DE MANIZALES,JUZGADO 001 LABORAL MUNICIPAL DE MANIZALES,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,17001,JUZGADO 002 LABORAL DE MANIZALES,JUZGADO 002 LABORAL MUNICIPAL DE MANIZALES,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
+JLA,17001,JUZGADO 004 LABORAL DE MANIZALES,JUZGADO 004 LABORAL MUNICIPAL DE MANIZALES,"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)","Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa); punto: casco urbano (DANE)",1.0
 JLA,05001,JUZGADO 001 LABORAL DE MEDELLÍN,JUZGADO 001 LABORAL MUNICIPAL DE MEDELLÍN,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,05001,JUZGADO 004 LABORAL DE MEDELLÍN,JUZGADO 004 LABORAL MUNICIPAL DE MEDELLÍN,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JLA,05001,JUZGADO 005 LABORAL DE MEDELLÍN,JUZGADO 005 LABORAL MUNICIPAL DE MEDELLÍN,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
@@ -3298,6 +3379,7 @@ JPE,91001,JUZGADO 001 PENAL MUNICIPAL DE LETICIA,JUZGADO 001 PENAL DEL CIRCUITO 
 JPE,91001,JUZGADO 002 PENAL MUNICIPAL DE LETICIA,JUZGADO 002 PENAL DEL CIRCUITO CON FUNCIÓN DE CONOCIMIENTO DE LETICIA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JPE,54405,JUZGADO 001 PENAL MUNICIPAL DE LOS PATIOS,JUZGADO 001 PENAL DEL CIRCUITO CON FUNCIÓN DE CONOCIMIENTO DE LOS PATIOS,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JPE,54405,JUZGADO 002 PENAL MUNICIPAL DE LOS PATIOS,JUZGADO 002 PENAL DEL CIRCUITO CON FUNCIÓN DE CONOCIMIENTO DE LOS PATIOS,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa); punto: casco urbano (DANE)",1.0
+ORIP,05440,OFICINA DE INSTRUMENTOS PÚBLICOS DE MARINILLA,OFICINA DE INSTRUMENTOS PÚBLICOS DE MARINILLA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JPA,13001,JUZGADO 002 PENAL DE CIRCUITO PARA ADOLESCENTES CON FUNCIÓN DE CONOCIMIENTO DE CARTAGENA,JUZGADO 002 PENAL MUNICIPAL PARA ADOLESCENTES CON FUNCIÓN DE CONTROL DE GARANTÍAS DE CARTAGENA,LegalApp (MinJusticia),"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",0.78
 JCM,18029,JUZGADO 001 PROMISCUO MUNICIPAL DE ALBANIA,JUZGADO 001 PROMISCUO MUNICIPAL DE ALBANIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JCM,18029,JUZGADO 001 PROMISCUO MUNICIPAL DE ALBANIA,JUZGADO 001 PROMISCUO MUNICIPAL DE ALBANIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
@@ -3348,6 +3430,7 @@ JCM,95001,JUZGADO 001 PROMISCUO MUNICIPAL DE SAN JOSÉ DEL GUAVIARE,JUZGADO 001 
 JCM,05660,JUZGADO 001 PROMISCUO MUNICIPAL DE SAN LUIS,JUZGADO 001 PROMISCUO MUNICIPAL DE SAN LUIS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JCM,86757,JUZGADO 001 PROMISCUO MUNICIPAL DE SAN MIGUEL,JUZGADO 001 PROMISCUO MUNICIPAL DE SAN MIGUEL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JCM,05664,JUZGADO 001 PROMISCUO MUNICIPAL DE SAN PEDRO,JUZGADO 001 PROMISCUO MUNICIPAL DE SAN PEDRO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25843,OFICINA DE INSTRUMENTOS PÚBLICOS DE UBATÉ,OFICINA DE INSTRUMENTOS PÚBLICOS DE UBATÉ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JCM,54680,JUZGADO 001 PROMISCUO MUNICIPAL DE SANTIAGO,JUZGADO 001 PROMISCUO MUNICIPAL DE SANTIAGO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JCM,19780,JUZGADO 001 PROMISCUO MUNICIPAL DE SUÁREZ,JUZGADO 001 PROMISCUO MUNICIPAL DE SUÁREZ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 JCM,19785,JUZGADO 001 PROMISCUO MUNICIPAL DE SUCRE,JUZGADO 001 PROMISCUO MUNICIPAL DE SUCRE,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
@@ -3357,36 +3440,216 @@ JCM,05856,JUZGADO 001 PROMISCUO MUNICIPAL DE VALPARAÍSO,JUZGADO 001 PROMISCUO M
 JCM,05861,JUZGADO 001 PROMISCUO MUNICIPAL DE VENECIA,JUZGADO 001 PROMISCUO MUNICIPAL DE VENECIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 POL,15104,ESTACIÓN DE POLICÍA DE BOYACÁ,Estación Puente de Boyacá,LegalApp (MinJusticia),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 ALC,05002,ALCALDÍA MUNICIPAL DE ABEJORRAL,ALCALDIA MUNICIPAL DE ABEJORRAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-NOT,08001,Notaría Cuarta,NOTARÍA CUARTA DEL CIRCULO DE BARRANQUILLA - ATLÁNTICO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,08001,Notaría segunda,NOTARÍA SEGUNDA DEL CIRCULO DE BARRANQUILLA - ATLÁNTICO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,08001,Notaría Primera,NOTARÍA PRIMERA DEL CIRCULO DE BARRANQUILLA - ATLÁNTICO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,68081,NOTARÍA ÚNICA DE MÁLAGA - SANTANDER,NOTARÍA ÚNICA DE MÁLAGA - SANTANDER,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-NOT,63001,Notaría Tercera,NOTARÍA TERCERA DEL CIRCULO DE ARMENIA - QUINDÍO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,63001,Notaría Cuarta,NOTARÍA CUARTA DEL CIRCULO DE ARMENIA - QUINDÍO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,63001,Notaría Segunda,NOTARÍA SEGUNDA DEL CIRCULO DE ARMENIA - QUINDÍO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,63001,Notaría Segunda,NOTARÍA SEGUNDA DEL CIRCULO DE CALARCA - QUINDÍO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,63001,Notaría Quinta,NOTARÍA QUINTA DEL CIRCULO DE ARMENIA - QUINDÍO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,68001,Notaría Séptima,NOTARÍA SÉPTIMA DEL CIRCULO DE BUCARAMANGA - SANTANDER,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,76001,Notaría Tercera,NOTARÍA TERCERA DEL CIRCULO DE CALI - VALLE DEL CAUCA,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,76001,Notaría Tercera,NOTARÍA TERCERA DEL CIRCULO DE BUENAVENTURA - VALLE DEL CAUCA,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,52001,NOTARÍA ÚNICA DE TÚQUERRES - NARIÑO,NOTARÍA ÚNICA DE TÚQUERRES - NARIÑO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,08001,NOTARÍA CUARTA DEL CIRCULO DE BARRANQUILLA - ATLÁNTICO,Notaría Cuarta,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
+NOT,68432,NOTARÍA ÚNICA DE MÁLAGA - SANTANDER,NOTARÍA ÚNICA DE MÁLAGA - SANTANDER,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,76001,NOTARÍA DÉCIMA DEL CIRCULO DE CALI - VALLE DEL CAUCA,Notaría Trece Cali,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),0.5
+NOT,73001,NOTARÍA SÉPTIMA DEL CIRCULO DE IBAGUÉ - TOLIMA,Notaría Septima Ibague,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),1.0
+NOT,17001,NOTARÍA CUARTA DEL CIRCULO DE MANIZALES - CALDAS,Notaría Tercera Manizales,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),0.5
+NOT,76520,NOTARÍA SEGUNDA DEL CIRCULO DE PALMIRA - VALLE DEL CAUCA,Notaría Segunda Palmira,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),1.0
+NOT,05088,NOTARIA SEGUNDA DEL CIRCULO DE BELLO - ANTIOQUIA,Notaría Tercera Bello,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),0.5
+NOT,23001,NOTARIA SEGUNDA DEL CIRCULO DE MONTERÍA - CÓRDOBA,Notaría Cuarta Monteria,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),0.5
+NOT,68861,NOTARÍA PRIMERA DEL CIRCULO DE VÉLEZ - SANTANDER,Notaria Primera,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 NOT,76147,NOTARÍA ÚNICA DE CARTAGO - VALLE DEL CAUCA,NOTARÍA ÚNICA DE CARTAGO - VALLE DEL CAUCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-NOT,76111,NOTARÍA ÚNICA DE GUADALAJARA DE BUGA - VALLE DEL CAUCA,NOTARÍA ÚNICA DE GUADALAJARA DE BUGA - VALLE DEL CAUCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-NOT,15469,Notaria Primera,NOTARÍA PRIMERA DEL CIRCULO DE MONIQUIRÁ - BOYACÁ,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,68861,Notaria Segunda,NOTARÍA SEGUNDA DEL CIRCULO DE VÉLEZ - SANTANDER,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,68861,Notaria Primera,NOTARÍA PRIMERA DEL CIRCULO DE VÉLEZ - SANTANDER,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,73268,NOTARÍA ÚNICA DE ESPINAL - TOLIMA,NOTARÍA ÚNICA DE ESPINAL - TOLIMA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 NOT,17174,NOTARÍA ÚNICA DE CHINCHINÁ - CALDAS,NOTARÍA ÚNICA DE CHINCHINÁ - CALDAS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,73268,NOTARÍA ÚNICA DE ESPINAL - TOLIMA,NOTARÍA ÚNICA DE ESPINAL - TOLIMA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,25279,NOTARÍA ÚNICA DE FOMEQUE - CUNDINAMARCA,Notaría Unica Fomeque,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),1.0
+NOT,63302,NOTARÍA ÚNICA DE GÉNOVA - QUINDÍO,Notaría Única de Génova,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
+NOT,76111,NOTARÍA ÚNICA DE GUADALAJARA DE BUGA - VALLE DEL CAUCA,NOTARÍA ÚNICA DE GUADALAJARA DE BUGA - VALLE DEL CAUCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 NOT,52356,NOTARÍA ÚNICA DE IPIALES - NARIÑO,NOTARÍA ÚNICA DE IPIALES - NARIÑO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-NOT,05887,NOTARÍA ÚNICA DE YARUMAL- ANTIOQUIA,NOTARÍA ÚNICA DE YARUMAL- ANTIOQUIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-NOT,68679,NOTARÍA ÚNICA DE SAN GIL - SANTANDER,NOTARÍA ÚNICA DE SAN GIL - SANTANDER,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-NOT,86568,Notaría Unica,NOTARÍA ÚNICA DE PUERTO ASÍS - PUTUMAYO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
-NOT,86568,Notaría Unica,NOTARÍA ÚNICA DE PUERTO LEGÍZAMO - PUTUMAYO,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
+NOT,25473,NOTARÍA ÚNICA DE MOSQUERA - CUNDINAMARCA,Notaría Mosquera,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
+NOT,05495,NOTARÍA ÚNICA DE NECHÍ- ANTIOQUIA,Notaria Promiscua Nechi,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,0.5
+NOT,68502,Notaria única,NOTARÍA ÚNICA DE ONZAGA - SANTANDER,OpenStreetMap vía Overpass API,LegalApp (MinJusticia),1.0
+NOT,52573,NOTARÍA ÚNICA DE PUERRES - NARIÑO,Notaria Puerres,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
 NOT,27001,NOTARÍA ÚNICA DE QUIBDÓ - CHOCO,NOTARÍA ÚNICA DE QUIBDÓ - CHOCO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,70204,NOTARÍA ÚNICA DE RICAURTE - SUCRE,Notaría Unica Coloso,LegalApp (MinJusticia),"Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",0.5
+NOT,68679,NOTARÍA ÚNICA DE SAN GIL - SANTANDER,NOTARÍA ÚNICA DE SAN GIL - SANTANDER,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 NOT,15667,NOTARÍA ÚNICA DE SAN LUIS DE GACENO - BOYACÁ,Notaria Unica San Luis de Gaceno,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
+NOT,15667,NOTARÍA ÚNICA DE SAN LUIS DE GACENO - BOYACÁ,Notaría Unica San Luis De Gaceno,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),1.0
+NOT,76736,NOTARÍA ÚNICA DE SEVILLA - VALLE DEL CAUCA,Notaría Segunda Sevilla,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),0.5
 NOT,76736,NOTARÍA ÚNICA DE SEVILLA - VALLE DEL CAUCA,NOTARÍA ÚNICA DE SEVILLA - VALLE DEL CAUCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
-NOT,25841,NOTARÍA ÚNICA DE UBATE - CUNDINAMARCA,NOTARÍA ÚNICA DE UBATE - CUNDINAMARCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,25743,NOTARÍA ÚNICA DE SILVANIA - CUNDINAMARCA,Notaría Unica Silvania,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),1.0
+NOT,68745,NOTARÍA ÚNICA DE SIMACOTA - SANTANDER  - SANTANDER,Notaría Unica Simacota,LegalApp (MinJusticia),Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),1.0
+NOT,52838,NOTARÍA ÚNICA DE TÚQUERRES - NARIÑO,NOTARÍA ÚNICA DE TÚQUERRES - NARIÑO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,25843,NOTARÍA ÚNICA DE UBATE - CUNDINAMARCA,NOTARÍA ÚNICA DE UBATE - CUNDINAMARCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,05847,NOTARÍA ÚNICA DE URRAO - ANTIOQUIA,Notaria Unica,LegalApp (MinJusticia),OpenStreetMap vía Overpass API,1.0
+NOT,05887,NOTARÍA ÚNICA DE YARUMAL- ANTIOQUIA,NOTARÍA ÚNICA DE YARUMAL- ANTIOQUIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+NOT,76892,Notaría Primera Yumbo,NOTARÍA ÚNICA DE YUMBO - VALLE DEL CAUCA,Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias),LegalApp (MinJusticia),0.5
+ORIP,05308,OFICINA DE INSTRUMENTOS PÚBLICOS DE  GIRARDOTA,OFICINA DE INSTRUMENTOS PÚBLICOS DE  GIRARDOTA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,17433,OFICINA DE INSTRUMENTOS PÚBLICOS DE  MANZANARES,OFICINA DE INSTRUMENTOS PÚBLICOS DE  MANZANARES,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05002,OFICINA DE INSTRUMENTOS PÚBLICOS DE ABEJORRAL,OFICINA DE INSTRUMENTOS PÚBLICOS DE ABEJORRAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,50006,OFICINA DE INSTRUMENTOS PÚBLICOS DE ACACIAS,OFICINA DE INSTRUMENTOS PÚBLICOS DE ACACIAS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25001,OFICINA DE INSTRUMENTOS PÚBLICOS DE AGUA DE DIOS,OFICINA DE INSTRUMENTOS PÚBLICOS DE AGUA DE DIOS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,20011,OFICINA DE INSTRUMENTOS PÚBLICOS DE AGUACHICA,OFICINA DE INSTRUMENTOS PÚBLICOS DE AGUACHICA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,17013,OFICINA DE INSTRUMENTOS PÚBLICOS DE AGUADAS,OFICINA DE INSTRUMENTOS PÚBLICOS DE AGUADAS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73030,OFICINA DE INSTRUMENTOS PÚBLICOS DE AMBALEMA,OFICINA DE INSTRUMENTOS PÚBLICOS DE AMBALEMA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05034,OFICINA DE INSTRUMENTOS PÚBLICOS DE ANDES,OFICINA DE INSTRUMENTOS PÚBLICOS DE ANDES,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,66045,OFICINA DE INSTRUMENTOS PÚBLICOS DE APIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE APIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,81001,OFICINA DE INSTRUMENTOS PÚBLICOS DE ARAUCA,OFICINA DE INSTRUMENTOS PÚBLICOS DE ARAUCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,63001,OFICINA DE INSTRUMENTOS PÚBLICOS DE ARMENIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE ARMENIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73055,OFICINA DE INSTRUMENTOS PÚBLICOS DE ARMERO,OFICINA DE INSTRUMENTOS PÚBLICOS DE ARMERO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,23068,OFICINA DE INSTRUMENTOS PÚBLICOS DE AYAPEL,OFICINA DE INSTRUMENTOS PÚBLICOS DE AYAPEL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,52079,OFICINA DE INSTRUMENTOS PÚBLICOS DE BARBACOAS,OFICINA DE INSTRUMENTOS PÚBLICOS DE BARBACOAS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68079,OFICINA DE INSTRUMENTOS PÚBLICOS DE BARICHARA,OFICINA DE INSTRUMENTOS PÚBLICOS DE BARICHARA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68081,OFICINA DE INSTRUMENTOS PÚBLICOS DE BARRANCABERMEJA,OFICINA DE INSTRUMENTOS PÚBLICOS DE BARRANCABERMEJA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,08001,OFICINA DE INSTRUMENTOS PÚBLICOS DE BARRANQUILLA,OFICINA DE INSTRUMENTOS PÚBLICOS DE BARRANQUILLA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15599,OFICINA DE INSTRUMENTOS PÚBLICOS DE RAMIRIQUÍ,OFICINA DE INSTRUMENTOS PÚBLICOS DE RAMIRIQUÍ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,66088,OFICINA DE INSTRUMENTOS PÚBLICOS DE BELÉN DE UMBRÍA,OFICINA DE INSTRUMENTOS PÚBLICOS DE BELÉN DE UMBRÍA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,11001,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ Z.N.,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ Z.N.,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,11001,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ Z.N.,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ Z.S.,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,11001,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ Z.N.,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ Z.S.,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,11001,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ ZONA CENTRO,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOGOTÁ ZONA CENTRO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19100,OFICINA DE INSTRUMENTOS PÚBLICOS DE EL CARMEN DE BOLÍVAR,OFICINA DE INSTRUMENTOS PÚBLICOS DE EL CARMEN DE BOLÍVAR,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19100,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOLÍVAR,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOLÍVAR,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19100,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOLÍVAR,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOLÍVAR,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19100,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOLÍVAR,OFICINA DE INSTRUMENTOS PÚBLICOS DE BOLÍVAR,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19100,OFICINA DE REGISTRO DE INSTRUMENTOS PÚBLICOS DE BOLÍVAR,OFICINA DE REGISTRO DE INSTRUMENTOS PÚBLICOS DE BOLÍVAR,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68001,OFICINA DE INSTRUMENTOS PÚBLICOS DE BUCARAMANGA,OFICINA DE INSTRUMENTOS PÚBLICOS DE BUCARAMANGA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,76109,OFICINA DE INSTRUMENTOS PÚBLICOS DE BUENAVENTURA,OFICINA DE INSTRUMENTOS PÚBLICOS DE BUENAVENTURA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,76111,OFICINA DE INSTRUMENTOS PÚBLICOS DE BUGA,OFICINA DE INSTRUMENTOS PÚBLICOS DE BUGA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,54128,OFICINA DE INSTRUMENTOS PÚBLICOS DE CÁCHIRA,OFICINA DE INSTRUMENTOS PÚBLICOS DE CÁCHIRA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73124,OFICINA DE INSTRUMENTOS PÚBLICOS DE CAJAMARCA,OFICINA DE INSTRUMENTOS PÚBLICOS DE CAJAMARCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,63130,OFICINA DE INSTRUMENTOS PÚBLICOS DE CALARCÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE CALARCÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,76001,OFICINA DE INSTRUMENTOS PÚBLICOS DE CALI,OFICINA DE INSTRUMENTOS PÚBLICOS DE CALI,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19142,OFICINA DE INSTRUMENTOS PÚBLICOS DE CALOTO,OFICINA DE INSTRUMENTOS PÚBLICOS DE CALOTO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25151,OFICINA DE INSTRUMENTOS PÚBLICOS DE CÁQUEZA,OFICINA DE INSTRUMENTOS PÚBLICOS DE CÁQUEZA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,13001,OFICINA DE INSTRUMENTOS PÚBLICOS DE CARTAGENA,OFICINA DE INSTRUMENTOS PÚBLICOS DE CARTAGENA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,76147,OFICINA DE INSTRUMENTOS PÚBLICOS DE CARTAGO,OFICINA DE INSTRUMENTOS PÚBLICOS DE CARTAGO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,23162,OFICINA DE INSTRUMENTOS PÚBLICOS DE CERETÉ,OFICINA DE INSTRUMENTOS PÚBLICOS DE CERETÉ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73168,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHAPARRAL,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHAPARRAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68167,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHARALÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHARALÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,20175,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHIMICHAGUA,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHIMICHAGUA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,54172,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHINACOTA,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHINACOTA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,23182,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHINÚ,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHINÚ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15176,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHIQUINQUIRÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHIQUINQUIRÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25183,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHOCONTÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE CHOCONTÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,47189,OFICINA DE INSTRUMENTOS PÚBLICOS DE CIÉNAGA,OFICINA DE INSTRUMENTOS PÚBLICOS DE CIÉNAGA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68207,OFICINA DE INSTRUMENTOS PÚBLICOS DE CONCEPCIÓN,OFICINA DE INSTRUMENTOS PÚBLICOS DE CONCEPCIÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68211,OFICINA DE INSTRUMENTOS PÚBLICOS DE CONTRATACIÓN,OFICINA DE INSTRUMENTOS PÚBLICOS DE CONTRATACIÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,54206,OFICINA DE INSTRUMENTOS PÚBLICOS DE CONVENCIÓN,OFICINA DE INSTRUMENTOS PÚBLICOS DE CONVENCIÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,70215,OFICINA DE INSTRUMENTOS PÚBLICOS DE COROZAL,OFICINA DE INSTRUMENTOS PÚBLICOS DE COROZAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,54001,OFICINA DE INSTRUMENTOS PÚBLICOS DE CÚCUTA,OFICINA DE INSTRUMENTOS PÚBLICOS DE CÚCUTA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05234,OFICINA DE INSTRUMENTOS PÚBLICOS DE DABEIBA,OFICINA DE INSTRUMENTOS PÚBLICOS DE DABEIBA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,66170,OFICINA DE INSTRUMENTOS PÚBLICOS DE DOSQUEBRADAS,OFICINA DE INSTRUMENTOS PÚBLICOS DE DOSQUEBRADAS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15238,OFICINA DE INSTRUMENTOS PÚBLICOS DE DUITAMA,OFICINA DE INSTRUMENTOS PÚBLICOS DE DUITAMA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,47245,OFICINA DE INSTRUMENTOS PÚBLICOS DE EL BANCO,OFICINA DE INSTRUMENTOS PÚBLICOS DE EL BANCO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15244,OFICINA DE INSTRUMENTOS PÚBLICOS DE EL COCUY,OFICINA DE INSTRUMENTOS PÚBLICOS DE EL COCUY,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73268,OFICINA DE INSTRUMENTOS PÚBLICOS DE ESPINAL,OFICINA DE INSTRUMENTOS PÚBLICOS DE ESPINAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25269,OFICINA DE INSTRUMENTOS PÚBLICOS DE FACATATIVÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE FACATATIVÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,63272,OFICINA DE INSTRUMENTOS PÚBLICOS DE FILANDIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE FILANDIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,18001,OFICINA DE INSTRUMENTOS PÚBLICOS DE FLORENCIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE FLORENCIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05282,OFICINA DE INSTRUMENTOS PÚBLICOS DE FREDONIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE FREDONIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73283,OFICINA DE INSTRUMENTOS PÚBLICOS DE FRESNO,OFICINA DE INSTRUMENTOS PÚBLICOS DE FRESNO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05284,OFICINA DE INSTRUMENTOS PÚBLICOS DE FRONTINO,OFICINA DE INSTRUMENTOS PÚBLICOS DE FRONTINO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,47288,OFICINA DE INSTRUMENTOS PÚBLICOS DE FUNDACIÓN,OFICINA DE INSTRUMENTOS PÚBLICOS DE FUNDACIÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 PER,17653,PERSONERÍA MUNICIPAL DE SALAMINA,PERSONERÍA MUNICIPAL DE SALAMINA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25290,OFICINA DE INSTRUMENTOS PÚBLICOS DE FUSAGASUGÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE FUSAGASUGÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25297,OFICINA DE INSTRUMENTOS PÚBLICOS DE GACHETA,OFICINA DE INSTRUMENTOS PÚBLICOS DE GACHETA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15299,OFICINA DE INSTRUMENTOS PÚBLICOS DE GARAGOA,OFICINA DE INSTRUMENTOS PÚBLICOS DE GARAGOA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,41298,OFICINA DE INSTRUMENTOS PÚBLICOS DE GARZÓN,OFICINA DE INSTRUMENTOS PÚBLICOS DE GARZÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25307,OFICINA DE INSTRUMENTOS PÚBLICOS DE GIRARDOT,OFICINA DE INSTRUMENTOS PÚBLICOS DE GIRARDOT,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25320,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUADUAS,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUADUAS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73319,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUAMO,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUAMO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19318,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUAPI,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUAPI,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15322,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUATEQUE,OFICINA DE INSTRUMENTOS PÚBLICOS DE GUATEQUE,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73349,OFICINA DE INSTRUMENTOS PÚBLICOS DE HONDA,OFICINA DE INSTRUMENTOS PÚBLICOS DE HONDA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73001,OFICINA DE INSTRUMENTOS PÚBLICOS DE IBAGUÉ,OFICINA DE INSTRUMENTOS PÚBLICOS DE IBAGUÉ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,52356,OFICINA DE INSTRUMENTOS PÚBLICOS DE IPIALES,OFICINA DE INSTRUMENTOS PÚBLICOS DE IPIALES,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,27361,OFICINA DE INSTRUMENTOS PÚBLICOS DE ISTMINA,OFICINA DE INSTRUMENTOS PÚBLICOS DE ISTMINA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05361,OFICINA DE INSTRUMENTOS PÚBLICOS DE ITUANGO,OFICINA DE INSTRUMENTOS PÚBLICOS DE ITUANGO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05376,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA CEJA,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA CEJA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,52378,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA CRUZ,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA CRUZ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,17380,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA DORADA,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA DORADA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25394,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA PALMA,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA PALMA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,41396,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA PLATA,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA PLATA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,52399,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA UNIÓN,OFICINA DE INSTRUMENTOS PÚBLICOS DE LA UNIÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,91001,OFICINA DE INSTRUMENTOS PÚBLICOS DE LETICIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE LETICIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73411,OFICINA DE INSTRUMENTOS PÚBLICOS DE LÍBANO,OFICINA DE INSTRUMENTOS PÚBLICOS DE LÍBANO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,23417,OFICINA DE INSTRUMENTOS PÚBLICOS DE LORICA,OFICINA DE INSTRUMENTOS PÚBLICOS DE LORICA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,13430,OFICINA DE INSTRUMENTOS PÚBLICOS DE MAGANGUÉ,OFICINA DE INSTRUMENTOS PÚBLICOS DE MAGANGUÉ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,44430,OFICINA DE INSTRUMENTOS PÚBLICOS DE MAICAO,OFICINA DE INSTRUMENTOS PÚBLICOS DE MAICAO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68432,OFICINA DE INSTRUMENTOS PÚBLICOS DE MÁLAGA,OFICINA DE INSTRUMENTOS PÚBLICOS DE MÁLAGA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,17001,OFICINA DE INSTRUMENTOS PÚBLICOS DE MANIZALES,OFICINA DE INSTRUMENTOS PÚBLICOS DE MANIZALES,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73449,OFICINA DE INSTRUMENTOS PÚBLICOS DE MELGAR,OFICINA DE INSTRUMENTOS PÚBLICOS DE MELGAR,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15455,OFICINA DE INSTRUMENTOS PÚBLICOS DE MIRAFLORES,OFICINA DE INSTRUMENTOS PÚBLICOS DE MIRAFLORES,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,97001,OFICINA DE INSTRUMENTOS PÚBLICOS DE MITÚ,OFICINA DE INSTRUMENTOS PÚBLICOS DE MITÚ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,86001,OFICINA DE INSTRUMENTOS PÚBLICOS DE MOCOA,OFICINA DE INSTRUMENTOS PÚBLICOS DE MOCOA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,13468,OFICINA DE INSTRUMENTOS PÚBLICOS DE MOMPÓS,OFICINA DE INSTRUMENTOS PÚBLICOS DE MOMPÓS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15469,OFICINA DE INSTRUMENTOS PÚBLICOS DE MONIQUIRÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE MONIQUIRÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,23001,OFICINA DE INSTRUMENTOS PÚBLICOS DE MONTERÍA,OFICINA DE INSTRUMENTOS PÚBLICOS DE MONTERÍA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,17486,OFICINA DE INSTRUMENTOS PÚBLICOS DE NEIRA,OFICINA DE INSTRUMENTOS PÚBLICOS DE NEIRA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,41001,OFICINA DE INSTRUMENTOS PÚBLICOS DE NEIVA,OFICINA DE INSTRUMENTOS PÚBLICOS DE NEIVA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,27495,OFICINA DE INSTRUMENTOS PÚBLICOS DE NUQUÍ,OFICINA DE INSTRUMENTOS PÚBLICOS DE NUQUÍ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,54498,OFICINA DE INSTRUMENTOS PÚBLICOS DE OCAÑA,OFICINA DE INSTRUMENTOS PÚBLICOS DE OCAÑA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,85230,OFICINA DE INSTRUMENTOS PÚBLICOS DE OROCUÉ,OFICINA DE INSTRUMENTOS PÚBLICOS DE OROCUÉ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25513,OFICINA DE INSTRUMENTOS PÚBLICOS DE PACHO,OFICINA DE INSTRUMENTOS PÚBLICOS DE PACHO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,17513,OFICINA DE INSTRUMENTOS PÚBLICOS DE PÁCORA,OFICINA DE INSTRUMENTOS PÚBLICOS DE PÁCORA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,76520,OFICINA DE INSTRUMENTOS PÚBLICOS DE PALMIRA,OFICINA DE INSTRUMENTOS PÚBLICOS DE PALMIRA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,54518,OFICINA DE INSTRUMENTOS PÚBLICOS DE PAMPLONA,OFICINA DE INSTRUMENTOS PÚBLICOS DE PAMPLONA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,52001,OFICINA DE INSTRUMENTOS PÚBLICOS DE PASTO,OFICINA DE INSTRUMENTOS PÚBLICOS DE PASTO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19532,OFICINA DE INSTRUMENTOS PÚBLICOS DE PATÍA EL BORDO,OFICINA DE INSTRUMENTOS PÚBLICOS DE PATÍA EL BORDO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,85250,OFICINA DE INSTRUMENTOS PÚBLICOS DE PAZ DE ARIPORO,OFICINA DE INSTRUMENTOS PÚBLICOS DE PAZ DE ARIPORO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,17541,OFICINA DE INSTRUMENTOS PÚBLICOS DE PENSILVANIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE PENSILVANIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,66001,OFICINA DE INSTRUMENTOS PÚBLICOS DE PEREIRA,OFICINA DE INSTRUMENTOS PÚBLICOS DE PEREIRA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68547,OFICINA DE INSTRUMENTOS PÚBLICOS DE PIEDECUESTA,OFICINA DE INSTRUMENTOS PÚBLICOS DE PIEDECUESTA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,41551,OFICINA DE INSTRUMENTOS PÚBLICOS DE PITALITO,OFICINA DE INSTRUMENTOS PÚBLICOS DE PITALITO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,47555,OFICINA DE INSTRUMENTOS PÚBLICOS DE PLATO,OFICINA DE INSTRUMENTOS PÚBLICOS DE PLATO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19001,OFICINA DE INSTRUMENTOS PÚBLICOS DE POPAYÁN,OFICINA DE INSTRUMENTOS PÚBLICOS DE POPAYÁN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68572,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUENTE NACIONAL,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUENTE NACIONAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,86568,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO ASÍS,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO ASÍS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15572,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO BOYACÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO BOYACÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,99001,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO CARREÑO,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO CARREÑO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,94001,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO INÍRIDA,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO INÍRIDA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,50573,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO LÓPEZ,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO LÓPEZ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19573,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO TEJADA,OFICINA DE INSTRUMENTOS PÚBLICOS DE PUERTO TEJADA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,73585,OFICINA DE INSTRUMENTOS PÚBLICOS DE PURIFICACIÓN,OFICINA DE INSTRUMENTOS PÚBLICOS DE PURIFICACIÓN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,27001,OFICINA DE INSTRUMENTOS PÚBLICOS DE QUIBDÓ,OFICINA DE INSTRUMENTOS PÚBLICOS DE QUIBDÓ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,44001,OFICINA DE INSTRUMENTOS PÚBLICOS DE RIOHACHA,OFICINA DE INSTRUMENTOS PÚBLICOS DE RIOHACHA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,17614,OFICINA DE INSTRUMENTOS PÚBLICOS DE RIOSUCIO,OFICINA DE INSTRUMENTOS PÚBLICOS DE RIOSUCIO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,76622,OFICINA DE INSTRUMENTOS PÚBLICOS DE ROLDANILLO,OFICINA DE INSTRUMENTOS PÚBLICOS DE ROLDANILLO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,23660,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAHAGÚN,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAHAGÚN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,17653,OFICINA DE INSTRUMENTOS PÚBLICOS DE SALAMINA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SALAMINA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,54660,OFICINA DE INSTRUMENTOS PÚBLICOS DE SALAZAR DE LAS PALMAS,OFICINA DE INSTRUMENTOS PÚBLICOS DE SALAZAR DE LAS PALMAS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,52678,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAMANIEGO,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAMANIEGO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05647,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN ANDRÉS,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN ANDRÉS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,88001,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN ANDRÉS ISLA Y PROVIDENCIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN ANDRÉS ISLA Y PROVIDENCIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68679,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN GIL,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN GIL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,95001,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN JOSÉ DEL GUAVIARE,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN JOSÉ DEL GUAVIARE,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,44650,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN JUAN DEL CÉSAR,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN JUAN DEL CÉSAR,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,70708,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN MARCOS,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN MARCOS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,50689,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN MARTÍN,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN MARTÍN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68689,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN VICENTE DE CHUCURI,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN VICENTE DE CHUCURI,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,18753,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN VICENTE DEL CAGUÁN,OFICINA DE INSTRUMENTOS PÚBLICOS DE SAN VICENTE DEL CAGUÁN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,47001,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTA MARTA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTA MARTA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15693,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTA ROSA DE VITERBO,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTA ROSA DE VITERBO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15693,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTA ROSA DE CABAL,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTA ROSA DE CABAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15693,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTA ROSA DE OSOS,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTA ROSA DE OSOS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05042,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTAFÉ DE ANTIOQUIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTAFÉ DE ANTIOQUIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19698,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTANDER DE QUILICHAO,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTANDER DE QUILICHAO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05690,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTO DOMINGO,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTO DOMINGO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,66687,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTUARIO,OFICINA DE INSTRUMENTOS PÚBLICOS DE SANTUARIO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,76736,OFICINA DE INSTRUMENTOS PÚBLICOS DE SEVILLA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SEVILLA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,19743,OFICINA DE INSTRUMENTOS PÚBLICOS DE SILVIA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SILVIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,13744,OFICINA DE INSTRUMENTOS PÚBLICOS DE SIMITÍ,OFICINA DE INSTRUMENTOS PÚBLICOS DE SIMITÍ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,70742,OFICINA DE INSTRUMENTOS PÚBLICOS DE SINCÉ,OFICINA DE INSTRUMENTOS PÚBLICOS DE SINCÉ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,70001,OFICINA DE INSTRUMENTOS PÚBLICOS DE SINCELEJO,OFICINA DE INSTRUMENTOS PÚBLICOS DE SINCELEJO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,47745,OFICINA DE INSTRUMENTOS PÚBLICOS DE SITIONUEVO,OFICINA DE INSTRUMENTOS PÚBLICOS DE SITIONUEVO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25754,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOACHA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOACHA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15753,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOATA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOATA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15757,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOCHA,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOCHA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68755,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOCORRO,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOCORRO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15759,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOGAMOSO,OFICINA DE INSTRUMENTOS PÚBLICOS DE SOGAMOSO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05789,OFICINA DE INSTRUMENTOS PÚBLICOS DE TÁMESIS,OFICINA DE INSTRUMENTOS PÚBLICOS DE TÁMESIS,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,76834,OFICINA DE INSTRUMENTOS PÚBLICOS DE TULUÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE TULUÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,52835,OFICINA DE INSTRUMENTOS PÚBLICOS DE TUMACO,OFICINA DE INSTRUMENTOS PÚBLICOS DE TUMACO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,15001,OFICINA DE INSTRUMENTOS PÚBLICOS DE TUNJA,OFICINA DE INSTRUMENTOS PÚBLICOS DE TUNJA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,52838,OFICINA DE INSTRUMENTOS PÚBLICOS DE TÚQUERRES,OFICINA DE INSTRUMENTOS PÚBLICOS DE TÚQUERRES,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,20001,OFICINA DE INSTRUMENTOS PÚBLICOS DE VALLEDUPAR,OFICINA DE INSTRUMENTOS PÚBLICOS DE VALLEDUPAR,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68861,OFICINA DE INSTRUMENTOS PÚBLICOS DE VELEZ,OFICINA DE INSTRUMENTOS PÚBLICOS DE VELEZ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,50001,OFICINA DE INSTRUMENTOS PÚBLICOS DE VILLAVICENCIO,OFICINA DE INSTRUMENTOS PÚBLICOS DE VILLAVICENCIO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,05887,OFICINA DE INSTRUMENTOS PÚBLICOS DE YARUMAL,OFICINA DE INSTRUMENTOS PÚBLICOS DE YARUMAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,85001,OFICINA DE INSTRUMENTOS PÚBLICOS DE YOPAL,OFICINA DE INSTRUMENTOS PÚBLICOS DE YOPAL,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,68895,OFICINA DE INSTRUMENTOS PÚBLICOS DE ZAPATOCA,OFICINA DE INSTRUMENTOS PÚBLICOS DE ZAPATOCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+ORIP,25899,OFICINA DE INSTRUMENTOS PÚBLICOS DE ZIPAQUIRÁ,OFICINA DE INSTRUMENTOS PÚBLICOS DE ZIPAQUIRÁ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 CJ,05686,CASA DE JUSTICIA CALI - VALLE DEL CAUCA,CASA DE JUSTICIA CALI - VALLE DEL CAUCA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 CJ,76001,CASA DE JUSTICIA CALI AGUABLANCA,Casa de Justicia Distrito de Aguablanca,LegalApp (MinJusticia),"Sedes por localidad (equipo, 2022-09-30)",0.5
 CJ,76001,Casa de Justicia Siloe,CASA DE JUSTICIA CALI SILOÉ,"Sedes por localidad (equipo, 2022-09-30)",LegalApp (MinJusticia),1.0
@@ -3405,6 +3668,10 @@ PER,47318,PERSONERÍA MUNICIPAL DE GUAMAL,PERSONERÍA MUNICIPAL DE GUAMAL,LegalA
 PER,50606,PERSONERÍA MUNICIPAL DE RESTREPO,PERSONERÍA MUNICIPAL DE RESTREPO,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 PER,19780,PERSONERÍA MUNICIPAL DE SUAREZ,PERSONERÍA MUNICIPAL DE SUÁREZ,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 PER,05861,PERSONERÍA MUNICIPAL DE VENECIA,PERSONERÍA MUNICIPAL DE VENECIA,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
+POL,08758,CAI - Hipodromo,Cai Hipodromo,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,08758,Estación de Polícia Soledad 2000,Cai Soledad 2000,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,08758,CAI - Costa Hermosa,Cai Costa Hermosa,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,08758,CAI - Granabastos,Cai Granabastos,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,08001,ESTACIÓN DE POLICÍA DE SAN ESTANISLAO DE KOSTKA,Estacion San Jose,LegalApp (MinJusticia),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",0.5
 POL,08001,ESTACIÓN DE POLICÍA CENTRO HISTORICO,Estacion Soledad Centro Historico,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,08001,CAI,Cai Cisneros,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, separación 3 m)",1.0
@@ -3420,10 +3687,22 @@ POL,08001,CAI,Cai Recreo,OpenStreetMap vía Overpass API,"Policía Nacional - Di
 POL,08001,CAI,Cai San Jose,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,08001,CAI,Cai Santo Domingo,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,08001,CAI,Cai Suri Salcedo,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
+POL,08001,CAI,Cai Barranquillita,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai Concorde,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai Costa Hermosa,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai Gran Abastos,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai Hipodromo,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai Inem,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai La Virgencita,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai Lagos de Caujaral,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai Metropolitano,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai Unial,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,08001,CAI,Cai La Alboraya,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 PRO,05001,PROCURADURÍA 32 JUDICIAL DE FAMILIA MEDELLIN,PROCURADURÍA 32 JUDICIAL I FAMILIA MEDELLIN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 PRO,05001,PROCURADURÍA 35 JUDICIAL DE FAMILIA MEDELLIN,PROCURADURÍA 35 JUDICIAL I FAMILIA MEDELLIN,LegalApp (MinJusticia),LegalApp (MinJusticia),1.0
 INPEC,73168,EPMSC CHAPARRAL - TOLIMA,Establecimiento Penitenciario y Carcelario de Chaparral (EPMSC Chaparral),LegalApp (MinJusticia),OpenStreetMap vía Overpass API,0.67
 COM,25430,COMISARÍA DE FAMILIA DE MADRID,Comisaría Segunda de madrid,LegalApp (MinJusticia),datos.gov.co 7tuu-upb2 Caracterización de las comisarías de familia (MinJusticia),1.0
+COM,41676,Comisaría de Familia Santa María,COMISARÍA DE FAMILIA DE SANTA MARÍA,datos.gov.co 7tuu-upb2 Caracterización de las comisarías de familia (MinJusticia),datos.gov.co - Directorio de funcionarios habilitados para conciliar (MinJusticia); punto: casco urbano (DANE),1.0
 JUD,11001,"Consejo Superior de la Judicatura, Bogotá D.C.",Consejo Superior de la Judicatura,datos.gov.co kqut-4h4r Directorio Georreferenciado de Entidades Públicas (MinTIC),OpenStreetMap vía Overpass API,1.0
 JUD,11001,Casa de Justicia Martires,Casa de Justicia Los Martires,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 JUD,11001,Casa de Justicia Suba,Casa de Justicia de Suba,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
@@ -3488,6 +3767,8 @@ POL,68250,ESTACIÓN DE POLICÍA EL PEÑON,El Peñón,FGN ArcGIS Directorio de si
 POL,13688,ESTACIÓN DE POLICÍA SANTA ROSA DEL SUR,Estación de Policía Santa Rosa Sur de Bolívar,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,13688,ESTACIÓN DE POLICÍA SANTA ROSA DEL SUR,Estación de Policía Santa Rosa Sur de Bolívar,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,70124,ESTACIÓN DE POLICÍA CAIMITO,ESTACION DE POLICÍA CAIMITO,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,70713,SUBESTACIÓN DE POLICÍA PALO ALTO,SUBESTACION DE POLICÍA PALO ALTO,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,70713,ESTACIÓN DE POLICÍA SAN ONOFRE,ESTACION SAN ONOFRE,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,70713,subestación de policía de Berrugas,SUBESTACION DE POLICÍA BERRUGAS,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,25535,ESTACIÓN DE POLICÍA PASCA,Estación de Policía de Pasca,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),OpenStreetMap vía Overpass API,1.0
 POL,25535,ESTACIÓN DE POLICÍA PASCA,ESTACIÓN DE POLICIA PASCA,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
@@ -3507,10 +3788,13 @@ POL,05579,ESTACIÓN DE POLICÍA PUERTO BERRIO,Estación de Policía Puerto Berri
 POL,15837,ESTACIÓN DE POLICÍA TUTA,Comando Policia Tuta,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),OpenStreetMap vía Overpass API,1.0
 POL,05360,ESTACIÓN DE POLICÍA ITAGUI,Cárcel de Máxima Seguridad de Itagüí,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),OpenStreetMap vía Overpass API,1.0
 POL,05360,ESTACIÓN DE POLICÍA ITAGUI,Estacion de policia itagui,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),OpenStreetMap vía Overpass API,1.0
+POL,05360,C.A.I. San José,CAI San José,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,05360,C.a.i del Sur,C.A.I. del sur,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 POL,05360,C.a.i Ditaires,CAI Ditaires,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, separación 4 m)",1.0
 POL,05360,CAI de san francisco,CAI San Francisco,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,05360,CAI Policia,CAI Norte,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
+POL,05360,CAI Policia,CAI Calatrava,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,05360,CAI Policia,CAI La Aldea,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,68406,La Vacuna,La vacuna.,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 POL,73483,ESTACIÓN DE POLICÍA NATAGAIMA,NATAGAIMA,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,70742,ESTACIÓN DE POLICÍA SINCE,ESTACION SINCE,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
@@ -3555,6 +3839,7 @@ POL,70204,ESTACIÓN DE POLICÍA COLOSO - RICAURTE,ESTACION DE POLICÍA COLOSO,FG
 POL,85225,ESTACIÓN DE POLICÍA NUNCHIA,Estación de Policía Nunchía,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,54405,ESTACIÓN DE POLICÍA LOS PATIOS,Puesto de Policía Nacional Los Patios,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),OpenStreetMap vía Overpass API,1.0
 POL,70221,ESTACIÓN DE POLICÍA COVEÑAS,ESTACION COVEÑAS,FGN ArcGIS Directorio de sitios de denuncia (Fiscalía y Policía),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Estación de Policía Playa Blanca,Subestación Playa Blanca,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,13001,CAI Arrocera,Cai La Arrocera,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,13001,CAI de Crespo,CAI Crespo,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 POL,13001,CAI de Crespo,Cai Crespo,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
@@ -3563,6 +3848,28 @@ POL,13001,Cai,Cai Martelo,OpenStreetMap vía Overpass API,"Policía Nacional - D
 POL,13001,Cai,Cai Paraguay,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,13001,Cai,Cai San José de los Campanos,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
 POL,13001,Cai,Cai Santa Rita,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
+POL,13001,Cai,Cai Daniel Lemaitre,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai Ejecutivos,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai Flor del Campo,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai Gaviotas,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai La Quinta,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai Laguito,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai Manga,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai Nelson Mandela,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai Socorro,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai Stella Maris,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,13001,Cai,Cai Vía Perimetral,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai San Juaquin,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai Hurtado,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai Gobernacion,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai El Carmen,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai Primero De Mayo,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai Los Mayales,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai Valledupar,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai Sabanas Del Valle,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai Garupal,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai Pedregoza,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,20001,CAI de Policia,Cai Mercabastos,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,25123,Estación de Policía de Cachipay,ESTACIÓN DE POLICIA CACHIPAY,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,54874,Migracion Colombia - Puesto Terrestre CENAF Villa del Rosario,ESTACIÓN DE POLICÍA VILLA DEL ROSARIO,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,63130,Comando de Atención Inmediata - CAI Las Américas,Cai Las Americas,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
@@ -3573,7 +3880,10 @@ POL,63470,Policia Nacional - Estación Central Montenegro,Estacion De Policia Mo
 POL,63470,Estación de policía Baraya,Subestacion De Policia Baraya,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,73168,V Distrito de Policia / Estación de Policía Chaparral,CHAPARRAL,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,76892,Estacion de Policia Yumbo,Estación Yumbo,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
+POL,85001,Comando de Policia Metropolitana de Yopal,Estación de Policía Yopal,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 POL,85001,CAI El Hobo,CAI Hobo-El Yopal,OpenStreetMap vía Overpass API,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)",1.0
+POL,63594,Subestacion Policia Nacional la Española,Subestacion De Policia La Española,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
+POL,63594,Subestación de Policía El Laurel,Subestacion De Policia El Laurel,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,63190,Subestación de Policía Hojas Anchas,Subestacion De Policia Hojas Anchas,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,63190,Policia Nacional de Colombia - Estación Circasia,Estacion De Policia Circasia,OpenStreetMap vía Overpass API,datos.gov.co jwvi-unqh - Directorio de cuadrantes de Metropolitanas y Departamentos de Policía (DIPON); punto: casco urbano (DANE),1.0
 POL,50590,Estacion de Policia Puerto Rico,Estación de Policía Puerto Rico,OpenStreetMap vía Overpass API,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
@@ -3595,6 +3905,13 @@ JLA,15238,JUZGADO 001 LABORAL DE DUITAMA,JUZGADO 001 LABORAL MUNICIPAL DE DUITAM
 JLA,63001,JUZGADO 001 LABORAL DE ARMENIA,JUZGADO 001 LABORAL MUNICIPAL DE ARMENIA,"Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)","Rama Judicial - Directorio Nacional de Despachos (SIERJU, consulta externa)",1.0
 JUD,54001,Fiscalia,Fiscalía,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
 JUD,68855,Juzgado Promiscuo Municipal,Juzgado Promiscuo Municipal,OpenStreetMap vía Overpass API,OpenStreetMap vía Overpass API,1.0
+NOT,41615,Notaría Única,Notaría Unica Rivera,OpenStreetMap vía Overpass API,Superintendencia de Notariado y Registro - supernotariado.gov.co (Notarias); punto: casco urbano (DANE),1.0
+COM,05390,COMISARÍA DE FAMILIA DE LA PINTADA,COMISARÍA DE FAMILIA DE LA PINTADA,"datos.gov.co - Directorio de funcionarios habilitados para conciliar (MinJusticia); punto: OpenStreetMap/Geofabrik (cruce de vías, separación 23 m)",Alcaldía de La Pintada; punto: casco urbano (DANE),1.0
+INS,52019,INSPECCIÓN DE POLICÍA DE ALBÁN,INSPECCIÓN DE POLICÍA DE ALBÁN,datos.gov.co - Directorio de funcionarios habilitados para conciliar (MinJusticia); punto: casco urbano (DANE),Alcaldía de Albán; punto: casco urbano (DANE),1.0
+INS,52399,INSPECCIÓN DE POLICÍA DE LA UNIÓN,INSPECCIÓN DE POLICÍA DE LA UNIÓN,Alcaldía de La Unión (Nariño); punto: casco urbano (DANE),datos.gov.co - Directorio de funcionarios habilitados para conciliar (MinJusticia); punto: casco urbano (DANE),1.0
+INS,52565,INSPECCIÓN DE POLICÍA DE PROVIDENCIA,INSPECCIÓN DE POLICÍA DE PROVIDENCIA,datos.gov.co - Directorio de funcionarios habilitados para conciliar (MinJusticia); punto: casco urbano (DANE),Alcaldía de Providencia (Nariño); punto: casco urbano (DANE),1.0
+INS,76130,INSPECCIÓN DE POLICÍA DE CANDELARIA,INSPECCIÓN DE POLICÍA DE CANDELARIA,Alcaldía de Candelaria; punto: casco urbano (DANE),Alcaldía de Candelaria; punto: casco urbano (DANE),1.0
+INS,76130,INSPECCIÓN DE POLICÍA DE CANDELARIA,INSPECCIÓN DE POLICÍA DE CANDELARIA,Alcaldía de Candelaria; punto: casco urbano (DANE),Alcaldía de Candelaria; punto: casco urbano (DANE),1.0
 POL,85010,Estación de Policía Aguazul,Estación de Policía Aguazul,"Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (cruce de vías, nodo compartido)","Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: OpenStreetMap/Geofabrik (por tipo, única en el municipio: )",1.0
 POL,18205,Estación de Policía Curillo,Estación de Policía Curillo,Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),Policía Nacional - Directorio de unidades (policia.gov.co/directorio); punto: casco urbano (DANE),1.0
 CC,15572,"CÁMARA DE COMERCIO DE LA DORADA, PUERTO BOYACÁ, PUERTO SALGAR Y ORIENTE DE CALDAS","CÁMARA DE COMERCIO DE LA DORADA, PUERTO BOYACÁ, PUERTO SALGAR Y ORIENTE DE CALDAS","OpenStreetMap/Geofabrik (cruce de vías, nodo compartido); dirección de datos.gov.co 7p9a-zd9k","OpenStreetMap/Geofabrik (cruce de vías, nodo compartido); dirección de datos.gov.co 7p9a-zd9k",1.0
