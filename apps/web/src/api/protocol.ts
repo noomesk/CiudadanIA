@@ -1,5 +1,6 @@
-// Tipos del protocolo cliente/servidor. Espejo manual de los modelos Pydantic
-// del backend (apps/api/app/schemas). `npm run gen:api` genera los tipos oficiales.
+// Tipos del protocolo cliente/servidor. Espejo manual de los modelos Pydantic del backend
+// (apps/api/app/schemas, versión 1.2.0 de /openapi.json). Contrato del front: docs/contrato-front.md.
+// `npm run gen:api` genera los tipos oficiales.
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";
 /** Por defecto la maqueta usa datos de ejemplo. VITE_USE_MOCK=false conecta la API real. */
@@ -7,15 +8,27 @@ export const USE_MOCK: boolean = (import.meta.env.VITE_USE_MOCK as string | unde
 
 // ---------- Cliente → servidor ----------
 export type StartSession = { type: "start_session"; session_token?: string; mode?: "text" | "voice" };
-export type TextMessage = { type: "text"; text: string };
+/** Cómo llegó el mensaje. En voz, el backend responde con una frase inmediata y un texto más corto. */
+export type Via = "texto" | "nota_voz" | "voz_tiempo_real";
+/** Foto de un documento (máx. 1,5 MB). El backend la lee sin datos personales y la descarta. */
+export type Foto = { mime: "image/jpeg" | "image/png" | "image/webp"; base64: string };
+export type TextMessage = { type: "text"; text: string; foto?: Foto | null; answers?: string[]; via?: Via };
 export type AudioChunk = { type: "audio_chunk"; data: string; seq: number };
 export type AudioEnd = { type: "audio_end" };
 export type LocationMessage = { type: "location"; lat?: number; lon?: number; codigo_dane?: string };
-export type ClientMessage = StartSession | TextMessage | AudioChunk | AudioEnd | LocationMessage;
+export type DeleteSession = { type: "delete_session" };
+export type ClientMessage = StartSession | TextMessage | AudioChunk | AudioEnd | LocationMessage | DeleteSession;
 
 // ---------- RouteCard ----------
 export type Certeza = "alta" | "media" | "baja";
-export type Puerta = { codigo: string; nombre: string };
+export type Puerta = {
+  codigo: string;
+  nombre: string;
+  /** "Primera puerta", "Aplica", "Solo orienta"… */
+  rol?: string;
+  que_atiende?: string;
+  norma?: string;
+};
 export type Fuente = { titulo: string; url?: string | null; ref: string };
 export type LineaEmergencia = { numero: string; descripcion: string };
 export type Sede = {
@@ -28,19 +41,33 @@ export type Sede = {
   distancia_km?: number | null;
   fuente: string;
   nota?: string;
+  correo?: string;
+  lat?: number | null;
+  lon?: number | null;
+  mapa_url?: string;
 };
+/** Lo que el backend entendió de la foto de un documento (sin datos personales). */
+export type LecturaDocumento = { tipo_documento: string; entidad_emisora: string; asunto_general: string; menciona_plazo: boolean };
 export type RouteCard = {
   submateria_id: string;
   submateria: string;
   rama: string;
   certeza: Certeza;
-  emergencia?: { triggered?: boolean; reasons?: string[]; lineas: LineaEmergencia[] } | null;
+  /** coincidencia: de la taxonomía · nueva_verificada: caso armado con fuentes oficiales · mas_cercano: lo más parecido con datos locales. */
+  tipo?: "coincidencia" | "nueva_verificada" | "mas_cercano";
+  documento?: LecturaDocumento | null;
+  emergencia?: { triggered?: boolean; reasons?: string[]; lineas: LineaEmergencia[]; enfoques?: string[]; source?: string } | null;
   paso_previo: string | null;
+  /** Valor de la taxonomía: "requisito" | "opcional" | "depende" | "no aplica" | "no se concilia", o una frase de una regla. */
   conciliacion_previa: string;
   primera_puerta: Puerta[];
   otras_puertas: Puerta[];
   si_no_hay_acuerdo: string | null;
   que_llevar: string[];
+  /** Explicación del requisito previo (de los datos, no de la IA). */
+  requisito_previo?: string;
+  plazo?: string;
+  abogado?: string;
   normas: string[];
   notas: string[];
   preguntas: string[];
@@ -56,16 +83,26 @@ export type RouteCard = {
 };
 
 // ---------- Servidor → cliente ----------
-export type SessionEvent = { type: "session"; session_token: string };
+export type SessionEvent = { type: "session"; session_token: string; version?: string };
+/** Aviso neutro mientras se espera. Llega antes de la tarjeta; se puede ignorar. */
+export type StatusEvent = {
+  type: "status";
+  stage: "recibido" | "leyendo_foto" | "buscando" | "consultando_fuentes" | "redactando";
+  text: string;
+};
 export type TranscriptPartial = { type: "transcript_partial"; text: string };
 export type TranscriptFinal = { type: "transcript_final"; text: string };
 export type ClarifyingQuestion = { type: "clarifying_question"; questions: string[] };
 export type TokenEvent = { type: "token"; text: string };
 export type RouteCardEvent = { type: "route_card"; card: RouteCard };
-export type ErrorEvent = { type: "error"; code: string; message: string; fallback?: "guided_mode" | null };
+export type ErrorCode =
+  | "rate_limited" | "bad_message" | "no_session" | "bad_audio" | "llm_unavailable"
+  | "internal" | "bad_photo" | "photo_too_big" | "photo_unreadable";
+export type ErrorEvent = { type: "error"; code: ErrorCode | string; message: string; fallback?: "guided_mode" | string | null };
 export type DoneEvent = { type: "done" };
 export type ServerEvent =
   | SessionEvent
+  | StatusEvent
   | TranscriptPartial
   | TranscriptFinal
   | ClarifyingQuestion
@@ -82,4 +119,6 @@ export type ChatStreamRequest = {
   lon?: number;
   session_token?: string;
   answers?: string[];
+  foto?: Foto | null;
+  via?: Via;
 };

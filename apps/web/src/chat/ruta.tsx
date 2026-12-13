@@ -7,6 +7,9 @@ import { NormaDesplegable } from "../components/NormaDesplegable";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import type { Ubicacion } from "../hooks/usePrefs";
 import { useReadAloud } from "../hooks/useSpeech";
+import { useLlamar } from "./llamar";
+import municipios from "../mocks/municipios.json";
+import { parseTelefono } from "../lib/telefono";
 
 export type TipoRuta = "una" | "alternativas" | "secuencia" | "paralelo" | "persona";
 
@@ -40,17 +43,16 @@ export function conciliation(raw: string): { label: string; short: string; tone:
   return { label: raw, short: raw, tone: "neutral" };
 }
 
+/** Detalle de la conciliación: la explicación del backend (requisito_previo) o la frase de la regla; nunca el código. */
+const CONC_CODES = ["requisito", "opcional", "depende", "no aplica", "no se concilia"];
+export function concDetail(card: RouteCard): string {
+  if (card.requisito_previo?.trim()) return card.requisito_previo.trim();
+  const raw = card.conciliacion_previa.trim();
+  return CONC_CODES.includes(raw.toLowerCase()) ? "" : raw;
+}
+
 export const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
-/** Primer número marcable del texto del directorio (ignora "No tiene" y listas de extensiones). */
-function dialable(t: string): string | null {
-  for (const token of t.split(/[\s,;/]+|\by\b/)) {
-    if ((token.match(/-/g) ?? []).length > 1) continue;
-    const d = token.replace(/[^\d+]/g, "");
-    if (d.replace("+", "").length >= 7 && d.replace("+", "").length <= 12) return d;
-  }
-  return null;
-}
 
 const normTxt = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
 
@@ -97,6 +99,7 @@ export function BlockTitle({ eyebrow, children }: { eyebrow: string; children: R
 /** Aviso de urgencia: va arriba de todo y no se puede cerrar. */
 export function UrgenciaBanner({ card, compact }: { card: RouteCard; compact?: boolean }) {
   const lineas = card.emergencia?.lineas ?? [];
+  const { onCall, dialog } = useLlamar();
   if (!lineas.length) return null;
   return (
     <section role="alert" className={`on-dark rounded-[1.5rem] bg-flame text-white ${compact ? "p-4" : "p-6 sm:p-8"}`}>
@@ -105,13 +108,14 @@ export function UrgenciaBanner({ card, compact }: { card: RouteCard; compact?: b
       </p>
       <div className={`mt-3 flex flex-wrap gap-2 ${compact ? "" : "sm:mt-5"}`}>
         {lineas.map((l) => (
-          <a key={l.numero} href={`tel:${l.numero}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-night transition hover:bg-lime">
+          <a key={l.numero} href={`tel:${parseTelefono(l.numero)?.tel ?? l.numero}`} onClick={onCall(parseTelefono(l.numero) ?? l.numero, l.descripcion)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-night transition hover:bg-lime">
             <Icon name="phone" className="size-4" strokeWidth={1.8} />
             <span className="font-semibold">{l.numero}</span>
             {!compact && <span className="text-sm">{l.descripcion}</span>}
           </a>
         ))}
       </div>
+      {dialog}
     </section>
   );
 }
@@ -164,11 +168,22 @@ export function Normas({ card, className = "" }: { card: RouteCard; className?: 
   );
 }
 
+/**
+ * Código DANE del municipio de la sede, para el indicativo de los teléfonos de 7 dígitos: el que eligió
+ * la persona o, con GPS, el municipio de la sede si su nombre es único en el país.
+ */
+function daneDeSede(municipio: string, ubicacion: Ubicacion): string | null {
+  if (ubicacion?.kind === "municipio") return ubicacion.codigo_dane;
+  const n = normTxt(municipio);
+  const hits = (municipios as { c: string; m: string }[]).filter((x) => normTxt(x.m) === n);
+  return hits.length === 1 ? hits[0].c : null;
+}
+
 /** ¿Dónde queda? — pregunta la ubicación antes de mostrar una sede. */
 export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: RouteCard; ubicacion: Ubicacion; onPickUbicacion: () => void; id?: string }) {
   const sede = card.sede;
-  const phone = sede?.telefono && /\d/.test(sede.telefono) ? sede.telefono : "";
-  const tel = phone ? dialable(phone) : null;
+  const tel = sede ? parseTelefono(sede.telefono, daneDeSede(sede.municipio, ubicacion)) : null;
+  const { onCall, dialog } = useLlamar();
   const header = (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <Eyebrow>¿Dónde queda?</Eyebrow>
@@ -210,14 +225,15 @@ export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: Route
         <dl className="mt-3 grid gap-1.5 text-muted">
           {sede.direccion && <div className="flex gap-2"><dt className="sr-only">Dirección</dt><Icon name="pin" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{sede.direccion}, {sede.municipio}</dd></div>}
           {sede.horario && <div className="flex gap-2"><dt className="sr-only">Horario</dt><Icon name="clock" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{sede.horario}</dd></div>}
-          {phone && <div className="flex gap-2"><dt className="sr-only">Teléfono</dt><Icon name="phone" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{phone}</dd></div>}
+          {tel && <div className="flex gap-2"><dt className="sr-only">Teléfono</dt><Icon name="phone" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{tel.display}{tel.ext && ` · ext. ${tel.ext}`}</dd></div>}
         </dl>
         {sede.nota && <p className="mt-3 rounded-xl bg-cream px-3 py-2 text-sm">{sede.nota}</p>}
         <div className="mt-4 flex flex-wrap gap-2">
           {sede.direccion && <Button href={mapsUrl(`${sede.direccion}, ${sede.municipio}, Colombia`)} trailing="arrow">Cómo llegar</Button>}
-          {tel && <Button href={`tel:${tel}`} icon="phone" variant="secondary">Llamar</Button>}
+          {tel && <Button href={`tel:${tel.tel}`} onClick={onCall(tel, sede.nombre)} icon="phone" variant="secondary">Llamar</Button>}
         </div>
         <p className="mt-4 text-xs text-muted">Dato de: {sede.fuente}. Confírmalo antes de ir.</p>
+        {dialog}
       </Card>
     </div>
   );
@@ -250,10 +266,12 @@ export function Checklist({ card, id }: { card: RouteCard; id?: string }) {
             );
           })}
         </ul>
-        {(conc || card.si_no_hay_acuerdo) && (
+        {(conc || card.si_no_hay_acuerdo || card.abogado || card.plazo) && (
           <div className="mt-4 grid gap-3 border-t border-night/10 pt-4 text-[0.95rem]">
-            {conc && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Ten en cuenta</span><br />🤝 {conc.label}.</p>}
+            {conc && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Ten en cuenta</span><br />{conc.label}.</p>}
             {card.si_no_hay_acuerdo && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Si no te resuelven</span><br />{card.si_no_hay_acuerdo}</p>}
+            {card.abogado && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">¿Necesitas abogado?</span><br />{card.abogado.charAt(0).toUpperCase() + card.abogado.slice(1)}</p>}
+            {card.plazo && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Plazos</span><br />{card.plazo}</p>}
           </div>
         )}
       </Card>
@@ -270,7 +288,7 @@ export function ConciliacionCard({ card }: { card: RouteCard }) {
       <p className="mt-3 text-3xl leading-tight tracking-tight">
         {conc.tone === "warning" ? <span className="serif-em text-lime">{conc.label}</span> : conc.label}
       </p>
-      {conc.label !== card.conciliacion_previa && <p className="mt-3 text-white/65">{card.conciliacion_previa}</p>}
+      {concDetail(card) && <p className="mt-3 text-white/65">{concDetail(card)}</p>}
     </Card>
   );
 }

@@ -84,7 +84,7 @@
   --animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
   --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
   --animate-float: float 6s ease-in-out infinite;
-  --animate-marquee: marquee 28s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
 
   @keyframes pulse-ring {
     0% { transform: scale(1); opacity: 0.55; }
@@ -177,6 +177,8 @@ body { @apply bg-canvas text-ink font-sans text-base antialiased; }
 
 :focus-visible { outline: 3px solid var(--color-night); outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: var(--color-lime); }
+/* La caja del chat ya marca el foco con su borde lima redondeado (focus-within): sin contorno cuadrado encima. */
+#chat-input:focus-visible { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

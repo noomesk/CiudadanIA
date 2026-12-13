@@ -60,7 +60,7 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart }: 
 
       <Card tone="lime">
         <p className="text-lg">Te vamos a mostrar: <strong className="font-medium">{PREVIEW[tipo](card)}</strong>, con el por qué, la norma y qué llevar.</p>
-        <Button trailing="arrow" onClick={onNext} className="mt-5 min-h-14 w-full text-base sm:w-auto sm:px-9">Ver mis puertas</Button>
+        <Button trailing="arrow" onClick={onNext} className="mt-5 min-h-14 w-full text-base sm:w-auto sm:px-9">Ver mis opciones</Button>
       </Card>
 
       <div className="flex flex-wrap justify-center gap-2 pt-2">

@@ -1,5 +1,19 @@
 import { API_URL, type ChatStreamRequest, type ServerEvent } from "./protocol";
 
+/** POST /v1/session/delete: borra la sesión anónima en el servidor. Si falla, vence sola en 2 h. */
+export async function deleteSession(sessionToken: string): Promise<void> {
+  try {
+    await fetch(`${API_URL}/v1/session/delete`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ session_token: sessionToken }),
+      keepalive: true,
+    });
+  } catch {
+    /* sin red: la sesión vence sola */
+  }
+}
+
 /**
  * POST /v1/chat/stream con Server-Sent Events.
  * Se usa fetch + ReadableStream porque EventSource no admite POST.
