@@ -50,15 +50,20 @@ Otras: `VOZ_FORMATO` (`mp3`), `VOZ_MAX_CARACTERES` (1500), `VOZ_POR_MINUTO` (30 
 
 ## Una sola voz: el perfil `co-neutro`
 
-Desde el 13-dic-2026 el PC tiene el perfil **`co-neutro`**: una voz sintética de VoiceStudio (la prediseñada "Spanish Companion": mujer joven, tono conversacional; no es la voz de una persona real), **bloqueada** sobre una muestra fija, así que todas las frases salen con la misma voz. Medido: con `alloy` el tono saltaba entre 121 y 229 Hz de una frase a otra (voces distintas); con `co-neutro`, entre 270 y 289 Hz (la misma voz).
+Desde el 13-dic-2026 (tarde) el perfil **`co-neutro`** (id `9b3a0067`) es una voz sintética **diseñada** en VoiceStudio (no es la voz de ninguna persona real): instruct `male, elderly, very low pitch`, idioma Spanish, **bloqueada** sobre la muestra `history_id b6adea9b` con `seed 7606` (tono medido ~120 Hz). Al estar bloqueada, todas las frases salen con la misma voz.
 
-Cómo se creó (por si hay que rehacerlo, con la clave de `.env`):
+La voz anterior ("Spanish Companion": mujer joven, id `3706e7cb`) sigue en el PC con el nombre **`co-neutro-anterior`**. Respaldo de la muestra actual: `%LOCALAPPDATA%\CiudadanIA\voz\respaldo-voz`.
 
-1. `POST /archetypes/ml_spanish_companion/use?name=co-neutro` → crea el perfil de diseño (devuelve `profile_id`).
-2. `POST /generate` (multipart) con `text` = una frase en español, `language=Spanish`, `profile_id` y `seed=20261213` → queda en `GET /history` con su `id`.
-3. `POST /profiles/{profile_id}/lock` (formulario) con `history_id` y `seed` → el perfil queda fijo sobre esa muestra.
+Cómo rehacerla (con la clave de `.env`):
 
-Para cambiar de voz, escuchen otras en la interfaz (Archetypes; en español hay "Spanish Narrator", mujer madura de tono grave, y "Spanish Explainer", hombre joven), borren el perfil y repitan con el nombre `co-neutro`. El acento sigue sin controlarse: OmniVoice no tiene acentos para el español. Para que suene colombiana hay que clonar una voz real con consentimiento (abajo).
+1. `POST /profiles` con `kind=design`, instruct `male, elderly, very low pitch`, `vd_states` `Gender=male`, `Age=elderly`, `Pitch="very low pitch"`, idioma Spanish y `seed 7606` → devuelve el `profile_id`.
+2. Si la muestra `b6adea9b` sigue en `GET /history`, pasar al paso 3 con ese id. Si el historial se perdió: `POST /generate` (multipart) con ese instruct, `language=Spanish`, `seed=7606`, el `profile_id` y el texto de bienvenida de la app → queda en `GET /history` con su `id`.
+3. `POST /profiles/{profile_id}/lock` (formulario) con `history_id` y `seed=7606` → el perfil queda fijo sobre esa muestra.
+4. `PUT /profiles/{profile_id}` con `name=co-neutro` (antes, renombrar o borrar el perfil que tenga ese nombre).
+
+**Al cambiar la voz, borrar la caché de audio:** la API guarda los audios en Redis con llaves `voz:*` que llevan el nombre de la voz (no su id), así que tras cambiar el perfil `co-neutro` hay que borrar las llaves `voz:*` (si no, durante su TTL de 1 h se siguen oyendo audios con la voz anterior).
+
+El acento sigue sin controlarse: OmniVoice no tiene acentos para el español. Para que suene colombiana hay que clonar una voz real con consentimiento (abajo).
 
 ## Voz colombiana (perfiles clonados)
 
