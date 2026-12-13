@@ -1,4 +1,4 @@
-"""Taxonomía de CiudadanIA: filtro 1 = rama del derecho, filtro 2 = submateria, salida = entidades.
+"""Taxonomía de ENTIAPP: filtro 1 = rama del derecho, filtro 2 = submateria, salida = entidades.
 
 Sale de las rutas verificadas (rutas.csv), las propuestas (rutas_propuestas.csv) y las categorías
 oficiales de LegalApp (MinJusticia). Criterio: orientar a la vía, nunca calificar legal o ilegal.
