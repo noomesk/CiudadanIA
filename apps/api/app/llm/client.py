@@ -15,7 +15,7 @@ from typing import Protocol
 from app.config import get_settings
 from app.db.local_store import LocalStore, get_store
 from app.llm.schemas import ExtractionLLM
-from app.schemas.models import Extraction, RouteCard
+from app.schemas.models import Extraction, Photo, PhotoReading, RouteCard
 from app.utils.text import roots
 
 PROMPTS = Path(__file__).parent / "prompts"
@@ -29,6 +29,8 @@ class LLMClient(Protocol):
     name: str
 
     async def extract(self, relato: str, answers: list[str]) -> Extraction: ...
+
+    async def read_photo(self, photo: Photo) -> PhotoReading: ...
 
     def compose_stream(self, card: RouteCard, relato: str) -> AsyncIterator[str]: ...
 
@@ -86,6 +88,25 @@ class AnthropicLLM:
             raise LLMError(f"extracción sin resultado (stop_reason={resp.stop_reason})")
         return resp.parsed_output.to_extraction()
 
+    async def read_photo(self, photo: Photo) -> PhotoReading:
+        a = self._anthropic
+        try:
+            resp = await self.client.messages.parse(
+                model=self.model_fast,
+                max_tokens=1500,
+                system=(PROMPTS / "photo.md").read_text(encoding="utf-8"),
+                messages=[{"role": "user", "content": [
+                    {"type": "image", "source": {"type": "base64", "media_type": photo.mime, "data": photo.base64}},
+                    {"type": "text", "text": "¿Qué documento es?"},
+                ]}],
+                output_format=PhotoReading,
+            )
+        except (a.APIConnectionError, a.RateLimitError, a.APIStatusError) as exc:
+            raise LLMError(type(exc).__name__) from exc
+        if resp.stop_reason == "refusal" or resp.parsed_output is None:
+            raise LLMError(f"foto sin lectura (stop_reason={resp.stop_reason})")
+        return resp.parsed_output
+
     async def compose_stream(self, card: RouteCard, relato: str) -> AsyncIterator[str]:
         a = self._anthropic
         payload = card.model_dump(exclude={"aviso"}, exclude_none=True)
@@ -133,6 +154,9 @@ class MockLLM:
         conf = min(0.95, 0.45 + 0.1 * best_score + 0.1 * margin)
         rama = "ASESORIA" if best == "ASESORIA" else self.store.submaterias[best]["id_rama"]
         return Extraction(submateria_id=best, rama_id=rama, confianza=round(conf, 2))
+
+    async def read_photo(self, photo: Photo) -> PhotoReading:
+        return PhotoReading(tipo_documento="documento", asunto_general="un asunto por aclarar")
 
     async def compose_stream(self, card: RouteCard, relato: str) -> AsyncIterator[str]:
         from app.pipeline.compose import template_text

@@ -8,6 +8,8 @@ import secrets
 import time
 from collections import deque
 
+from starlette.requests import HTTPConnection
+
 from app.config import get_settings
 from app.integrations.redis_store import digest, get_redis
 
@@ -30,6 +32,9 @@ class MemorySessions:
 
     def ensure(self, token: str | None) -> str:
         return token if token and token in self._hits else self.new()
+
+    def forget(self, token: str) -> None:
+        self._hits.pop(token, None)
 
     def allow(self, token: str, limit_per_min: int | None = None) -> bool:
         limit = limit_per_min or get_settings().rate_limit_per_min
@@ -58,20 +63,38 @@ class Sessions:
                 return fresh
         return self.memory.ensure(token)
 
-    async def allow(self, token: str) -> bool:
+    async def delete(self, token: str) -> None:
         if store := get_redis():
-            key = f"rl:{digest(token)}:{int(time.time() // 60)}"
+            await store.call(lambda r: r.delete(f"ses:{digest(token)}"))
+        self.memory.forget(token)
+
+    async def allow(self, token: str, ip: str | None = None) -> bool:
+        s = get_settings()
+        if ip and not await self._under(f"ip:{ip}", s.rate_limit_ip_per_min):
+            return False
+        return await self._under(token, s.rate_limit_per_min)
+
+    async def _under(self, who: str, limit: int) -> bool:
+        if store := get_redis():
+            key = f"rl:{digest(who)}:{int(time.time() // 60)}"
 
             async def count(r):
                 async with r.pipeline(transaction=True) as p:
                     return (await p.incr(key).expire(key, 90).execute())[0]
 
             if (hits := await store.call(count)) is not None:
-                return hits <= get_settings().rate_limit_per_min
-        return self.memory.allow(token)
+                return hits <= limit
+        return self.memory.allow(who, limit)
 
 
 sessions = Sessions()
+
+
+def client_ip(conn: HTTPConnection) -> str | None:
+    """La IP solo se usa con hash, para el límite de peticiones."""
+    if get_settings().trust_proxy and (fwd := conn.headers.get("x-forwarded-for")):
+        return fwd.split(",")[0].strip()
+    return conn.client.host if conn.client else None
 
 
 def origin_allowed(origin: str | None) -> bool:

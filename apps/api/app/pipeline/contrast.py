@@ -7,7 +7,7 @@
 """
 from __future__ import annotations
 
-from app.integrations import croma, jev
+from app.integrations import jev
 from app.integrations.croma import Procedure
 from app.pipeline.retrieve import Retrieved
 from app.rag.retriever import Doc
@@ -63,11 +63,10 @@ def needs_official(ext: Extraction, fit: float | None) -> bool:
     return ext.submateria_id == "FUERA_DE_ALCANCE" or (fit is not None and fit < FIT_MEDIUM)
 
 
-async def official(ext: Extraction, docs: list[Doc]) -> tuple[list[Doc], list[Procedure]]:
+async def official(ext: Extraction, docs: list[Doc], procs: list[Procedure]) -> tuple[list[Doc], list[Procedure]]:
     """Guías de LegalApp y trámites de SUIT que Jev confirma para este problema (sin Jev, ninguno)."""
-    if not ext.hechos:
+    if not ext.hechos or not (docs or procs):
         return [], []
-    procs = await croma.search_procedures(ext.busqueda)
     questions = {f"guia_{i}": _guide_question(d) for i, d in enumerate(docs)}
     questions |= {f"tramite_{i}": jev.question(
         f"¿Este trámite le sirve a la persona para su problema? Trámite: «{p.nombre}», de {p.entidad}. {p.proposito}",

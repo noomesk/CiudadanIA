@@ -14,6 +14,11 @@ from app.utils.text import norm
 
 NORM_RE = re.compile(r"\b(ley|decreto|resolucion)\s+(\d+)\s+de\s+(\d{4})", re.I)
 PHONE_RE = re.compile(r"(?<!\d)(\d[\d\s\-()]{5,}\d)(?!\d)")
+# Guardarraíles (data/guia_respuesta.md y spec 03): orientar sin calificar, aconsejar ni calcular plazos.
+FORBIDDEN_RE = re.compile(
+    r"\b(es|seria|fue) (algo )?(un |una )?(ilegal|delito|estafa|abuso)\b|\blo estafaron\b|\ble conviene\b"
+    r"|\ble recomiendo demandar\b|\bva a (ganar|perder)\b|\bno tiene caso\b|\btiene derecho a que\b"
+    r"|\btiene (hasta |solo )?\d+ (dias|meses)( habiles| calendario)? para\b")
 SHORT_LINE_RE = re.compile(r"\b(?:linea|línea)\s+(\d{3})\b", re.I)
 
 
@@ -37,6 +42,8 @@ def allowed_refs(card: RouteCard) -> tuple[set[tuple[str, str, str]], set[str]]:
 
 
 def verify_sentence(sentence: str, card: RouteCard) -> bool:
+    if FORBIDDEN_RE.search(norm(sentence)):
+        return False
     norms, phones = allowed_refs(card)
     if not _norm_keys(sentence) <= norms:
         return False

@@ -28,7 +28,7 @@ from app.db.postgres import vector_literal  # noqa: E402
 from app.rag.embeddings import VoyageEmbeddings  # noqa: E402
 from app.utils.text import norm  # noqa: E402
 
-MIGRATION = ROOT / "apps" / "api" / "app" / "db" / "migrations" / "001_documentos.sql"
+MIGRATIONS = sorted((ROOT / "apps" / "api" / "app" / "db" / "migrations").glob("*.sql"))
 CHARS_PER_TOKEN = 3  # por lo bajo, para no pasarse del límite
 
 
@@ -103,7 +103,8 @@ def main() -> int:
     docs = documents()
     with psycopg.connect(get_settings().database_url, connect_timeout=15, autocommit=True) as conn:
         if not args.verificar:
-            conn.execute(MIGRATION.read_text(encoding="utf-8"))
+            for path in MIGRATIONS:
+                conn.execute(path.read_text(encoding="utf-8"))
             with conn.transaction(), conn.cursor() as cur:
                 cur.executemany(
                     """insert into documentos (id, tipo, titulo, categoria, url, normas, requisitos, ref, contenido, contenido_hash, datos, tsv)

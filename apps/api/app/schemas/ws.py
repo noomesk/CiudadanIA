@@ -6,9 +6,9 @@ from __future__ import annotations
 
 from typing import Annotated, Literal, Union
 
-from pydantic import BaseModel, Field, TypeAdapter
+from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
-from app.schemas.models import RouteCard
+from app.schemas.models import Photo, RouteCard
 
 
 # ---------------------------------------------------------------- Cliente -> servidor
@@ -20,7 +20,19 @@ class StartSession(BaseModel):
 
 class TextMsg(BaseModel):
     type: Literal["text"]
-    text: str = Field(min_length=1, max_length=4000)
+    text: str = Field(default="", max_length=4000)
+    foto: Photo | None = None
+    answers: list[str] = Field(default_factory=list, max_length=3)
+
+    @model_validator(mode="after")
+    def _text_or_photo(self) -> "TextMsg":
+        if not self.text.strip() and self.foto is None:
+            raise ValueError("Falta el relato o la foto")
+        return self
+
+
+class DeleteSession(BaseModel):
+    type: Literal["delete_session"]
 
 
 class AudioChunk(BaseModel):
@@ -41,7 +53,7 @@ class LocationMsg(BaseModel):
 
 
 ClientMessage = Annotated[
-    Union[StartSession, TextMsg, AudioChunk, AudioEnd, LocationMsg], Field(discriminator="type")
+    Union[StartSession, TextMsg, AudioChunk, AudioEnd, LocationMsg, DeleteSession], Field(discriminator="type")
 ]
 client_message_adapter: TypeAdapter[ClientMessage] = TypeAdapter(ClientMessage)
 
@@ -50,6 +62,17 @@ client_message_adapter: TypeAdapter[ClientMessage] = TypeAdapter(ClientMessage)
 class SessionMsg(BaseModel):
     type: Literal["session"] = "session"
     session_token: str
+
+
+class StatusMsg(BaseModel):
+    """Mensaje neutro mientras la persona espera. Un cliente que no lo conozca puede ignorarlo."""
+    type: Literal["status"] = "status"
+    stage: Literal["recibido", "leyendo_foto", "buscando", "consultando_fuentes", "redactando"]
+    text: str
+
+
+class SessionDeleted(BaseModel):
+    type: Literal["session_deleted"] = "session_deleted"
 
 
 class TranscriptPartial(BaseModel):
@@ -89,7 +112,8 @@ class DoneMsg(BaseModel):
 
 
 ServerMessage = Annotated[
-    Union[SessionMsg, TranscriptPartial, TranscriptFinal, ClarifyingQuestion, TokenMsg, RouteCardMsg, ErrorMsg, DoneMsg],
+    Union[SessionMsg, StatusMsg, SessionDeleted, TranscriptPartial, TranscriptFinal, ClarifyingQuestion, TokenMsg,
+          RouteCardMsg, ErrorMsg, DoneMsg],
     Field(discriminator="type"),
 ]
 

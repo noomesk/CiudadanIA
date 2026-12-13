@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Certainty = Literal["alta", "media", "baja"]
 
@@ -14,13 +14,33 @@ DISCLAIMER = (
 
 
 # ---------------------------------------------------------------- Entrada
+class Photo(BaseModel):
+    mime: Literal["image/jpeg", "image/png", "image/webp"]
+    base64: str = Field(max_length=8_000_000, repr=False)  # el límite real (1,5 MB) lo revisa app/pipeline/photo.py
+
+
+class PhotoReading(BaseModel):
+    """Lo que se entiende de la foto de un documento, sin datos personales."""
+    tipo_documento: str = ""
+    entidad_emisora: str = ""
+    asunto_general: str = ""
+    menciona_plazo: bool = False
+
+
 class ChatRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=4000)
+    text: str = Field(default="", max_length=4000)
+    foto: Photo | None = None
     codigo_dane: str | None = Field(default=None, pattern=r"^\d{5}$")
     lat: float | None = Field(default=None, ge=-5, le=14)
     lon: float | None = Field(default=None, ge=-82, le=-66)
     session_token: str | None = None
     answers: list[str] = Field(default_factory=list, max_length=3)
+
+    @model_validator(mode="after")
+    def _text_or_photo(self) -> "ChatRequest":
+        if not self.text.strip() and self.foto is None:
+            raise ValueError("Falta el relato o la foto")
+        return self
 
 
 # ---------------------------------------------------------------- Pasos intermedios
@@ -114,6 +134,9 @@ class RouteCard(BaseModel):
     submateria: str
     rama: str
     certeza: Certainty
+    tipo: Literal["coincidencia", "nueva_verificada", "mas_cercano"] = Field(
+        default="coincidencia", description="De la base, recién hallada en fuentes oficiales, o lo más parecido")
+    documento: PhotoReading | None = None
     emergencia: TriageResult | None = None
     paso_previo: str | None = None
     conciliacion_previa: str = ""

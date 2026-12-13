@@ -39,3 +39,22 @@ def search_documents(vector: str | None, words: list[str], k: int) -> list[dict]
             "select * from buscar_documentos(%s::vector, to_tsquery('spanish', %s), %s)",
             (vector, " | ".join(words), k),
         ).fetchall()
+
+
+def similar_cases(vector: str, k: int = 5) -> list[dict]:
+    with get_pool().connection() as conn:
+        rows = conn.execute("select datos from casos_verificados where estado = 'verificado_auto' "
+                            "order by embedding <=> %s::vector limit %s", (vector, k)).fetchall()
+    return [r["datos"] for r in rows]
+
+
+def save_case(case_id: str, datos: str, herramienta: str, vector: str) -> None:
+    """Una entrada retirada no revive sola; si la ficha oficial cambió, sube la versión."""
+    with get_pool().connection() as conn:
+        conn.execute(
+            "insert into casos_verificados as c (id, datos, herramienta, embedding) "
+            "values (%s, %s::jsonb, %s, %s::vector) on conflict (id) do update set "
+            "version = c.version + (c.datos is distinct from excluded.datos)::int, "
+            "datos = excluded.datos, embedding = excluded.embedding, consultado = now() "
+            "where c.estado <> 'retirado'",
+            (case_id, datos, herramienta, vector))

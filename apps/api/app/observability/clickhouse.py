@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Protocol
@@ -36,6 +37,8 @@ CREATE TABLE IF NOT EXISTS ciudadania_events (
     verify_dropped   UInt16,
     jev_fit          Nullable(Float32),
     procedures_count UInt8,
+    tipo             LowCardinality(String),
+    foto             Bool,
     error_code       LowCardinality(String),
     latency_ms       Map(String, UInt32)
 ) ENGINE = MergeTree ORDER BY (ts, submateria_id)
@@ -64,16 +67,28 @@ class JsonlSink:
 class ClickHouseSink:
     def __init__(self, url: str, user: str, password: str) -> None:
         self.url, self.auth = url.rstrip("/"), (user, password)
+        self._pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="clickhouse")  # no bloquea la respuesta
 
-    def create_table(self) -> None:
-        httpx.post(self.url, params={"query": EVENTS_DDL}, auth=self.auth, timeout=10).raise_for_status()
+    def start(self) -> None:
+        """Crea la tabla sin frenar el arranque: ClickHouse Cloud puede tardar en despertar."""
+        self._pool.submit(self._safe, lambda: httpx.post(
+            self.url, params={"query": EVENTS_DDL}, auth=self.auth, timeout=60).raise_for_status())
 
     def emit(self, event: dict[str, Any]) -> None:
+        self._pool.submit(self._safe, lambda: self._insert(event))
+
+    def _insert(self, event: dict[str, Any]) -> None:
+        # async_insert: ClickHouse agrupa las filas en lotes
+        httpx.post(self.url, params={"query": "INSERT INTO ciudadania_events FORMAT JSONEachRow", "async_insert": 1,
+                                     "wait_for_async_insert": 1, "date_time_input_format": "best_effort"},
+                   content=json.dumps(event, default=str), auth=self.auth, timeout=30).raise_for_status()
+
+    @staticmethod
+    def _safe(fn) -> None:
         try:
-            httpx.post(self.url, params={"query": "INSERT INTO ciudadania_events FORMAT JSONEachRow"},
-                       content=json.dumps(event, default=str), auth=self.auth, timeout=5).raise_for_status()
+            fn()
         except httpx.HTTPError as exc:  # la observabilidad nunca tumba la respuesta
-            log.warning("ClickHouse no disponible: %s", exc)
+            log.warning("ClickHouse no disponible: %s", type(exc).__name__)
 
 
 @lru_cache

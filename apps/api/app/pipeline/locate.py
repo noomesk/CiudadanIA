@@ -104,23 +104,26 @@ def from_directory(store: LocalStore, code: str, codigo_dane: str) -> Office | N
 
 def run(store: LocalStore, decision: RouteDecision, codigo_dane: str | None,
         lat: float | None, lon: float | None) -> Office | None:
-    first = [d.codigo for d in decision.primera_puerta]
+    doors = [d.codigo for d in decision.primera_puerta]
+    first = doors
     others = [d.codigo for d in decision.otras_puertas]
     if decision.remitir_a_persona:  # se le recomienda hablar con una persona: esa sede va primero
-        first = ["PER", "CJU", *first]
+        first = ["PER", "CJU", *doors]
 
-    def other_door(office: Office) -> Office:
+    def label(office: Office) -> Office:
+        if office.tipo in doors:
+            return office
         note = f"Esta sede es de otra puerta que también puede orientarle: {store.door_name(office.tipo)}."
         return office.model_copy(update={"nota": _join(note, office.nota)})
 
     if lat is not None and lon is not None:
-        for codes, max_km, wrap in ((first, MAX_KM, None), (others, MAX_KM, other_door), (first, None, None)):
+        for codes, max_km in ((first, MAX_KM), (others, MAX_KM), (first, None)):
             for code in codes:
                 if found := nearest(store, code, lat, lon, max_km=max_km):
-                    return wrap(found[0]) if wrap else found[0]
+                    return label(found[0])
     if codigo_dane:
-        for codes, wrap in ((first, None), (others, other_door)):
+        for codes in (first, others):
             for code in codes:
                 if office := from_directory(store, code, codigo_dane):
-                    return wrap(office) if wrap else office
+                    return label(office)
     return None

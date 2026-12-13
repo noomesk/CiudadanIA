@@ -62,7 +62,7 @@ async def test_without_jev_nothing_unconfirmed_is_shown(monkeypatch):
         return None
     monkeypatch.setattr(jev, "ask", down)
     ext = make_ext("FUERA_DE_ALCANCE", hechos=["quiere declarar renta"], busqueda="declaración de renta")
-    assert await contrast.official(ext, [_doc("a")]) == ([], [])
+    assert await contrast.official(ext, [_doc("a")], []) == ([], [])
 
 
 async def test_out_of_taxonomy_uses_confirmed_guides(store, mock_llm, monkeypatch):

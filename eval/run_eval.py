@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "apps" / "api"))
 
 from app.db.local_store import get_store  # noqa: E402
 from app.llm.client import LLMError, get_llm  # noqa: E402
-from app.pipeline import extract, orchestrator, route, triage  # noqa: E402
+from app.pipeline import extract, orchestrator, refine, route, triage  # noqa: E402
 from app.rag.retriever import get_retriever  # noqa: E402
 from app.utils.text import norm  # noqa: E402
 
@@ -58,7 +58,7 @@ async def evaluate(case: dict, store, llm) -> dict:
                     raise
                 await asyncio.sleep(2 * (attempt + 1))
         ev = await orchestrator.gather_evidence(orchestrator.Deps(store, llm, get_retriever()), ext, case["relato"])
-        decision = route.run(store, ev.ext, case["relato"])
+        decision = refine.apply(route.run(store, ev.ext, case["relato"]), ev.case)
         reglas = " ".join(r.split(" (")[0] for r in decision.reglas_aplicadas)
         card, sid, conf = orchestrator.assemble_card(decision, ev, None), ev.ext.submateria_id, ev.ext.confianza
     first, others = doors(card, store)

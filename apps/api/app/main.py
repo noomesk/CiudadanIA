@@ -8,6 +8,7 @@ from app.api import chat_sse, health, offices, ws
 from app.config import get_settings
 from app.db.local_store import get_store
 from app.db.postgres import get_pool
+from app.observability.clickhouse import ClickHouseSink, get_sink
 from app.rules.engine import default_rules
 
 
@@ -18,6 +19,8 @@ async def lifespan(_: FastAPI):
     s = get_settings()
     if s.db_backend == "postgres" and s.database_url:
         get_pool()    # abre la conexión antes de la primera consulta
+    if isinstance(sink := get_sink(), ClickHouseSink):
+        sink.start()
     yield
 
 

@@ -24,6 +24,8 @@ class Procedure(BaseModel):
     nombre: str
     entidad: str
     proposito: str = ""
+    orden: str = ""
+    estado: str = ""
     url: str
 
 
@@ -38,7 +40,7 @@ async def search_procedures(query: str, limit: int = 6) -> list[Procedure]:
     query = " ".join(query.split()[:6])
     if not s.croma_api_key or not query:
         return []
-    cache, key = get_redis(), f"croma:suit:{digest(query.lower(), limit)}"
+    cache, key = get_redis(), f"croma:suit2:{digest(query.lower(), limit)}"
     if cache and (hit := await cache.get_json(key)) is not None:
         return [Procedure(**p) for p in hit]
     try:
@@ -50,7 +52,8 @@ async def search_procedures(query: str, limit: int = 6) -> list[Procedure]:
             rows = r.json()["data"]["results"]
         found = [
             Procedure(id=str(x["id"]), nombre=x["name"].strip(), entidad=(x.get("entity_name") or "").strip(),
-                      proposito=(x.get("purpose") or "").strip()[:500], url=x["official_url"])
+                      proposito=(x.get("purpose") or "").strip()[:500], url=x["official_url"],
+                      orden=x.get("entity_order") or "", estado=x.get("state") or "")
             for x in rows if is_official(x.get("official_url")) and x.get("name")
         ]
     except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:

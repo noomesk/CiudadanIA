@@ -9,14 +9,16 @@ from collections.abc import AsyncIterator
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, status
 from pydantic import ValidationError
 
-from app.api.security import RATE_LIMIT_MESSAGE, origin_allowed, sessions
+from app.api.security import RATE_LIMIT_MESSAGE, client_ip, origin_allowed, sessions
 from app.pipeline import orchestrator
 from app.schemas.ws import (
     AudioChunk,
     AudioEnd,
+    DeleteSession,
     DoneMsg,
     ErrorMsg,
     LocationMsg,
+    SessionDeleted,
     SessionMsg,
     StartSession,
     TextMsg,
@@ -45,13 +47,14 @@ async def ws_endpoint(ws: WebSocket) -> None:
     audio_q: asyncio.Queue[bytes | None] | None = None
     stt_task: asyncio.Task | None = None
 
-    async def run_pipeline(text: str, mode: str) -> None:
+    async def run_pipeline(text: str, mode: str, **extra) -> None:
         assert token is not None
-        if not await sessions.allow(token):
+        if not await sessions.allow(token, client_ip(ws)):
             await _send(ws, ErrorMsg(code="rate_limited", message=RATE_LIMIT_MESSAGE))
             await _send(ws, DoneMsg())
             return
-        inp = orchestrator.PipelineInput(text=text, session_token=token, channel="ws", mode=mode, **location)
+        inp = orchestrator.PipelineInput(text=text, session_token=token, channel="ws", mode=mode,
+                                         **location, **extra)
         async for msg in orchestrator.run(inp):
             await _send(ws, msg)
 
@@ -90,7 +93,11 @@ async def ws_endpoint(ws: WebSocket) -> None:
             if isinstance(msg, LocationMsg):
                 location = msg.model_dump(exclude={"type"}, exclude_none=True)
             elif isinstance(msg, TextMsg):
-                await run_pipeline(msg.text, "text")
+                await run_pipeline(msg.text, "text", foto=msg.foto, answers=msg.answers)
+            elif isinstance(msg, DeleteSession):
+                await sessions.delete(token)
+                token, location = None, {}
+                await _send(ws, SessionDeleted())
             elif isinstance(msg, AudioChunk):
                 if audio_q is None:
                     audio_q = asyncio.Queue(maxsize=MAX_AUDIO_CHUNKS)

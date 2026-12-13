@@ -1,6 +1,6 @@
 """Orquestador: encadena los 8 pasos y emite eventos del protocolo (SSE y WebSocket).
 
-Orden de eventos: [clarifying_question] -> route_card -> token* -> done
+Orden de eventos: status* -> [clarifying_question] -> route_card -> token* -> done
 (o route_card de emergencia -> token* -> done, o error -> done).
 """
 from __future__ import annotations
@@ -18,19 +18,37 @@ from app.config import get_settings
 from app.db.local_store import LocalStore, get_store
 from app.llm.client import LLMClient, LLMError, get_llm
 from app.observability.anonymize import hash_session
+from app.integrations import croma
 from app.integrations.croma import Procedure
-from app.pipeline import clarify, compose, contrast, extract, locate, retrieve, route, triage, verify_log
-from app.rag.retriever import Doc, Retriever, get_retriever
+from app.pipeline import (
+    clarify, compose, contrast, extract, locate, photo, refine, retrieve, route, triage, verify_log,
+)
+from app.rag.retriever import Doc, LexicalRetriever, Retriever, get_retriever
 from app.rules.engine import default_rules, rescue
-from app.schemas.models import Extraction, RouteCard, RouteDecision, Source
-from app.schemas.ws import LLM_FAILURE_MESSAGE, ClarifyingQuestion, DoneMsg, ErrorMsg, RouteCardMsg, TokenMsg
+from app.schemas.models import Extraction, Photo, RouteCard, RouteDecision, Source
+from app.schemas.ws import (
+    LLM_FAILURE_MESSAGE, ClarifyingQuestion, DoneMsg, ErrorMsg, RouteCardMsg, StatusMsg, TokenMsg,
+)
 
 _SENTENCE_END = re.compile(r"((?<=[.!?])[ \t]+|\n+)")
+
+
+# Textos neutros de espera (spec 03 R7)
+RECEIVED = StatusMsg(stage="recibido", text="Con mucho gusto. Ya estoy revisando su caso.")
+READING = StatusMsg(stage="leyendo_foto", text="Estoy mirando el documento para entender de qué se trata.")
+SEARCHING = StatusMsg(stage="buscando", text="Estoy buscando en las rutas de justicia del Ministerio de Justicia.")
+WRITING = StatusMsg(stage="redactando", text="Listo, ya casi. Le explico en palabras sencillas.")
+WAITING = [StatusMsg(stage="consultando_fuentes", text=t) for t in (
+    "Un momento, por favor. Lo estoy buscando en fuentes oficiales.",
+    "Estoy confirmando que la información venga de fuentes oficiales.",
+    "Sigo con su consulta. Ya casi tengo a dónde puede acudir.",
+)]
 
 
 @dataclass
 class PipelineInput:
     text: str
+    foto: Photo | None = None
     codigo_dane: str | None = None
     lat: float | None = None
     lon: float | None = None
@@ -58,6 +76,8 @@ class Evidence:
     fit: float | None = None
     guides: list[Doc] = field(default_factory=list)
     procedures: list[Procedure] = field(default_factory=list)
+    case: Procedure | None = None  # entrada verificada que responde un tema fuera de la taxonomía
+    tipo: str = "coincidencia"
 
 
 async def gather_evidence(deps: Deps, ext: Extraction, relato: str) -> Evidence:
@@ -69,8 +89,33 @@ async def gather_evidence(deps: Deps, ext: Extraction, relato: str) -> Evidence:
     ev = Evidence(ext=contrast.cap_confidence(ext, fit), found=found, fit=fit)
     if contrast.needs_official(ext, fit):
         docs = await asyncio.to_thread(retrieve.guides, deps.retriever, ext)
-        ev.guides, ev.procedures = await contrast.official(ext, docs)
+        # Primero lo que ya se verificó antes; Croma solo si eso no alcanza.
+        ev.guides, ev.procedures = await contrast.official(ext, docs, await refine.find(ext))
+        if not ev.procedures and (fresh := await croma.search_procedures(ext.busqueda)):
+            _, ev.procedures = await contrast.official(ext, [], fresh)
+            for p in ev.procedures:
+                refine.save_in_background(p)
+            ev.tipo = "nueva_verificada"
+        if ext.submateria_id == "FUERA_DE_ALCANCE":
+            ev.case = next((p for p in ev.procedures if refine.verified(p)), None)
+        if ev.case is None:
+            ev.tipo = "mas_cercano"
     return ev
+
+
+async def _waiting(task: asyncio.Task, every_s: float, limit_s: float) -> AsyncIterator[StatusMsg]:
+    """Emite mensajes distintos mientras `task` trabaja. Al pasar `limit_s` la cancela."""
+    end, i = time.monotonic() + limit_s, 0
+    try:
+        while (left := end - time.monotonic()) > 0:
+            if (await asyncio.wait({task}, timeout=min(every_s, left)))[0]:
+                return
+            if i < len(WAITING):
+                yield WAITING[i]
+                i += 1
+    finally:
+        if not task.done():
+            task.cancel()
 
 
 def assemble_card(decision: RouteDecision, ev: Evidence, office) -> RouteCard:
@@ -87,7 +132,7 @@ def assemble_card(decision: RouteDecision, ev: Evidence, office) -> RouteCard:
     suit = [Source(titulo=f"Trámite oficial · {p.nombre} ({p.entidad})", ref=f"Croma/SUIT {p.id}", url=p.url)
             for p in procedures]
     return RouteCard(
-        submateria_id=decision.submateria_id, submateria=decision.submateria, rama=decision.rama,
+        tipo=ev.tipo, submateria_id=decision.submateria_id, submateria=decision.submateria, rama=decision.rama,
         certeza=decision.certeza, paso_previo=decision.paso_previo,
         conciliacion_previa=decision.conciliacion_previa, primera_puerta=decision.primera_puerta,
         otras_puertas=decision.otras_puertas, si_no_hay_acuerdo=decision.si_no_hay_acuerdo,
@@ -142,9 +187,35 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     }
     stats = {"verify_dropped": 0}
 
+    yield RECEIVED
+    relato, document = inp.text, None
+
+    # 0 · Foto: se lee y se descarta; de aquí en adelante solo viaja la descripción sin datos personales
+    if inp.foto:
+        event["foto"] = True
+        yield READING
+        try:
+            photo.check(inp.foto)
+            document = photo.clean(await asyncio.wait_for(deps.llm.read_photo(inp.foto), s.extract_timeout_s))
+            if not document.tipo_documento:
+                raise photo.PhotoError("photo_unreadable", "No logramos leer el documento. Tome la foto con más luz "
+                                                           "o cuéntenos con sus palabras qué dice.")
+            relato = f"{relato}\n{photo.as_text(document)}".strip()
+        except (photo.PhotoError, LLMError, TimeoutError) as exc:
+            document = None
+            if not relato.strip():
+                known = isinstance(exc, photo.PhotoError)
+                code = exc.code if known else "llm_unavailable"
+                yield ErrorMsg(code=code, message=exc.message if known else LLM_FAILURE_MESSAGE, fallback="guided_mode")
+                verify_log.log_event({**event, "error_code": code, "latency_ms": lat})
+                yield DoneMsg()
+                return
+        finally:
+            inp.foto = None
+
     # 1 · Triage
     t = time.perf_counter()
-    tri = triage.run(inp.text)
+    tri = triage.run(relato)
     t = mark("triage", t)
     event.update(triage_triggered=tri.triggered, triage_reasons=tri.reasons)
     if tri.triggered and s.triage_stops_flow:
@@ -167,8 +238,8 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
 
     # 2 · Extracción (LLM rápido)
     try:
-        ext = await extract.run(deps.llm, inp.text, inp.answers)
-    except LLMError:
+        ext = await asyncio.wait_for(extract.run(deps.llm, relato, inp.answers), s.extract_timeout_s)
+    except (LLMError, TimeoutError):
         yield ErrorMsg(code="llm_unavailable", message=LLM_FAILURE_MESSAGE, fallback="guided_mode")
         lat["total"] = int((time.perf_counter() - t0) * 1000)
         verify_log.log_event({**event, "error_code": "llm_unavailable", "latency_ms": lat})
@@ -177,18 +248,27 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     t = mark("extract", t)
 
     # 4 · Fuentes y contraste con Jev y Croma
-    ev = await gather_evidence(deps, ext, inp.text)
+    yield SEARCHING
+    task = asyncio.create_task(gather_evidence(deps, ext, relato))
+    async for msg in _waiting(task, s.waiting_every_s, s.evidence_budget_s):
+        yield msg
+    if task.done():
+        ev = task.result()
+    else:  # se acabó el tiempo: lo más cercano con los datos locales
+        ext = rescue(ext, relato)
+        ev = Evidence(ext=ext, found=retrieve.run(LexicalRetriever(deps.store), deps.store, ext, relato),
+                      tipo="mas_cercano")
     ext = ev.ext
-    event.update(jev_fit=ev.fit, procedures_count=len(ev.procedures))
+    event.update(jev_fit=ev.fit, procedures_count=len(ev.procedures), tipo=ev.tipo)
     t = mark("evidence", t)
 
     # 5 · Ruta (motor determinista) — va antes de clarify porque la certeza sale del motor
-    decision = route.run(deps.store, ext, inp.text)
+    decision = refine.apply(route.run(deps.store, ext, relato), ev.case)
     t = mark("route", t)
 
     # 3 · Aclaración
     has_loc = inp.lat is not None or bool(inp.codigo_dane)
-    questions = [] if inp.answers else clarify.run(ext, decision, s.clarify_confidence_threshold, has_loc)
+    questions = [] if inp.answers or ev.case else clarify.run(ext, decision, s.clarify_confidence_threshold, has_loc)
     t = mark("clarify", t)
     if questions:
         yield ClarifyingQuestion(questions=questions)
@@ -198,10 +278,16 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     t = mark("locate", t)
 
     card = assemble_card(decision, ev, office)
+    if document:
+        card.documento = document
+        if document.menciona_plazo:
+            card.notas.append("El documento menciona un plazo; revíselo con atención.")
     yield RouteCardMsg(card=card)
 
-    # 7 · Redacción + 8 · verificación por frase
-    async for piece in _stream_verified(compose.run(deps.llm, card, inp.text), card, stats):
+    # 7 · Redacción + 8 · verificación por frase, dentro del tiempo que quede
+    yield WRITING
+    left = max(1.0, s.turn_budget_s - (time.perf_counter() - t0))
+    async for piece in _stream_verified(compose.run(deps.llm, card, relato, left), card, stats):
         yield TokenMsg(text=piece)
     mark("compose", t)
 

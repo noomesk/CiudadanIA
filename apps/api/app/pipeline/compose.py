@@ -4,6 +4,8 @@ Si el LLM falla, se usa una plantilla determinista con los mismos datos de la ta
 """
 from __future__ import annotations
 
+import asyncio
+import time
 from collections.abc import AsyncIterator
 
 from app.llm.client import LLMClient, LLMError
@@ -41,13 +43,21 @@ def template_text(card: RouteCard) -> str:
     return "\n".join(l.replace("..", ".") for l in lines) + "\n"
 
 
-async def run(llm: LLMClient, card: RouteCard, relato: str) -> AsyncIterator[str]:
-    """Emite trozos de texto. Si el LLM falla a mitad, completa con la plantilla."""
-    emitted = False
+CUT_TEXT = "\nEn la tarjeta está la ruta completa.\n"
+
+
+async def run(llm: LLMClient, card: RouteCard, relato: str, budget_s: float = 55.0) -> AsyncIterator[str]:
+    """Emite trozos de texto. Si el LLM falla o se acaba el tiempo antes de empezar, usa la plantilla."""
+    emitted, end = False, time.monotonic() + budget_s
+    stream = llm.compose_stream(card, relato)
     try:
-        async for chunk in llm.compose_stream(card, relato):
+        while True:
+            chunk = await asyncio.wait_for(anext(stream), max(0.01, end - time.monotonic()))
             emitted = True
             yield chunk
-    except LLMError:
-        if not emitted:
-            yield template_text(card)
+    except StopAsyncIteration:
+        return
+    except (LLMError, TimeoutError):
+        yield CUT_TEXT if emitted else template_text(card)
+    finally:
+        await stream.aclose()

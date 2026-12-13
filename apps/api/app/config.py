@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     llm_provider: Literal["auto", "anthropic", "mock"] = "auto"
     anthropic_api_key: str = ""
     model_fast: str = "claude-haiku-5-5"
-    model_smart: str = "claude-opus-5-5"
+    model_smart: str = "claude-sonnet-5-5"  # spec 03 R6
     llm_timeout_s: float = 30.0
 
     # RAG
@@ -49,11 +49,17 @@ class Settings(BaseSettings):
 
     # Seguridad
     allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
-    rate_limit_per_min: int = 20
+    rate_limit_per_min: int = 20          # por sesión
+    rate_limit_ip_per_min: int = 60       # por IP (con hash): varias personas pueden compartir una red
+    trust_proxy: bool = False             # True solo detrás de un proxy que escriba x-forwarded-for (Vercel)
 
     # Pipeline
     clarify_confidence_threshold: float = 0.6
     triage_stops_flow: bool = True
+    extract_timeout_s: float = 20.0
+    evidence_budget_s: float = 30.0       # spec 03: espera máxima por fuentes oficiales
+    turn_budget_s: float = 55.0           # spec 03 R8: ninguna respuesta pasa de 60 s
+    waiting_every_s: float = 6.0
 
     @property
     def origins(self) -> list[str]:

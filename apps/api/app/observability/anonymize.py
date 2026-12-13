@@ -31,7 +31,7 @@ ALLOWED_FIELDS = {
     "ts", "session_hash", "channel", "mode", "llm_provider", "triage_triggered", "triage_reasons",
     "submateria_id", "rama", "certeza", "primary_doors", "referred", "clarify_count", "has_location",
     "codigo_dane", "has_office", "rules_applied", "verify_dropped", "error_code", "latency_ms",
-    "rules_version", "jev_fit", "procedures_count",
+    "rules_version", "jev_fit", "procedures_count", "tipo", "foto",
 }
 
 
