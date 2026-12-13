@@ -161,13 +161,14 @@ FROM ciudadania_interacciones
 WHERE toDate(ts, 'America/Bogota') BETWEEN {{desde:Date}} AND {{hasta:Date}}
 GROUP BY dia, tipo, entidad, sede_id, codigo_dane, departamento, linea
 LIMIT {MAX_FILAS}"""
+# El alias "ts" (texto) taparía la columna: el filtro y el orden van sobre e.ts (DateTime).
 SQL_FILAS = f"""
-SELECT toString(ts) AS ts, session_hash, mode, via, channel, submateria_id, rama, materia, primary_doors, other_doors,
+SELECT toString(e.ts) AS ts, session_hash, mode, via, channel, submateria_id, rama, materia, primary_doors, other_doors,
        codigo_dane, departamento, rules_applied, triage_triggered, primer_nivel, canal, croma, proteccion, etapa,
        contraparte_rol, acciones, clarify_count, error_code, latency_ms, tokens, calls, calls_ms, calls_err, llm_calls,
        cost_usd, resultado, tipo
-FROM ciudadania_events WHERE ts >= now() - INTERVAL {{h:UInt32}} HOUR
-ORDER BY ts LIMIT {MAX_FILAS}"""
+FROM ciudadania_events AS e WHERE e.ts >= now() - INTERVAL {{h:UInt32}} HOUR
+ORDER BY e.ts LIMIT {MAX_FILAS}"""
 
 
 class ClickHouse:

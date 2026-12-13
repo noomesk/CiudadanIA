@@ -36,7 +36,7 @@
 <header>
   <h1>EntiApp · monitor del backend <span class="muted">(propuesta de prueba)</span></h1>
   <div>Ventana:
-    <select id="horas"><option value="1">1 h</option><option value="6">6 h</option><option value="24" selected>24 h</option><option value="168">7 días</option></select>
+    <select id="horas"><option value="1">1 h</option><option value="6">6 h</option><option value="24" selected>24 h</option><option value="168">7 días</option><option value="720">30 días</option></select>
     <button id="recargar">Recargar</button> <span id="estado" class="muted"></span>
   </div>
 </header>
@@ -102,12 +102,41 @@ function tablero(m, t) {
     table(p.acciones, [["accion","acción"],["n","turnos"]], "n"))));
 }
 
+// Impacto ciudadano y toques del front: lo mismo que /v1/publico/metricas/*, con conteos exactos (interno).
+const TOQUE = { clic_mapa: "abrió el mapa", clic_sede: "tocó una sede", como_llegar: "pidió cómo llegar",
+  abrir_puertas: "abrió sus opciones", llamar_linea: "llamó a una línea", llamar_sede: "llamó a una sede" };
+const sinOtros = (rows) => (rows || []).filter((r) => !r.otros);
+function impacto(m, i) {
+  if (!i) { m.append(card("Impacto ciudadano", $("p", { className: "bad" }, "El almacén de eventos no respondió."), true)); return; }
+  const r = i.resumen, t = i.toques;
+  m.append(card(`Impacto ciudadano · ${i.desde} a ${i.hasta} (fuente: ${i.fuente}; conteos exactos, uso interno)`, kpis([
+    [r.consultas, "consultas"], [r.con_ruta, "con ruta"], [r.con_pregunta_de_aclaracion, "con pregunta de aclaración"],
+    [r.proteccion_o_emergencia, "protección o emergencia"], [r.con_croma, "con Croma"], [r.con_municipio, "con municipio"],
+    [t ? t.interacciones : null, "toques en el front"]]), true));
+  m.append(card("Consultas por día", columnas(i.series.map((p) => ({ dia: p.inicio, n: Number(p.consultas) || 0 })), "dia", "consultas")));
+  m.append(card("Toques del front por día", t ? columnas(t.por_periodo.map((p) => ({ dia: p.inicio, n: Number(p.interacciones) || 0 })), "dia", "toques")
+    : $("p", { className: "bad" }, "Sin datos de toques.")));
+  m.append(card("Entidades impactadas (primera puerta)", table(sinOtros(i.entidades.primera), [["nombre","entidad"],["entidad","código"],["consultas","consultas"]], "consultas")));
+  m.append(card("Entidades siguientes", table(sinOtros(i.entidades.siguientes), [["nombre","entidad"],["consultas","consultas"]], "consultas")));
+  m.append(card("Categorías (materia)", table(sinOtros(i.materias.materias), [["nombre","materia"],["consultas","consultas"]], "consultas")));
+  m.append(card("Casos (submateria)", table(sinOtros(i.materias.submaterias).slice(0, 15), [["nombre","submateria"],["submateria","código"],["consultas","consultas"]], "consultas")));
+  m.append(card("Municipios", $("div", {}, table(sinOtros(i.municipios.lugares).slice(0, 15), [["municipio","municipio"],["departamento","departamento"],["consultas","consultas"]], "consultas"),
+    $("p", { className: "muted" }, `Sin ubicación: ${fmt(i.municipios.sin_ubicacion)}`))));
+  if (t) {
+    m.append(card("Toques en el front por tipo", table(t.por_tipo.map((x) => ({ ...x, que: TOQUE[x.tipo] || x.tipo })), [["que","qué hizo la persona"],["interacciones","toques"]], "interacciones")));
+    m.append(card("Toques por entidad", table(sinOtros(t.por_entidad), [["nombre","entidad"],["interacciones","toques"]], "interacciones")));
+    m.append(card("Sedes más buscadas", table(sinOtros(t.por_sede).slice(0, 15), [["nombre","sede"],["entidad","entidad"],["municipio","municipio"],["interacciones","toques"]], "interacciones")));
+    m.append(card("Líneas llamadas desde la app", table(t.lineas, [["linea","línea"],["llamadas","llamadas"]], "llamadas")));
+  }
+}
+
 async function load() {
   const estado = document.getElementById("estado"); estado.textContent = "cargando…";
   const r = await fetch(`/monitor/datos?horas=${document.getElementById("horas").value}`, { credentials: "same-origin" });
   if (!r.ok) { estado.textContent = `error ${r.status}`; return; }
   const d = await r.json(), ch = d.clickhouse, pg = d.postgres, m = document.getElementById("main");
   m.replaceChildren();
+  impacto(m, d.impacto);
   tablero(m, d.tablero);
   if (!d.clickhouse_configurado) m.append(card("ClickHouse", $("p", { className: "muted" }, "Sin CLICKHOUSE_URL: el tablero de arriba usa el archivo local var/events.jsonl. Las secciones de ClickHouse se omiten."), true));
   const s = d.clickhouse_configurado ? (ch.resumen || [])[0] : null;

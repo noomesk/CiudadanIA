@@ -460,3 +460,27 @@ def test_voice_requests_are_recorded_without_the_text(client, monkeypatch):
     ev = [e for e in sent if e.get("mode") == "voz"]
     assert len(ev) == 1 and ev[0]["resultado"] == "no_configurada"
     assert "comisar" not in json.dumps(ev) and "tok-secreto-123" not in json.dumps(ev)
+
+
+def test_monitor_muestra_impacto_y_toques_exactos(archivos, client, monkeypatch):
+    """/monitor trae lo mismo que la API pública, pero sin suprimir (es interno): 2 consultas y 1 toque se ven."""
+    monkeypatch.setattr(get_settings(), "monitor_password", "clave-de-prueba")
+    from app.api import monitor
+
+    monkeypatch.setattr(monitor, "get_almacen", lambda: Local(archivos.eventos, archivos.interacciones))
+    archivos.escribir([_turno() for _ in range(2)])
+    archivos.escribir([{"ts": _ts(), "tipo": "llamar_linea", "entidad": "", "sede_id": "", "codigo_dane": "",
+                        "departamento": "", "linea": "155", "session_hash": "x" * 16}], archivos.interacciones)
+    i = client.get("/monitor/datos?horas=24", auth=("monitor", "clave-de-prueba")).json()["impacto"]
+    assert i["resumen"]["consultas"] == 2 and i["toques"]["interacciones"] == 1
+    assert i["entidades"]["primera"][0]["consultas"] == 2 and i["toques"]["lineas"] == [{"linea": "155", "llamadas": 1}]
+    assert "<" not in json.dumps(i)  # nada suprimido
+    # La API pública, con los mismos datos, sí suprime
+    assert client.get("/v1/publico/metricas/resumen").json()["datos"]["consultas"] == "<5"
+    assert "Impacto ciudadano" in client.get("/monitor", auth=("monitor", "clave-de-prueba")).text
+
+
+def test_sql_del_tablero_filtra_por_la_columna_y_no_por_el_alias():
+    """En ClickHouse, "toString(ts) AS ts" tapa la columna: "WHERE ts >= now()" comparaba texto con fecha y /monitor
+    decía "El almacén de eventos no respondió". El filtro y el orden van sobre e.ts."""
+    assert "WHERE e.ts >=" in almacen.SQL_FILAS and "ORDER BY e.ts" in almacen.SQL_FILAS
