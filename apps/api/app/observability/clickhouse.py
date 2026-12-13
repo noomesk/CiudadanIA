@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -108,6 +109,11 @@ class JsonlSink:
 
 
 class ClickHouseSink:
+    # ClickHouse Cloud se duerme sin uso: la primera petición tras despertar puede fallar. Se reintenta con estas
+    # esperas (segundos) antes de contarlo como respaldo; si no, /v1/servicios queda "degradado" tras cada arranque.
+    ESPERAS_DDL: tuple[float, ...] = (2.0, 5.0, 15.0)
+    ESPERAS_INSERT: tuple[float, ...] = (1.0, 3.0)
+
     def __init__(self, url: str, user: str, password: str, table: str = "ciudadania_events",
                  ddl: str = EVENTS_DDL, columns: list[str] | None = None) -> None:
         self.url, self.auth = url.rstrip("/"), (user, password)
@@ -121,10 +127,10 @@ class ClickHouseSink:
             for q in [self.ddl, *(f"ALTER TABLE {self.table} ADD COLUMN IF NOT EXISTS {c}" for c in self.columns)]:
                 httpx.post(self.url, params={"query": q}, auth=self.auth, timeout=60).raise_for_status()
 
-        self._pool.submit(self._safe, ddl)
+        self._pool.submit(self._safe, ddl, self.ESPERAS_DDL)
 
     def emit(self, event: dict[str, Any]) -> None:
-        self._pool.submit(self._safe, lambda: self._insert(event))
+        self._pool.submit(self._safe, lambda: self._insert(event), self.ESPERAS_INSERT)
 
     def _insert(self, event: dict[str, Any]) -> None:
         # async_insert: ClickHouse agrupa las filas en lotes
@@ -135,16 +141,21 @@ class ClickHouseSink:
                    content=json.dumps(event, default=str), auth=self.auth, timeout=30).raise_for_status()
 
     @staticmethod
-    def _safe(fn) -> None:
+    def _safe(fn, esperas: tuple[float, ...] = ()) -> None:
         from app.observability import usage
 
-        try:
-            fn()
-        except httpx.HTTPError as exc:  # la observabilidad nunca tumba la respuesta
-            log.warning("ClickHouse no disponible: %s", type(exc).__name__)
-            usage.fallback("clickhouse")
+        for intento in range(len(esperas) + 1):
+            try:
+                fn()
+            except httpx.HTTPError as exc:  # la observabilidad nunca tumba la respuesta
+                if intento < len(esperas):
+                    time.sleep(esperas[intento])  # corre en el hilo de ClickHouse, no en el de la respuesta
+                    continue
+                log.warning("ClickHouse no disponible: %s", type(exc).__name__)
+                usage.fallback("clickhouse")
+                return
+            usage.ok("clickhouse")
             return
-        usage.ok("clickhouse")
 
 
 @lru_cache

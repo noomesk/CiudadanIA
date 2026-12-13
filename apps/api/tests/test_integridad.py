@@ -178,10 +178,30 @@ async def test_saved_cases_unavailable_is_empty(monkeypatch):
 def test_clickhouse_down_never_blocks_the_answer():
     import time
     sink = ClickHouseSink("http://127.0.0.1:9", "u", "p")
+    sink.ESPERAS_INSERT = ()  # sin esperas de reintento en la prueba
     t = time.perf_counter()
     sink.emit({"ts": "2026-12-12T00:00:00Z"})
     assert time.perf_counter() - t < 0.05  # se envía en segundo plano
     sink._pool.shutdown(wait=True)  # y el error no se propaga
+
+
+def test_clickhouse_reintenta_al_despertar(monkeypatch):
+    """La primera petición tras despertar falla: se reintenta y no cuenta como respaldo."""
+    from app.observability import usage
+    intentos = []
+
+    def fn():
+        intentos.append(1)
+        if len(intentos) < 2:
+            raise httpx.ConnectError("despertando")
+    antes = usage.snapshot()["clickhouse"].respaldo if "clickhouse" in usage.snapshot() else 0
+    ClickHouseSink._safe(fn, (0.0, 0.0))
+    assert len(intentos) == 2 and usage.snapshot()["clickhouse"].respaldo == antes
+
+    def siempre():
+        raise httpx.ConnectError("caído")
+    ClickHouseSink._safe(siempre, (0.0,))
+    assert usage.snapshot()["clickhouse"].respaldo == antes + 1
 
 
 async def test_every_service_down_still_gives_a_card(monkeypatch, store, mock_llm):
