@@ -147,3 +147,20 @@ Detalle en `investigacion/requisitos-habilitantes-12dic.md`.
   1. Un verificador independiente por grupo, con Croma: 9 fichas bien, 59 corregidas, 3 retiradas y 22 errores graves resueltos.
   2. Una revisión automática de lenguaje, coherencia y campos vacíos: 0 errores.
 - **Taxonomía:** se corrigieron 19 submaterias (conciliación, paso previo y notas), por ejemplo restitución de inmueble sin conciliar y querellas con conciliación obligatoria. El acierto con los 120 casos no cambió.
+
+## 10. Códigos que se repiten entre tablas (para el backend)
+
+Hay tres siglas que significan cosas distintas según la tabla. Siempre cruza un código junto con el campo donde aparece, nunca suelto.
+
+| Sigla | Como rama (`id_rama`) | Como entidad (`*_puertas_codigos`) | En la matriz vieja (`materia_id`) |
+|---|---|---|---|
+| COM | Consumidor | Comisaría de familia | — |
+| POL | Policía y convivencia | Policía Nacional | — |
+| CON | Constitucional | — | Consumo |
+| FAM, SPD | Familia, Servicios públicos | — | Familia, Servicios públicos (con otro alcance) |
+
+- La puerta se decide con `taxonomia_submaterias.csv`: `primera_puerta_codigos`, `otras_puertas_codigos` y `si_no_hay_acuerdo`. No con `ruta`: 35 submaterias tienen ruta "nueva".
+- `matriz_materias_entidades.csv` es la matriz anterior de 12 materias. Sirve de referencia, no para decidir la puerta.
+- En `geo/`, SSO es la Superintendencia de Sociedades. En la taxonomía, SSO es la rama Salud y seguridad social.
+- Código nuevo: COLP = Colpensiones o fondo privado de pensiones (primera puerta de SSO03). Tiene 152 sedes en `geo/base_entidades.csv`.
+- Respaldo nuevo (Ley 2220 de 2022 arts. 11 a 13): PER (personería) y JCM (juez civil o promiscuo municipal) quedan en `otras_puertas_codigos` de FAM01, FAM02, CIV01, CIV02, CIV04, CIV05, LAB01, LAB03, LAB04 y LAB05. La app debe mostrarlos cuando el municipio no tiene la primera puerta.
