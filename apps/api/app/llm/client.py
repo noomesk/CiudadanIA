@@ -83,6 +83,7 @@ class AnthropicLLM:
         self.client = anthropic.AsyncAnthropic(timeout=s.llm_timeout_s, max_retries=1, **kwargs)
         self.model_fast = s.model_fast
         self.model_smart = s.model_smart
+        self.model_case = s.model_case
         self.compose_effort = s.compose_effort
         self.data_dir = s.data_dir
 
@@ -133,8 +134,9 @@ class AnthropicLLM:
         a = self._anthropic
         try:
             resp = await self.client.messages.parse(
-                model=self.model_fast,
+                model=self.model_case,
                 max_tokens=3000,
+                output_config={"effort": "medium"},
                 system=(PROMPTS / "caso.md").read_text(encoding="utf-8"),
                 messages=[{"role": "user", "content": case_user_text(consulta, evidencia)}],
                 output_format=CasoPropuesta,
