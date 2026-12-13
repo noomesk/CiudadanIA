@@ -73,3 +73,33 @@ class _Fake:
 def test_tratos_de_palabra_y_preguntas_no_son_avance_del_caso(texto):
     from app.pipeline.etapa import detectar
     assert detectar(texto) is None
+
+
+@pytest.mark.parametrize("texto,esperado", [
+    ("Ya agoté la conciliación con mi exjefe y nada", "sin_acuerdo"),
+    ("Ya fuimos a la inspección de trabajo y no hubo arreglo", "sin_acuerdo"),
+    ("Tengo la constancia de no acuerdo, ¿y ahora?", "sin_acuerdo"),
+    ("Ya intenté conciliar y no se pudo", "sin_acuerdo"),
+    ("El papá no fue a la citación de la comisaría", "sin_acuerdo"),
+    ("Conciliamos la cuota y no está pagando", "acuerdo_incumplido"),
+    ("¿Qué hago si ya concilié y no paga?", "acuerdo_incumplido"),
+    ("¿Qué pasa si no hay acuerdo en la conciliación?", None),
+    ("No estoy de acuerdo con la liquidación", None),
+])
+def test_conciliacion_agotada_dicha_de_muchas_formas(texto, esperado):
+    assert etapa.detectar(texto) == esperado
+
+
+def test_laboral_avisa_que_los_derechos_ciertos_no_se_concilian():
+    store = get_store()
+    for sid in ("LAB01", "LAB03", "LAB04", "LAB05"):
+        assert "ciertos e indiscutibles" in store.submaterias[sid]["nota"]
+
+
+def test_plantilla_desarrolla_las_puertas_paralelas():
+    from app.pipeline.compose import template_text
+    from app.schemas.models import Door, RouteCard
+    card = RouteCard(submateria_id="FAM01", submateria="Cuota de alimentos", rama="Familia", certeza="alta",
+                     primera_puerta=[Door(codigo="CC", nombre="Centro de conciliación")],
+                     otras_puertas=[Door(codigo="CF", nombre="Comisaría de familia", que_atiende="Alimentos, custodia y visitas")])
+    assert "Comisaría de familia: Alimentos, custodia y visitas" in template_text(card)
