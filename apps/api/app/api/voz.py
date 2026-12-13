@@ -51,7 +51,7 @@ class VozEstado(BaseModel):
 async def voz(req: VozRequest, request: Request) -> Response:
     s = get_settings()
     quien = f"voz:{client_ip(request) or req.session_token or 'anon'}"  # por IP: cambiar de sesión no lo salta
-    if not await sessions.under(quien, s.voz_por_minuto):
+    if not await sessions.under(quien, s.voz_por_minuto) or not await sessions.under("voz:global", s.voz_global_por_minuto):
         return JSONResponse({"detail": MUCHAS}, status_code=429)
     try:
         audio, media = await voicestudio.sintetizar(req.texto)

@@ -25,6 +25,8 @@ $Cfg = Get-Content $cfgFile -Raw | ConvertFrom-Json
 $Imagen = $Cfg.imagen
 $Puerto = [int]$Cfg.puerto
 $Nombre = "voicestudio"
+# Sube este número al cambiar cómo se crea el contenedor o el túnel: el script los recrea solos.
+$Version = "2"
 
 $Clave = (Get-Content $Cfg.env_file | Where-Object { $_ -match '^VOICESTUDIO_API_KEY=' } | Select-Object -First 1) -replace '^VOICESTUDIO_API_KEY=', ''
 if (-not $Clave) { Write-Voz "ERROR: falta VOICESTUDIO_API_KEY en $($Cfg.env_file)"; exit 1 }
@@ -52,14 +54,22 @@ if ($LASTEXITCODE -ne 0) {
     if ($LASTEXITCODE -ne 0) { Write-Voz "ERROR: no se pudo descargar la imagen"; exit 1 }
 }
 $estado = docker inspect -f '{{.State.Status}}' $Nombre 2>$null
-if ($LASTEXITCODE -ne 0) {
+$existe = $LASTEXITCODE -eq 0
+if ($existe -and (docker inspect -f '{{index .Config.Labels "ciudadania.voz"}}' $Nombre 2>$null) -ne $Version) {
+    Write-Voz "Recreando el contenedor con la configuración $Version (los modelos y la licencia siguen en el volumen)"
+    docker rm -f $Nombre | Out-Null
+    $existe = $false
+}
+if (-not $existe) {
     Write-Voz "Creando el contenedor $Nombre"
     $env:OMNIVOICE_API_KEY = $Clave  # se pasa por nombre: la clave no queda en la línea de comandos
-    docker run -d --name $Nombre --gpus all --restart unless-stopped `
+    # IDLE_TIMEOUT 24 h: el modelo queda en la GPU (~2,5 GB) y no tarda en recargar después de un rato sin uso.
+    docker run -d --name $Nombre --gpus all --restart unless-stopped --label "ciudadania.voz=$Version" `
         -p "127.0.0.1:${Puerto}:3900" `
         -e OMNIVOICE_API_KEY `
         -e OMNIVOICE_DATA_DIR=/app/omnivoice_data `
         -e OMNIVOICE_ANALYTICS_DISABLED=1 `
+        -e OMNIVOICE_IDLE_TIMEOUT_S=86400 `
         -v omnivoice-data:/app/omnivoice_data `
         $Imagen | Out-Null
     Remove-Item Env:OMNIVOICE_API_KEY
@@ -76,14 +86,34 @@ while ($true) {
 }
 Write-Voz "VoiceStudio responde en 127.0.0.1:$Puerto"
 
-# 3. Túnel
+# 3. Túnel. La política de ngrok solo deja pasar lo que usa la API (generar audio y la consulta de estado):
+#    la interfaz, el historial, los modelos y la administración de VoiceStudio no se ven desde internet.
+$Politica = Join-Path $Base "politica-ngrok.yml"
+@"
+on_http_request:
+  - expressions:
+      - "!((req.method == 'POST' && req.url.path == '/v1/audio/speech') || (req.method == 'GET' && req.url.path == '/system/info'))"
+    actions:
+      - type: deny
+        config:
+          status_code: 404
+"@ | Set-Content -Path $Politica -Encoding ascii
+$Marca = Join-Path $Base "ngrok.version"
+$NgrokLog = Join-Path $Base "ngrok.log"
 function Get-Url {
     try { (Invoke-RestMethod -Uri "http://127.0.0.1:4040/api/tunnels" -TimeoutSec 3).tunnels |
           Where-Object { $_.config.addr -match ":$Puerto$" } | Select-Object -First 1 -ExpandProperty public_url } catch { $null }
 }
 $url = Get-Url
+if ($url -and (-not (Test-Path $Marca) -or (Get-Content $Marca -Raw).Trim() -ne $Version)) {
+    Write-Voz "Reiniciando ngrok con la política $Version"
+    Get-CimInstance Win32_Process -Filter "Name='ngrok.exe'" | Where-Object { $_.CommandLine -like "*$NgrokLog*" } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+    Start-Sleep -Seconds 2
+    $url = $null
+}
 if (-not $url) {
-    $args_ngrok = @("http", "127.0.0.1:$Puerto", "--log", (Join-Path $Base "ngrok.log"))
+    $args_ngrok = @("http", "127.0.0.1:$Puerto", "--log", "`"$NgrokLog`"", "--traffic-policy-file", "`"$Politica`"")
     if ($Cfg.dominio) { $args_ngrok += "--url=$($Cfg.dominio)" }
     Start-Process -FilePath "ngrok" -ArgumentList $args_ngrok -WindowStyle Hidden
     $limite = (Get-Date).AddMinutes(1)
@@ -92,6 +122,7 @@ if (-not $url) {
         Start-Sleep -Seconds 2
     }
 }
+Set-Content -Path $Marca -Value $Version -Encoding ascii
 Write-Voz "Túnel: $url"
 Set-Content -Path (Join-Path $Base "url.txt") -Value $url -Encoding utf8
 

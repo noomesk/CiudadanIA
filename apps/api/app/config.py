@@ -71,7 +71,8 @@ class Settings(BaseSettings):
     voz_formato: Literal["mp3", "opus", "aac", "wav"] = "mp3"
     voz_timeout_s: float = 60.0
     voz_max_caracteres: int = 1500
-    voz_por_minuto: int = 10              # por sesión o IP: cada audio usa la GPU del PC
+    voz_por_minuto: int = 10              # por IP: cada audio usa la GPU del PC
+    voz_global_por_minuto: int = 40       # entre todas las personas: protege la GPU aunque usen muchas IP
 
     # Seguridad
     allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

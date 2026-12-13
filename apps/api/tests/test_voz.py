@@ -67,6 +67,12 @@ def test_limites_de_largo_y_de_frecuencia(client, pc, monkeypatch):
     assert codes == [200, 200, 429]  # cambiar de sesión no salta el límite
 
 
+def test_limite_global_entre_todas_las_ip(client, pc, monkeypatch):
+    monkeypatch.setattr(get_settings(), "voz_por_minuto", 100)
+    monkeypatch.setattr(get_settings(), "voz_global_por_minuto", 1)
+    assert [client.post("/v1/voz", json={"texto": "Hola"}).status_code for _ in range(2)] == [200, 429]
+
+
 def test_estado_sin_url_y_guardado(client, pc):
     body = client.get("/v1/voz/estado").json()
     assert body["disponible"] is True and body["formato"] == "mp3" and "url" not in str(body).lower()
