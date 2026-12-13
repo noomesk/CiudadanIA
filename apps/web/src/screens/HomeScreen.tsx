@@ -52,7 +52,7 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
                 ¿A qué <span className="serif-em">puerta</span> toco?<span className="relative -top-[0.9em] ml-1 text-[0.35em]">*</span>
               </span>
               <span className="billboard-face billboard-back block max-w-[13ch] self-center text-[0.5em] leading-[0.98] lg:max-w-[60%] lg:text-[0.55em]">
-                ¿Tienes un problema? Aquí vas a entender <span className="serif-em">a dónde acudir.</span>
+                ¿Tienes un problema? Aquí vas a entender <span className="serif-em whitespace-nowrap">a dónde acudir.</span>
               </span>
             </span>
           </h1>
