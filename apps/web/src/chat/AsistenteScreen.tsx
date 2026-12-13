@@ -210,8 +210,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [msgs, chips, mic.interim, phase]);
 
-  useEffect(() => { if (mode === "texto") inputRef.current?.focus(); }, [mode]);
-
+  
   const orbState: OrbState = mic.listening ? "listening" : phase === "pensando" ? "thinking" : voice.speaking ? "speaking" : "idle";
   const card = state.card;
   const toggleMic = () => {
@@ -272,11 +271,11 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
 
       {/* Esfera + conversación */}
       <div ref={listRef} className="chat-scroll w-full flex-1 overflow-y-auto" aria-live="polite">
-        <div className="mx-auto flex w-full max-w-[900px] flex-col px-4 pb-4 sm:px-8">
+        <div className="mx-auto flex w-full max-w-[680px] flex-col px-4 pb-4 sm:px-6">
         <div className={`transition-all duration-500 ${msgs.length > 1 ? "pt-4" : "pt-10 sm:pt-16"}`}>
           <PulseOrb state={orbState} size={msgs.length > 1 ? "sm" : "lg"} />
           <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.2em] text-white/60">
-            {mic.listening ? "Escuchando" : phase === "pensando" ? THINKING[thinkStep] : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono para hablar"}
+            {mic.listening ? "Escuchando" : phase === "pensando" ? THINKING[thinkStep] : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono o escribe abajo"}
           </p>
         </div>
 
@@ -288,14 +287,14 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         )}
 
         {phase === "listo" && card && (
-          <button onClick={onListo} className="group mt-3 flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-medium text-night transition hover:bg-lime sm:self-start">
+          <button onClick={onListo} className="group mt-3 flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-medium text-night transition hover:bg-lime sm:self-center">
             {isEmergencia(card) ? "Ver mis puertas" : "Ver mi situación y mis puertas"}
             <Icon name="arrow" className="size-5 transition-transform group-hover:translate-x-1" strokeWidth={1.8} />
           </button>
         )}
 
         {chips.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap justify-center gap-2">
             {chips.map((c) => (
               <button key={c.label} onClick={c.onClick}
                 className={`min-h-12 rounded-full px-5 text-[0.95rem] font-medium transition ${c.primary ? "bg-lime text-night hover:bg-lime-strong" : "border border-white/25 text-white hover:bg-white hover:text-night"}`}>
@@ -308,8 +307,8 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
 
         {phase === "contar" && msgs.length === 1 && (
           <div className="mt-6">
-            <p className="mb-2 text-sm text-white/60">Prueba con un ejemplo</p>
-            <div className="flex flex-wrap gap-2">
+            <p className="mb-2 text-center text-sm text-white/60">Prueba con un ejemplo</p>
+            <div className="flex flex-wrap justify-center gap-2">
               {DEMO_EXAMPLES.map((ex) => (
                 <button key={ex.key} onClick={() => send(ex.relato)} className="min-h-11 rounded-full border border-white/20 px-4 text-sm transition hover:bg-white hover:text-night">{ex.label}</button>
               ))}
@@ -319,27 +318,25 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         </div>
       </div>
 
-      {/* Teclado (modo Aa) */}
-      {mode === "texto" && (
-        <form className="mx-auto w-full max-w-[900px] px-4 sm:px-8" onSubmit={(e) => { e.preventDefault(); submitDraft(); }}>
+      {/* Caja de texto, siempre visible (Aa la enfoca) */}
+      <form className="mx-auto w-full max-w-[680px] px-4 sm:px-6" onSubmit={(e) => { e.preventDefault(); submitDraft(); }}>
           <div className="flex items-end gap-2 rounded-[1.5rem] bg-white/10 p-2 focus-within:ring-2 focus-within:ring-lime">
             <label htmlFor="chat-input" className="sr-only">Escribe tu mensaje</label>
-            <textarea id="chat-input" ref={inputRef} value={draft} onChange={(e) => setDraft(e.target.value)} rows={2} maxLength={4000}
+            <textarea id="chat-input" ref={inputRef} value={draft} onChange={(e) => setDraft(e.target.value)} onFocus={() => setMode("texto")} rows={2} maxLength={4000}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submitDraft(); } }}
-              placeholder={phase === "contar" ? "Ej.: el dueño del apartamento no me quiere devolver el depósito…" : "Escribe tu respuesta"}
+              placeholder={phase === "contar" ? "Escribe aquí qué te pasó…" : "Escribe tu respuesta"}
               className="chat-scroll max-h-40 min-h-12 flex-1 resize-none bg-transparent px-3 py-2 text-white outline-none placeholder:text-white/40" />
             <button type="submit" disabled={!draft.trim()} className="grid size-12 shrink-0 place-items-center rounded-full bg-lime text-night disabled:opacity-35" aria-label="Enviar">
               <Icon name="arrow" className="size-5" strokeWidth={1.8} />
             </button>
           </div>
-          <p className="mt-1.5 px-2 text-xs text-white/50">No incluyas nombres, cédulas ni teléfonos: no los necesitamos.</p>
+          <p className="mt-1.5 px-2 text-center text-xs text-white/50">No incluyas nombres, cédulas ni teléfonos: no los necesitamos.</p>
         </form>
-      )}
 
       {/* Barra inferior: reiniciar · escribir · micrófono · foto · más (cerrar está arriba, en ← ENTIAPP) */}
       <nav aria-label="Controles del asistente" className="mx-auto flex w-full max-w-[560px] items-center justify-between px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <BarBtn label="Empezar de nuevo" icon="refresh" onClick={() => setConfirmReset(true)} />
-        <BarBtn label={mode === "texto" ? "Volver a la voz" : "Escribir"} text="Aa" on={mode === "texto"} onClick={() => setMode((m) => (m === "texto" ? "voz" : "texto"))} />
+        <BarBtn label="Escribir" text="Aa" on={mode === "texto"} onClick={() => { setMode("texto"); inputRef.current?.focus(); }} />
         <button onClick={toggleMic} disabled={!mic.supported} aria-pressed={mic.listening} aria-label={mic.listening ? "Pausar el micrófono" : "Hablar"}
           className={`relative grid size-16 place-items-center rounded-full transition disabled:opacity-35 ${mic.listening ? "bg-flame text-white" : "bg-lime text-night hover:bg-lime-strong"}`}>
           {mic.listening && <span className="absolute inset-0 rounded-full bg-flame animate-pulse-ring" aria-hidden="true" />}
@@ -390,10 +387,10 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
 }
 
 function Bubble({ who, live, children }: { who: Msg["who"]; live?: boolean; children: ReactNode }) {
-  if (who === "nota") return <p className="px-1 text-sm text-white/55">{children}</p>;
+  if (who === "nota") return <p className="px-1 text-center text-sm text-white/55">{children}</p>;
   const tu = who === "tu";
   return (
-    <div className={`max-w-[85%] animate-fade-up rounded-[1.25rem] px-4 py-3 text-[1.02rem] leading-snug ${tu ? "self-end bg-lime text-night" : "self-start bg-white/10"} ${live ? "opacity-70" : ""}`}>
+    <div className={`max-w-[85%] animate-fade-up rounded-[1.25rem] px-4 py-3 text-[1.02rem] leading-snug ${tu ? "self-end bg-lime text-night" : "self-center bg-white/10 text-center"} ${live ? "opacity-70" : ""}`}>
       <span className={`mb-0.5 block text-[0.68rem] font-medium uppercase tracking-[0.16em] ${tu ? "text-night/60" : "text-white/50"}`}>{tu ? "Tú" : "Asistente"}</span>
       {children}
     </div>
