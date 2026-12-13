@@ -11,7 +11,9 @@ ubicación del teléfono, así que la API nunca la conoce.
 """
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 from urllib.parse import quote
 
 from app.schemas.models import ComoLlegar, Office, Telefono
@@ -46,6 +48,11 @@ _NOTA_PRECISION = {
 _SEP = re.compile(r"\s*(?:[,;/|]|\s-\s|\by\b|\bo\b)\s*", re.I)
 _EXT = re.compile(r"\b(?:ext(?:ensi[oó]n)?\.?|ex\.?)\s*:?\s*", re.I)
 _JUNTOS = re.compile(r"(?<=\d)\s+(?=\(?\d{7,})")  # "4232438 4232438": dos números separados solo por espacio
+_NUM = re.compile(r"\+?\(?\d[\d\s().-]*\d|\d")
+# "+57 " o "57 " delante de un número ya convertido (que ya no lo necesita), o un "(" que la fuente no cerró.
+_PREFIJO_SUELTO = re.compile(r"(?<![\d)])(?:\+?57\s*(?=\(60\d\) \d{3} \d{4}|3\d{2} \d{3} \d{4})|\((?=3\d{2} \d{3} \d{4}))")
+_SEP_CAP = re.compile(f"({_SEP.pattern})", re.I)
+_JUNTOS_CAP = re.compile(f"({_JUNTOS.pattern})")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
@@ -93,22 +100,58 @@ def _numero(digitos: str, ind: str | None) -> tuple[str, str] | None:
     return None
 
 
+def _cargar_sin_indicativo() -> dict[str, str | None]:
+    path = Path(__file__).with_name(SIN_INDICATIVO_FILE)
+    return json.loads(path.read_text(encoding="utf-8"))["numeros"] if path.exists() else {}
+
+
+# Números de 7 dígitos que la fuente escribe sin indicativo en varias regiones (líneas nacionales): el indicativo
+# del departamento no sirve. Valor: el indicativo que los datos prueban (aparece explícito en otro registro), o null
+# si no hay prueba (entonces no se convierte ni se ofrece para marcar). Lo genera scripts/normalizar_telefonos.py.
+SIN_INDICATIVO_FILE = "telefonos_sin_indicativo.json"
+SIN_INDICATIVO: dict[str, str | None] = _cargar_sin_indicativo()
+
+
+def _ind_para(digitos: str, ind: str | None, heredado: bool) -> str | None:
+    """Indicativo para un número de 7 dígitos: el del número anterior del mismo texto; si no, el que prueban los
+    datos para las líneas nacionales; si no, el del departamento."""
+    if len(digitos) != 7 or heredado:
+        return ind
+    return SIN_INDICATIVO[digitos] if digitos in SIN_INDICATIVO else ind
+
+
+def _trozos(texto: str) -> list[str]:
+    """El texto partido en números y separadores (los separadores en las posiciones impares)."""
+    out: list[str] = []
+    for i, trozo in enumerate(_SEP_CAP.split(texto)):
+        if i % 2:
+            out.append(trozo)
+        else:
+            out.extend(_JUNTOS_CAP.split(trozo))  # [número, espacio, número…]: sigue alternando
+    return out
+
+
+def _leer(parte: str, ultimo_ind: str | None, heredado: bool):
+    """(tramo del número, extensión, dígitos, (marcar, tipo) o None) de un trozo."""
+    cortes = _EXT.split(parte, maxsplit=1)
+    base, ext_txt = (cortes[0], cortes[1]) if len(cortes) == 2 else (parte, "")
+    m_ext = re.search(r"\d{1,6}", ext_txt)  # "EXT. 1735 1736" o "67520/21/22": la primera extensión
+    num = _NUM.search(base)  # solo el tramo del número: "Conmutador: 3808331 opción 2" -> "3808331"
+    dig = re.sub(r"\D", "", num.group(0)) if num else ""
+    hit = _numero(dig, _ind_para(dig, ultimo_ind, heredado)) if dig else None
+    return num, (m_ext.group(0) if m_ext else ""), dig, hit
+
+
 def telefonos(texto: str | None, codigo_dane: str | None = None) -> list[Telefono]:
     """Del texto libre de la fuente a una lista de teléfonos listos para marcar (máximo 3, sin repetidos)."""
     if not texto or not re.search(r"\d", texto):
         return []
-    ind = indicativo(codigo_dane)
     out: list[Telefono] = []
-    ultimo_ind = ind
-    partes = [p for trozo in _SEP.split(texto.strip()) for p in _JUNTOS.split(trozo)]
-    for parte in partes:
+    ultimo_ind, heredado = indicativo(codigo_dane), False
+    for parte in _trozos(texto.strip())[::2]:
         if not parte or not re.search(r"\d", parte):
             continue
-        partes = _EXT.split(parte, maxsplit=1)
-        base, ext_txt = (partes[0], partes[1]) if len(partes) == 2 else (parte, "")
-        m_ext = re.search(r"\d{1,6}", ext_txt)  # "EXT. 1735 1736" o "67520/21/22": la primera extensión
-        ext = m_ext.group(0) if m_ext else ""
-        dig = re.sub(r"\D", "", base)
+        _, ext, dig, hit = _leer(parte, ultimo_ind, heredado)
         if not dig:  # "ext 67520" suelto: extensión del número anterior si no tenía
             if out and ext and not out[-1].ext:
                 prev = out[-1]
@@ -117,12 +160,11 @@ def telefonos(texto: str | None, codigo_dane: str | None = None) -> list[Telefon
             continue
         if len(dig) <= 5 and out:  # "67520/21/22": más extensiones del mismo número; se ignoran
             continue
-        hit = _numero(dig, ultimo_ind)
-        if not hit:
+        if not hit:  # 6 dígitos, 7 sin municipio o línea nacional sin indicativo probado
             continue
         marcar, tipo = hit
         if tipo == "fijo":
-            ultimo_ind = marcar[3:6]  # "5941000, 383030": el segundo número es de la misma ciudad
+            ultimo_ind, heredado = marcar[3:6], True  # "5941000, 383030": el segundo es de la misma ciudad
         if tipo in ("celular", "corto"):  # solo fijos y líneas 01 8000 tienen extensión
             ext = ""
         if any(t.marcar == marcar and t.ext == ext for t in out):
@@ -135,6 +177,38 @@ def telefonos(texto: str | None, codigo_dane: str | None = None) -> list[Telefon
         if len(out) >= MAX_TELEFONOS:
             break
     return out
+
+
+def texto_vigente(texto: str | None, codigo_dane: str | None = None) -> str:
+    """El texto del teléfono con cada número en el formato vigente, y todo lo demás igual:
+    '(574)4165566, 4093440 Ext. 403000' -> '(604) 416 5566, (604) 409 3440 Ext. 403000'.
+
+    Solo cambia la forma de escribir el número, nunca el número: lo que no se interpreta con seguridad (6 dígitos,
+    7 sin municipio, una línea nacional sin indicativo probado) queda como viene, igual que las extensiones, los
+    rangos y las palabras. Es idempotente.
+    """
+    if not texto or not re.search(r"\d", texto):
+        return texto or ""
+    ultimo_ind, heredado = indicativo(codigo_dane), False
+    trozos = _trozos(texto)
+    for i in range(0, len(trozos), 2):
+        parte = trozos[i]
+        if not re.search(r"\d", parte):
+            continue
+        num, _, _, hit = _leer(parte, ultimo_ind, heredado)
+        if not hit:
+            continue
+        marcar, tipo = hit
+        if tipo == "fijo":
+            ultimo_ind, heredado = marcar[3:6], True
+        trozos[i] = parte[:num.start()] + _formato(marcar, tipo, "") + parte[num.end():]
+    return _PREFIJO_SUELTO.sub("", "".join(trozos))
+
+
+def digitos_vigentes(digitos: str) -> str | None:
+    """'5715941000' -> '576015941000': los dígitos del número en el formato vigente (sin el +), o None."""
+    hit = _numero(digitos, None)
+    return hit[0].removeprefix("+") if hit else None
 
 
 def correo_url(correo: str | None) -> str:
@@ -194,10 +268,11 @@ def vcard(nombre: str, tels: list[Telefono], correo: str, direccion: str, munici
 
 
 def completar(office: Office, codigo_dane: str | None, precision_raw: str | None = None) -> Office:
-    """Agrega a una sede sus acciones: teléfonos, correo, rutas y vCard. No cambia los campos de la fuente."""
+    """Agrega a una sede sus acciones: teléfonos, correo, rutas y vCard, y deja `telefono` en el formato vigente."""
     tels = telefonos(office.telefono, codigo_dane)
     ruta = como_llegar(office.nombre, office.direccion, office.municipio, office.lat, office.lon, precision_raw)
     return office.model_copy(update={
+        "telefono": texto_vigente(office.telefono, codigo_dane),
         "telefonos": tels,
         "correo_url": correo_url(office.correo),
         "como_llegar": ruta,

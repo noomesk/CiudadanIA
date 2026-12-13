@@ -118,7 +118,7 @@ class CentroConciliacion(BaseModel):
     tipo: str = Field(description="Consultorio jurídico (gratis), Entidad pública (gratis), Centro privado (puede cobrar)…")
     gratuito: bool
     direccion: str = ""
-    telefono: str = Field(default="", description="Texto original de la fuente")
+    telefono: str = Field(default="", description="Teléfonos en el formato vigente (fijos 60X + 7 dígitos, celulares 3XX, 01 8000), separados por coma; lo que no se pudo convertir con seguridad queda como viene en la fuente")
     correo: str = ""
     telefonos: list[Telefono] = Field(default_factory=list, description="Teléfonos listos para marcar (máximo 3)")
     correo_url: str = Field(default="", description="mailto: del primer correo válido; vacío si no hay")
@@ -154,7 +154,7 @@ class Office(BaseModel):
     nombre: str
     tipo: str
     direccion: str = ""
-    telefono: str = ""
+    telefono: str = Field(default="", description="Teléfonos en el formato vigente (fijos 60X + 7 dígitos, celulares 3XX, 01 8000), separados por coma; lo que no se pudo convertir con seguridad queda como viene en la fuente")
     horario: str = ""
     municipio: str = ""
     distancia_km: float | None = None
