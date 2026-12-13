@@ -44,7 +44,7 @@ En Vercel (proyecto `ciudadania-api`), y luego redesplegar:
 | `VOZ_VELOCIDAD` | `1.0` (0,25 a 4,0) |
 | `VOZ_INSTRUCCIONES` | Estilo opcional, p. ej. `tono cálido y pausado` |
 
-Otras: `VOZ_FORMATO` (`mp3`), `VOZ_MAX_CARACTERES` (1500), `VOZ_POR_MINUTO` (10 por IP), `VOZ_TIMEOUT_S` (60).
+Otras: `VOZ_FORMATO` (`mp3`), `VOZ_MAX_CARACTERES` (1500), `VOZ_POR_MINUTO` (10 por IP), `VOZ_TIMEOUT_S` (120).
 
 ## Operar
 

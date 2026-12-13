@@ -127,10 +127,19 @@ Write-Voz "Túnel: $url"
 Set-Content -Path (Join-Path $Base "url.txt") -Value $url -Encoding utf8
 
 # 4. Calentar el modelo (la primera vez descarga los pesos; puede tardar varios minutos)
-try {
-    $cuerpo = @{ model = "omnivoice"; input = "Hola."; response_format = "mp3" } | ConvertTo-Json
-    Invoke-WebRequest -Uri "http://127.0.0.1:$Puerto/v1/audio/speech" -Method Post -ContentType "application/json" `
-        -Headers @{ Authorization = "Bearer $Clave" } -Body $cuerpo -TimeoutSec 900 -OutFile (Join-Path $Base "calentar.mp3")
-    Write-Voz "Modelo listo"
-} catch { Write-Voz "Aviso: el calentamiento falló: $($_.Exception.Message)" }
+# Con una frase de largo real: con "Hola." el primer audio de verdad aún tardaba ~60 s.
+$frases = @(
+    "Hola. Para reclamar el depósito del arriendo, primero intente conciliar. Lleve el contrato y los recibos de pago.",
+    "Puede acudir gratis a un consultorio jurídico universitario o a la Defensoría del Pueblo."
+)
+foreach ($frase in $frases) {
+    try {
+        $cuerpo = @{ model = "omnivoice"; input = $frase; language = "es"; response_format = "mp3" } | ConvertTo-Json
+        $t = [Diagnostics.Stopwatch]::StartNew()
+        Invoke-WebRequest -Uri "http://127.0.0.1:$Puerto/v1/audio/speech" -Method Post -ContentType "application/json; charset=utf-8" `
+            -Headers @{ Authorization = "Bearer $Clave" } -Body ([Text.Encoding]::UTF8.GetBytes($cuerpo)) -TimeoutSec 900 `
+            -UseBasicParsing -OutFile (Join-Path $Base "calentar.mp3")
+        Write-Voz ("Modelo listo ({0:N1} s)" -f $t.Elapsed.TotalSeconds)
+    } catch { Write-Voz "Aviso: el calentamiento falló: $($_.Exception.Message)" }
+}
 Write-Voz "Listo"

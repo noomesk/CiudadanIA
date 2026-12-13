@@ -69,7 +69,7 @@ class Settings(BaseSettings):
     voz_velocidad: float = 1.0            # 0,25 a 4,0
     voz_instrucciones: str = ""           # estilo, p. ej. "tono cálido y pausado"
     voz_formato: Literal["mp3", "opus", "aac", "wav"] = "mp3"
-    voz_timeout_s: float = 60.0
+    voz_timeout_s: float = 120.0  # la 1.ª generación tras reiniciar el PC puede pasar de 60 s
     voz_max_caracteres: int = 1500
     voz_por_minuto: int = 10              # por IP: cada audio usa la GPU del PC
     voz_global_por_minuto: int = 40       # entre todas las personas: protege la GPU aunque usen muchas IP
