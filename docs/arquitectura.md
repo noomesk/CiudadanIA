@@ -1,6 +1,6 @@
 # Arquitectura de EntiApp
 
-Estado al 13-dic-2026 · contrato 1.9.0.
+Estado al 13-dic-2026 · contrato 1.9.1.
 
 ## 1. Principios
 
@@ -55,9 +55,9 @@ flowchart TB
 
 | Componente | Dónde | Qué hace |
 |---|---|---|
-| App web | `apps/web`, Vercel (proyecto `enti-app`, se publica con cada commit a `main`) | Chat por voz o texto, "Tu situación", "Tus puertas", hilo de preguntas, tarjetas, mapa, voz |
+| App web | `apps/web`, Vercel (proyecto `enti-app`, se publica con cada commit a `main`) | Inicio con líneas de emergencia (nacionales y de ciudades, sin depender de la API), modo "Elegir mi tema", chat por voz o texto, foto de un documento, "Tu situación", "Tus puertas", hilo de preguntas, tarjetas, mapa, voz, letra grande; móvil primero y adaptada a computador |
 | API | `apps/api`, Vercel (proyecto `ciudadania-api`, contenedor `Dockerfile.vercel`, se despliega con `scripts/desplegar_vercel.sh`) | Orquesta la consulta, decide la ruta, responde preguntas, sirve la voz |
-| Datos del proyecto | `data/`, copiados en la imagen | Taxonomía (71 temas), reglas, 25.511 sedes, directorio de municipios, rutas de LegalApp, sentencias ancla, motor de ENTIAPP |
+| Datos del proyecto | `data/`, copiados en la imagen | Taxonomía (71 temas), reglas, 25.511 sedes, directorio de municipios, rutas de LegalApp, sentencias ancla, motor de EntiApp |
 | Postgres + pgvector | ClickHouse Cloud (Postgres administrado) | Casos verificados (crece solo), documentos de LegalApp con vectores, matriz de entidades, centros de conciliación, plataformas de radicación, turnos para curaduría (7 días) |
 | ClickHouse | ClickHouse Cloud | Un evento anónimo por consulta: tiempos por paso, tema, triage, proveedor, si se usó respaldo |
 | Redis | Upstash | Sesiones anónimas (2 h), límites por sesión e IP, cachés de Croma (24 h), Jev (1 h), audio (1 h) y respuestas sobre leyes (30 días) |

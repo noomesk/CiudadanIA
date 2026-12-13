@@ -1,6 +1,6 @@
 # Inventario de fuentes NACIONALES con coordenadas de sedes
 
-Fecha de descarga: 12-dic-2026. Trabajo: agente "fuentes nacionales" (CiudadanIA, reto MinJusticia).
+Fecha de descarga: 12-dic-2026. Trabajo: agente "fuentes nacionales" (EntiApp, reto MinJusticia).
 No incluye el trabajo territorial de Bogotá, Medellín ni Cali, ni la geocodificación de direcciones.
 
 ## Cómo se reproduce

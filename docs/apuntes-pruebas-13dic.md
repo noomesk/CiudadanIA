@@ -7,7 +7,7 @@ Se hicieron cuatro pruebas sobre la app desplegada (`enti-app.vercel.app` y `ciu
 - un recorrido completo del front en celular y escritorio;
 - una revisión del código.
 
-Lo que tocaba a datos, reglas, el motor de ENTIAPP y su puente ya quedó corregido en este cambio (ver "Ya corregido"). Lo que sigue es del desarrollo de la app: cada punto dice el archivo, el fallo y el arreglo sugerido.
+Lo que tocaba a datos, reglas, el motor de EntiApp y su puente ya quedó corregido en este cambio (ver "Ya corregido"). Lo que sigue es del desarrollo de la app: cada punto dice el archivo, el fallo y el arreglo sugerido.
 
 ## 0. Antes de grabar el video
 
@@ -41,7 +41,7 @@ Lo que tocaba a datos, reglas, el motor de ENTIAPP y su puente ya quedó corregi
 |---|---|---|---|
 | A1 | `verify_sentence` deja pasar teléfonos con puntos ("300.123.4567"), enlaces inventados, líneas cortas que no están en la tarjeta ("línea 122"), normas sin año ("Ley 2220 art. 69") y artículos de códigos. `SHORT_LINE_RE` está definido y nunca se usa | `pipeline/verify_log.py:17-27` | Aceptar puntos en `PHONE_RE`. Agregar `URL_RE` y comparar contra la tarjeta. Exigir que las líneas cortas estén en `emergencia.lineas`. Reconocer "ley N" sin año y "art. N" (en `D_codigo.md` C3 está el cambio exacto, probado en copia) |
 | A2 | `FORBIDDEN_RE` es angosto: no bloquea "muy grave", "delito" suelto, "tiene razón", "le deben", "es culpable", "lo seguro es" | `pipeline/verify_log.py:20` | Agregar la lista de producto con límites de palabra y excepciones ("garantía legal", "Medicina Legal", "lugar seguro", "seguro de vida") |
-| A3 | La redacción no recibe las respuestas a la pregunta de aclaración: el texto dice "su relato es corto…" aunque la persona ya contó la gotera o el depósito | `pipeline/orchestrator.py:362` (`compose.run(deps.llm, card, relato, …)`) | Pasar `relato + " Respuestas: " + "; ".join(inp.answers)`. El motor de ENTIAPP ya recibe las respuestas |
+| A3 | La redacción no recibe las respuestas a la pregunta de aclaración: el texto dice "su relato es corto…" aunque la persona ya contó la gotera o el depósito | `pipeline/orchestrator.py:362` (`compose.run(deps.llm, card, relato, …)`) | Pasar `relato + " Respuestas: " + "; ".join(inp.answers)`. El motor de EntiApp ya recibe las respuestas |
 | A4 | El texto se corta en abreviaturas y queda un pedazo suelto ("69 nums. 7 y 8).") | `pipeline/orchestrator.py:38` (`_SENTENCE_END`) y `api/explicar.py` (`_FRASE`) | No cortar después de `art.`, `arts.`, `núm.`, `nums.`, `No.`, `inc.`, `par.`, `Cra.`; descartar trozos que empiezan en minúscula o con número cuando la frase anterior se descartó |
 | A5 | Si Anthropic se cae, el turno termina en error aunque existe el clasificador local | `pipeline/orchestrator.py` (except de la extracción) | Usar `MockLLM` como respaldo con certeza máxima `media` (cambio exacto en `D_codigo.md` C4) y actualizar `tests/test_api.py` (`test_ws_llm_failure_offers_guided_mode`) |
 | A6 | Una tarjeta EMERGENCIA borra el otro tema del relato ("me despidieron estando embarazada y mi pareja me pega") | `pipeline/triage.py` y `emergency_card` | Que la tarjeta EMERGENCIA liste los otros temas detectados ("Cuando estés a salvo, también podemos ver: despido") |

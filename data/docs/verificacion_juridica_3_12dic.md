@@ -1,6 +1,6 @@
 # Verificación jurídica 3 · 12-dic-2026
 
-Verificador jurídico del equipo CiudadanIA. No repite lo de `verificacion_juridica_2_12dic.md`. Criterio: solo la vía correcta, nunca asesoría ni calificar conductas. No se editó ningún archivo del kit: los cambios quedan propuestos para que el equipo los aplique.
+Verificador jurídico del equipo EntiApp. No repite lo de `verificacion_juridica_2_12dic.md`. Criterio: solo la vía correcta, nunca asesoría ni calificar conductas. No se editó ningún archivo del kit: los cambios quedan propuestos para que el equipo los aplique.
 
 Fuentes: Croma (SIDN, Rama Judicial) con 16 de 25 llamadas, más búsqueda web y páginas oficiales (minsalud.gov.co, icbf.gov.co, policia.gov.co, corteconstitucional.gov.co, cancilleria.gov.co).
 
