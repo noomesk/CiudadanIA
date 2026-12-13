@@ -71,7 +71,7 @@ async def test_writing_is_cut_and_the_template_answers(store, monkeypatch):
     monkeypatch.setattr(orchestrator.get_settings(), "turn_budget_s", 0)
     monkeypatch.setattr(orchestrator, "max", lambda *_: 0.05, raising=False)
     msgs = await _run(store, FakeLLM(store, slow=30), text="Mi vecino pone música a todo volumen")
-    assert "Su primera puerta" in "".join(m.text for m in msgs if m.type == "token")
+    assert "Tu primera puerta" in "".join(m.text for m in msgs if m.type == "token")
 
 
 # ---------------------------------------------------------------- Foto
@@ -183,7 +183,7 @@ def test_voice_starts_with_the_door_right_after_the_card():
     card = next(m["card"] for m in msgs if m["type"] == "route_card")
     first = next(m["text"] for m in msgs if m["type"] == "token")
     assert kinds.index("route_card") < kinds.index("token") and kinds[-1] == "done"
-    assert first.startswith("Su primera puerta es " + card["primera_puerta"][0]["nombre"])
+    assert first.startswith("Tu primera puerta es " + card["primera_puerta"][0]["nombre"])
     assert text.rstrip().endswith("En la pantalla tiene todo el detalle.")
     assert len(text.split()) < 120
 
@@ -191,7 +191,7 @@ def test_voice_starts_with_the_door_right_after_the_card():
 def test_text_mode_is_unchanged_and_via_is_validated():
     with TestClient(app) as client:
         _, text = _turn(client, {"text": "Mi arrendador no me devuelve el depósito"})
-        assert "Su primera puerta" in text and "En la pantalla" not in text
+        assert "Tu primera puerta" in text and "En la pantalla" not in text
         assert client.post("/v1/chat/stream", json={"text": "hola", "via": "telepatia"}).status_code == 422
 
 
@@ -200,11 +200,11 @@ def test_spoken_lead_only_uses_card_data():
     from app.schemas.models import Door, Office, Referral
     card = RouteCard.model_validate({**_card_base(), "primera_puerta": [Door(codigo="X", nombre="Comisaría de familia")],
                                      "sede": Office(nombre="Comisaría 1", tipo="X", direccion="Calle 1 # 2-3", fuente="t")})
-    assert spoken_lead(card) == "Su primera puerta es Comisaría de familia. Puede ir a Comisaría 1, en Calle 1 # 2-3.\n"
+    assert spoken_lead(card) == "Tu primera puerta es Comisaría de familia. Puedes ir a Comisaría 1, en Calle 1 # 2-3.\n"
     other = card.model_copy(update={"sede": card.sede.model_copy(update={"nota": "Esta sede es de otra puerta"})})
     assert "Comisaría 1" not in spoken_lead(other)
     referred = card.model_copy(update={"remitir_a_persona": Referral(motivo="m", a_quien="la personería")})
-    assert spoken_lead(referred).startswith("Le recomendamos hablar con una persona")
+    assert spoken_lead(referred).startswith("Te recomendamos hablar con una persona")
 
 
 def _card_base() -> dict:
@@ -213,10 +213,11 @@ def _card_base() -> dict:
 
 @pytest.mark.parametrize("relato, habla, trato", [
     ("Sumercé, el patrón no me quiere pagar la cosecha", "cundiboyacense", "sumerce"),
-    ("Parce, qué pues, el arrendador no me devuelve la plata", "paisa", "usted"),
-    ("Ajá y eche, el vecino me tiene la música a todo volumen", "costeno", "usted"),
+    ("Parce, qué pues, el arrendador no me devuelve la plata", "paisa", "tu"),
+    ("Ajá y eche, el vecino me tiene la música a todo volumen", "costeno", "tu"),
     ("Ayúdame, no me pagan la cuota de mi hijo", "neutro", "tu"),
-    ("Mi arrendador no me devuelve el depósito", "neutro", "usted"),
+    ("Mi arrendador no me devuelve el depósito", "neutro", "tu"),
+    ("Disculpe, ¿usted me puede decir a dónde voy por el arriendo?", "neutro", "usted"),
 ])
 def test_habla_detected_without_model(relato, habla, trato):
     from app.utils.habla import detect
@@ -229,10 +230,28 @@ def test_spoken_lead_uses_the_persons_trato():
     card = RouteCard.model_validate({**_card_base(), "primera_puerta": [Door(codigo="X", nombre="Comisaría de familia")]})
     assert spoken_lead(card, "tu").startswith("Tu primera puerta es Comisaría")
     assert spoken_lead(card, "sumerce").startswith("Sumercé, su primera puerta es Comisaría")
-    assert spoken_lead(card).startswith("Su primera puerta es Comisaría")
+    assert spoken_lead(card, "usted").startswith("Su primera puerta es Comisaría")
+    assert spoken_lead(card).startswith("Tu primera puerta es Comisaría")
 
 
 def test_sumerce_only_if_the_person_said_it():
     from app.utils.habla import checked_trato
-    assert checked_trato("sumerce", "Ajá mi llave, el vecino no deja dormir") == "usted"
+    assert checked_trato("sumerce", "Ajá mi llave, el vecino no deja dormir") == "tu"
     assert checked_trato("sumerce", "Sumercé, ¿a dónde voy?") == "sumerce"
+
+
+@pytest.mark.parametrize("texto", ["hola", "Hola, buenas tardes", "prueba", "necesito ayuda por favor", "hola, tengo una consulta"])
+def test_saludo_pide_el_relato_sin_inventar_ruta(texto, store):
+    from app.llm.client import MockLLM
+    from app.pipeline.orchestrator import SALUDO_Q, _sin_relato
+    assert _sin_relato(texto)
+    msgs = asyncio.run(_run(store, MockLLM(), text=texto))
+    kinds = [m.type for m in msgs]
+    assert "route_card" not in kinds and kinds[-1] == "done"
+    assert next(m for m in msgs if m.type == "clarifying_question").questions == [SALUDO_Q]
+
+
+@pytest.mark.parametrize("texto", ["hola, me despidieron", "¿qué es una tutela?", "mi vecino pone música"])
+def test_relato_con_hechos_no_es_saludo(texto):
+    from app.pipeline.orchestrator import _sin_relato
+    assert not _sin_relato(texto)

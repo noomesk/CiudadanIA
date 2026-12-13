@@ -215,3 +215,33 @@ def test_safe_event_whitelist():
 @pytest.mark.parametrize("text", ["mi cédula es 1.020.304.050", "escríbame a ana@correo.com"])
 def test_scrub(text):
     assert scrub(text) != text
+
+
+# 13-dic · pruebas en producción: peligro en curso que no cortaba y falsas alarmas
+@pytest.mark.parametrize("relato", [
+    "el vecino le está pegando al niño con un cable ahora mismo, el niño está gritando y sangrando",
+    "me está rompiendo la puerta a patadas en este momento y grita que hoy me acaba",
+    "le está pegando a mi hermanito de 5 años con una correa ahora mismo",
+    "Mi marido está borracho y me está buscando con un palo, estoy escondida donde una vecina",
+    "Ahorita el arrendador nos está sacando a la fuerza con mis tres niños, está lloviendo",
+])
+def test_triage_peligro_en_curso_corta(relato):
+    assert triage.run(relato).triggered
+
+
+@pytest.mark.parametrize("relato", [
+    "tengo 15 años trabajando en la misma empresa y me despidieron",
+    "la guerrilla nos desplazó de la finca en 2005 y quiero saber cómo pedir la reparación",
+    "el perro del vecino me mordió y me pegó una infección",
+])
+def test_triage_falsas_alarmas_de_produccion(relato):
+    assert not triage.run(relato).triggered
+
+
+def test_triage_victima_del_conflicto_conserva_la_ruta_con_la_linea():
+    tri = triage.lineas_sin_corte("la guerrilla nos desplazó y quiero la reparación", "VIC01")
+    assert tri and [l.numero for l in tri.lineas] == ["165"] and not tri.triggered
+
+
+def test_triage_maltrato_a_persona_mayor_trae_la_123():
+    assert [l.numero for l in triage.lineas_sin_corte("mi tío le grita a mi abuela", "FAM09").lineas] == ["123"]
