@@ -1,0 +1,1860 @@
+{
+  "components": {
+    "schemas": {
+      "AudioChunk": {
+        "description": "Trozo de audio para dictado en el servidor. El audio nunca se guarda.",
+        "properties": {
+          "data": {
+            "description": "Audio en base64",
+            "maxLength": 512000,
+            "title": "Data",
+            "type": "string"
+          },
+          "seq": {
+            "minimum": 0,
+            "title": "Seq",
+            "type": "integer"
+          },
+          "type": {
+            "const": "audio_chunk",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "data",
+          "seq"
+        ],
+        "title": "AudioChunk",
+        "type": "object"
+      },
+      "AudioEnd": {
+        "description": "Fin del audio: el servidor transcribe y sigue como si fuera texto.",
+        "properties": {
+          "type": {
+            "const": "audio_end",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "AudioEnd",
+        "type": "object"
+      },
+      "Canal": {
+        "description": "Plataforma oficial en línea de una puerta (data/entidades, solo verificación oficial).",
+        "properties": {
+          "costo": {
+            "default": "",
+            "title": "Costo",
+            "type": "string"
+          },
+          "nombre": {
+            "title": "Nombre",
+            "type": "string"
+          },
+          "requiere_abogado": {
+            "default": "",
+            "title": "Requiere Abogado",
+            "type": "string"
+          },
+          "tipo": {
+            "description": "radicar: se puede radicar ahí; informacion: solo orienta",
+            "enum": [
+              "radicar",
+              "informacion"
+            ],
+            "title": "Tipo",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "verificado_en": {
+            "default": "",
+            "title": "Verificado En",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nombre",
+          "url",
+          "tipo",
+          "costo",
+          "requiere_abogado",
+          "verificado_en"
+        ],
+        "title": "Canal",
+        "type": "object"
+      },
+      "CentroConciliacion": {
+        "properties": {
+          "correo": {
+            "default": "",
+            "title": "Correo",
+            "type": "string"
+          },
+          "direccion": {
+            "default": "",
+            "title": "Direccion",
+            "type": "string"
+          },
+          "gratuito": {
+            "title": "Gratuito",
+            "type": "boolean"
+          },
+          "nombre": {
+            "title": "Nombre",
+            "type": "string"
+          },
+          "telefono": {
+            "default": "",
+            "title": "Telefono",
+            "type": "string"
+          },
+          "tipo": {
+            "description": "Consultorio jurídico (gratis), Entidad pública (gratis), Centro privado (puede cobrar)…",
+            "title": "Tipo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nombre",
+          "tipo",
+          "gratuito",
+          "direccion",
+          "telefono",
+          "correo"
+        ],
+        "title": "CentroConciliacion",
+        "type": "object"
+      },
+      "ChatRequest": {
+        "properties": {
+          "answers": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Answers",
+            "type": "array"
+          },
+          "codigo_dane": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{5}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Codigo Dane"
+          },
+          "foto": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Photo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "maximum": 14.0,
+                "minimum": -5.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "maximum": -66.0,
+                "minimum": -82.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lon"
+          },
+          "session_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Token"
+          },
+          "text": {
+            "default": "",
+            "maxLength": 4000,
+            "title": "Text",
+            "type": "string"
+          },
+          "via": {
+            "default": "texto",
+            "description": "En voz, la respuesta empieza con una frase inmediata y sigue corta, para escucharse",
+            "enum": [
+              "texto",
+              "nota_voz",
+              "voz_tiempo_real"
+            ],
+            "title": "Via",
+            "type": "string"
+          }
+        },
+        "title": "ChatRequest",
+        "type": "object"
+      },
+      "Check": {
+        "properties": {
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ms"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "error",
+              "off"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "Check",
+        "type": "object"
+      },
+      "ClarifyingQuestion": {
+        "description": "Falta un dato que puede cambiar la puerta. El turno termina aquí (sigue `done`, sin tarjeta).\nCon la respuesta, envíe otra vez el mismo relato con `answers`: ese turno ya no pregunta.",
+        "properties": {
+          "questions": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Questions",
+            "type": "array"
+          },
+          "type": {
+            "const": "clarifying_question",
+            "default": "clarifying_question",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "questions"
+        ],
+        "title": "ClarifyingQuestion",
+        "type": "object"
+      },
+      "ClientMessage": {
+        "discriminator": {
+          "mapping": {
+            "audio_chunk": "#/components/schemas/AudioChunk",
+            "audio_end": "#/components/schemas/AudioEnd",
+            "delete_session": "#/components/schemas/DeleteSession",
+            "location": "#/components/schemas/LocationMsg",
+            "start_session": "#/components/schemas/StartSession",
+            "text": "#/components/schemas/TextMsg"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/StartSession"
+          },
+          {
+            "$ref": "#/components/schemas/TextMsg"
+          },
+          {
+            "$ref": "#/components/schemas/AudioChunk"
+          },
+          {
+            "$ref": "#/components/schemas/AudioEnd"
+          },
+          {
+            "$ref": "#/components/schemas/LocationMsg"
+          },
+          {
+            "$ref": "#/components/schemas/DeleteSession"
+          }
+        ]
+      },
+      "ConciliacionInfo": {
+        "description": "Dónde conciliar en el municipio de la persona (directorio SICAAC).",
+        "properties": {
+          "directorio_url": {
+            "title": "Directorio Url",
+            "type": "string"
+          },
+          "gratuitos": {
+            "description": "Hasta 3, gratuitos primero",
+            "items": {
+              "$ref": "#/components/schemas/CentroConciliacion"
+            },
+            "title": "Gratuitos",
+            "type": "array"
+          },
+          "gratuitos_en_municipio": {
+            "default": 0,
+            "title": "Gratuitos En Municipio",
+            "type": "integer"
+          },
+          "municipio": {
+            "default": "",
+            "title": "Municipio",
+            "type": "string"
+          },
+          "nota": {
+            "default": "",
+            "title": "Nota",
+            "type": "string"
+          },
+          "requisito": {
+            "description": "El valor de conciliacion_previa: requisito, opcional o depende",
+            "title": "Requisito",
+            "type": "string"
+          },
+          "total_en_municipio": {
+            "default": 0,
+            "title": "Total En Municipio",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "requisito",
+          "municipio",
+          "gratuitos",
+          "total_en_municipio",
+          "gratuitos_en_municipio",
+          "nota",
+          "directorio_url"
+        ],
+        "title": "ConciliacionInfo",
+        "type": "object"
+      },
+      "DeepHealth": {
+        "properties": {
+          "checks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Check"
+            },
+            "title": "Checks",
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "checks"
+        ],
+        "title": "DeepHealth",
+        "type": "object"
+      },
+      "DeleteRequest": {
+        "properties": {
+          "session_token": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Session Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_token"
+        ],
+        "title": "DeleteRequest",
+        "type": "object"
+      },
+      "DeleteSession": {
+        "description": "Borra la sesión. Después hay que enviar `start_session` de nuevo.",
+        "properties": {
+          "type": {
+            "const": "delete_session",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "DeleteSession",
+        "type": "object"
+      },
+      "DoneMsg": {
+        "description": "Fin del turno. Siempre llega, exactamente una vez, y es el último mensaje del turno.",
+        "properties": {
+          "type": {
+            "const": "done",
+            "default": "done",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "DoneMsg",
+        "type": "object"
+      },
+      "Door": {
+        "properties": {
+          "codigo": {
+            "title": "Codigo",
+            "type": "string"
+          },
+          "en_linea": {
+            "description": "Canales oficiales en línea de esta entidad",
+            "items": {
+              "$ref": "#/components/schemas/Canal"
+            },
+            "title": "En Linea",
+            "type": "array"
+          },
+          "nombre": {
+            "title": "Nombre",
+            "type": "string"
+          },
+          "norma": {
+            "default": "",
+            "description": "Norma que le da esa función (matriz)",
+            "title": "Norma",
+            "type": "string"
+          },
+          "que_atiende": {
+            "default": "",
+            "description": "Qué atiende en esta materia (matriz de materias por entidades)",
+            "title": "Que Atiende",
+            "type": "string"
+          },
+          "rol": {
+            "default": "",
+            "description": "Rol en esta materia según la matriz: Primera puerta, Aplica o Solo orienta",
+            "title": "Rol",
+            "type": "string"
+          }
+        },
+        "required": [
+          "codigo",
+          "nombre",
+          "rol",
+          "que_atiende",
+          "norma",
+          "en_linea"
+        ],
+        "title": "Door",
+        "type": "object"
+      },
+      "EmergencyLine": {
+        "properties": {
+          "descripcion": {
+            "title": "Descripcion",
+            "type": "string"
+          },
+          "numero": {
+            "title": "Numero",
+            "type": "string"
+          }
+        },
+        "required": [
+          "numero",
+          "descripcion"
+        ],
+        "title": "EmergencyLine",
+        "type": "object"
+      },
+      "ErrorMsg": {
+        "description": "Algo falló. El turno igual termina con `done`. `message` se puede mostrar tal cual.",
+        "properties": {
+          "code": {
+            "enum": [
+              "rate_limited",
+              "bad_message",
+              "no_session",
+              "bad_audio",
+              "llm_unavailable",
+              "internal",
+              "bad_photo",
+              "photo_too_big",
+              "photo_unreadable"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "fallback": {
+            "anyOf": [
+              {
+                "const": "guided_mode",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fallback"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "const": "error",
+            "default": "error",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "code",
+          "message",
+          "fallback"
+        ],
+        "title": "ErrorMsg",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "LocationMsg": {
+        "description": "Ubicación para la sede más cercana: coordenadas o código DANE del municipio. Vale para la sesión.",
+        "properties": {
+          "codigo_dane": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{5}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Codigo Dane"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "maximum": 14,
+                "minimum": -5,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lat"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "maximum": -66,
+                "minimum": -82,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lon"
+          },
+          "type": {
+            "const": "location",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "LocationMsg",
+        "type": "object"
+      },
+      "Office": {
+        "properties": {
+          "correo": {
+            "default": "",
+            "title": "Correo",
+            "type": "string"
+          },
+          "direccion": {
+            "default": "",
+            "title": "Direccion",
+            "type": "string"
+          },
+          "distancia_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Distancia Km"
+          },
+          "fuente": {
+            "title": "Fuente",
+            "type": "string"
+          },
+          "horario": {
+            "default": "",
+            "title": "Horario",
+            "type": "string"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lat"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lon"
+          },
+          "mapa_url": {
+            "default": "",
+            "title": "Mapa Url",
+            "type": "string"
+          },
+          "municipio": {
+            "default": "",
+            "title": "Municipio",
+            "type": "string"
+          },
+          "nombre": {
+            "title": "Nombre",
+            "type": "string"
+          },
+          "nota": {
+            "default": "",
+            "title": "Nota",
+            "type": "string"
+          },
+          "telefono": {
+            "default": "",
+            "title": "Telefono",
+            "type": "string"
+          },
+          "tipo": {
+            "title": "Tipo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nombre",
+          "tipo",
+          "direccion",
+          "telefono",
+          "horario",
+          "municipio",
+          "distancia_km",
+          "fuente",
+          "nota",
+          "correo",
+          "lat",
+          "lon",
+          "mapa_url"
+        ],
+        "title": "Office",
+        "type": "object"
+      },
+      "Photo": {
+        "properties": {
+          "base64": {
+            "maxLength": 8000000,
+            "title": "Base64",
+            "type": "string"
+          },
+          "mime": {
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "title": "Mime",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mime",
+          "base64"
+        ],
+        "title": "Photo",
+        "type": "object"
+      },
+      "PhotoReading": {
+        "description": "Lo que se entiende de la foto de un documento, sin datos personales.",
+        "properties": {
+          "asunto_general": {
+            "default": "",
+            "title": "Asunto General",
+            "type": "string"
+          },
+          "entidad_emisora": {
+            "default": "",
+            "title": "Entidad Emisora",
+            "type": "string"
+          },
+          "menciona_plazo": {
+            "default": false,
+            "title": "Menciona Plazo",
+            "type": "boolean"
+          },
+          "tipo_documento": {
+            "default": "",
+            "title": "Tipo Documento",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tipo_documento",
+          "entidad_emisora",
+          "asunto_general",
+          "menciona_plazo"
+        ],
+        "title": "PhotoReading",
+        "type": "object"
+      },
+      "Referral": {
+        "properties": {
+          "a_quien": {
+            "title": "A Quien",
+            "type": "string"
+          },
+          "motivo": {
+            "title": "Motivo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "motivo",
+          "a_quien"
+        ],
+        "title": "Referral",
+        "type": "object"
+      },
+      "RouteCard": {
+        "description": "Tarjeta final que ve la persona.",
+        "properties": {
+          "abogado": {
+            "default": "",
+            "title": "Abogado",
+            "type": "string"
+          },
+          "aviso": {
+            "default": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir.",
+            "title": "Aviso",
+            "type": "string"
+          },
+          "certeza": {
+            "enum": [
+              "alta",
+              "media",
+              "baja"
+            ],
+            "title": "Certeza",
+            "type": "string"
+          },
+          "conciliacion": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConciliacionInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dónde conciliar gratis en su municipio"
+          },
+          "conciliacion_previa": {
+            "default": "",
+            "title": "Conciliacion Previa",
+            "type": "string"
+          },
+          "documento": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PhotoReading"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "emergencia": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TriageResult"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "estado_validacion": {
+            "default": "",
+            "title": "Estado Validacion",
+            "type": "string"
+          },
+          "fuentes": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Fuentes",
+            "type": "array"
+          },
+          "normas": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Normas",
+            "type": "array"
+          },
+          "notas": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notas",
+            "type": "array"
+          },
+          "otras_puertas": {
+            "items": {
+              "$ref": "#/components/schemas/Door"
+            },
+            "title": "Otras Puertas",
+            "type": "array"
+          },
+          "paso_previo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Paso Previo"
+          },
+          "plazo": {
+            "default": "",
+            "title": "Plazo",
+            "type": "string"
+          },
+          "preguntas": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Preguntas",
+            "type": "array"
+          },
+          "primera_puerta": {
+            "items": {
+              "$ref": "#/components/schemas/Door"
+            },
+            "title": "Primera Puerta",
+            "type": "array"
+          },
+          "que_llevar": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Que Llevar",
+            "type": "array"
+          },
+          "rama": {
+            "title": "Rama",
+            "type": "string"
+          },
+          "remitir_a_persona": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Referral"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "requisito_previo": {
+            "default": "",
+            "description": "Qué hacer antes, con sus excepciones (taxonomía, req_*)",
+            "title": "Requisito Previo",
+            "type": "string"
+          },
+          "sede": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Office"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "si_no_hay_acuerdo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Si No Hay Acuerdo"
+          },
+          "submateria": {
+            "title": "Submateria",
+            "type": "string"
+          },
+          "submateria_id": {
+            "title": "Submateria Id",
+            "type": "string"
+          },
+          "tipo": {
+            "default": "coincidencia",
+            "description": "De la base, recién hallada en fuentes oficiales, o lo más parecido",
+            "enum": [
+              "coincidencia",
+              "nueva_verificada",
+              "mas_cercano"
+            ],
+            "title": "Tipo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "submateria_id",
+          "submateria",
+          "rama",
+          "certeza",
+          "tipo",
+          "documento",
+          "emergencia",
+          "paso_previo",
+          "conciliacion_previa",
+          "primera_puerta",
+          "otras_puertas",
+          "si_no_hay_acuerdo",
+          "que_llevar",
+          "requisito_previo",
+          "plazo",
+          "abogado",
+          "normas",
+          "notas",
+          "preguntas",
+          "fuentes",
+          "sede",
+          "remitir_a_persona",
+          "estado_validacion",
+          "conciliacion",
+          "aviso"
+        ],
+        "title": "RouteCard",
+        "type": "object"
+      },
+      "RouteCardMsg": {
+        "description": "La tarjeta con la puerta, los requisitos y la sede. Como mucho una por turno.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/RouteCard"
+          },
+          "type": {
+            "const": "route_card",
+            "default": "route_card",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "card"
+        ],
+        "title": "RouteCardMsg",
+        "type": "object"
+      },
+      "ServerMessage": {
+        "discriminator": {
+          "mapping": {
+            "clarifying_question": "#/components/schemas/ClarifyingQuestion",
+            "done": "#/components/schemas/DoneMsg",
+            "error": "#/components/schemas/ErrorMsg",
+            "route_card": "#/components/schemas/RouteCardMsg",
+            "session": "#/components/schemas/SessionMsg",
+            "session_deleted": "#/components/schemas/SessionDeleted",
+            "status": "#/components/schemas/StatusMsg",
+            "token": "#/components/schemas/TokenMsg",
+            "transcript_final": "#/components/schemas/TranscriptFinal",
+            "transcript_partial": "#/components/schemas/TranscriptPartial"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SessionMsg"
+          },
+          {
+            "$ref": "#/components/schemas/StatusMsg"
+          },
+          {
+            "$ref": "#/components/schemas/SessionDeleted"
+          },
+          {
+            "$ref": "#/components/schemas/TranscriptPartial"
+          },
+          {
+            "$ref": "#/components/schemas/TranscriptFinal"
+          },
+          {
+            "$ref": "#/components/schemas/ClarifyingQuestion"
+          },
+          {
+            "$ref": "#/components/schemas/TokenMsg"
+          },
+          {
+            "$ref": "#/components/schemas/RouteCardMsg"
+          },
+          {
+            "$ref": "#/components/schemas/ErrorMsg"
+          },
+          {
+            "$ref": "#/components/schemas/DoneMsg"
+          }
+        ]
+      },
+      "Servicio": {
+        "properties": {
+          "estado": {
+            "enum": [
+              "ok",
+              "error",
+              "off"
+            ],
+            "title": "Estado",
+            "type": "string"
+          },
+          "fuente": {
+            "enum": [
+              "nube",
+              "local",
+              "apagado"
+            ],
+            "title": "Fuente",
+            "type": "string"
+          },
+          "ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ms"
+          },
+          "respaldos": {
+            "default": 0,
+            "title": "Respaldos",
+            "type": "integer"
+          },
+          "ultimo_respaldo_hace_s": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ultimo Respaldo Hace S"
+          },
+          "usos": {
+            "default": 0,
+            "title": "Usos",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "fuente",
+          "estado"
+        ],
+        "title": "Servicio",
+        "type": "object"
+      },
+      "Servicios": {
+        "properties": {
+          "activo_hace_s": {
+            "title": "Activo Hace S",
+            "type": "integer"
+          },
+          "servicios": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Servicio"
+            },
+            "title": "Servicios",
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "degradado"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "todos_en_nube": {
+            "title": "Todos En Nube",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "todos_en_nube",
+          "activo_hace_s",
+          "servicios"
+        ],
+        "title": "Servicios",
+        "type": "object"
+      },
+      "SessionDeleted": {
+        "description": "Confirmación de `delete_session`.",
+        "properties": {
+          "type": {
+            "const": "session_deleted",
+            "default": "session_deleted",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "SessionDeleted",
+        "type": "object"
+      },
+      "SessionMsg": {
+        "description": "Primer mensaje del servidor. Guarde el token para retomar la sesión o borrarla.",
+        "properties": {
+          "session_token": {
+            "title": "Session Token",
+            "type": "string"
+          },
+          "type": {
+            "const": "session",
+            "default": "session",
+            "title": "Type",
+            "type": "string"
+          },
+          "version": {
+            "default": "1.3.0",
+            "description": "Versión del contrato de la API",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "session_token",
+          "version"
+        ],
+        "title": "SessionMsg",
+        "type": "object"
+      },
+      "Source": {
+        "properties": {
+          "ref": {
+            "description": "Archivo y llave de donde sale el dato",
+            "title": "Ref",
+            "type": "string"
+          },
+          "titulo": {
+            "title": "Titulo",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          }
+        },
+        "required": [
+          "titulo",
+          "ref",
+          "url"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "StartSession": {
+        "description": "Primer mensaje por WebSocket. Con `session_token` retoma una sesión que no haya vencido (2 h).",
+        "properties": {
+          "mode": {
+            "default": "text",
+            "enum": [
+              "text",
+              "voice"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "session_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Session Token"
+          },
+          "type": {
+            "const": "start_session",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "StartSession",
+        "type": "object"
+      },
+      "StatusMsg": {
+        "description": "Mensaje neutro mientras la persona espera. Un cliente que no lo conozca puede ignorarlo.",
+        "properties": {
+          "stage": {
+            "enum": [
+              "recibido",
+              "leyendo_foto",
+              "buscando",
+              "consultando_fuentes",
+              "redactando"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "status",
+            "default": "status",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "stage",
+          "text"
+        ],
+        "title": "StatusMsg",
+        "type": "object"
+      },
+      "TextMsg": {
+        "description": "Relato, foto de un documento o ambos. `answers` lleva las respuestas a `clarifying_question`.",
+        "properties": {
+          "answers": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Answers",
+            "type": "array"
+          },
+          "foto": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Photo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "text": {
+            "default": "",
+            "maxLength": 4000,
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "text",
+            "title": "Type",
+            "type": "string"
+          },
+          "via": {
+            "default": "texto",
+            "enum": [
+              "texto",
+              "nota_voz",
+              "voz_tiempo_real"
+            ],
+            "title": "Via",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "TextMsg",
+        "type": "object"
+      },
+      "TokenMsg": {
+        "description": "Trozo de la explicación en lenguaje sencillo. Siempre llega después de `route_card`.",
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "token",
+            "default": "token",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "title": "TokenMsg",
+        "type": "object"
+      },
+      "TranscriptFinal": {
+        "description": "Texto final del dictado; con él empieza la orientación.",
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "transcript_final",
+            "default": "transcript_final",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "title": "TranscriptFinal",
+        "type": "object"
+      },
+      "TranscriptPartial": {
+        "description": "Texto provisional del dictado.",
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "transcript_partial",
+            "default": "transcript_partial",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "title": "TranscriptPartial",
+        "type": "object"
+      },
+      "TriageResult": {
+        "properties": {
+          "enfoques": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Enfoques",
+            "type": "array"
+          },
+          "lineas": {
+            "items": {
+              "$ref": "#/components/schemas/EmergencyLine"
+            },
+            "title": "Lineas",
+            "type": "array"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "source": {
+            "default": "data/guia_respuesta.md",
+            "title": "Source",
+            "type": "string"
+          },
+          "triggered": {
+            "title": "Triggered",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "triggered",
+          "reasons",
+          "lineas",
+          "enfoques",
+          "source"
+        ],
+        "title": "TriageResult",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
+    "title": "CiudadanIA · ¿A qué puerta toco?",
+    "version": "1.3.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Health Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/health/deep": {
+      "get": {
+        "description": "Llama de verdad a cada servicio externo (resultado guardado 60 s). 503 si alguno falla.",
+        "operationId": "health_deep_health_deep_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeepHealth"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeepHealth"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Health Deep",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/v1/chat/stream": {
+      "post": {
+        "description": "Mismo flujo que el WebSocket, sin voz. Cada evento es una línea `data: <ServerMessage>` seguida de\nuna línea en blanco. El primero es `session` y el último siempre `done`.",
+        "operationId": "chat_stream_v1_chat_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerMessage"
+                }
+              }
+            },
+            "description": "Eventos del protocolo (ver docs/ws-protocol.md)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Chat Stream",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    "/v1/offices": {
+      "get": {
+        "operationId": "offices_v1_offices_get",
+        "parameters": [
+          {
+            "description": "Código de puerta de la taxonomía (COM, INS, PER, CC, ...)",
+            "in": "query",
+            "name": "codigo",
+            "required": false,
+            "schema": {
+              "default": "PER",
+              "description": "Código de puerta de la taxonomía (COM, INS, PER, CC, ...)",
+              "title": "Codigo",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lat",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 14,
+                  "minimum": -5,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lat"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lon",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": -66,
+                  "minimum": -82,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lon"
+            }
+          },
+          {
+            "in": "query",
+            "name": "codigo_dane",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^\\d{5}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Codigo Dane"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 3,
+              "maximum": 10,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Office"
+                  },
+                  "title": "Response Offices V1 Offices Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Offices",
+        "tags": [
+          "offices"
+        ]
+      }
+    },
+    "/v1/servicios": {
+      "get": {
+        "description": "Estado de cada servicio: de dónde sale la información (nube, local o apagado), si responde ahora y\ncuántas veces se usó el servicio o su alternativa local desde que arrancó la API. 503 si alguno no\nestá en la nube, no responde o usó la alternativa local en los últimos 5 minutos.",
+        "operationId": "services_v1_servicios_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Servicios"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Servicios"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Services",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/v1/session/delete": {
+      "post": {
+        "description": "Borra la sesión anónima. El relato no se guarda en ningún almacén.",
+        "operationId": "delete_session_v1_session_delete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionDeleted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Session",
+        "tags": [
+          "chat"
+        ]
+      }
+    },
+    "/v1/ws": {
+      "get": {
+        "description": "WebSocket para texto, voz y foto. Se abre con el header `Origin` de un dominio permitido.\n\n1. Cliente: `start_session` → servidor: `session` (guarde `session_token`).\n2. Opcional: `location` con coordenadas o código DANE; vale para toda la sesión.\n3. Cliente: `text` (relato, foto o ambos) o `audio_chunk`… `audio_end`.\n4. Servidor, en este orden: `status`* → `route_card` → `status` → `token`* → `done`.\n   Si falta un dato: `status`* → `clarifying_question` → `done`; luego `text` con el mismo relato y `answers`.\n   Con riesgo para la vida: `route_card` (líneas de emergencia) → `token` (texto fijo, sin IA) → `done`. Si algo falla: `error` → `done`.\n5. `delete_session` borra la sesión (`session_deleted`).\n\nUn mensaje inválido responde `error` con `bad_message` y la conexión sigue abierta.\nCada mensaje es un JSON de `ClientMessage` (cliente) o `ServerMessage` (servidor).",
+        "operationId": "websocket",
+        "responses": {
+          "101": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerMessage"
+                }
+              }
+            },
+            "description": "Cambio a WebSocket. Mensajes: ClientMessage y ServerMessage."
+          }
+        },
+        "summary": "WebSocket /v1/ws",
+        "tags": [
+          "chat"
+        ],
+        "x-client-messages": {
+          "$ref": "#/components/schemas/ClientMessage"
+        }
+      }
+    }
+  }
+}

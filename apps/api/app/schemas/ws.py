@@ -1,6 +1,8 @@
-"""Mensajes del protocolo WebSocket /v1/ws (ver docs/ws-protocol.md).
+"""Mensajes del protocolo WebSocket /v1/ws (contrato en contracts/openapi.json y docs/contrato-api.md).
 
 Los eventos SSE de /v1/chat/stream usan exactamente los mismos mensajes servidor -> cliente.
+Cambiar un campo obligatorio o quitar un mensaje sube la versión mayor de CONTRACT_VERSION;
+agregar un mensaje o un campo opcional sube la menor (los clientes ignoran lo que no conocen).
 """
 from __future__ import annotations
 
@@ -10,15 +12,19 @@ from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
 from app.schemas.models import Photo, RouteCard, Via
 
+CONTRACT_VERSION = "1.3.0"
+
 
 # ---------------------------------------------------------------- Cliente -> servidor
 class StartSession(BaseModel):
+    """Primer mensaje por WebSocket. Con `session_token` retoma una sesión que no haya vencido (2 h)."""
     type: Literal["start_session"]
     session_token: str | None = None
     mode: Literal["text", "voice"] = "text"
 
 
 class TextMsg(BaseModel):
+    """Relato, foto de un documento o ambos. `answers` lleva las respuestas a `clarifying_question`."""
     type: Literal["text"]
     text: str = Field(default="", max_length=4000)
     foto: Photo | None = None
@@ -33,20 +39,24 @@ class TextMsg(BaseModel):
 
 
 class DeleteSession(BaseModel):
+    """Borra la sesión. Después hay que enviar `start_session` de nuevo."""
     type: Literal["delete_session"]
 
 
 class AudioChunk(BaseModel):
+    """Trozo de audio para dictado en el servidor. El audio nunca se guarda."""
     type: Literal["audio_chunk"]
     data: str = Field(description="Audio en base64", max_length=512_000)
     seq: int = Field(ge=0)
 
 
 class AudioEnd(BaseModel):
+    """Fin del audio: el servidor transcribe y sigue como si fuera texto."""
     type: Literal["audio_end"]
 
 
 class LocationMsg(BaseModel):
+    """Ubicación para la sede más cercana: coordenadas o código DANE del municipio. Vale para la sesión."""
     type: Literal["location"]
     lat: float | None = Field(default=None, ge=-5, le=14)
     lon: float | None = Field(default=None, ge=-82, le=-66)
@@ -61,8 +71,10 @@ client_message_adapter: TypeAdapter[ClientMessage] = TypeAdapter(ClientMessage)
 
 # ---------------------------------------------------------------- Servidor -> cliente
 class SessionMsg(BaseModel):
+    """Primer mensaje del servidor. Guarde el token para retomar la sesión o borrarla."""
     type: Literal["session"] = "session"
     session_token: str
+    version: str = Field(default=CONTRACT_VERSION, description="Versión del contrato de la API")
 
 
 class StatusMsg(BaseModel):
@@ -73,15 +85,18 @@ class StatusMsg(BaseModel):
 
 
 class SessionDeleted(BaseModel):
+    """Confirmación de `delete_session`."""
     type: Literal["session_deleted"] = "session_deleted"
 
 
 class TranscriptPartial(BaseModel):
+    """Texto provisional del dictado."""
     type: Literal["transcript_partial"] = "transcript_partial"
     text: str
 
 
 class TranscriptFinal(BaseModel):
+    """Texto final del dictado; con él empieza la orientación."""
     type: Literal["transcript_final"] = "transcript_final"
     text: str
 
@@ -94,23 +109,40 @@ class ClarifyingQuestion(BaseModel):
 
 
 class TokenMsg(BaseModel):
+    """Trozo de la explicación en lenguaje sencillo. Siempre llega después de `route_card`."""
     type: Literal["token"] = "token"
     text: str
 
 
 class RouteCardMsg(BaseModel):
+    """La tarjeta con la puerta, los requisitos y la sede. Como mucho una por turno."""
     type: Literal["route_card"] = "route_card"
     card: RouteCard
 
 
+ErrorCode = Literal[
+    "rate_limited",      # demasiadas consultas: espere un minuto
+    "bad_message",       # el mensaje no cumple el contrato (solo WS; la conexión sigue abierta)
+    "no_session",        # falta start_session (solo WS)
+    "bad_audio",         # audio no válido
+    "llm_unavailable",   # la IA no responde: ofrezca el modo guiado
+    "internal",          # error inesperado: ofrezca el modo guiado
+    "bad_photo",         # la foto no se pudo abrir
+    "photo_too_big",     # la foto pesa más de 1,5 MB
+    "photo_unreadable",  # no se entiende el documento
+]
+
+
 class ErrorMsg(BaseModel):
+    """Algo falló. El turno igual termina con `done`. `message` se puede mostrar tal cual."""
     type: Literal["error"] = "error"
-    code: str
+    code: ErrorCode
     message: str
     fallback: Literal["guided_mode"] | None = None
 
 
 class DoneMsg(BaseModel):
+    """Fin del turno. Siempre llega, exactamente una vez, y es el último mensaje del turno."""
     type: Literal["done"] = "done"
 
 
