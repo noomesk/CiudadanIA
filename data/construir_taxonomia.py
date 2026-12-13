@@ -416,7 +416,7 @@ for rid, nom, cubre, nocubre, kw, cat_la, dane in RAMAS:
 CORR = {
  "FAM01": {6: "ICBF CC", 7: "COM CEQ CJU CJ FIS", 10: "Conciliar antes de demandar, salvo violencia intrafamiliar (la víctima puede ir directo al juez). La comisaría concilia alimentos solo donde no hay defensor de familia. Si hay incumplimiento, además se puede denunciar; la Fiscalía lo evalúa."},
  "FAM02": {6: "ICBF CC", 7: "COM CEQ CJU CJ", 10: "Conciliar antes de demandar, salvo violencia intrafamiliar (la víctima puede ir directo al juez). La comisaría concilia solo donde no hay defensor de familia."},
- "FAM04": {9: "depende", 10: "De mutuo acuerdo: notaría, sin conciliar. Sin acuerdo: la conciliación es requisito antes del juez, salvo violencia intrafamiliar."},
+ "FAM04": {9: "depende", 10: "De mutuo acuerdo: notaría, sin conciliar (con abogado). Sin acuerdo: basta con que uno de los dos lo quiera (Ley 2442 de 2024) y va ante el juez de familia; la conciliación es requisito antes, salvo violencia intrafamiliar."},
  "FAM07": {9: "no se concilia", 10: "La filiación no se concilia; los alimentos del niño sí exigen conciliar (ver cuota de alimentos). El defensor de familia puede citar al presunto padre para que reconozca voluntariamente; si no, se demanda y el ICBF puede presentar la demanda."},
  "CIV01": {9: "depende", 10: "Para que te devuelvan el inmueble arrendado (restitución) o para cobrar con un título ejecutivo no tienes que conciliar. Para otros reclamos del contrato (por ejemplo, el depósito) sí es requisito."},
  "CIV02": {10: "Conciliar antes de demandar, salvo proceso ejecutivo (con título) y monitorio."},
