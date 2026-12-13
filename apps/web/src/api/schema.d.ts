@@ -286,6 +286,24 @@ export interface components {
             codigo: string;
             /** Nombre */
             nombre: string;
+            /**
+             * Norma
+             * @description Norma que le da esa función (matriz)
+             * @default
+             */
+            norma: string;
+            /**
+             * Que Atiende
+             * @description Qué atiende en esta materia (matriz de materias por entidades)
+             * @default
+             */
+            que_atiende: string;
+            /**
+             * Rol
+             * @description Rol en esta materia según la matriz: Primera puerta, Aplica o Solo orienta
+             * @default
+             */
+            rol: string;
         };
         /** EmergencyLine */
         EmergencyLine: {
@@ -619,7 +637,7 @@ export interface components {
             /**
              * Version
              * @description Versión del contrato de la API
-             * @default 1.1.0
+             * @default 1.2.0
              */
             version: string;
         };

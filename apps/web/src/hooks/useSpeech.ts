@@ -78,6 +78,23 @@ export function useReadAloud() {
  * Cola de lectura en voz alta para el modo voz (spec 07 R5-R6): lee frase a frase a medida que llega
  * el texto, sin cortar la anterior. `cancel` la vacía (por ejemplo, si la persona vuelve a hablar).
  */
+/**
+ * La voz más cercana a Colombia que tenga el equipo: es-CO neuronal (p. ej. Edge: Salome, Gonzalo),
+ * luego cualquier es-CO, luego español latinoamericano, y al final cualquier español.
+ */
+function colombianVoice(): SpeechSynthesisVoice | undefined {
+  const voices = window.speechSynthesis.getVoices();
+  const natural = (v: SpeechSynthesisVoice) => /natural|online|neural/i.test(v.name);
+  const lang = (v: SpeechSynthesisVoice) => v.lang.replace("_", "-").toLowerCase();
+  return (
+    voices.find((v) => lang(v) === "es-co" && natural(v)) ??
+    voices.find((v) => lang(v) === "es-co") ??
+    voices.find((v) => ["es-419", "es-us", "es-mx"].includes(lang(v)) && natural(v)) ??
+    voices.find((v) => ["es-419", "es-us", "es-mx"].includes(lang(v))) ??
+    voices.find((v) => lang(v).startsWith("es"))
+  );
+}
+
 export function createSpeakQueue() {
   const supported = typeof window !== "undefined" && "speechSynthesis" in window;
   let pending = "";
@@ -93,7 +110,7 @@ export function createSpeakQueue() {
     }
     u.lang = "es-CO";
     u.rate = 1;
-    const voice = window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("es"));
+    const voice = colombianVoice();
     if (voice) u.voice = voice;
     window.speechSynthesis.speak(u); // se encola detrás de lo que esté sonando
   };
