@@ -6,7 +6,7 @@ Decisiones del backend sobre modelos y proveedores, con lo medido el 13 de dicie
 
 | Etapa | Quién la hace | Por qué |
 |---|---|---|
-| Escuchar (voz a texto) | El navegador (Web Speech API, `es-CO`) | El audio de la persona nunca sale del teléfono (spec 07 R5.4). Sin costo. |
+| Escuchar (voz a texto) | El navegador (Web Speech API, `es-CO`) | Nuestra API nunca recibe audio (spec 07 R5.4), pero el navegador lo envía a su proveedor para transcribirlo (Google en Chrome y Edge; Apple en Safari). Sin costo. |
 | Hablar (texto a voz) | El navegador (`speechSynthesis`), con la voz en español del dispositivo | Sin costo ni latencia de red. La calidad depende del equipo (ver "Voz natural" abajo). |
 | Entender el relato (submateria, hechos, habla y trato) | Claude Haiku 5.5, salida estructurada | ~1,6 s. Es la etapa en el camino crítico; Haiku no piensa en este modo y su costo es despreciable. |
 | Elegir la ruta | Código (reglas YAML y taxonomía) | Determinista: la ruta no la decide un modelo. |

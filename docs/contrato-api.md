@@ -427,7 +427,7 @@ Use `stage` para la lógica (por ejemplo, un ícono) y `text` para mostrar; los 
 4. **`route_card` llega como mucho una vez por turno y antes de cualquier `token`.** Los `token` se concatenan en orden.
 5. **Emergencia:** si hay riesgo para la vida, llega una `route_card` con `submateria_id: "EMERGENCIA"` y `emergencia.lineas`, un solo `token` con un texto fijo (no lo escribe la IA) y luego `done`. Las líneas se muestran primero y grandes.
 6. **`error`** trae un `message` que se puede mostrar tal cual. Si `fallback` es `guided_mode`, ofrezca el modo guiado.
-7. **Voz (`via`: `nota_voz` o `voz_tiempo_real`, o sesión WS con `mode: "voice"`):** el primer `token` sale junto con la `route_card` y es una frase sin IA con la primera puerta y la sede (usa el trato de la persona: usted, tú o sumercé). Después llegan 2 a 4 frases cortas para escuchar, que terminan en "En la pantalla tiene todo el detalle." La tarjeta trae todo lo demás. Mientras espera, el front cuenta en voz alta qué es la app, una frase corta a la vez; al terminar cada frase, si ya llegó un `token` (o una pregunta o un error) lo lee, y si no, dice otra. A los 30 s dice que está consultando las fuentes y a los 60 s que no se pudo procesar la solicitud, y cancela. Ninguna frase se corta a la mitad. Si empieza otra consulta, deja de leer. **El audio nunca sale del navegador** (spec 07 R5.4).
+7. **Voz (`via`: `nota_voz` o `voz_tiempo_real`, o sesión WS con `mode: "voice"`):** el primer `token` sale junto con la `route_card` y es una frase sin IA con la primera puerta y la sede (usa el trato de la persona: usted, tú o sumercé). Después llegan 2 a 4 frases cortas para escuchar, que terminan en "En la pantalla tiene todo el detalle." La tarjeta trae todo lo demás. Mientras espera, el front cuenta en voz alta qué es la app, una frase corta a la vez; al terminar cada frase, si ya llegó un `token` (o una pregunta o un error) lo lee, y si no, dice otra. A los 30 s dice que está consultando las fuentes y a los 60 s que no se pudo procesar la solicitud, y cancela. Ninguna frase se corta a la mitad. Si empieza otra consulta, deja de leer. **Nuestra API nunca recibe ni guarda audio** (spec 07 R5.4): el reconocimiento de voz lo hace el navegador, y el navegador sí puede enviar el audio a su proveedor (ver §10).
 8. **Sin `done` en 60 s, el cliente cancela** (aborte el `fetch` o descarte el turno en WS) y muestra el error de §8.3. El servidor corta en 55 s, así que esto solo pasa por red.
 
 ## 7. La tarjeta (`RouteCard`)
@@ -707,7 +707,7 @@ Si la foto no se lee y hay texto, sigue sin error y `documento` es `null`. Si so
 
 ### 9.6 Voz
 
-1. El navegador reconoce la voz (Web Speech API). El audio no sale del navegador.
+1. El navegador reconoce la voz (Web Speech API, `es-CO`). Nuestra API no recibe audio, solo el texto; el navegador sí puede enviar el audio a su proveedor (ver §10). Sin soporte de reconocimiento (Firefox), oculte el micrófono y ofrezca escribir.
 2. Envíe el texto reconocido con `via: "voz_tiempo_real"` (dictado en vivo) o `"nota_voz"` (grabación). En WS puede abrir la sesión con `mode: "voice"`.
 3. Llega `route_card` y, enseguida, un primer `token` con una frase para leer de inmediato; luego 2 a 4 frases cortas. Léalas en orden con `speechSynthesis` (§6 regla 7).
 
@@ -724,7 +724,12 @@ session → error {"code":"rate_limited","message":"Recibimos muchas consultas s
 ## 10. Privacidad: lo que el front debe cuidar
 
 - **El relato no se guarda en el servidor** ligado a la persona: la sesión solo tiene el token. Los turnos que se guardan para revisión de calidad quedan redactados (sin nombres, cédulas, teléfonos ni correos personales) y se borran a los 7 días; ClickHouse solo guarda números.
-- **El audio nunca sale del navegador.** La foto se lee y se descarta; nunca se guarda.
+- **Nuestra API nunca recibe ni guarda audio**: solo llega el texto reconocido. Pero **el audio sí puede salir del teléfono**: el reconocimiento de voz lo hace el navegador con su propio servicio. En Chrome y Edge (Android y computador) el audio va a los servidores de Google para transcribirse; Safari (iPhone y Mac) puede usar los servidores de Apple; Firefox no tiene reconocimiento de voz. Por eso el front debe:
+  - mostrar junto al micrófono un aviso corto, por ejemplo: "Tu voz la transcribe tu navegador (en Chrome, el servicio de Google). Nosotros solo recibimos el texto. Si prefieres, escribe.";
+  - tener **siempre** la opción de escribir a la vista, sobre todo en temas sensibles;
+  - ocultar el micrófono y el modo conversación si el navegador no soporta `SpeechRecognition`.
+- **La lectura en voz alta** (`speechSynthesis`): con una voz local del teléfono (`voice.localService === true`) el texto no sale del dispositivo; las voces "Google …" de Chrome se generan en servidores de Google. Prefiera una voz local en español y use la de Google solo si no hay otra.
+- La foto se lee y se descarta; nunca se guarda.
 - **Ubicación:** pídala solo cuando haga falta (al tocar "Cómo llegar" o "Ver sede") y **no la guarde** en `localStorage` ni en cookies. Use el municipio (`codigo_dane`) cuando baste.
 - **No envíe datos personales en otros campos** (por ejemplo, no ponga el nombre de la persona en `answers`).
 - **Sin cabeceras ni parámetros de rastreo** hacia la API. Use `Referrer-Policy: no-referrer` en el front.
@@ -762,6 +767,7 @@ Revisión del 13-dic-2026 de `apps/web/src/api/protocol.ts` y los clientes de `m
 | `ChatStreamRequest` (SSE) | Faltan `foto` y `via` |
 | `ws.ts` | Sin reconexión ni reconexión preventiva a los ~280 s (§4.5.5) |
 | `sse.ts` | No detecta el fin del stream sin `done` ni cancela a los 60 s (§8.3) |
+| Voz | Aviso junto al micrófono sobre quién transcribe la voz y opción de escribir siempre visible (§10) |
 | Campos solo del front | `tipo_ruta` y `explicacion` de `RouteCard` no los envía la API: el front debe deducirlos o dejarlos opcionales |
 
 La forma más rápida: `VITE_API_URL=https://ciudadania-api.vercel.app npm run gen:api` y usar los tipos de `src/api/schema.d.ts` en lugar del espejo manual.
@@ -793,6 +799,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.3.0 (voz) | Sin cambios de mensajes: se corrige la privacidad de la voz. La API no recibe audio, pero el navegador puede enviarlo a su proveedor (Google en Chrome y Edge, Apple en Safari); aviso junto al micrófono (§10) |
 | 1.3.0 (guía) | Sin cambios de mensajes: guía de integración completa (endpoints, errores, flujos, privacidad y pendientes del front), producción en `https://ciudadania-api.vercel.app`, cualquier origen permitido, reconexión del WebSocket (corte a los 300 s) y arranque en frío |
 | 1.3.0 | Cada puerta trae `en_linea`: canales oficiales para radicar o informarse. La tarjeta trae `conciliacion` cuando la submateria se concilia: hasta 3 centros gratuitos del municipio, cuántos hay, una nota y el enlace al directorio SICAAC; es `null` si no aplica |
 | 1.2.0 | Cada puerta (`Door`) trae `rol`, `que_atiende` y `norma` según la matriz de materias por entidades. En voz, la primera frase y la respuesta usan el trato de la persona (usted, tú o sumercé) |
