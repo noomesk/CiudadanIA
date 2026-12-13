@@ -1,6 +1,6 @@
 # Verificación jurídica 2 (pendientes de la abogada) - 12-dic-2026
 
-Verificador: agente jurídico de CiudadanIA. Alcance: puntos 1 a 7 del encargo. No se editaron `kit/justicia/rutas.csv` ni la matriz: aquí solo se proponen cambios.
+Verificador: agente jurídico de EntiApp. Alcance: puntos 1 a 7 del encargo. No se editaron `kit/justicia/rutas.csv` ni la matriz: aquí solo se proponen cambios.
 Llamadas a Croma: 21 de 30 (14 Función Pública, 6 SIDN, 1 Corte Constitucional). Además: búsqueda web y lectura de páginas oficiales (varios portales fallaron: secretariasenado, SUIN y normograma de Cancillería no cargaron).
 Regla: cita literal máximo 30 palabras. Si algo no quedó confirmado en fuente, se dice.
 

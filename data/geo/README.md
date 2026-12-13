@@ -1,6 +1,6 @@
 # Mapa de puertas: sedes georreferenciadas
 
-Puntos de atención de las entidades que recomienda ENTIAPP, la herramienta del equipo CiudadanIA (reto 2 de Justicia, MinJusticia, "¿A qué puerta toco?"). Cada sede trae coordenadas, cómo se obtuvieron y un enlace que la abre en Google Maps.
+Puntos de atención de las entidades que recomienda EntiApp (reto 2 de Justicia, MinJusticia, "¿A qué puerta toco?"). Cada sede trae coordenadas, cómo se obtuvieron y un enlace que la abre en Google Maps.
 
 Corte: 12 de diciembre de 2026.
 

@@ -85,6 +85,8 @@ export type Puerta = {
 export type Fuente = { titulo: string; url?: string | null; ref: string };
 export type LineaEmergencia = { numero: string; descripcion: string; tel_url?: string };
 export type Sede = {
+  /** Desde 1.12.0 (Office.id): para los eventos de métricas. */
+  id?: string;
   nombre: string;
   tipo?: string;
   direccion: string;

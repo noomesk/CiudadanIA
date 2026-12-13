@@ -140,7 +140,8 @@ def test_el_rol_va_en_la_tarjeta_y_en_el_evento(store, eventos):
 @pytest.mark.parametrize("texto,mec", [("¿Qué es una tutela?", "tutela"), ("kiero saber ke es una tutela", "tutela"),
                                        ("como pongo un derecho de peticion", "peticion"),
                                        ("para qué sirve la acción de cumplimiento", "cumplimiento"),
-                                       ("qué es el habeas data", "habeas_data")])
+                                       ("qué es el habeas data", "habeas_data"),
+                                       ("¿Qué es una tutela y cuándo la puedo usar?", "tutela")])
 def test_mecanismo_es_informacion_con_fuentes(store, texto, mec):
     msgs = _run(store, MockLLM(store), text=texto)
     info = next(m for m in msgs if m.type == "info")

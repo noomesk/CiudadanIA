@@ -1,11 +1,12 @@
 # Contrato del front (apps/web) con la API
 
 Qué envía el front, qué espera recibir y qué hace con cada mensaje. Es la otra mitad de
-`docs/contrato-api.md` (versión **1.4.0**). Los tipos están en `apps/web/src/api/protocol.ts` y siguen
+`docs/contrato-api.md` (versión **1.9.1**). Los tipos están en `apps/web/src/api/protocol.ts` y siguen
 a los modelos Pydantic de `apps/api/app/schemas`. Si el backend cambia un campo, se actualizan los dos.
 
-Revisado el 13 de diciembre de 2026 contra `https://ciudadania-api.vercel.app` (contrato 1.4.0, todos
-los servicios en la nube).
+Revisado el 13 de diciembre de 2026 contra `https://ciudadania-api.vercel.app` (primero con el contrato 1.4.0;
+las secciones de foto, preguntas de seguimiento, leyes y avance del caso siguen a 1.9.x). La app se
+publica como **EntiApp** en https://enti-app.vercel.app.
 
 ## Configuración
 
@@ -53,7 +54,8 @@ Al abrir la app (`src/main.tsx`), sin esperar la respuesta, para despertar la AP
   "answers": ["Del trabajo"],               // respuestas a clarifying_question; [] en el primer turno
   "via": "texto",                           // "voz_tiempo_real" si el relato o la respuesta se dictó
   "session_token": "…",                     // desde el segundo turno de la misma conversación
-  "codigo_dane": "05001"                    // o "lat" y "lon"; solo si la persona eligió ubicación
+  "codigo_dane": "05001",                   // o "lat" y "lon"; solo si la persona eligió ubicación
+  "foto": {"mime": "image/jpeg", "base64": "…"}  // solo si subió la foto de un documento
 }
 ```
 
@@ -64,7 +66,7 @@ Al abrir la app (`src/main.tsx`), sin esperar la respuesta, para despertar la AP
 | `via` | Siempre | `texto` al escribir o tocar un botón; `voz_tiempo_real` al dictar. |
 | `session_token` | Desde el segundo turno | El último `session` recibido (solo en memoria). |
 | `codigo_dane` o `lat`/`lon` | Si hay ubicación | La hoja "¿Dónde vives?". Al cambiarla con una tarjeta en pantalla, se repite la consulta en segundo plano para traer la sede. |
-| `foto` | **No se envía** | El botón de foto muestra la imagen solo en el teléfono. |
+| `foto` | Si sube la foto de un documento | `src/lib/foto.ts` la reduce en el teléfono (lado mayor ≤ 1600 px), la pasa a JPEG y manda el base64. La API lee qué documento es y la descarta. Al repetir la consulta por un cambio de ubicación no se reenvía. |
 
 ### `POST /v1/session/delete`
 
@@ -107,17 +109,45 @@ Siempre hay al menos una salida: reintentar o elegir el tema.
 | `conciliacion_previa`, `requisito_previo` | "¿Hay que conciliar antes?" (el código nunca se muestra crudo). |
 | `conciliacion` | "Dónde conciliar gratis": hasta 3 centros con llamar y correo, nota y enlace a SICAAC. |
 | `abogado`, `plazo`, `que_llevar` | Checklist ("¿Necesitas abogado?", "Plazos", casillas). |
-| `normas`, `notas`, `fuentes`, `estado_validacion` | "¿Por qué esta puerta?", normas desplegables y "¿De dónde sale esta ruta?". |
+| `normas`, `notas`, `fuentes`, `estado_validacion` | "¿Por qué esta puerta?", normas desplegables y "¿De dónde sale esta ruta?". Las fuentes y el estado pasan por `src/lib/fuentes.ts` antes de mostrarse (ver abajo). |
 | `sede.telefono` | Texto del teléfono, tal como llega. |
 | `sede.telefonos[0].tel_url` | Botón "Llamar" (con la extensión tras la coma). Si `telefonos` viene vacía, no hay botón. En computador, abre una ventana con el número para copiarlo. |
 | `sede.correo_url`, `sede.como_llegar` | Correo; "Cómo llegar" en transporte público y otras rutas (a pie, carro, bicicleta, Waze). La `nota` de precisión va antes de los botones. |
 | `sede.nota`, `sede.fuente` | Debajo de la sede. |
 | `aviso` | Pie de las pantallas de resultado. |
-| Sin usar todavía | `preguntas`, `documento`, `sede.vcard`, `telefonos[].whatsapp_url`, `en_linea` de `otras_puertas`. |
+| `documento` | "Tu documento" en "Tu situación": tipo, entidad que lo envía y aviso si menciona un plazo. |
+| `jurisprudencia` | "Lo que ha dicho la Corte" en "Tus puertas". |
+| Sin usar todavía | `preguntas`, `sede.vcard`, `telefonos[].whatsapp_url`, `en_linea` de `otras_puertas`. |
 
 Campos opcionales que el front acepta y la API no manda: `tipo_ruta` y `explicacion`. Si no llegan, el
 front usa lo de arriba. Con datos de ejemplo (sin `telefonos`), el front normaliza el teléfono con
 `src/lib/telefono.ts` (plan de la CRC).
+
+### Fuentes legibles (`src/lib/fuentes.ts`)
+
+La API manda las fuentes y el estado de validación con nombres internos (rutas de `data/`, ids, códigos).
+El front nunca los muestra crudos:
+
+- `fuenteSede()` deja el nombre de la fuente: quita la ruta del archivo y el id, cambia "modificado" por
+  "actualizado" y muestra las fuentes de LegalApp como "LegalApp (MinJusticia)". Si solo queda una clave
+  interna, no muestra nada.
+- `validacionLegible()` traduce `estado_validacion`: `verificado_auto` → "Ruta armada con fuentes oficiales";
+  `verificada` → "Ruta revisada por el equipo de Derecho"; `nueva` o `propuesta` → "Ruta pendiente de revisión
+  jurídica"; `guia_respuesta` → "Líneas de atención definidas por el equipo de Derecho"; `asesoria_gratuita` y
+  `alcance` → "Orientación definida por el equipo de Derecho". Un valor desconocido no se muestra.
+
+## Pantalla de inicio y preferencias
+
+- **Inicio** (`src/screens/HomeScreen.tsx`): "Ir al chat", "Elegir mi tema" (modo guiado,
+  `src/screens/GuidedScreen.tsx`, con `src/mocks/taxonomia-guiada.json`) y la tarjeta roja de **líneas de
+  emergencia** (`src/components/LineasEmergencia.tsx`, datos en `src/data/lineas-emergencia.ts`): líneas
+  nacionales (123, 155, 141, 106, 122, 165) y de Bogotá, Medellín, Cali y Bucaramanga, cada una con su fuente
+  gov.co. No llaman a la API: funcionan aunque la API esté caída. En el celular abren el marcador (`tel:`);
+  en computador, la ventana con "Copiar número" (`src/chat/llamar.tsx`).
+- **Letra grande** (`src/components/Header.tsx`, `src/hooks/usePrefs.ts`): agranda el texto en toda la app y
+  se recuerda en `localStorage`. En el celular el botón queda como ícono con nombre accesible.
+- **Diseño responsive:** móvil primero; en pantallas angostas la ilustración de la puerta va debajo del
+  título (no encima), la barra de abajo no parte las palabras y la barra de seguimiento se compacta.
 
 ## Preguntas de seguimiento: un solo hilo (continuar la conversación)
 

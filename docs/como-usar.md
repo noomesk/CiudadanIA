@@ -9,6 +9,25 @@ App: **https://enti-app.vercel.app** · funciona en el navegador del celular o d
 - **No necesitas cuenta.** No pedimos nombre, cédula ni teléfono; no los escribas.
 - **Voz o texto, como prefieras.** Chrome, Edge y Safari reconocen la voz (la transcribe el navegador; a EntiApp solo llega el texto). En Firefox, escribe.
 - **La ubicación es opcional.** Solo se pide para mostrarte la sede más cercana, y se olvida al cerrar.
+- **Letra grande.** El botón de arriba a la derecha (*Letra grande*; en el celular, el ícono de la letra) agranda el texto en toda la app. El teléfono lo recuerda.
+- **Celular, tableta o computador.** El diseño se acomoda a cada pantalla; en el celular los botones son grandes y la barra de abajo queda a la mano.
+
+## La página de inicio
+
+- **Ir al chat:** para contar el problema con tus palabras (el recorrido de abajo).
+- **Elegir mi tema:** si prefieres no escribir, eliges el área (familia, arriendo, trabajo, salud…) y luego el tema; la app arma la misma ruta. También se llega desde *¿Prefieres elegir?* más abajo en la página.
+- **Líneas de emergencia** (tarjeta roja del final): líneas nacionales gratuitas y de las ciudades principales.
+
+| Línea | Para qué |
+|---|---|
+| 123 | Emergencias: policía, bomberos y ambulancia |
+| 155 | Violencia contra la mujer |
+| 141 | Niños, niñas y adolescentes en riesgo (ICBF) |
+| 106 | Salud mental y apoyo emocional |
+| 122 | Denunciar un delito (Fiscalía) |
+| 165 | Secuestro y extorsión (GAULA) |
+
+Además: Bogotá (Línea Púrpura 01 8000 112 137 y por WhatsApp 300 755 1846; Línea 106 por WhatsApp 300 754 8933), Medellín (Línea Amiga 604 444 4448), Cali (Línea Fácil 311 612 0000) y Bucaramanga (apoyo psicológico por WhatsApp 312 674 0066). En Barranquilla y Cartagena la línea es el 123. En el celular cada número se marca con un toque; en el computador se abre una ventana con **Copiar número**. Todos los números salen de páginas oficiales (gov.co).
 
 ## El recorrido
 
@@ -45,7 +64,7 @@ La ruta completa:
 - **Qué llevar** (lo que marques queda guardado en tu teléfono), plazos y si necesitas abogado.
 - **Dónde queda:** elige tu municipio o usa tu ubicación; sale la sede más cercana con *Cómo llegar* y *Llamar*.
 - **Lo que ha dicho la Corte:** sentencias de la Corte Constitucional sobre casos parecidos.
-- **Fuentes oficiales** y ayuda gratis (consultorios jurídicos, personería, Defensoría).
+- **Fuentes oficiales** y ayuda gratis (consultorios jurídicos, personería, Defensoría). Cada fuente aparece con su nombre (por ejemplo, *LegalApp (MinJusticia)* o la norma con su enlace), y la ruta dice si la revisó el equipo de Derecho o si se armó con fuentes oficiales y está pendiente de revisión jurídica.
 
 Si preguntas algo en esta pantalla, la página baja a la parte que responde.
 
