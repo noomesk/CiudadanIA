@@ -1,257 +1,157 @@
 codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
-05021,ANTIOQUIA,ALEJANDRÍA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05031,ANTIOQUIA,AMALFI,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05031,ANTIOQUIA,AMALFI,REG,Registraduría,solo ubicación aproximada
-05036,ANTIOQUIA,ANGELÓPOLIS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05040,ANTIOQUIA,ANORÍ,POL,Policía Nacional,solo ubicación aproximada
-05044,ANTIOQUIA,ANZÁ,POL,Policía Nacional,solo ubicación aproximada
-05044,ANTIOQUIA,ANZÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05045,ANTIOQUIA,APARTADÓ,REG,Registraduría,solo ubicación aproximada
 05079,ANTIOQUIA,BARBOSA,POL,Policía Nacional,solo ubicación aproximada
-05079,ANTIOQUIA,BARBOSA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05079,ANTIOQUIA,BARBOSA,REG,Registraduría,solo ubicación aproximada
 05088,ANTIOQUIA,BELLO,REG,Registraduría,solo ubicación aproximada
-05091,ANTIOQUIA,BETANIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05101,ANTIOQUIA,CIUDAD BOLÍVAR,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05107,ANTIOQUIA,BRICEÑO,POL,Policía Nacional,solo ubicación aproximada
 05107,ANTIOQUIA,BRICEÑO,REG,Registraduría,solo ubicación aproximada
 05113,ANTIOQUIA,BURITICÁ,REG,Registraduría,solo ubicación aproximada
-05125,ANTIOQUIA,CAICEDO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05134,ANTIOQUIA,CAMPAMENTO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05142,ANTIOQUIA,CARACOLÍ,POL,Policía Nacional,solo ubicación aproximada
-05142,ANTIOQUIA,CARACOLÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05147,ANTIOQUIA,CAREPA,POL,Policía Nacional,solo ubicación aproximada
 05147,ANTIOQUIA,CAREPA,REG,Registraduría,solo ubicación aproximada
-05150,ANTIOQUIA,CAROLINA,POL,Policía Nacional,sin sede en las fuentes
 05154,ANTIOQUIA,CAUCASIA,REG,Registraduría,solo ubicación aproximada
-05190,ANTIOQUIA,CISNEROS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05190,ANTIOQUIA,CISNEROS,REG,Registraduría,solo ubicación aproximada
 05206,ANTIOQUIA,CONCEPCIÓN,REG,Registraduría,solo ubicación aproximada
-05209,ANTIOQUIA,CONCORDIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05212,ANTIOQUIA,COPACABANA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05250,ANTIOQUIA,EL BAGRE,POL,Policía Nacional,solo ubicación aproximada
-05250,ANTIOQUIA,EL BAGRE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05250,ANTIOQUIA,EL BAGRE,REG,Registraduría,solo ubicación aproximada
 05264,ANTIOQUIA,ENTRERRÍOS,REG,Registraduría,solo ubicación aproximada
-05282,ANTIOQUIA,FREDONIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05284,ANTIOQUIA,FRONTINO,POL,Policía Nacional,solo ubicación aproximada
-05284,ANTIOQUIA,FRONTINO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05284,ANTIOQUIA,FRONTINO,REG,Registraduría,solo ubicación aproximada
-05306,ANTIOQUIA,GIRALDO,POL,Policía Nacional,solo ubicación aproximada
-05306,ANTIOQUIA,GIRALDO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05313,ANTIOQUIA,GRANADA,POL,Policía Nacional,solo ubicación aproximada
-05313,ANTIOQUIA,GRANADA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05313,ANTIOQUIA,GRANADA,REG,Registraduría,solo ubicación aproximada
 05347,ANTIOQUIA,HELICONIA,POL,Policía Nacional,solo ubicación aproximada
-05347,ANTIOQUIA,HELICONIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05347,ANTIOQUIA,HELICONIA,REG,Registraduría,solo ubicación aproximada
 05360,ANTIOQUIA,ITAGÜÍ,REG,Registraduría,solo ubicación aproximada
-05361,ANTIOQUIA,ITUANGO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05380,ANTIOQUIA,LA ESTRELLA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05390,ANTIOQUIA,LA PINTADA,COM,Comisaría de familia,sin sede en las fuentes
-05390,ANTIOQUIA,LA PINTADA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05390,ANTIOQUIA,LA PINTADA,REG,Registraduría,solo ubicación aproximada
-05400,ANTIOQUIA,LA UNIÓN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05400,ANTIOQUIA,LA UNIÓN,REG,Registraduría,solo ubicación aproximada
 05425,ANTIOQUIA,MACEO,REG,Registraduría,solo ubicación aproximada
 05475,ANTIOQUIA,MURINDÓ,POL,Policía Nacional,solo ubicación aproximada
-05475,ANTIOQUIA,MURINDÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05475,ANTIOQUIA,MURINDÓ,REG,Registraduría,solo ubicación aproximada
 05483,ANTIOQUIA,NARIÑO,REG,Registraduría,solo ubicación aproximada
 05490,ANTIOQUIA,NECOCLÍ,POL,Policía Nacional,solo ubicación aproximada
-05495,ANTIOQUIA,NECHÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05501,ANTIOQUIA,OLAYA,POL,Policía Nacional,sin sede en las fuentes
-05501,ANTIOQUIA,OLAYA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05541,ANTIOQUIA,PEÑOL,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 05541,ANTIOQUIA,PEÑOL,REG,Registraduría,solo ubicación aproximada
-05543,ANTIOQUIA,PEQUE,POL,Policía Nacional,solo ubicación aproximada
-05543,ANTIOQUIA,PEQUE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05576,ANTIOQUIA,PUEBLORRICO,REG,Registraduría,solo ubicación aproximada
 05579,ANTIOQUIA,PUERTO BERRÍO,COM,Comisaría de familia,solo ubicación aproximada
 05585,ANTIOQUIA,PUERTO NARE,COM,Comisaría de familia,solo ubicación aproximada
-05585,ANTIOQUIA,PUERTO NARE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05591,ANTIOQUIA,PUERTO TRIUNFO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05604,ANTIOQUIA,REMEDIOS,POL,Policía Nacional,solo ubicación aproximada
 05604,ANTIOQUIA,REMEDIOS,REG,Registraduría,solo ubicación aproximada
-05607,ANTIOQUIA,RETIRO,POL,Policía Nacional,sin sede en las fuentes
+05607,ANTIOQUIA,RETIRO,POL,Policía Nacional,solo ubicación aproximada
 05647,ANTIOQUIA,SAN ANDRÉS DE CUERQUÍA,REG,Registraduría,solo ubicación aproximada
 05649,ANTIOQUIA,SAN CARLOS,REG,Registraduría,solo ubicación aproximada
-05664,ANTIOQUIA,SAN PEDRO DE LOS MILAGROS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05665,ANTIOQUIA,SAN PEDRO DE URABÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05665,ANTIOQUIA,SAN PEDRO DE URABÁ,REG,Registraduría,solo ubicación aproximada
-05667,ANTIOQUIA,SAN RAFAEL,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05674,ANTIOQUIA,SAN VICENTE FERRER,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05674,ANTIOQUIA,SAN VICENTE FERRER,REG,Registraduría,solo ubicación aproximada
 05679,ANTIOQUIA,SANTA BÁRBARA,POL,Policía Nacional,solo ubicación aproximada
-05697,ANTIOQUIA,EL SANTUARIO,POL,Policía Nacional,solo ubicación aproximada
-05736,ANTIOQUIA,SEGOVIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05736,ANTIOQUIA,SEGOVIA,REG,Registraduría,solo ubicación aproximada
-05761,ANTIOQUIA,SOPETRÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05790,ANTIOQUIA,TARAZÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05792,ANTIOQUIA,TARSO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05819,ANTIOQUIA,TOLEDO,POL,Policía Nacional,solo ubicación aproximada
-05819,ANTIOQUIA,TOLEDO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05837,ANTIOQUIA,TURBO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05842,ANTIOQUIA,URAMITA,POL,Policía Nacional,solo ubicación aproximada
 05842,ANTIOQUIA,URAMITA,REG,Registraduría,solo ubicación aproximada
 05854,ANTIOQUIA,VALDIVIA,REG,Registraduría,solo ubicación aproximada
 05856,ANTIOQUIA,VALPARAÍSO,POL,Policía Nacional,solo ubicación aproximada
-05856,ANTIOQUIA,VALPARAÍSO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05873,ANTIOQUIA,VIGÍA DEL FUERTE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05873,ANTIOQUIA,VIGÍA DEL FUERTE,REG,Registraduría,solo ubicación aproximada
-05885,ANTIOQUIA,YALÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05885,ANTIOQUIA,YALÍ,REG,Registraduría,solo ubicación aproximada
 05887,ANTIOQUIA,YARUMAL,REG,Registraduría,solo ubicación aproximada
-05890,ANTIOQUIA,YOLOMBÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-05893,ANTIOQUIA,YONDÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 05893,ANTIOQUIA,YONDÓ,REG,Registraduría,solo ubicación aproximada
 05895,ANTIOQUIA,ZARAGOZA,POL,Policía Nacional,solo ubicación aproximada
-05895,ANTIOQUIA,ZARAGOZA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-08078,ATLÁNTICO,BARANOA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 08137,ATLÁNTICO,CAMPO DE LA CRUZ,REG,Registraduría,solo ubicación aproximada
 08141,ATLÁNTICO,CANDELARIA,POL,Policía Nacional,solo ubicación aproximada
 08141,ATLÁNTICO,CANDELARIA,REG,Registraduría,solo ubicación aproximada
-08421,ATLÁNTICO,LURUACO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 08433,ATLÁNTICO,MALAMBO,REG,Registraduría,solo ubicación aproximada
-08549,ATLÁNTICO,PIOJÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 08638,ATLÁNTICO,SABANALARGA,INS,Inspección de policía,sin sede en las fuentes
-08638,ATLÁNTICO,SABANALARGA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 13001,BOLÍVAR,CARTAGENA DE INDIAS,REG,Registraduría,solo ubicación aproximada
-13006,BOLÍVAR,ACHÍ,POL,Policía Nacional,sin sede en las fuentes
+13006,BOLÍVAR,ACHÍ,POL,Policía Nacional,solo ubicación aproximada
 13006,BOLÍVAR,ACHÍ,REG,Registraduría,solo ubicación aproximada
 13052,BOLÍVAR,ARJONA,REG,Registraduría,solo ubicación aproximada
-13062,BOLÍVAR,ARROYOHONDO,POL,Policía Nacional,sin sede en las fuentes
+13062,BOLÍVAR,ARROYOHONDO,POL,Policía Nacional,solo ubicación aproximada
 13062,BOLÍVAR,ARROYOHONDO,REG,Registraduría,solo ubicación aproximada
-13074,BOLÍVAR,BARRANCO DE LOBA,POL,Policía Nacional,sin sede en las fuentes
+13074,BOLÍVAR,BARRANCO DE LOBA,POL,Policía Nacional,solo ubicación aproximada
 13140,BOLÍVAR,CALAMAR,POL,Policía Nacional,solo ubicación aproximada
 13140,BOLÍVAR,CALAMAR,REG,Registraduría,solo ubicación aproximada
-13188,BOLÍVAR,CICUCO,POL,Policía Nacional,sin sede en las fuentes
-13188,BOLÍVAR,CICUCO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+13188,BOLÍVAR,CICUCO,POL,Policía Nacional,solo ubicación aproximada
 13188,BOLÍVAR,CICUCO,REG,Registraduría,solo ubicación aproximada
 13212,BOLÍVAR,CÓRDOBA,COM,Comisaría de familia,solo ubicación aproximada
 13212,BOLÍVAR,CÓRDOBA,POL,Policía Nacional,solo ubicación aproximada
 13212,BOLÍVAR,CÓRDOBA,REG,Registraduría,solo ubicación aproximada
-13222,BOLÍVAR,CLEMENCIA,POL,Policía Nacional,sin sede en las fuentes
-13222,BOLÍVAR,CLEMENCIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-13248,BOLÍVAR,EL GUAMO,POL,Policía Nacional,sin sede en las fuentes
-13248,BOLÍVAR,EL GUAMO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+13248,BOLÍVAR,EL GUAMO,POL,Policía Nacional,solo ubicación aproximada
 13248,BOLÍVAR,EL GUAMO,REG,Registraduría,solo ubicación aproximada
 13268,BOLÍVAR,EL PEÑÓN,POL,Policía Nacional,solo ubicación aproximada
 13268,BOLÍVAR,EL PEÑÓN,REG,Registraduría,solo ubicación aproximada
-13300,BOLÍVAR,HATILLO DE LOBA,POL,Policía Nacional,sin sede en las fuentes
 13430,BOLÍVAR,MAGANGUÉ,REG,Registraduría,solo ubicación aproximada
-13433,BOLÍVAR,MAHATES,POL,Policía Nacional,sin sede en las fuentes
+13433,BOLÍVAR,MAHATES,POL,Policía Nacional,solo ubicación aproximada
 13440,BOLÍVAR,MARGARITA,INS,Inspección de policía,solo ubicación aproximada
 13440,BOLÍVAR,MARGARITA,POL,Policía Nacional,solo ubicación aproximada
-13440,BOLÍVAR,MARGARITA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 13440,BOLÍVAR,MARGARITA,REG,Registraduría,solo ubicación aproximada
-13458,BOLÍVAR,MONTECRISTO,POL,Policía Nacional,sin sede en las fuentes
+13458,BOLÍVAR,MONTECRISTO,POL,Policía Nacional,solo ubicación aproximada
 13458,BOLÍVAR,MONTECRISTO,REG,Registraduría,solo ubicación aproximada
 13473,BOLÍVAR,MORALES,REG,Registraduría,solo ubicación aproximada
-13490,BOLÍVAR,NOROSÍ,POL,Policía Nacional,sin sede en las fuentes
-13490,BOLÍVAR,NOROSÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+13490,BOLÍVAR,NOROSÍ,POL,Policía Nacional,solo ubicación aproximada
 13490,BOLÍVAR,NOROSÍ,REG,Registraduría,solo ubicación aproximada
-13549,BOLÍVAR,PINILLOS,POL,Policía Nacional,sin sede en las fuentes
 13549,BOLÍVAR,PINILLOS,REG,Registraduría,solo ubicación aproximada
-13580,BOLÍVAR,REGIDOR,POL,Policía Nacional,sin sede en las fuentes
+13580,BOLÍVAR,REGIDOR,POL,Policía Nacional,solo ubicación aproximada
 13600,BOLÍVAR,RÍO VIEJO,REG,Registraduría,solo ubicación aproximada
-13620,BOLÍVAR,SAN CRISTÓBAL,POL,Policía Nacional,sin sede en las fuentes
+13620,BOLÍVAR,SAN CRISTÓBAL,POL,Policía Nacional,solo ubicación aproximada
 13647,BOLÍVAR,SAN ESTANISLAO,REG,Registraduría,solo ubicación aproximada
-13650,BOLÍVAR,SAN FERNANDO,POL,Policía Nacional,sin sede en las fuentes
-13650,BOLÍVAR,SAN FERNANDO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-13654,BOLÍVAR,SAN JACINTO,POL,Policía Nacional,sin sede en las fuentes
+13650,BOLÍVAR,SAN FERNANDO,POL,Policía Nacional,solo ubicación aproximada
+13654,BOLÍVAR,SAN JACINTO,POL,Policía Nacional,solo ubicación aproximada
 13654,BOLÍVAR,SAN JACINTO,REG,Registraduría,solo ubicación aproximada
 13655,BOLÍVAR,SAN JACINTO DEL CAUCA,COM,Comisaría de familia,solo ubicación aproximada
-13655,BOLÍVAR,SAN JACINTO DEL CAUCA,POL,Policía Nacional,sin sede en las fuentes
+13655,BOLÍVAR,SAN JACINTO DEL CAUCA,POL,Policía Nacional,solo ubicación aproximada
 13655,BOLÍVAR,SAN JACINTO DEL CAUCA,REG,Registraduría,solo ubicación aproximada
-13667,BOLÍVAR,SAN MARTÍN DE LOBA,POL,Policía Nacional,sin sede en las fuentes
+13667,BOLÍVAR,SAN MARTÍN DE LOBA,POL,Policía Nacional,solo ubicación aproximada
 13670,BOLÍVAR,SAN PABLO,REG,Registraduría,solo ubicación aproximada
 13673,BOLÍVAR,SANTA CATALINA,INS,Inspección de policía,solo ubicación aproximada
-13673,BOLÍVAR,SANTA CATALINA,POL,Policía Nacional,sin sede en las fuentes
 13683,BOLÍVAR,SANTA ROSA,POL,Policía Nacional,solo ubicación aproximada
-13683,BOLÍVAR,SANTA ROSA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 13683,BOLÍVAR,SANTA ROSA,REG,Registraduría,solo ubicación aproximada
-13760,BOLÍVAR,SOPLAVIENTO,POL,Policía Nacional,sin sede en las fuentes
-13760,BOLÍVAR,SOPLAVIENTO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-13780,BOLÍVAR,TALAIGUA NUEVO,POL,Policía Nacional,sin sede en las fuentes
+13760,BOLÍVAR,SOPLAVIENTO,POL,Policía Nacional,solo ubicación aproximada
+13780,BOLÍVAR,TALAIGUA NUEVO,POL,Policía Nacional,solo ubicación aproximada
 13810,BOLÍVAR,TIQUISIO,COM,Comisaría de familia,solo ubicación aproximada
-13836,BOLÍVAR,TURBACO,POL,Policía Nacional,sin sede en las fuentes
+13836,BOLÍVAR,TURBACO,POL,Policía Nacional,solo ubicación aproximada
 13836,BOLÍVAR,TURBACO,REG,Registraduría,solo ubicación aproximada
-13838,BOLÍVAR,TURBANÁ,POL,Policía Nacional,sin sede en las fuentes
+13838,BOLÍVAR,TURBANÁ,POL,Policía Nacional,solo ubicación aproximada
 13873,BOLÍVAR,VILLANUEVA,POL,Policía Nacional,solo ubicación aproximada
 13873,BOLÍVAR,VILLANUEVA,REG,Registraduría,solo ubicación aproximada
 13894,BOLÍVAR,ZAMBRANO,COM,Comisaría de familia,solo ubicación aproximada
-13894,BOLÍVAR,ZAMBRANO,POL,Policía Nacional,sin sede en las fuentes
-15047,BOYACÁ,AQUITANIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15092,BOYACÁ,BETÉITIVA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+13894,BOLÍVAR,ZAMBRANO,POL,Policía Nacional,solo ubicación aproximada
 15106,BOYACÁ,BRICEÑO,INS,Inspección de policía,sin sede en las fuentes
-15106,BOYACÁ,BRICEÑO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-15109,BOYACÁ,BUENAVISTA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15109,BOYACÁ,BUENAVISTA,REG,Registraduría,solo ubicación aproximada
 15131,BOYACÁ,CALDAS,INS,Inspección de policía,sin sede en las fuentes
-15131,BOYACÁ,CALDAS,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 15172,BOYACÁ,CHINAVITA,POL,Policía Nacional,solo ubicación aproximada
 15172,BOYACÁ,CHINAVITA,REG,Registraduría,solo ubicación aproximada
-15183,BOYACÁ,CHITA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15215,BOYACÁ,CORRALES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15226,BOYACÁ,CUÍTIVA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-15232,BOYACÁ,CHÍQUIZA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15238,BOYACÁ,DUITAMA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-15244,BOYACÁ,EL COCUY,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 15248,BOYACÁ,EL ESPINO,ALC,Alcaldía,solo ubicación aproximada
 15248,BOYACÁ,EL ESPINO,PER,Personería,solo ubicación aproximada
 15248,BOYACÁ,EL ESPINO,COM,Comisaría de familia,solo ubicación aproximada
 15248,BOYACÁ,EL ESPINO,INS,Inspección de policía,solo ubicación aproximada
-15248,BOYACÁ,EL ESPINO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+15248,BOYACÁ,EL ESPINO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15248,BOYACÁ,EL ESPINO,REG,Registraduría,solo ubicación aproximada
-15272,BOYACÁ,FIRAVITOBA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15276,BOYACÁ,FLORESTA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15317,BOYACÁ,GUACAMAYAS,REG,Registraduría,solo ubicación aproximada
-15367,BOYACÁ,JENESANO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15368,BOYACÁ,JERICÓ,INS,Inspección de policía,sin sede en las fuentes
-15368,BOYACÁ,JERICÓ,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 15368,BOYACÁ,JERICÓ,REG,Registraduría,solo ubicación aproximada
-15377,BOYACÁ,LABRANZAGRANDE,POL,Policía Nacional,solo ubicación aproximada
 15380,BOYACÁ,LA CAPILLA,REG,Registraduría,solo ubicación aproximada
 15401,BOYACÁ,LA VICTORIA,REG,Registraduría,solo ubicación aproximada
-15425,BOYACÁ,MACANAL,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15425,BOYACÁ,MACANAL,REG,Registraduría,solo ubicación aproximada
 15469,BOYACÁ,MONIQUIRÁ,REG,Registraduría,solo ubicación aproximada
 15476,BOYACÁ,MOTAVITA,REG,Registraduría,solo ubicación aproximada
 15480,BOYACÁ,MUZO,REG,Registraduría,solo ubicación aproximada
-15491,BOYACÁ,NOBSA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15494,BOYACÁ,NUEVO COLÓN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15500,BOYACÁ,OICATÁ,POL,Policía Nacional,sin sede en las fuentes
+15500,BOYACÁ,OICATÁ,POL,Policía Nacional,solo ubicación aproximada
 15500,BOYACÁ,OICATÁ,REG,Registraduría,solo ubicación aproximada
 15507,BOYACÁ,OTANCHE,REG,Registraduría,solo ubicación aproximada
 15511,BOYACÁ,PACHAVITA,REG,Registraduría,solo ubicación aproximada
-15516,BOYACÁ,PAIPA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15518,BOYACÁ,PAJARITO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15531,BOYACÁ,PAUNA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15531,BOYACÁ,PAUNA,REG,Registraduría,solo ubicación aproximada
-15533,BOYACÁ,PAYA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15537,BOYACÁ,PAZ DE RÍO,REG,Registraduría,solo ubicación aproximada
-15542,BOYACÁ,PESCA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15542,BOYACÁ,PESCA,REG,Registraduría,solo ubicación aproximada
 15550,BOYACÁ,PISBA,POL,Policía Nacional,solo ubicación aproximada
-15572,BOYACÁ,PUERTO BOYACÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15572,BOYACÁ,PUERTO BOYACÁ,REG,Registraduría,solo ubicación aproximada
 15580,BOYACÁ,QUÍPAMA,REG,Registraduría,solo ubicación aproximada
 15600,BOYACÁ,RÁQUIRA,REG,Registraduría,solo ubicación aproximada
 15621,BOYACÁ,RONDÓN,REG,Registraduría,solo ubicación aproximada
-15632,BOYACÁ,SABOYÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15632,BOYACÁ,SABOYÁ,REG,Registraduría,solo ubicación aproximada
-15646,BOYACÁ,SAMACÁ,POL,Policía Nacional,sin sede en las fuentes
-15681,BOYACÁ,SAN PABLO DE BORBUR,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15681,BOYACÁ,SAN PABLO DE BORBUR,REG,Registraduría,solo ubicación aproximada
-15690,BOYACÁ,SANTA MARÍA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15693,BOYACÁ,SANTA ROSA DE VITERBO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15696,BOYACÁ,SANTA SOFÍA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15696,BOYACÁ,SANTA SOFÍA,REG,Registraduría,solo ubicación aproximada
-15720,BOYACÁ,SATIVANORTE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15753,BOYACÁ,SOATÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15757,BOYACÁ,SOCHA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-15761,BOYACÁ,SOMONDOCO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15761,BOYACÁ,SOMONDOCO,REG,Registraduría,solo ubicación aproximada
 15763,BOYACÁ,SOTAQUIRÁ,REG,Registraduría,solo ubicación aproximada
 15774,BOYACÁ,SUSACÓN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
@@ -260,9 +160,7 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 15790,BOYACÁ,TASCO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15790,BOYACÁ,TASCO,REG,Registraduría,solo ubicación aproximada
 15798,BOYACÁ,TENZA,REG,Registraduría,solo ubicación aproximada
-15804,BOYACÁ,TIBANÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15804,BOYACÁ,TIBANÁ,REG,Registraduría,solo ubicación aproximada
-15808,BOYACÁ,TINJACÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15810,BOYACÁ,TIPACOQUE,REG,Registraduría,solo ubicación aproximada
 15816,BOYACÁ,TOGÜÍ,ALC,Alcaldía,solo ubicación aproximada
 15816,BOYACÁ,TOGÜÍ,PER,Personería,solo ubicación aproximada
@@ -270,10 +168,8 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 15816,BOYACÁ,TOGÜÍ,INS,Inspección de policía,solo ubicación aproximada
 15816,BOYACÁ,TOGÜÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15816,BOYACÁ,TOGÜÍ,REG,Registraduría,solo ubicación aproximada
-15820,BOYACÁ,TÓPAGA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15822,BOYACÁ,TOTA,PER,Personería,solo ubicación aproximada
 15822,BOYACÁ,TOTA,INS,Inspección de policía,solo ubicación aproximada
-15822,BOYACÁ,TOTA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15822,BOYACÁ,TOTA,REG,Registraduría,solo ubicación aproximada
 15832,BOYACÁ,TUNUNGUÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15837,BOYACÁ,TUTA,REG,Registraduría,solo ubicación aproximada
@@ -281,116 +177,73 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 15839,BOYACÁ,TUTAZÁ,REG,Registraduría,solo ubicación aproximada
 15861,BOYACÁ,VENTAQUEMADA,REG,Registraduría,solo ubicación aproximada
 15879,BOYACÁ,VIRACACHÁ,REG,Registraduría,solo ubicación aproximada
-15897,BOYACÁ,ZETAQUIRA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 15897,BOYACÁ,ZETAQUIRA,REG,Registraduría,solo ubicación aproximada
-17050,CALDAS,ARANZAZU,POL,Policía Nacional,sin sede en las fuentes
-17050,CALDAS,ARANZAZU,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-17388,CALDAS,LA MERCED,POL,Policía Nacional,sin sede en las fuentes
 17442,CALDAS,MARMATO,INS,Inspección de policía,solo ubicación aproximada
 17442,CALDAS,MARMATO,REG,Registraduría,solo ubicación aproximada
-17444,CALDAS,MARQUETALIA,POL,Policía Nacional,sin sede en las fuentes
-17446,CALDAS,MARULANDA,POL,Policía Nacional,sin sede en las fuentes
 17486,CALDAS,NEIRA,REG,Registraduría,solo ubicación aproximada
-17495,CALDAS,NORCASIA,POL,Policía Nacional,sin sede en las fuentes
-17513,CALDAS,PÁCORA,POL,Policía Nacional,sin sede en las fuentes
-17616,CALDAS,RISARALDA,POL,Policía Nacional,sin sede en las fuentes
 17662,CALDAS,SAMANÁ,REG,Registraduría,solo ubicación aproximada
-17665,CALDAS,SAN JOSÉ,POL,Policía Nacional,sin sede en las fuentes
-18029,CAQUETÁ,ALBANIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 18029,CAQUETÁ,ALBANIA,REG,Registraduría,solo ubicación aproximada
-18205,CAQUETÁ,CURILLO,POL,Policía Nacional,sin sede en las fuentes
+18205,CAQUETÁ,CURILLO,POL,Policía Nacional,solo ubicación aproximada
 18247,CAQUETÁ,EL DONCELLO,POL,Policía Nacional,solo ubicación aproximada
-18247,CAQUETÁ,EL DONCELLO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 18460,CAQUETÁ,MILÁN,POL,Policía Nacional,solo ubicación aproximada
-18460,CAQUETÁ,MILÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 18460,CAQUETÁ,MILÁN,REG,Registraduría,solo ubicación aproximada
-18610,CAQUETÁ,SAN JOSÉ DEL FRAGUA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 18860,CAQUETÁ,VALPARAÍSO,INS,Inspección de policía,sin sede en las fuentes
-18860,CAQUETÁ,VALPARAÍSO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-19022,CAUCA,ALMAGUER,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 19022,CAUCA,ALMAGUER,REG,Registraduría,solo ubicación aproximada
 19050,CAUCA,ARGELIA,INS,Inspección de policía,sin sede en las fuentes
-19050,CAUCA,ARGELIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 19050,CAUCA,ARGELIA,REG,Registraduría,solo ubicación aproximada
 19100,CAUCA,BOLÍVAR,INS,Inspección de policía,sin sede en las fuentes
-19100,CAUCA,BOLÍVAR,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 19100,CAUCA,BOLÍVAR,REG,Registraduría,solo ubicación aproximada
 19137,CAUCA,CALDONO,INS,Inspección de policía,solo ubicación aproximada
 19137,CAUCA,CALDONO,POL,Policía Nacional,solo ubicación aproximada
-19137,CAUCA,CALDONO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 19137,CAUCA,CALDONO,REG,Registraduría,solo ubicación aproximada
 19290,CAUCA,FLORENCIA,ALC,Alcaldía,sin sede en las fuentes
 19290,CAUCA,FLORENCIA,INS,Inspección de policía,sin sede en las fuentes
-19290,CAUCA,FLORENCIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 19355,CAUCA,INZÁ,REG,Registraduría,solo ubicación aproximada
 19392,CAUCA,LA SIERRA,POL,Policía Nacional,solo ubicación aproximada
 19397,CAUCA,LA VEGA,REG,Registraduría,solo ubicación aproximada
-19455,CAUCA,MIRANDA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 19473,CAUCA,MORALES,INS,Inspección de policía,sin sede en las fuentes
-19473,CAUCA,MORALES,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 19473,CAUCA,MORALES,REG,Registraduría,solo ubicación aproximada
 19513,CAUCA,PADILLA,REG,Registraduría,solo ubicación aproximada
-19517,CAUCA,PÁEZ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 19532,CAUCA,PATÍA,REG,Registraduría,solo ubicación aproximada
 19533,CAUCA,PIAMONTE,PER,Personería,solo ubicación aproximada
 19533,CAUCA,PIAMONTE,INS,Inspección de policía,solo ubicación aproximada
 19533,CAUCA,PIAMONTE,REG,Registraduría,solo ubicación aproximada
-19548,CAUCA,PIENDAMÓ - TUNÍA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 19548,CAUCA,PIENDAMÓ - TUNÍA,REG,Registraduría,solo ubicación aproximada
-19622,CAUCA,ROSAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 19693,CAUCA,SAN SEBASTIÁN,POL,Policía Nacional,solo ubicación aproximada
 19693,CAUCA,SAN SEBASTIÁN,REG,Registraduría,solo ubicación aproximada
 19701,CAUCA,SANTA ROSA,INS,Inspección de policía,sin sede en las fuentes
-19701,CAUCA,SANTA ROSA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 19701,CAUCA,SANTA ROSA,REG,Registraduría,solo ubicación aproximada
-19743,CAUCA,SILVIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 19743,CAUCA,SILVIA,REG,Registraduría,solo ubicación aproximada
-19760,CAUCA,SOTARÁ - PAISPAMBA,POL,Policía Nacional,sin sede en las fuentes
-19780,CAUCA,SUÁREZ,POL,Policía Nacional,solo ubicación aproximada
 19785,CAUCA,SUCRE,POL,Policía Nacional,solo ubicación aproximada
 19845,CAUCA,VILLA RICA,POL,Policía Nacional,solo ubicación aproximada
 19845,CAUCA,VILLA RICA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 19845,CAUCA,VILLA RICA,REG,Registraduría,solo ubicación aproximada
-20013,CESAR,AGUSTÍN CODAZZI,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20013,CESAR,AGUSTÍN CODAZZI,REG,Registraduría,solo ubicación aproximada
 20045,CESAR,BECERRIL,POL,Policía Nacional,solo ubicación aproximada
-20045,CESAR,BECERRIL,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20045,CESAR,BECERRIL,REG,Registraduría,solo ubicación aproximada
-20060,CESAR,BOSCONIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20060,CESAR,BOSCONIA,REG,Registraduría,solo ubicación aproximada
 20175,CESAR,CHIMICHAGUA,POL,Policía Nacional,solo ubicación aproximada
-20175,CESAR,CHIMICHAGUA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20175,CESAR,CHIMICHAGUA,REG,Registraduría,solo ubicación aproximada
-20238,CESAR,EL COPEY,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20238,CESAR,EL COPEY,REG,Registraduría,solo ubicación aproximada
-20295,CESAR,GAMARRA,POL,Policía Nacional,sin sede en las fuentes
+20295,CESAR,GAMARRA,POL,Policía Nacional,solo ubicación aproximada
 20295,CESAR,GAMARRA,REG,Registraduría,solo ubicación aproximada
-20310,CESAR,GONZÁLEZ,POL,Policía Nacional,sin sede en las fuentes
+20310,CESAR,GONZÁLEZ,POL,Policía Nacional,solo ubicación aproximada
 20310,CESAR,GONZÁLEZ,REG,Registraduría,solo ubicación aproximada
-20383,CESAR,LA GLORIA,POL,Policía Nacional,sin sede en las fuentes
+20383,CESAR,LA GLORIA,POL,Policía Nacional,solo ubicación aproximada
 20400,CESAR,LA JAGUA DE IBIRICO,POL,Policía Nacional,solo ubicación aproximada
-20400,CESAR,LA JAGUA DE IBIRICO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20400,CESAR,LA JAGUA DE IBIRICO,REG,Registraduría,solo ubicación aproximada
 20443,CESAR,MANAURE BALCÓN DEL CESAR,INS,Inspección de policía,sin sede en las fuentes
-20443,CESAR,MANAURE BALCÓN DEL CESAR,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 20517,CESAR,PAILITAS,POL,Policía Nacional,solo ubicación aproximada
 20550,CESAR,PELAYA,POL,Policía Nacional,solo ubicación aproximada
-20550,CESAR,PELAYA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20570,CESAR,PUEBLO BELLO,REG,Registraduría,solo ubicación aproximada
 20621,CESAR,LA PAZ,POL,Policía Nacional,solo ubicación aproximada
-20621,CESAR,LA PAZ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-20710,CESAR,SAN ALBERTO,POL,Policía Nacional,sin sede en las fuentes
-20710,CESAR,SAN ALBERTO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+20710,CESAR,SAN ALBERTO,POL,Policía Nacional,solo ubicación aproximada
 20710,CESAR,SAN ALBERTO,REG,Registraduría,solo ubicación aproximada
-20750,CESAR,SAN DIEGO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20750,CESAR,SAN DIEGO,REG,Registraduría,solo ubicación aproximada
 20770,CESAR,SAN MARTÍN,POL,Policía Nacional,solo ubicación aproximada
-20770,CESAR,SAN MARTÍN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20770,CESAR,SAN MARTÍN,REG,Registraduría,solo ubicación aproximada
-20787,CESAR,TAMALAMEQUE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 20787,CESAR,TAMALAMEQUE,REG,Registraduría,solo ubicación aproximada
 23079,CÓRDOBA,BUENAVISTA,INS,Inspección de policía,sin sede en las fuentes
-23079,CÓRDOBA,BUENAVISTA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 23079,CÓRDOBA,BUENAVISTA,REG,Registraduría,solo ubicación aproximada
 23090,CÓRDOBA,CANALETE,POL,Policía Nacional,solo ubicación aproximada
 23162,CÓRDOBA,CERETÉ,REG,Registraduría,solo ubicación aproximada
@@ -402,45 +255,27 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 23419,CÓRDOBA,LOS CÓRDOBAS,POL,Policía Nacional,solo ubicación aproximada
 23419,CÓRDOBA,LOS CÓRDOBAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 23419,CÓRDOBA,LOS CÓRDOBAS,REG,Registraduría,solo ubicación aproximada
-23466,CÓRDOBA,MONTELÍBANO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-23500,CÓRDOBA,MOÑITOS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 23500,CÓRDOBA,MOÑITOS,REG,Registraduría,solo ubicación aproximada
-23555,CÓRDOBA,PLANETA RICA,POL,Policía Nacional,solo ubicación aproximada
 23574,CÓRDOBA,PUERTO ESCONDIDO,COM,Comisaría de familia,solo ubicación aproximada
 23574,CÓRDOBA,PUERTO ESCONDIDO,REG,Registraduría,solo ubicación aproximada
 23670,CÓRDOBA,SAN ANDRÉS DE SOTAVENTO,POL,Policía Nacional,solo ubicación aproximada
-23670,CÓRDOBA,SAN ANDRÉS DE SOTAVENTO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-23675,CÓRDOBA,SAN BERNARDO DEL VIENTO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 23675,CÓRDOBA,SAN BERNARDO DEL VIENTO,REG,Registraduría,solo ubicación aproximada
 23678,CÓRDOBA,SAN CARLOS,INS,Inspección de policía,sin sede en las fuentes
-23678,CÓRDOBA,SAN CARLOS,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 23678,CÓRDOBA,SAN CARLOS,REG,Registraduría,solo ubicación aproximada
 23682,CÓRDOBA,SAN JOSÉ DE URÉ,INS,Inspección de policía,solo ubicación aproximada
 23682,CÓRDOBA,SAN JOSÉ DE URÉ,REG,Registraduría,solo ubicación aproximada
-23815,CÓRDOBA,TUCHÍN,POL,Policía Nacional,solo ubicación aproximada
-23815,CÓRDOBA,TUCHÍN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-23855,CÓRDOBA,VALENCIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 23855,CÓRDOBA,VALENCIA,REG,Registraduría,solo ubicación aproximada
-25123,CUNDINAMARCA,CACHIPAY,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25123,CUNDINAMARCA,CACHIPAY,REG,Registraduría,solo ubicación aproximada
-25126,CUNDINAMARCA,CAJICÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25126,CUNDINAMARCA,CAJICÁ,REG,Registraduría,solo ubicación aproximada
 25148,CUNDINAMARCA,CAPARRAPÍ,REG,Registraduría,solo ubicación aproximada
 25168,CUNDINAMARCA,CHAGUANÍ,POL,Policía Nacional,solo ubicación aproximada
-25214,CUNDINAMARCA,COTA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-25224,CUNDINAMARCA,CUCUNUBÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25224,CUNDINAMARCA,CUCUNUBÁ,REG,Registraduría,solo ubicación aproximada
 25245,CUNDINAMARCA,EL COLEGIO,REG,Registraduría,solo ubicación aproximada
 25258,CUNDINAMARCA,EL PEÑÓN,PER,Personería,sin sede en las fuentes
 25258,CUNDINAMARCA,EL PEÑÓN,INS,Inspección de policía,sin sede en las fuentes
-25258,CUNDINAMARCA,EL PEÑÓN,POL,Policía Nacional,sin sede en las fuentes
-25258,CUNDINAMARCA,EL PEÑÓN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-25290,CUNDINAMARCA,FUSAGASUGÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25293,CUNDINAMARCA,GACHALÁ,REG,Registraduría,solo ubicación aproximada
-25307,CUNDINAMARCA,GIRARDOT,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25312,CUNDINAMARCA,GRANADA,COM,Comisaría de familia,sin sede en las fuentes
 25312,CUNDINAMARCA,GRANADA,INS,Inspección de policía,sin sede en las fuentes
-25312,CUNDINAMARCA,GRANADA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 25312,CUNDINAMARCA,GRANADA,REG,Registraduría,solo ubicación aproximada
 25320,CUNDINAMARCA,GUADUAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25320,CUNDINAMARCA,GUADUAS,REG,Registraduría,solo ubicación aproximada
@@ -449,33 +284,22 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 25335,CUNDINAMARCA,GUAYABETAL,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25335,CUNDINAMARCA,GUAYABETAL,REG,Registraduría,solo ubicación aproximada
 25339,CUNDINAMARCA,GUTIÉRREZ,POL,Policía Nacional,solo ubicación aproximada
-25368,CUNDINAMARCA,JERUSALÉN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25394,CUNDINAMARCA,LA PALMA,REG,Registraduría,solo ubicación aproximada
 25398,CUNDINAMARCA,LA PEÑA,POL,Policía Nacional,solo ubicación aproximada
 25398,CUNDINAMARCA,LA PEÑA,REG,Registraduría,solo ubicación aproximada
 25402,CUNDINAMARCA,LA VEGA,INS,Inspección de policía,sin sede en las fuentes
-25402,CUNDINAMARCA,LA VEGA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-25430,CUNDINAMARCA,MADRID,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25436,CUNDINAMARCA,MANTA,REG,Registraduría,solo ubicación aproximada
 25483,CUNDINAMARCA,NARIÑO,INS,Inspección de policía,sin sede en las fuentes
-25483,CUNDINAMARCA,NARIÑO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-25488,CUNDINAMARCA,NILO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-25489,CUNDINAMARCA,NIMAIMA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25506,CUNDINAMARCA,VENECIA,INS,Inspección de policía,sin sede en las fuentes
-25506,CUNDINAMARCA,VENECIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 25518,CUNDINAMARCA,PAIME,POL,Policía Nacional,solo ubicación aproximada
 25518,CUNDINAMARCA,PAIME,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-25524,CUNDINAMARCA,PANDI,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25524,CUNDINAMARCA,PANDI,REG,Registraduría,solo ubicación aproximada
 25530,CUNDINAMARCA,PARATEBUENO,POL,Policía Nacional,solo ubicación aproximada
-25530,CUNDINAMARCA,PARATEBUENO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25535,CUNDINAMARCA,PASCA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25535,CUNDINAMARCA,PASCA,REG,Registraduría,solo ubicación aproximada
 25580,CUNDINAMARCA,PULÍ,REG,Registraduría,solo ubicación aproximada
-25592,CUNDINAMARCA,QUEBRADANEGRA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25592,CUNDINAMARCA,QUEBRADANEGRA,REG,Registraduría,solo ubicación aproximada
 25594,CUNDINAMARCA,QUETAME,POL,Policía Nacional,solo ubicación aproximada
-25594,CUNDINAMARCA,QUETAME,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25594,CUNDINAMARCA,QUETAME,REG,Registraduría,solo ubicación aproximada
 25596,CUNDINAMARCA,QUIPILE,REG,Registraduría,solo ubicación aproximada
 25612,CUNDINAMARCA,RICAURTE,REG,Registraduría,solo ubicación aproximada
@@ -483,263 +307,178 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 25649,CUNDINAMARCA,SAN BERNARDO,REG,Registraduría,solo ubicación aproximada
 25653,CUNDINAMARCA,SAN CAYETANO,POL,Policía Nacional,solo ubicación aproximada
 25658,CUNDINAMARCA,SAN FRANCISCO,INS,Inspección de policía,sin sede en las fuentes
-25658,CUNDINAMARCA,SAN FRANCISCO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 25658,CUNDINAMARCA,SAN FRANCISCO,REG,Registraduría,solo ubicación aproximada
-25662,CUNDINAMARCA,SAN JUAN DE RIOSECO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25718,CUNDINAMARCA,SASAIMA,POL,Policía Nacional,solo ubicación aproximada
-25779,CUNDINAMARCA,SUSA,POL,Policía Nacional,solo ubicación aproximada
-25779,CUNDINAMARCA,SUSA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-25781,CUNDINAMARCA,SUTATAUSA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-25793,CUNDINAMARCA,TAUSA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25807,CUNDINAMARCA,TIBIRITA,POL,Policía Nacional,solo ubicación aproximada
-25807,CUNDINAMARCA,TIBIRITA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25807,CUNDINAMARCA,TIBIRITA,REG,Registraduría,solo ubicación aproximada
 25823,CUNDINAMARCA,TOPAIPÍ,POL,Policía Nacional,solo ubicación aproximada
-25823,CUNDINAMARCA,TOPAIPÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25823,CUNDINAMARCA,TOPAIPÍ,REG,Registraduría,solo ubicación aproximada
 25862,CUNDINAMARCA,VERGARA,POL,Policía Nacional,solo ubicación aproximada
-25862,CUNDINAMARCA,VERGARA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25862,CUNDINAMARCA,VERGARA,REG,Registraduría,solo ubicación aproximada
 25871,CUNDINAMARCA,VILLAGÓMEZ,POL,Policía Nacional,solo ubicación aproximada
-25871,CUNDINAMARCA,VILLAGÓMEZ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25871,CUNDINAMARCA,VILLAGÓMEZ,REG,Registraduría,solo ubicación aproximada
 25885,CUNDINAMARCA,YACOPÍ,POL,Policía Nacional,solo ubicación aproximada
-25885,CUNDINAMARCA,YACOPÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 25885,CUNDINAMARCA,YACOPÍ,REG,Registraduría,solo ubicación aproximada
-27006,CHOCÓ,ACANDÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27006,CHOCÓ,ACANDÍ,REG,Registraduría,solo ubicación aproximada
 27025,CHOCÓ,ALTO BAUDÓ,ALC,Alcaldía,solo ubicación aproximada
 27025,CHOCÓ,ALTO BAUDÓ,COM,Comisaría de familia,solo ubicación aproximada
 27025,CHOCÓ,ALTO BAUDÓ,INS,Inspección de policía,solo ubicación aproximada
 27025,CHOCÓ,ALTO BAUDÓ,POL,Policía Nacional,solo ubicación aproximada
-27025,CHOCÓ,ALTO BAUDÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27025,CHOCÓ,ALTO BAUDÓ,REG,Registraduría,solo ubicación aproximada
 27050,CHOCÓ,ATRATO,COM,Comisaría de familia,solo ubicación aproximada
 27050,CHOCÓ,ATRATO,POL,Policía Nacional,solo ubicación aproximada
-27050,CHOCÓ,ATRATO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27050,CHOCÓ,ATRATO,REG,Registraduría,solo ubicación aproximada
 27073,CHOCÓ,BAGADÓ,POL,Policía Nacional,solo ubicación aproximada
-27073,CHOCÓ,BAGADÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27073,CHOCÓ,BAGADÓ,REG,Registraduría,solo ubicación aproximada
-27075,CHOCÓ,BAHÍA SOLANO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27075,CHOCÓ,BAHÍA SOLANO,REG,Registraduría,solo ubicación aproximada
 27077,CHOCÓ,BAJO BAUDÓ,POL,Policía Nacional,solo ubicación aproximada
-27077,CHOCÓ,BAJO BAUDÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27077,CHOCÓ,BAJO BAUDÓ,REG,Registraduría,solo ubicación aproximada
 27099,CHOCÓ,BOJAYÁ,POL,Policía Nacional,solo ubicación aproximada
-27099,CHOCÓ,BOJAYÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27099,CHOCÓ,BOJAYÁ,REG,Registraduría,solo ubicación aproximada
 27135,CHOCÓ,EL CANTÓN DEL SAN PABLO,POL,Policía Nacional,solo ubicación aproximada
-27135,CHOCÓ,EL CANTÓN DEL SAN PABLO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27135,CHOCÓ,EL CANTÓN DEL SAN PABLO,REG,Registraduría,solo ubicación aproximada
 27150,CHOCÓ,CARMEN DEL DARIÉN,ALC,Alcaldía,solo ubicación aproximada
 27150,CHOCÓ,CARMEN DEL DARIÉN,PER,Personería,solo ubicación aproximada
 27150,CHOCÓ,CARMEN DEL DARIÉN,INS,Inspección de policía,solo ubicación aproximada
 27150,CHOCÓ,CARMEN DEL DARIÉN,POL,Policía Nacional,solo ubicación aproximada
-27150,CHOCÓ,CARMEN DEL DARIÉN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27150,CHOCÓ,CARMEN DEL DARIÉN,REG,Registraduría,solo ubicación aproximada
 27160,CHOCÓ,CÉRTEGUI,POL,Policía Nacional,solo ubicación aproximada
-27160,CHOCÓ,CÉRTEGUI,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27160,CHOCÓ,CÉRTEGUI,REG,Registraduría,solo ubicación aproximada
 27205,CHOCÓ,CONDOTO,REG,Registraduría,solo ubicación aproximada
 27245,CHOCÓ,EL CARMEN DE ATRATO,POL,Policía Nacional,solo ubicación aproximada
-27245,CHOCÓ,EL CARMEN DE ATRATO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27245,CHOCÓ,EL CARMEN DE ATRATO,REG,Registraduría,solo ubicación aproximada
 27250,CHOCÓ,EL LITORAL DEL SAN JUAN,POL,Policía Nacional,solo ubicación aproximada
-27250,CHOCÓ,EL LITORAL DEL SAN JUAN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27250,CHOCÓ,EL LITORAL DEL SAN JUAN,REG,Registraduría,solo ubicación aproximada
-27361,CHOCÓ,ISTMINA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27361,CHOCÓ,ISTMINA,REG,Registraduría,solo ubicación aproximada
 27372,CHOCÓ,JURADÓ,REG,Registraduría,solo ubicación aproximada
 27413,CHOCÓ,LLORÓ,POL,Policía Nacional,solo ubicación aproximada
-27413,CHOCÓ,LLORÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27413,CHOCÓ,LLORÓ,REG,Registraduría,solo ubicación aproximada
 27425,CHOCÓ,MEDIO ATRATO,COM,Comisaría de familia,solo ubicación aproximada
 27425,CHOCÓ,MEDIO ATRATO,INS,Inspección de policía,solo ubicación aproximada
-27425,CHOCÓ,MEDIO ATRATO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27425,CHOCÓ,MEDIO ATRATO,REG,Registraduría,solo ubicación aproximada
 27430,CHOCÓ,MEDIO BAUDÓ,COM,Comisaría de familia,solo ubicación aproximada
 27430,CHOCÓ,MEDIO BAUDÓ,INS,Inspección de policía,solo ubicación aproximada
 27430,CHOCÓ,MEDIO BAUDÓ,POL,Policía Nacional,solo ubicación aproximada
-27430,CHOCÓ,MEDIO BAUDÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27430,CHOCÓ,MEDIO BAUDÓ,REG,Registraduría,solo ubicación aproximada
 27450,CHOCÓ,MEDIO SAN JUAN,POL,Policía Nacional,solo ubicación aproximada
-27450,CHOCÓ,MEDIO SAN JUAN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27450,CHOCÓ,MEDIO SAN JUAN,REG,Registraduría,solo ubicación aproximada
 27491,CHOCÓ,NÓVITA,INS,Inspección de policía,solo ubicación aproximada
 27491,CHOCÓ,NÓVITA,POL,Policía Nacional,solo ubicación aproximada
-27491,CHOCÓ,NÓVITA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27491,CHOCÓ,NÓVITA,REG,Registraduría,solo ubicación aproximada
 27493,CHOCÓ,NUEVO BELÉN DE BAJIRÁ,ALC,Alcaldía,solo ubicación aproximada
 27493,CHOCÓ,NUEVO BELÉN DE BAJIRÁ,PER,Personería,solo ubicación aproximada
 27493,CHOCÓ,NUEVO BELÉN DE BAJIRÁ,COM,Comisaría de familia,solo ubicación aproximada
 27493,CHOCÓ,NUEVO BELÉN DE BAJIRÁ,INS,Inspección de policía,solo ubicación aproximada
 27493,CHOCÓ,NUEVO BELÉN DE BAJIRÁ,POL,Policía Nacional,sin sede en las fuentes
-27493,CHOCÓ,NUEVO BELÉN DE BAJIRÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27493,CHOCÓ,NUEVO BELÉN DE BAJIRÁ,REG,Registraduría,solo ubicación aproximada
 27495,CHOCÓ,NUQUÍ,REG,Registraduría,solo ubicación aproximada
 27580,CHOCÓ,RÍO IRÓ,COM,Comisaría de familia,solo ubicación aproximada
 27580,CHOCÓ,RÍO IRÓ,POL,Policía Nacional,solo ubicación aproximada
-27580,CHOCÓ,RÍO IRÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27580,CHOCÓ,RÍO IRÓ,REG,Registraduría,solo ubicación aproximada
 27600,CHOCÓ,RÍO QUITO,COM,Comisaría de familia,solo ubicación aproximada
 27600,CHOCÓ,RÍO QUITO,INS,Inspección de policía,solo ubicación aproximada
 27600,CHOCÓ,RÍO QUITO,POL,Policía Nacional,solo ubicación aproximada
-27600,CHOCÓ,RÍO QUITO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27600,CHOCÓ,RÍO QUITO,REG,Registraduría,solo ubicación aproximada
 27615,CHOCÓ,RIOSUCIO,COM,Comisaría de familia,sin sede en las fuentes
 27615,CHOCÓ,RIOSUCIO,INS,Inspección de policía,sin sede en las fuentes
-27615,CHOCÓ,RIOSUCIO,POL,Policía Nacional,sin sede en las fuentes
-27615,CHOCÓ,RIOSUCIO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+27615,CHOCÓ,RIOSUCIO,POL,Policía Nacional,solo ubicación aproximada
 27615,CHOCÓ,RIOSUCIO,REG,Registraduría,solo ubicación aproximada
 27660,CHOCÓ,SAN JOSÉ DEL PALMAR,POL,Policía Nacional,solo ubicación aproximada
-27660,CHOCÓ,SAN JOSÉ DEL PALMAR,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27660,CHOCÓ,SAN JOSÉ DEL PALMAR,REG,Registraduría,solo ubicación aproximada
 27745,CHOCÓ,SIPÍ,COM,Comisaría de familia,solo ubicación aproximada
 27745,CHOCÓ,SIPÍ,INS,Inspección de policía,solo ubicación aproximada
 27745,CHOCÓ,SIPÍ,POL,Policía Nacional,solo ubicación aproximada
 27745,CHOCÓ,SIPÍ,REG,Registraduría,solo ubicación aproximada
-27787,CHOCÓ,TADÓ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-27800,CHOCÓ,UNGUÍA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27800,CHOCÓ,UNGUÍA,REG,Registraduría,solo ubicación aproximada
 27810,CHOCÓ,UNIÓN PANAMERICANA,POL,Policía Nacional,solo ubicación aproximada
-27810,CHOCÓ,UNIÓN PANAMERICANA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 27810,CHOCÓ,UNIÓN PANAMERICANA,REG,Registraduría,solo ubicación aproximada
-41006,HUILA,ACEVEDO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-41078,HUILA,BARAYA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 41206,HUILA,COLOMBIA,POL,Policía Nacional,solo ubicación aproximada
-41206,HUILA,COLOMBIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 41206,HUILA,COLOMBIA,REG,Registraduría,solo ubicación aproximada
 41319,HUILA,GUADALUPE,INS,Inspección de policía,sin sede en las fuentes
-41319,HUILA,GUADALUPE,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 41319,HUILA,GUADALUPE,REG,Registraduría,solo ubicación aproximada
-41349,HUILA,HOBO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 41359,HUILA,ISNOS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 41359,HUILA,ISNOS,REG,Registraduría,solo ubicación aproximada
 41530,HUILA,PALESTINA,INS,Inspección de policía,sin sede en las fuentes
-41530,HUILA,PALESTINA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-41615,HUILA,RIVERA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 41676,HUILA,SANTA MARÍA,COM,Comisaría de familia,solo ubicación aproximada
 41676,HUILA,SANTA MARÍA,INS,Inspección de policía,sin sede en las fuentes
-41676,HUILA,SANTA MARÍA,POL,Policía Nacional,sin sede en las fuentes
-41676,HUILA,SANTA MARÍA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 41676,HUILA,SANTA MARÍA,REG,Registraduría,solo ubicación aproximada
 41770,HUILA,SUAZA,POL,Policía Nacional,solo ubicación aproximada
-41770,HUILA,SUAZA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 41770,HUILA,SUAZA,REG,Registraduría,solo ubicación aproximada
-41799,HUILA,TELLO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 41799,HUILA,TELLO,REG,Registraduría,solo ubicación aproximada
-41872,HUILA,VILLAVIEJA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 41872,HUILA,VILLAVIEJA,REG,Registraduría,solo ubicación aproximada
 44035,LA GUAJIRA,ALBANIA,INS,Inspección de policía,sin sede en las fuentes
-44035,LA GUAJIRA,ALBANIA,POL,Policía Nacional,sin sede en las fuentes
-44035,LA GUAJIRA,ALBANIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 44078,LA GUAJIRA,BARRANCAS,POL,Policía Nacional,solo ubicación aproximada
-44078,LA GUAJIRA,BARRANCAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 44078,LA GUAJIRA,BARRANCAS,REG,Registraduría,solo ubicación aproximada
 44110,LA GUAJIRA,EL MOLINO,REG,Registraduría,solo ubicación aproximada
 44378,LA GUAJIRA,HATONUEVO,POL,Policía Nacional,solo ubicación aproximada
 44420,LA GUAJIRA,LA JAGUA DEL PILAR,POL,Policía Nacional,solo ubicación aproximada
 44420,LA GUAJIRA,LA JAGUA DEL PILAR,REG,Registraduría,solo ubicación aproximada
-44650,LA GUAJIRA,SAN JUAN DEL CESAR,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-44847,LA GUAJIRA,URIBIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 44847,LA GUAJIRA,URIBIA,REG,Registraduría,solo ubicación aproximada
 44855,LA GUAJIRA,URUMITA,REG,Registraduría,solo ubicación aproximada
 44874,LA GUAJIRA,VILLANUEVA,INS,Inspección de policía,sin sede en las fuentes
-44874,LA GUAJIRA,VILLANUEVA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 47030,MAGDALENA,ALGARROBO,POL,Policía Nacional,solo ubicación aproximada
-47030,MAGDALENA,ALGARROBO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 47030,MAGDALENA,ALGARROBO,REG,Registraduría,solo ubicación aproximada
 47058,MAGDALENA,ARIGUANÍ,COM,Comisaría de familia,solo ubicación aproximada
 47058,MAGDALENA,ARIGUANÍ,POL,Policía Nacional,solo ubicación aproximada
-47058,MAGDALENA,ARIGUANÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-47161,MAGDALENA,CERRO DE SAN ANTONIO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 47161,MAGDALENA,CERRO DE SAN ANTONIO,REG,Registraduría,solo ubicación aproximada
-47170,MAGDALENA,CHIVOLO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 47170,MAGDALENA,CHIVOLO,REG,Registraduría,solo ubicación aproximada
 47205,MAGDALENA,CONCORDIA,INS,Inspección de policía,sin sede en las fuentes
-47205,MAGDALENA,CONCORDIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 47268,MAGDALENA,EL RETÉN,POL,Policía Nacional,solo ubicación aproximada
 47318,MAGDALENA,GUAMAL,INS,Inspección de policía,solo ubicación aproximada
 47318,MAGDALENA,GUAMAL,POL,Policía Nacional,solo ubicación aproximada
 47318,MAGDALENA,GUAMAL,REG,Registraduría,solo ubicación aproximada
 47541,MAGDALENA,PEDRAZA,POL,Policía Nacional,solo ubicación aproximada
 47545,MAGDALENA,PIJIÑO DEL CARMEN,POL,Policía Nacional,solo ubicación aproximada
-47545,MAGDALENA,PIJIÑO DEL CARMEN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 47555,MAGDALENA,PLATO,POL,Policía Nacional,solo ubicación aproximada
 47555,MAGDALENA,PLATO,REG,Registraduría,solo ubicación aproximada
-47570,MAGDALENA,PUEBLOVIEJO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 47570,MAGDALENA,PUEBLOVIEJO,REG,Registraduría,solo ubicación aproximada
-47605,MAGDALENA,REMOLINO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 47675,MAGDALENA,SALAMINA,INS,Inspección de policía,sin sede en las fuentes
-47675,MAGDALENA,SALAMINA,POL,Policía Nacional,sin sede en las fuentes
-47675,MAGDALENA,SALAMINA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+47675,MAGDALENA,SALAMINA,POL,Policía Nacional,solo ubicación aproximada
 47675,MAGDALENA,SALAMINA,REG,Registraduría,solo ubicación aproximada
 47692,MAGDALENA,SAN SEBASTIÁN DE BUENAVISTA,POL,Policía Nacional,solo ubicación aproximada
-47692,MAGDALENA,SAN SEBASTIÁN DE BUENAVISTA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 47692,MAGDALENA,SAN SEBASTIÁN DE BUENAVISTA,REG,Registraduría,solo ubicación aproximada
 47703,MAGDALENA,SAN ZENÓN,REG,Registraduría,solo ubicación aproximada
-47707,MAGDALENA,SANTA ANA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-47720,MAGDALENA,SANTA BÁRBARA DE PINTO,POL,Policía Nacional,solo ubicación aproximada
 47798,MAGDALENA,TENERIFE,POL,Policía Nacional,solo ubicación aproximada
 47960,MAGDALENA,ZAPAYÁN,ALC,Alcaldía,solo ubicación aproximada
 47960,MAGDALENA,ZAPAYÁN,PER,Personería,solo ubicación aproximada
 47960,MAGDALENA,ZAPAYÁN,INS,Inspección de policía,solo ubicación aproximada
 47960,MAGDALENA,ZAPAYÁN,POL,Policía Nacional,solo ubicación aproximada
-47960,MAGDALENA,ZAPAYÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 47960,MAGDALENA,ZAPAYÁN,REG,Registraduría,solo ubicación aproximada
 47980,MAGDALENA,ZONA BANANERA,POL,Policía Nacional,solo ubicación aproximada
 50223,META,CUBARRAL,REG,Registraduría,solo ubicación aproximada
-50251,META,EL CASTILLO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 50270,META,EL DORADO,REG,Registraduría,solo ubicación aproximada
-50287,META,FUENTE DE ORO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 50313,META,GRANADA,INS,Inspección de policía,sin sede en las fuentes
-50313,META,GRANADA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 50313,META,GRANADA,REG,Registraduría,solo ubicación aproximada
 50318,META,GUAMAL,COM,Comisaría de familia,sin sede en las fuentes
 50318,META,GUAMAL,INS,Inspección de policía,sin sede en las fuentes
-50318,META,GUAMAL,POL,Policía Nacional,sin sede en las fuentes
-50318,META,GUAMAL,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+50318,META,GUAMAL,POL,Policía Nacional,solo ubicación aproximada
 50318,META,GUAMAL,REG,Registraduría,solo ubicación aproximada
 50325,META,MAPIRIPÁN,POL,Policía Nacional,solo ubicación aproximada
-50325,META,MAPIRIPÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 50330,META,MESETAS,REG,Registraduría,solo ubicación aproximada
-50350,META,LA MACARENA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-50400,META,LEJANÍAS,POL,Policía Nacional,sin sede en las fuentes
 50450,META,PUERTO CONCORDIA,POL,Policía Nacional,solo ubicación aproximada
 50590,META,PUERTO RICO,COM,Comisaría de familia,sin sede en las fuentes
 50590,META,PUERTO RICO,INS,Inspección de policía,sin sede en las fuentes
-50590,META,PUERTO RICO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 50590,META,PUERTO RICO,REG,Registraduría,solo ubicación aproximada
-50606,META,RESTREPO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 50686,META,SAN JUANITO,COM,Comisaría de familia,solo ubicación aproximada
 50689,META,SAN MARTÍN,COM,Comisaría de familia,sin sede en las fuentes
 50689,META,SAN MARTÍN,INS,Inspección de policía,sin sede en las fuentes
-50689,META,SAN MARTÍN,POL,Policía Nacional,sin sede en las fuentes
-50689,META,SAN MARTÍN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+50689,META,SAN MARTÍN,POL,Policía Nacional,solo ubicación aproximada
 50689,META,SAN MARTÍN,REG,Registraduría,solo ubicación aproximada
 52019,NARIÑO,ALBÁN,INS,Inspección de policía,sin sede en las fuentes
-52019,NARIÑO,ALBÁN,POL,Policía Nacional,sin sede en las fuentes
-52019,NARIÑO,ALBÁN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+52019,NARIÑO,ALBÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52019,NARIÑO,ALBÁN,REG,Registraduría,solo ubicación aproximada
 52022,NARIÑO,ALDANA,POL,Policía Nacional,solo ubicación aproximada
-52036,NARIÑO,ANCUYA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52051,NARIÑO,ARBOLEDA,POL,Policía Nacional,solo ubicación aproximada
 52051,NARIÑO,ARBOLEDA,REG,Registraduría,solo ubicación aproximada
-52079,NARIÑO,BARBACOAS,POL,Policía Nacional,solo ubicación aproximada
 52079,NARIÑO,BARBACOAS,REG,Registraduría,solo ubicación aproximada
 52083,NARIÑO,BELÉN,ALC,Alcaldía,sin sede en las fuentes
 52083,NARIÑO,BELÉN,INS,Inspección de policía,sin sede en las fuentes
-52083,NARIÑO,BELÉN,POL,Policía Nacional,sin sede en las fuentes
-52083,NARIÑO,BELÉN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+52083,NARIÑO,BELÉN,POL,Policía Nacional,solo ubicación aproximada
 52083,NARIÑO,BELÉN,REG,Registraduría,solo ubicación aproximada
-52203,NARIÑO,COLÓN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-52207,NARIÑO,CONSACÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52207,NARIÑO,CONSACÁ,REG,Registraduría,solo ubicación aproximada
-52210,NARIÑO,CONTADERO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52215,NARIÑO,CÓRDOBA,INS,Inspección de policía,sin sede en las fuentes
-52215,NARIÑO,CÓRDOBA,POL,Policía Nacional,sin sede en las fuentes
-52215,NARIÑO,CÓRDOBA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+52215,NARIÑO,CÓRDOBA,POL,Policía Nacional,solo ubicación aproximada
+52215,NARIÑO,CÓRDOBA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52215,NARIÑO,CÓRDOBA,REG,Registraduría,solo ubicación aproximada
 52233,NARIÑO,CUMBITARA,POL,Policía Nacional,solo ubicación aproximada
 52233,NARIÑO,CUMBITARA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
@@ -751,21 +490,13 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 52256,NARIÑO,EL ROSARIO,INS,Inspección de policía,solo ubicación aproximada
 52256,NARIÑO,EL ROSARIO,REG,Registraduría,solo ubicación aproximada
 52260,NARIÑO,EL TAMBO,INS,Inspección de policía,sin sede en las fuentes
-52260,NARIÑO,EL TAMBO,POL,Policía Nacional,sin sede en las fuentes
-52260,NARIÑO,EL TAMBO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+52260,NARIÑO,EL TAMBO,POL,Policía Nacional,solo ubicación aproximada
 52287,NARIÑO,FUNES,POL,Policía Nacional,solo ubicación aproximada
-52287,NARIÑO,FUNES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-52317,NARIÑO,GUACHUCAL,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-52320,NARIÑO,GUAITARILLA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52320,NARIÑO,GUAITARILLA,REG,Registraduría,solo ubicación aproximada
 52323,NARIÑO,GUALMATÁN,POL,Policía Nacional,solo ubicación aproximada
-52323,NARIÑO,GUALMATÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52323,NARIÑO,GUALMATÁN,REG,Registraduría,solo ubicación aproximada
-52354,NARIÑO,IMUÉS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52378,NARIÑO,LA CRUZ,POL,Policía Nacional,solo ubicación aproximada
-52378,NARIÑO,LA CRUZ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52378,NARIÑO,LA CRUZ,REG,Registraduría,solo ubicación aproximada
-52381,NARIÑO,LA FLORIDA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52381,NARIÑO,LA FLORIDA,REG,Registraduría,solo ubicación aproximada
 52390,NARIÑO,LA TOLA,COM,Comisaría de familia,solo ubicación aproximada
 52390,NARIÑO,LA TOLA,POL,Policía Nacional,solo ubicación aproximada
@@ -775,20 +506,15 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 52399,NARIÑO,LA UNIÓN,INS,Inspección de policía,sin sede en las fuentes
 52399,NARIÑO,LA UNIÓN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 52399,NARIÑO,LA UNIÓN,REG,Registraduría,solo ubicación aproximada
-52405,NARIÑO,LEIVA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52411,NARIÑO,LINARES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52411,NARIÑO,LINARES,REG,Registraduría,solo ubicación aproximada
 52418,NARIÑO,LOS ANDES,INS,Inspección de policía,solo ubicación aproximada
-52418,NARIÑO,LOS ANDES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52418,NARIÑO,LOS ANDES,REG,Registraduría,solo ubicación aproximada
-52427,NARIÑO,MAGÜÍ,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 52435,NARIÑO,MALLAMA,COM,Comisaría de familia,solo ubicación aproximada
 52473,NARIÑO,MOSQUERA,INS,Inspección de policía,sin sede en las fuentes
-52473,NARIÑO,MOSQUERA,POL,Policía Nacional,sin sede en las fuentes
-52473,NARIÑO,MOSQUERA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+52473,NARIÑO,MOSQUERA,POL,Policía Nacional,solo ubicación aproximada
 52473,NARIÑO,MOSQUERA,REG,Registraduría,solo ubicación aproximada
 52480,NARIÑO,NARIÑO,INS,Inspección de policía,sin sede en las fuentes
-52480,NARIÑO,NARIÑO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 52490,NARIÑO,OLAYA HERRERA,INS,Inspección de policía,solo ubicación aproximada
 52490,NARIÑO,OLAYA HERRERA,POL,Policía Nacional,solo ubicación aproximada
 52490,NARIÑO,OLAYA HERRERA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
@@ -796,345 +522,196 @@ codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
 52506,NARIÑO,OSPINA,REG,Registraduría,solo ubicación aproximada
 52520,NARIÑO,FRANCISCO PIZARRO,INS,Inspección de policía,solo ubicación aproximada
 52520,NARIÑO,FRANCISCO PIZARRO,POL,Policía Nacional,solo ubicación aproximada
-52520,NARIÑO,FRANCISCO PIZARRO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-52540,NARIÑO,POLICARPA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52565,NARIÑO,PROVIDENCIA,INS,Inspección de policía,sin sede en las fuentes
-52565,NARIÑO,PROVIDENCIA,POL,Policía Nacional,sin sede en las fuentes
-52565,NARIÑO,PROVIDENCIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 52565,NARIÑO,PROVIDENCIA,REG,Registraduría,solo ubicación aproximada
-52585,NARIÑO,PUPIALES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52585,NARIÑO,PUPIALES,REG,Registraduría,solo ubicación aproximada
 52612,NARIÑO,RICAURTE,INS,Inspección de policía,sin sede en las fuentes
-52612,NARIÑO,RICAURTE,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 52621,NARIÑO,ROBERTO PAYÁN,REG,Registraduría,solo ubicación aproximada
-52678,NARIÑO,SAMANIEGO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52678,NARIÑO,SAMANIEGO,REG,Registraduría,solo ubicación aproximada
-52683,NARIÑO,SANDONÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52685,NARIÑO,SAN BERNARDO,INS,Inspección de policía,sin sede en las fuentes
-52685,NARIÑO,SAN BERNARDO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+52685,NARIÑO,SAN BERNARDO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52685,NARIÑO,SAN BERNARDO,REG,Registraduría,solo ubicación aproximada
-52687,NARIÑO,SAN LORENZO,POL,Policía Nacional,solo ubicación aproximada
-52687,NARIÑO,SAN LORENZO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52693,NARIÑO,SAN PABLO,INS,Inspección de policía,sin sede en las fuentes
-52693,NARIÑO,SAN PABLO,POL,Policía Nacional,sin sede en las fuentes
-52693,NARIÑO,SAN PABLO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+52693,NARIÑO,SAN PABLO,POL,Policía Nacional,solo ubicación aproximada
+52693,NARIÑO,SAN PABLO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52693,NARIÑO,SAN PABLO,REG,Registraduría,solo ubicación aproximada
-52694,NARIÑO,SAN PEDRO DE CARTAGO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52694,NARIÑO,SAN PEDRO DE CARTAGO,REG,Registraduría,solo ubicación aproximada
 52696,NARIÑO,SANTA BÁRBARA,INS,Inspección de policía,sin sede en las fuentes
-52696,NARIÑO,SANTA BÁRBARA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+52696,NARIÑO,SANTA BÁRBARA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52696,NARIÑO,SANTA BÁRBARA,REG,Registraduría,solo ubicación aproximada
-52699,NARIÑO,SANTACRUZ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52699,NARIÑO,SANTACRUZ,REG,Registraduría,solo ubicación aproximada
-52786,NARIÑO,TAMINANGO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52786,NARIÑO,TAMINANGO,REG,Registraduría,solo ubicación aproximada
-52788,NARIÑO,TANGUA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 52838,NARIÑO,TÚQUERRES,REG,Registraduría,solo ubicación aproximada
 52885,NARIÑO,YACUANQUER,POL,Policía Nacional,solo ubicación aproximada
-52885,NARIÑO,YACUANQUER,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 54001,NORTE DE SANTANDER,SAN JOSÉ DE CÚCUTA,REG,Registraduría,solo ubicación aproximada
-54003,NORTE DE SANTANDER,ÁBREGO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 54003,NORTE DE SANTANDER,ÁBREGO,REG,Registraduría,solo ubicación aproximada
-54099,NORTE DE SANTANDER,BOCHALEMA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-54109,NORTE DE SANTANDER,BUCARASICA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 54174,NORTE DE SANTANDER,CHITAGÁ,REG,Registraduría,solo ubicación aproximada
-54250,NORTE DE SANTANDER,EL TARRA,POL,Policía Nacional,solo ubicación aproximada
-54261,NORTE DE SANTANDER,EL ZULIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 54313,NORTE DE SANTANDER,GRAMALOTE,REG,Registraduría,solo ubicación aproximada
-54344,NORTE DE SANTANDER,HACARÍ,POL,Policía Nacional,solo ubicación aproximada
 54344,NORTE DE SANTANDER,HACARÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-54347,NORTE DE SANTANDER,HERRÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 54347,NORTE DE SANTANDER,HERRÁN,REG,Registraduría,solo ubicación aproximada
-54599,NORTE DE SANTANDER,RAGONVALIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 54670,NORTE DE SANTANDER,SAN CALIXTO,POL,Policía Nacional,solo ubicación aproximada
-54670,NORTE DE SANTANDER,SAN CALIXTO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 54673,NORTE DE SANTANDER,SAN CAYETANO,INS,Inspección de policía,sin sede en las fuentes
-54673,NORTE DE SANTANDER,SAN CAYETANO,POL,Policía Nacional,sin sede en las fuentes
-54673,NORTE DE SANTANDER,SAN CAYETANO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 54680,NORTE DE SANTANDER,SANTIAGO,POL,Policía Nacional,solo ubicación aproximada
-54680,NORTE DE SANTANDER,SANTIAGO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 54743,NORTE DE SANTANDER,SILOS,ALC,Alcaldía,solo ubicación aproximada
 54743,NORTE DE SANTANDER,SILOS,PER,Personería,solo ubicación aproximada
 54743,NORTE DE SANTANDER,SILOS,INS,Inspección de policía,solo ubicación aproximada
 54743,NORTE DE SANTANDER,SILOS,POL,Policía Nacional,solo ubicación aproximada
-54743,NORTE DE SANTANDER,SILOS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 54743,NORTE DE SANTANDER,SILOS,REG,Registraduría,solo ubicación aproximada
 54800,NORTE DE SANTANDER,TEORAMA,POL,Policía Nacional,solo ubicación aproximada
 54800,NORTE DE SANTANDER,TEORAMA,REG,Registraduría,solo ubicación aproximada
 54810,NORTE DE SANTANDER,TIBÚ,REG,Registraduría,solo ubicación aproximada
 54820,NORTE DE SANTANDER,TOLEDO,INS,Inspección de policía,sin sede en las fuentes
-54820,NORTE DE SANTANDER,TOLEDO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 54871,NORTE DE SANTANDER,VILLA CARO,POL,Policía Nacional,solo ubicación aproximada
-54871,NORTE DE SANTANDER,VILLA CARO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-54874,NORTE DE SANTANDER,VILLA DEL ROSARIO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-63001,QUINDÍO,ARMENIA,INS,Inspección de policía,sin sede en las fuentes
-63001,QUINDÍO,ARMENIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-63001,QUINDÍO,ARMENIA,REG,Registraduría,sin sede en las fuentes
+63001,QUINDÍO,ARMENIA,REG,Registraduría,solo ubicación aproximada
 63111,QUINDÍO,BUENAVISTA,INS,Inspección de policía,sin sede en las fuentes
-63111,QUINDÍO,BUENAVISTA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 63212,QUINDÍO,CÓRDOBA,INS,Inspección de policía,sin sede en las fuentes
-63212,QUINDÍO,CÓRDOBA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 63302,QUINDÍO,GÉNOVA,COM,Comisaría de familia,solo ubicación aproximada
 63302,QUINDÍO,GÉNOVA,REG,Registraduría,solo ubicación aproximada
+66001,RISARALDA,PEREIRA,REG,Registraduría,solo ubicación aproximada
 66075,RISARALDA,BALBOA,INS,Inspección de policía,sin sede en las fuentes
-66075,RISARALDA,BALBOA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 66075,RISARALDA,BALBOA,REG,Registraduría,solo ubicación aproximada
 66088,RISARALDA,BELÉN DE UMBRÍA,COM,Comisaría de familia,solo ubicación aproximada
-66170,RISARALDA,DOSQUEBRADAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-66594,RISARALDA,QUINCHÍA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 66687,RISARALDA,SANTUARIO,COM,Comisaría de familia,solo ubicación aproximada
 68020,SANTANDER,ALBANIA,INS,Inspección de policía,sin sede en las fuentes
-68020,SANTANDER,ALBANIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 68020,SANTANDER,ALBANIA,REG,Registraduría,solo ubicación aproximada
 68077,SANTANDER,BARBOSA,INS,Inspección de policía,sin sede en las fuentes
-68077,SANTANDER,BARBOSA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-68081,SANTANDER,BARRANCABERMEJA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68092,SANTANDER,BETULIA,INS,Inspección de policía,sin sede en las fuentes
-68092,SANTANDER,BETULIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 68092,SANTANDER,BETULIA,REG,Registraduría,solo ubicación aproximada
 68101,SANTANDER,BOLÍVAR,REG,Registraduría,solo ubicación aproximada
 68121,SANTANDER,CABRERA,INS,Inspección de policía,sin sede en las fuentes
-68121,SANTANDER,CABRERA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-68132,SANTANDER,CALIFORNIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68160,SANTANDER,CEPITÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68162,SANTANDER,CERRITO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68169,SANTANDER,CHARTA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68207,SANTANDER,CONCEPCIÓN,INS,Inspección de policía,sin sede en las fuentes
-68207,SANTANDER,CONCEPCIÓN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 68207,SANTANDER,CONCEPCIÓN,REG,Registraduría,solo ubicación aproximada
 68209,SANTANDER,CONFINES,COM,Comisaría de familia,solo ubicación aproximada
 68235,SANTANDER,EL CARMEN DE CHUCURÍ,REG,Registraduría,solo ubicación aproximada
 68250,SANTANDER,EL PEÑÓN,INS,Inspección de policía,sin sede en las fuentes
-68250,SANTANDER,EL PEÑÓN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+68250,SANTANDER,EL PEÑÓN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68250,SANTANDER,EL PEÑÓN,REG,Registraduría,solo ubicación aproximada
-68255,SANTANDER,EL PLAYÓN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68266,SANTANDER,ENCISO,COM,Comisaría de familia,solo ubicación aproximada
-68266,SANTANDER,ENCISO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68276,SANTANDER,FLORIDABLANCA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68276,SANTANDER,FLORIDABLANCA,REG,Registraduría,solo ubicación aproximada
-68296,SANTANDER,GALÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68296,SANTANDER,GALÁN,REG,Registraduría,solo ubicación aproximada
-68307,SANTANDER,GIRÓN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68318,SANTANDER,GUACA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68320,SANTANDER,GUADALUPE,INS,Inspección de policía,sin sede en las fuentes
-68320,SANTANDER,GUADALUPE,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+68320,SANTANDER,GUADALUPE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68370,SANTANDER,JORDÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68370,SANTANDER,JORDÁN,REG,Registraduría,solo ubicación aproximada
 68377,SANTANDER,LA BELLEZA,COM,Comisaría de familia,solo ubicación aproximada
-68377,SANTANDER,LA BELLEZA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68377,SANTANDER,LA BELLEZA,REG,Registraduría,solo ubicación aproximada
 68397,SANTANDER,LA PAZ,INS,Inspección de policía,sin sede en las fuentes
-68397,SANTANDER,LA PAZ,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 68397,SANTANDER,LA PAZ,REG,Registraduría,solo ubicación aproximada
-68406,SANTANDER,LEBRIJA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68406,SANTANDER,LEBRIJA,REG,Registraduría,solo ubicación aproximada
-68418,SANTANDER,LOS SANTOS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68425,SANTANDER,MACARAVITA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68432,SANTANDER,MÁLAGA,REG,Registraduría,solo ubicación aproximada
-68444,SANTANDER,MATANZA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68468,SANTANDER,MOLAGAVITA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68533,SANTANDER,PÁRAMO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68547,SANTANDER,PIEDECUESTA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68573,SANTANDER,PUERTO PARRA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68575,SANTANDER,PUERTO WILCHES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68615,SANTANDER,RIONEGRO,PER,Personería,sin sede en las fuentes
 68615,SANTANDER,RIONEGRO,INS,Inspección de policía,sin sede en las fuentes
-68615,SANTANDER,RIONEGRO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 68615,SANTANDER,RIONEGRO,REG,Registraduría,solo ubicación aproximada
-68655,SANTANDER,SABANA DE TORRES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68669,SANTANDER,SAN ANDRÉS,INS,Inspección de policía,sin sede en las fuentes
-68669,SANTANDER,SAN ANDRÉS,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 68669,SANTANDER,SAN ANDRÉS,REG,Registraduría,solo ubicación aproximada
-68684,SANTANDER,SAN JOSÉ DE MIRANDA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68686,SANTANDER,SAN MIGUEL,INS,Inspección de policía,sin sede en las fuentes
-68686,SANTANDER,SAN MIGUEL,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-68689,SANTANDER,SAN VICENTE DE CHUCURÍ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68705,SANTANDER,SANTA BÁRBARA,INS,Inspección de policía,sin sede en las fuentes
-68705,SANTANDER,SANTA BÁRBARA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 68773,SANTANDER,SUCRE,INS,Inspección de policía,sin sede en las fuentes
-68773,SANTANDER,SUCRE,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-68780,SANTANDER,SURATÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-68820,SANTANDER,TONA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 68872,SANTANDER,VILLANUEVA,INS,Inspección de policía,sin sede en las fuentes
-68872,SANTANDER,VILLANUEVA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-68895,SANTANDER,ZAPATOCA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 70110,SUCRE,BUENAVISTA,INS,Inspección de policía,sin sede en las fuentes
-70110,SUCRE,BUENAVISTA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-70221,SUCRE,COVEÑAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 70221,SUCRE,COVEÑAS,REG,Registraduría,solo ubicación aproximada
-70230,SUCRE,CHALÁN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-70233,SUCRE,EL ROBLE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 70235,SUCRE,GALERAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 70235,SUCRE,GALERAS,REG,Registraduría,solo ubicación aproximada
-70265,SUCRE,GUARANDA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 70400,SUCRE,LA UNIÓN,INS,Inspección de policía,sin sede en las fuentes
-70400,SUCRE,LA UNIÓN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-70418,SUCRE,LOS PALMITOS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-70429,SUCRE,MAJAGUAL,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 70429,SUCRE,MAJAGUAL,REG,Registraduría,solo ubicación aproximada
-70523,SUCRE,PALMITO,POL,Policía Nacional,sin sede en las fuentes
-70702,SUCRE,SAN JUAN DE BETULIA,POL,Policía Nacional,sin sede en las fuentes
-70702,SUCRE,SAN JUAN DE BETULIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+70523,SUCRE,PALMITO,POL,Policía Nacional,solo ubicación aproximada
+70702,SUCRE,SAN JUAN DE BETULIA,POL,Policía Nacional,solo ubicación aproximada
 70717,SUCRE,SAN PEDRO,INS,Inspección de policía,sin sede en las fuentes
-70717,SUCRE,SAN PEDRO,POL,Policía Nacional,sin sede en las fuentes
-70717,SUCRE,SAN PEDRO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+70717,SUCRE,SAN PEDRO,POL,Policía Nacional,solo ubicación aproximada
 70717,SUCRE,SAN PEDRO,REG,Registraduría,solo ubicación aproximada
 70771,SUCRE,SUCRE,INS,Inspección de policía,sin sede en las fuentes
-70771,SUCRE,SUCRE,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 70823,SUCRE,SAN JOSÉ DE TOLUVIEJO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 70823,SUCRE,SAN JOSÉ DE TOLUVIEJO,REG,Registraduría,solo ubicación aproximada
 73024,TOLIMA,ALPUJARRA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73024,TOLIMA,ALPUJARRA,REG,Registraduría,solo ubicación aproximada
-73043,TOLIMA,ANZOÁTEGUI,POL,Policía Nacional,sin sede en las fuentes
-73043,TOLIMA,ANZOÁTEGUI,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+73043,TOLIMA,ANZOÁTEGUI,POL,Policía Nacional,solo ubicación aproximada
 73043,TOLIMA,ANZOÁTEGUI,REG,Registraduría,solo ubicación aproximada
-73055,TOLIMA,ARMERO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73055,TOLIMA,ARMERO,REG,Registraduría,solo ubicación aproximada
-73067,TOLIMA,ATACO,POL,Policía Nacional,sin sede en las fuentes
-73124,TOLIMA,CAJAMARCA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-73148,TOLIMA,CARMEN DE APICALÁ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+73067,TOLIMA,ATACO,POL,Policía Nacional,solo ubicación aproximada
 73148,TOLIMA,CARMEN DE APICALÁ,REG,Registraduría,solo ubicación aproximada
-73168,TOLIMA,CHAPARRAL,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73168,TOLIMA,CHAPARRAL,REG,Registraduría,solo ubicación aproximada
-73200,TOLIMA,COELLO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73217,TOLIMA,COYAIMA,REG,Registraduría,solo ubicación aproximada
 73226,TOLIMA,CUNDAY,REG,Registraduría,solo ubicación aproximada
-73236,TOLIMA,DOLORES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73236,TOLIMA,DOLORES,REG,Registraduría,solo ubicación aproximada
-73270,TOLIMA,FALAN,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-73275,TOLIMA,FLANDES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73275,TOLIMA,FLANDES,REG,Registraduría,solo ubicación aproximada
-73349,TOLIMA,HONDA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-73408,TOLIMA,LÉRIDA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-73411,TOLIMA,LÍBANO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73443,TOLIMA,SAN SEBASTIÁN DE MARIQUITA,REG,Registraduría,solo ubicación aproximada
 73461,TOLIMA,MURILLO,REG,Registraduría,solo ubicación aproximada
-73504,TOLIMA,ORTEGA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73504,TOLIMA,ORTEGA,REG,Registraduría,solo ubicación aproximada
 73520,TOLIMA,PALOCABILDO,REG,Registraduría,solo ubicación aproximada
-73547,TOLIMA,PIEDRAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-73555,TOLIMA,PLANADAS,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73555,TOLIMA,PLANADAS,REG,Registraduría,solo ubicación aproximada
-73616,TOLIMA,RIOBLANCO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73616,TOLIMA,RIOBLANCO,REG,Registraduría,solo ubicación aproximada
 73622,TOLIMA,RONCESVALLES,POL,Policía Nacional,solo ubicación aproximada
-73622,TOLIMA,RONCESVALLES,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 73622,TOLIMA,RONCESVALLES,REG,Registraduría,solo ubicación aproximada
-73675,TOLIMA,SAN ANTONIO,POL,Policía Nacional,sin sede en las fuentes
+73675,TOLIMA,SAN ANTONIO,POL,Policía Nacional,solo ubicación aproximada
 73678,TOLIMA,SAN LUIS,INS,Inspección de policía,sin sede en las fuentes
-73678,TOLIMA,SAN LUIS,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 73770,TOLIMA,SUÁREZ,INS,Inspección de policía,sin sede en las fuentes
-73770,TOLIMA,SUÁREZ,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-73870,TOLIMA,VILLAHERMOSA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-76036,VALLE DEL CAUCA,ANDALUCÍA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 76036,VALLE DEL CAUCA,ANDALUCÍA,REG,Registraduría,solo ubicación aproximada
 76054,VALLE DEL CAUCA,ARGELIA,INS,Inspección de policía,sin sede en las fuentes
-76054,VALLE DEL CAUCA,ARGELIA,POL,Policía Nacional,sin sede en las fuentes
-76054,VALLE DEL CAUCA,ARGELIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 76100,VALLE DEL CAUCA,BOLÍVAR,POL,Policía Nacional,solo ubicación aproximada
-76100,VALLE DEL CAUCA,BOLÍVAR,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 76100,VALLE DEL CAUCA,BOLÍVAR,REG,Registraduría,solo ubicación aproximada
 76109,VALLE DEL CAUCA,BUENAVENTURA,COM,Comisaría de familia,solo ubicación aproximada
-76111,VALLE DEL CAUCA,GUADALAJARA DE BUGA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-76126,VALLE DEL CAUCA,CALIMA,POL,Policía Nacional,sin sede en las fuentes
-76126,VALLE DEL CAUCA,CALIMA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+76126,VALLE DEL CAUCA,CALIMA,POL,Policía Nacional,solo ubicación aproximada
 76126,VALLE DEL CAUCA,CALIMA,REG,Registraduría,solo ubicación aproximada
 76130,VALLE DEL CAUCA,CANDELARIA,INS,Inspección de policía,sin sede en las fuentes
-76130,VALLE DEL CAUCA,CANDELARIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 76364,VALLE DEL CAUCA,JAMUNDÍ,COM,Comisaría de familia,solo ubicación aproximada
-76377,VALLE DEL CAUCA,LA CUMBRE,POL,Policía Nacional,sin sede en las fuentes
-76377,VALLE DEL CAUCA,LA CUMBRE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 76377,VALLE DEL CAUCA,LA CUMBRE,REG,Registraduría,solo ubicación aproximada
 76400,VALLE DEL CAUCA,LA UNIÓN,INS,Inspección de policía,sin sede en las fuentes
-76400,VALLE DEL CAUCA,LA UNIÓN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 76403,VALLE DEL CAUCA,LA VICTORIA,INS,Inspección de policía,sin sede en las fuentes
-76403,VALLE DEL CAUCA,LA VICTORIA,POL,Policía Nacional,sin sede en las fuentes
-76403,VALLE DEL CAUCA,LA VICTORIA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 76606,VALLE DEL CAUCA,RESTREPO,ALC,Alcaldía,sin sede en las fuentes
 76606,VALLE DEL CAUCA,RESTREPO,COM,Comisaría de familia,sin sede en las fuentes
 76606,VALLE DEL CAUCA,RESTREPO,INS,Inspección de policía,sin sede en las fuentes
-76606,VALLE DEL CAUCA,RESTREPO,POL,Policía Nacional,sin sede en las fuentes
-76606,VALLE DEL CAUCA,RESTREPO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 76606,VALLE DEL CAUCA,RESTREPO,REG,Registraduría,solo ubicación aproximada
 76670,VALLE DEL CAUCA,SAN PEDRO,INS,Inspección de policía,sin sede en las fuentes
-76670,VALLE DEL CAUCA,SAN PEDRO,POL,Policía Nacional,sin sede en las fuentes
-76670,VALLE DEL CAUCA,SAN PEDRO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+76670,VALLE DEL CAUCA,SAN PEDRO,POL,Policía Nacional,solo ubicación aproximada
 76670,VALLE DEL CAUCA,SAN PEDRO,REG,Registraduría,solo ubicación aproximada
-76845,VALLE DEL CAUCA,ULLOA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-81001,ARAUCA,ARAUCA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-81065,ARAUCA,ARAUQUITA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-81220,ARAUCA,CRAVO NORTE,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 81220,ARAUCA,CRAVO NORTE,REG,Registraduría,solo ubicación aproximada
 81591,ARAUCA,PUERTO RONDÓN,REG,Registraduría,solo ubicación aproximada
 85001,CASANARE,YOPAL,COM,Comisaría de familia,solo ubicación aproximada
-85015,CASANARE,CHÁMEZA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 85136,CASANARE,LA SALINA,COM,Comisaría de familia,solo ubicación aproximada
-85136,CASANARE,LA SALINA,POL,Policía Nacional,sin sede en las fuentes
-85136,CASANARE,LA SALINA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+85136,CASANARE,LA SALINA,POL,Policía Nacional,solo ubicación aproximada
 85136,CASANARE,LA SALINA,REG,Registraduría,solo ubicación aproximada
-85225,CASANARE,NUNCHÍA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-85230,CASANARE,OROCUÉ,POL,Policía Nacional,sin sede en las fuentes
-85230,CASANARE,OROCUÉ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+85230,CASANARE,OROCUÉ,POL,Policía Nacional,solo ubicación aproximada
 85230,CASANARE,OROCUÉ,REG,Registraduría,solo ubicación aproximada
-85250,CASANARE,PAZ DE ARIPORO,POL,Policía Nacional,sin sede en las fuentes
-85250,CASANARE,PAZ DE ARIPORO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
+85250,CASANARE,PAZ DE ARIPORO,POL,Policía Nacional,solo ubicación aproximada
 85300,CASANARE,SABANALARGA,INS,Inspección de policía,sin sede en las fuentes
-85300,CASANARE,SABANALARGA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
-85400,CASANARE,TÁMARA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 85440,CASANARE,VILLANUEVA,INS,Inspección de policía,sin sede en las fuentes
-85440,CASANARE,VILLANUEVA,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 85440,CASANARE,VILLANUEVA,REG,Registraduría,solo ubicación aproximada
 86219,PUTUMAYO,COLÓN,INS,Inspección de policía,sin sede en las fuentes
-86219,PUTUMAYO,COLÓN,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 86219,PUTUMAYO,COLÓN,REG,Registraduría,solo ubicación aproximada
 86320,PUTUMAYO,ORITO,POL,Policía Nacional,solo ubicación aproximada
-86320,PUTUMAYO,ORITO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 86320,PUTUMAYO,ORITO,REG,Registraduría,solo ubicación aproximada
 86571,PUTUMAYO,PUERTO GUZMÁN,POL,Policía Nacional,solo ubicación aproximada
 86571,PUTUMAYO,PUERTO GUZMÁN,REG,Registraduría,solo ubicación aproximada
-86573,PUTUMAYO,PUERTO LEGUÍZAMO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 86749,PUTUMAYO,SIBUNDOY,POL,Policía Nacional,solo ubicación aproximada
 86749,PUTUMAYO,SIBUNDOY,REG,Registraduría,solo ubicación aproximada
 86755,PUTUMAYO,SAN FRANCISCO,INS,Inspección de policía,sin sede en las fuentes
-86755,PUTUMAYO,SAN FRANCISCO,POL,Policía Nacional,sin sede en las fuentes
-86755,PUTUMAYO,SAN FRANCISCO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+86755,PUTUMAYO,SAN FRANCISCO,POL,Policía Nacional,solo ubicación aproximada
 86755,PUTUMAYO,SAN FRANCISCO,REG,Registraduría,solo ubicación aproximada
 86760,PUTUMAYO,SANTIAGO,PER,Personería,sin sede en las fuentes
 86760,PUTUMAYO,SANTIAGO,INS,Inspección de policía,sin sede en las fuentes
-86760,PUTUMAYO,SANTIAGO,POL,Policía Nacional,sin sede en las fuentes
-86760,PUTUMAYO,SANTIAGO,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+86760,PUTUMAYO,SANTIAGO,POL,Policía Nacional,solo ubicación aproximada
 86760,PUTUMAYO,SANTIAGO,REG,Registraduría,solo ubicación aproximada
-86865,PUTUMAYO,VALLE DEL GUAMUEZ,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 86865,PUTUMAYO,VALLE DEL GUAMUEZ,REG,Registraduría,solo ubicación aproximada
 88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,ALC,Alcaldía,sin sede en las fuentes
 88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,PER,Personería,sin sede en las fuentes
 88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,COM,Comisaría de familia,sin sede en las fuentes
 88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,INS,Inspección de policía,sin sede en las fuentes
-88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,REG,Registraduría,solo ubicación aproximada
 88564,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",PROVIDENCIA,COM,Comisaría de familia,solo ubicación aproximada
 88564,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",PROVIDENCIA,REG,Registraduría,solo ubicación aproximada
-91001,AMAZONAS,LETICIA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-94001,GUAINÍA,INÍRIDA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 94001,GUAINÍA,INÍRIDA,REG,Registraduría,solo ubicación aproximada
 94343,GUAINÍA,BARRANCOMINAS,INS,Inspección de policía,sin sede en las fuentes
 94343,GUAINÍA,BARRANCOMINAS,POL,Policía Nacional,sin sede en las fuentes
-94343,GUAINÍA,BARRANCOMINAS,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
 94343,GUAINÍA,BARRANCOMINAS,REG,Registraduría,solo ubicación aproximada
 95015,GUAVIARE,CALAMAR,INS,Inspección de policía,sin sede en las fuentes
-95015,GUAVIARE,CALAMAR,POL,Policía Nacional,sin sede en las fuentes
-95015,GUAVIARE,CALAMAR,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+95015,GUAVIARE,CALAMAR,POL,Policía Nacional,solo ubicación aproximada
 95015,GUAVIARE,CALAMAR,REG,Registraduría,solo ubicación aproximada
 95200,GUAVIARE,MIRAFLORES,INS,Inspección de policía,sin sede en las fuentes
-95200,GUAVIARE,MIRAFLORES,POL,Policía Nacional,sin sede en las fuentes
-95200,GUAVIARE,MIRAFLORES,JCM,Juzgado civil o promiscuo municipal,sin sede en las fuentes
+95200,GUAVIARE,MIRAFLORES,POL,Policía Nacional,solo ubicación aproximada
 95200,GUAVIARE,MIRAFLORES,REG,Registraduría,solo ubicación aproximada
 97161,VAUPÉS,CARURÚ,POL,Policía Nacional,solo ubicación aproximada
 97161,VAUPÉS,CARURÚ,REG,Registraduría,solo ubicación aproximada
 97666,VAUPÉS,TARAIRA,POL,Policía Nacional,solo ubicación aproximada
-99001,VICHADA,PUERTO CARREÑO,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
-99524,VICHADA,LA PRIMAVERA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 99524,VICHADA,LA PRIMAVERA,REG,Registraduría,solo ubicación aproximada
 99624,VICHADA,SANTA ROSALÍA,POL,Policía Nacional,solo ubicación aproximada
-99624,VICHADA,SANTA ROSALÍA,JCM,Juzgado civil o promiscuo municipal,solo ubicación aproximada
 99624,VICHADA,SANTA ROSALÍA,REG,Registraduría,solo ubicación aproximada
