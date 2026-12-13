@@ -5,6 +5,9 @@ La voz es opcional: si el PC está apagado, la app sigue igual (el front puede u
 """
 from __future__ import annotations
 
+import time
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, field_validator
@@ -12,6 +15,9 @@ from pydantic import BaseModel, Field, field_validator
 from app.api.security import client_ip, sessions
 from app.config import get_settings
 from app.integrations import voicestudio
+from app.observability import meter
+from app.observability.anonymize import hash_session
+from app.pipeline import verify_log
 from app.utils.habla import Habla
 
 router = APIRouter(prefix="/v1", tags=["voz"])
@@ -55,13 +61,24 @@ class VozEstado(BaseModel):
 )
 async def voz(req: VozRequest, request: Request) -> Response:
     s = get_settings()
+    m, t0 = meter.start(), time.perf_counter()  # métricas de voz para /monitor (sin el texto)
+
+    def registrar(resultado: str) -> None:
+        verify_log.log_event({
+            "ts": datetime.now(timezone.utc).isoformat(), "channel": "http", "mode": "voz", "resultado": resultado,
+            "session_hash": hash_session(req.session_token) if req.session_token else "",
+            "latency_ms": {"total": int((time.perf_counter() - t0) * 1000)}})
+
     quien = f"voz:{client_ip(request) or req.session_token or 'anon'}"  # por IP: cambiar de sesión no lo salta
     if not await sessions.under(quien, s.voz_por_minuto) or not await sessions.under("voz:global", s.voz_global_por_minuto):
+        registrar("limite")
         return JSONResponse({"detail": MUCHAS}, status_code=429)
     try:
         audio, media = await voicestudio.sintetizar(req.texto, req.habla)
     except voicestudio.VozNoDisponible:
+        registrar("no_configurada" if not voicestudio.configurada() else "no_disponible")
         return JSONResponse({"detail": NO_DISPONIBLE}, status_code=503)
+    registrar("cache" if m.calls.get("voicestudio:cache") else "generado")
     return Response(content=audio, media_type=media, headers={"Cache-Control": "no-store"})
 
 
