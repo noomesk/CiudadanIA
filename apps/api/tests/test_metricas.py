@@ -80,7 +80,8 @@ def monitor_on(monkeypatch):
     return ("monitor", "clave-de-prueba")
 
 
-def test_monitor_is_off_without_password():
+def test_monitor_is_off_without_password(monkeypatch):
+    monkeypatch.setattr(get_settings(), "monitor_password", "")
     with TestClient(app) as c:
         assert c.get("/monitor").status_code == 404 and c.get("/monitor/datos").status_code == 404
 
