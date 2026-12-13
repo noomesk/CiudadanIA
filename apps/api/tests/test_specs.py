@@ -168,3 +168,44 @@ async def test_new_sessions_do_not_dodge_the_ip_limit(monkeypatch):
     monkeypatch.setattr(security.get_settings(), "rate_limit_ip_per_min", 2)
     s = security.Sessions()
     assert [await s.allow(await s.ensure(None), "10.0.0.1") for _ in range(3)] == [True, True, False]
+
+
+# ---------------------------------------------------------------- Voz (spec 07 R5-R6)
+def _turn(client, body):
+    msgs = [json.loads(l[5:]) for l in client.post("/v1/chat/stream", json=body).text.splitlines() if l.startswith("data:")]
+    return msgs, "".join(m["text"] for m in msgs if m["type"] == "token")
+
+
+def test_voice_starts_with_the_door_right_after_the_card():
+    with TestClient(app) as client:
+        msgs, text = _turn(client, {"text": "Mi arrendador no me devuelve el depósito", "via": "voz_tiempo_real"})
+    kinds = [m["type"] for m in msgs]
+    card = next(m["card"] for m in msgs if m["type"] == "route_card")
+    first = next(m["text"] for m in msgs if m["type"] == "token")
+    assert kinds.index("route_card") < kinds.index("token") and kinds[-1] == "done"
+    assert first.startswith("Su primera puerta es " + card["primera_puerta"][0]["nombre"])
+    assert text.rstrip().endswith("En la pantalla tiene todo el detalle.")
+    assert len(text.split()) < 120
+
+
+def test_text_mode_is_unchanged_and_via_is_validated():
+    with TestClient(app) as client:
+        _, text = _turn(client, {"text": "Mi arrendador no me devuelve el depósito"})
+        assert "Su primera puerta" in text and "En la pantalla" not in text
+        assert client.post("/v1/chat/stream", json={"text": "hola", "via": "telepatia"}).status_code == 422
+
+
+def test_spoken_lead_only_uses_card_data():
+    from app.pipeline.compose import spoken_lead
+    from app.schemas.models import Door, Office, Referral
+    card = RouteCard.model_validate({**_card_base(), "primera_puerta": [Door(codigo="X", nombre="Comisaría de familia")],
+                                     "sede": Office(nombre="Comisaría 1", tipo="X", direccion="Calle 1 # 2-3", fuente="t")})
+    assert spoken_lead(card) == "Su primera puerta es Comisaría de familia. Puede ir a Comisaría 1, en Calle 1 # 2-3.\n"
+    other = card.model_copy(update={"sede": card.sede.model_copy(update={"nota": "Esta sede es de otra puerta"})})
+    assert "Comisaría 1" not in spoken_lead(other)
+    referred = card.model_copy(update={"remitir_a_persona": Referral(motivo="m", a_quien="la personería")})
+    assert spoken_lead(referred).startswith("Le recomendamos hablar con una persona")
+
+
+def _card_base() -> dict:
+    return {"submateria_id": "X01", "submateria": "Prueba", "rama": "Familia", "certeza": "alta"}
