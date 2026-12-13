@@ -10,17 +10,17 @@ import hashlib
 import re
 from typing import Any
 
-_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
-_PHONE = re.compile(r"(?<!\d)(?:\+?57\s?)?(?:3\d{2}|60\d)[\s-]?\d{3}[\s-]?\d{4}(?!\d)")
-_ID = re.compile(r"(?<!\d)\d{1,3}(?:[.\s]?\d{3}){2,3}(?!\d)")
-_NAME = re.compile(r"\b((?i:me llamo|mi nombre es|soy))\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){0,3})")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+PHONE = re.compile(r"(?<!\d)(?:\+?57\s?)?(?:3\d{2}|60\d)[\s-]?\d{3}[\s-]?\d{4}(?!\d)")
+ID = re.compile(r"(?<!\d)\d{1,3}(?:[.\s]?\d{3}){2,3}(?!\d)")
+NAME = re.compile(r"\b((?i:me llamo|mi nombre es|soy))\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){0,3})")
 
 
 def scrub(text: str) -> str:
-    text = _EMAIL.sub("[correo]", text or "")
-    text = _PHONE.sub("[teléfono]", text)
-    text = _ID.sub("[número]", text)
-    return _NAME.sub(lambda m: f"{m.group(1)} [nombre]", text)
+    text = EMAIL.sub("[correo]", text or "")
+    text = PHONE.sub("[teléfono]", text)
+    text = ID.sub("[número]", text)
+    return NAME.sub(lambda m: f"{m.group(1)} [nombre]", text)
 
 
 def hash_session(token: str | None) -> str:

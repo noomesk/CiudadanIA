@@ -26,6 +26,7 @@ from psycopg_pool import PoolTimeout
 from app.config import get_settings
 from app.llm.client import LLMClient, LLMError
 from app.observability import meter
+from app.observability import anonymize
 from app.observability.anonymize import scrub
 from app.pipeline import verify_log
 from app.schemas.curaduria import FUENTE, REDACCION, Hallazgo
@@ -45,10 +46,26 @@ def sampled(tipo: str, rate: float | None = None) -> bool:
     return random.random() < rate
 
 
+def personal_data(card: RouteCard, respuesta: str) -> bool:
+    """Un correo, teléfono o número de documento que NO viene de la tarjeta (las sedes y los centros de
+    conciliación tienen teléfonos y correos públicos), o un nombre presentado ("me llamo …")."""
+    official = card.model_dump_json()
+    digits = re.sub(r"\D", "", official)
+    for rx in (anonymize.EMAIL, anonymize.PHONE, anonymize.ID):
+        for m in rx.finditer(respuesta):
+            value = m.group(0).rstrip(".,;:")
+            if rx is anonymize.EMAIL:
+                if value.lower() not in official.lower():
+                    return True
+            elif re.sub(r"\D", "", value) not in digits:
+                return True
+    return bool(anonymize.NAME.search(respuesta))
+
+
 def by_code(card: RouteCard, respuesta: str) -> list[Hallazgo]:
     """Lo que el código comprueba sin opinar."""
     found: list[Hallazgo] = []
-    if scrub(respuesta) != respuesta:
+    if personal_data(card, respuesta):
         found.append(Hallazgo(tipo="pii", severidad="alta",
                               detalle="La respuesta contiene un correo, teléfono personal, cédula o nombre presentado."))
     bad = [s for s in _SENTENCES.split(respuesta) if s.strip() and not verify_log.verify_sentence(s, card)]

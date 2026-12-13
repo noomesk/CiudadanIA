@@ -86,3 +86,13 @@ def test_medium_findings_are_only_recorded(saved):
 def test_it_can_be_switched_off(monkeypatch):
     monkeypatch.setattr(get_settings(), "curaduria", False)
     curate.in_background(FakeLLM(), _card(), "r", "x", "0123456789abcdef")  # no lanza tarea ni falla sin loop
+
+
+def test_official_phones_and_emails_from_the_card_are_not_personal_data():
+    from app.schemas.models import Office
+
+    card = _card(sede=Office(nombre="Centro Zonal", tipo="ICBF", municipio="Cali", direccion="Av 1 # 7N-41",
+                             telefono="(572)4882525 Ext. 263000", correo="atencion@icbf.gov.co", fuente="prueba"))
+    ok = "Llame al (572)4882525 Ext. 263000 o escriba a atencion@icbf.gov.co."
+    assert curate.by_code(card, ok) == []
+    assert [h.tipo for h in curate.by_code(card, ok + " O al 3001234567.")] == ["pii", "cita_invalida"]
