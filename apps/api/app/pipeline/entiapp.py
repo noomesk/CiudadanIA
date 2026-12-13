@@ -111,10 +111,13 @@ def ruta(submateria_id: str, relato: str, hs: list[str]) -> dict | None:
     try:
         entrada = _config().get("puentes", {}).get(submateria_id)
         if entrada and hs and entrada in m.sit:
-            r = m.decidir(entrada, None, relato, hechos=hs)
+            claves = {h.split("=", 1)[0] for h in hs}
+            # se sabe el vínculo pero no lo que la persona quiere: regla FX-R05 (viven aparte sin trámite)
+            hs_motor = hs + ["quiere=desconocido"] if "estado_vinculo" in claves and "quiere" not in claves else hs
+            r = m.decidir(entrada, None, relato, hechos=hs_motor)
             con_datos = {g["regla_id"] for g in m.reglas if "respuesta_pregunta" in (g.get("condicion") or {})}
             if con_datos & set(r.get("reglas_aplicadas", [])):
-                return _resumen(r, hs, submateria_id)
+                return _resumen(r, hs_motor, submateria_id)
         return _resumen(m.decidir(submateria_id, None, relato, hechos=hs), hs, None)
     except Exception:  # noqa: BLE001 - la ruta del motor complementa; si falla, queda la de la API
         log.exception("Falló el motor de ENTIAPP en %s", submateria_id)
@@ -139,6 +142,17 @@ def tarjeta(al: dict):
     )
 
 
+def alcance_sin_tramite():
+    """`alcance` para cuando el clasificador decide FUERA_DE_ALCANCE sin que la regla reconozca un trámite (§7.10):
+    así la tarjeta siempre trae el mensaje y el front no queda con una tarjeta vacía."""
+    from app.schemas.models import AlcanceInfo
+
+    d = getattr(motor(), "alcance_def", None) or {}
+    return AlcanceInfo(en_alcance=False, motivo="sin_conflicto", regla=d.get("regla", ""),
+                       mensaje="Lo que cuentas no parece un conflicto ni un derecho afectado. ENTIAPP orienta cuando hay un "
+                               "conflicto o un derecho en juego. Si alguien te está afectando, cuéntame qué pasó.")
+
+
 def texto_tarjeta(al: dict) -> str:
     """Texto fijo (sin LLM) para el trámite sin conflicto."""
     t = al.get("tramite") or {}
@@ -149,12 +163,55 @@ def texto_tarjeta(al: dict) -> str:
 
 
 def explicacion(r: dict | None, submateria_id: str):
-    """La explicación del equipo de Derecho, solo si el motor confirmó la misma situación (sin puente)."""
+    """La explicación del equipo de Derecho: si el motor confirmó la misma situación o si el puente la reemplazó."""
     from app.schemas.models import Explicacion
 
-    if not r or r.get("id_situacion") != submateria_id or not r.get("explicacion"):
+    if not r or not r.get("explicacion"):
+        return None
+    if r.get("id_situacion") != submateria_id and r.get("puente_desde") != submateria_id:
         return None
     e = r["explicacion"]
     return Explicacion(titulo=e.get("titulo", ""), texto=e.get("texto", ""),
                        lo_que_puedes_solicitar=e.get("lo_que_puedes_solicitar", ""),
                        norma=e.get("norma", "") if e.get("norma_verificada") else "")
+
+
+_CONCILIAR = {"si": "requisito", "no": "opcional", "no_aplica": "no aplica"}
+
+
+def aplicar_puente(decision, r: dict | None, store):
+    """Cuando los datos del caso dispararon una regla de familia (ruta con `puente_desde`), el motor sabe más que la
+    taxonomía: sus puertas, su conciliación y su remisión pasan a la tarjeta, para que lo que se ve y lo que se lee
+    digan lo mismo. Sin puente, la decisión de la API queda igual."""
+    from app.schemas.models import Door, Referral
+
+    if not r or not r.get("puente_desde") or not r.get("pasos"):
+        return decision
+    pasos = sorted(r["pasos"], key=lambda p: p["orden"])
+    primero = pasos[0]["orden"]
+
+    def puerta(p: dict) -> Door:
+        nombre = store.door_name(p["puerta"])
+        if nombre == p["puerta"]:  # la API no tiene esa entidad: el nombre que usa el motor
+            nombre = p.get("nombre_ciudadano") or nombre
+        return Door(codigo=p["puerta"], nombre=nombre,
+                    que_atiende=p.get("que_haces", ""),
+                    norma=p.get("norma", "") if p.get("norma_verificada") else "")
+
+    vistos: set[str] = set()
+    primera, otras = [], []
+    for p in pasos:
+        if p["puerta"] in vistos:
+            continue
+        vistos.add(p["puerta"])
+        (primera if p["orden"] == primero else otras).append(puerta(p))
+    upd = decision.model_copy(deep=True)
+    upd.primera_puerta, upd.otras_puertas = primera, otras
+    upd.conciliacion_previa = _CONCILIAR.get(r.get("conciliar", ""), upd.conciliacion_previa)
+    upd.si_no_hay_acuerdo = None
+    if r.get("remitir_a_persona") and upd.remitir_a_persona is None:
+        upd.remitir_a_persona = Referral(motivo="La ruta puede terminar ante un juez: un consultorio jurídico o la Defensoría "
+                                                "del Pueblo asesoran gratis.",
+                                         a_quien="Consultorio jurídico o Defensoría del Pueblo")
+    upd.reglas_aplicadas.append("entiapp:" + ",".join(dict.fromkeys(r.get("reglas_aplicadas", []))))
+    return upd

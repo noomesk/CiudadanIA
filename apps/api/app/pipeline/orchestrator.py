@@ -200,6 +200,20 @@ async def run_safe(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterato
     yield DoneMsg()
 
 
+SALUDO_Q = "Cuéntame qué pasó: ¿con quién tienes el problema y qué te está afectando?"
+_RELLENO = set("""hola holi buenas buenos buen dia dias tardes noches saludos hey ey que tal como estas esta va
+gracias ok okay listo si no bueno prueba probando test hello hi alo aló ayuda ayudame necesito quiero una un pregunta
+consulta tengo me por favor porfa porfavor y a de la el""".split())
+
+
+def _sin_relato(relato: str) -> bool:
+    """Verdadero si el mensaje es solo saludo o relleno: no hay ningún hecho que orientar."""
+    import unicodedata
+    t = "".join(c for c in unicodedata.normalize("NFD", relato.lower()) if unicodedata.category(c) != "Mn")
+    palabras = re.findall(r"[a-zñ]+", t)
+    return len(palabras) <= 6 and all(w in _RELLENO for w in palabras)
+
+
 async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[BaseModel]:
     deps = deps or Deps.default()
     s = get_settings()
@@ -269,6 +283,15 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         yield DoneMsg()
         return
 
+    # 1a · Saludo o mensaje sin problema ("hola", "prueba"): no se inventa una ruta, se pide el relato.
+    if not inp.answers and document is None and _sin_relato(relato):
+        yield ClarifyingQuestion(questions=[SALUDO_Q])
+        event.update(submateria_id="", clarify_count=1, rules_applied=["saludo"])
+        lat["total"] = int((time.perf_counter() - t0) * 1000)
+        verify_log.log_event({**event, "latency_ms": lat})
+        yield DoneMsg()
+        return
+
     # 1b · Alcance (data/entiapp/alcance.json): un trámite sin conflicto ni derecho en juego no recibe ruta de
     # puertas. Va antes de clasificar para no forzar el relato a la submateria más parecida.
     if fuera := entiapp.alcance(relato):
@@ -319,6 +342,11 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     decision = route.run(deps.store, ext, texto_caso)
     decision = etapa.aplicar(deps.store, decision, etapa.detectar(texto_caso))
     decision = entities.annotate(refine.apply(decision, ev.case), deps.store)
+    # Motor de ENTIAPP con los datos del caso ("clave=valor"): sin ellos las reglas de familia no se disparan.
+    # Si una regla de familia con datos se disparó (puente FAM → FX), sus puertas pasan a la tarjeta.
+    hechos = entiapp.hechos(relato, inp.answers, inp.hechos)
+    ruta_motor = entiapp.ruta(decision.submateria_id, texto_caso, hechos)
+    decision = entiapp.aplicar_puente(decision, ruta_motor, deps.store)
     t = mark("route", t)
 
     # 3 · Aclaración
@@ -342,10 +370,10 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     t = mark("locate", t)
 
     card = directorio.annotate(assemble_card(decision, ev, office), inp.codigo_dane)
-    # Ruta del motor de ENTIAPP con los datos del caso ("clave=valor"): sin ellos las reglas de familia no se disparan
-    hechos = entiapp.hechos(relato, inp.answers, inp.hechos)
-    card.ruta_entiapp = entiapp.ruta(decision.submateria_id, relato, hechos)
+    card.ruta_entiapp = ruta_motor
     card.explicacion = entiapp.explicacion(card.ruta_entiapp, decision.submateria_id)
+    if card.submateria_id == "FUERA_DE_ALCANCE" and card.alcance is None:
+        card.alcance = entiapp.alcance_sin_tramite()
     if document:
         card.documento = document
         if document.menciona_plazo:
