@@ -1,163 +1,208 @@
-# CiudadanIA · ¿A qué puerta toco?
+# EntiApp · ¿A qué puerta toco?
 
-Equipo CiudadanIA · GovTech Hackathon 2026 (12 y 13 de diciembre, Universidad del Rosario) · Track Justicia · Reto del Ministerio de Justicia y del Derecho: [¿A qué puerta toco?](https://hack.usecroma.com/retos/a-que-puerta-toco)
+**Equipo CiudadanIA** · GovTech Hackathon 2026 (12 y 13 de diciembre, Universidad del Rosario) · Track Justicia · Reto del Ministerio de Justicia y del Derecho: [¿A qué puerta toco?](https://hack.usecroma.com/retos/a-que-puerta-toco)
 
-La persona cuenta su problema con sus palabras, por texto o por voz, y la app le dice:
-- a qué autoridad acudir;
-- si debe conciliar antes;
-- qué llevar;
-- dónde queda la sede más cercana;
-- en qué norma se basa la orientación.
+La persona cuenta su problema con sus palabras (escribiendo, hablando o con la foto de un documento) y EntiApp le dice **a qué entidad ir primero, si debe conciliar antes, qué llevar, dónde queda la sede más cercana y en qué normas y sentencias se basa**. Si está en peligro, le muestra primero las líneas para llamar. Y puede seguir preguntando, por voz o por texto, hasta entender qué hacer.
 
-Cuando no hay certeza, la remite a una persona.
+> EntiApp orienta: no es asesoría legal ni reemplaza a un abogado.
 
-> Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado.
-
-Es una app pensada primero para el celular: una PWA que funciona como página web y también se instala en Android, para llegar a personas que no tienen computador.
-
----
-
-## Estado actual (12-dic-2026)
-
-Rama de trabajo: `feat/base-architecture`. Tiene commits locales y **todavía no se ha subido a GitHub**.
-
-| Parte | Estado |
+| | |
 |---|---|
-| `data/` | Datos del equipo de Derecho, verificados: taxonomía de 71 submaterias, 781 rutas de LegalApp, 30.524 sedes, directorio de 1.102 municipios y 160 casos de prueba. **No se modifica desde el código.** |
-| `apps/api` | Backend FastAPI funcionando. **75 tests pasan** sin claves (LLM y STT en modo mock). |
-| `apps/web` | Scaffold mínimo con React, Vite, Tailwind y PWA. `npm run build` pasa. **Sin commit todavía.** |
-| `eval/` | `casos_equipo.jsonl` (90 casos del equipo, sin validar por Derecho) y `run_eval.py`, que también corre los 120 casos de Derecho. |
-| `scripts/` | `ingest_documentos.py` carga LegalApp y la taxonomía en Postgres. |
-| `docs/` | Carpeta vacía. Faltan la arquitectura y el protocolo WebSocket. |
-| Pendiente | `CLAUDE.md`, `Makefile` y `docs/` |
-
-### Lo que ya hace la API
-
-Sigue un flujo de 8 pasos (`apps/api/app/pipeline/`):
-
-1. **Triage** (sin IA): detecta violencia, menores en riesgo o emergencias y muestra primero las líneas 155, 123, 141, 165 o 106, según `data/guia_respuesta.md`.
-2. **Extracción** (Claude, modelo rápido): convierte el relato en datos estructurados, entre ellos la submateria de la taxonomía. No guarda nombres ni cédulas.
-3. **Aclaración:** si la confianza es baja, hace máximo 3 preguntas cortas, tomadas de las reglas de desempate de la taxonomía.
-4. **Recuperación de fuentes:** busca las rutas de LegalApp relacionadas (búsqueda léxica local) y de ahí saca "qué llevar".
-5. **Ruta:** un **motor de reglas determinista** decide la puerta. La IA no decide. La base es `data/json/taxonomia.json`, ajustada con reglas YAML que citan su fuente.
-6. **Sede:** con coordenadas busca la sede más cercana; si no hay coordenadas, usa el municipio (`codigo_dane`).
-7. **Redacción** (Claude, modelo capaz): explica la ruta en lenguaje sencillo. Si falla, usa una plantilla.
-8. **Verificación y registro:** descarta frases que citen normas o teléfonos que no están en la tarjeta, y registra métricas sin datos personales.
-
-### Endpoints
-
-| Método | Ruta | Para qué |
-|---|---|---|
-| GET | `/health` | Estado de la API y de los datos cargados |
-| GET | `/health/deep` | Llama de verdad a cada servicio externo (guardado 60 s); 503 si alguno falla |
-| GET | `/v1/servicios` | Estado de cada servicio: `fuente` (nube, local o apagado), si responde, latencia y cuántas veces se usó el servicio o su respaldo local. 503 si alguno no está en la nube, no responde o usó el respaldo en los últimos 5 minutos. Sin URLs, llaves ni textos de error |
-| GET | `/docs` | Documentación OpenAPI |
-| POST | `/v1/chat/stream` | Respuesta en streaming (Server-Sent Events) |
-| WS | `/v1/ws` | Texto y voz en tiempo real |
-| GET | `/v1/offices` | Sedes cercanas por coordenadas o por municipio |
-
-Orden de los eventos que recibe el cliente: `session` → `status`… → `route_card` → `token`… → `done`. Si falta un dato, el turno es `session` → `clarifying_question` → `done`, y la respuesta llega en otro turno con `answers`. Si la IA falla, llega `error` con `fallback: "guided_mode"`.
-
-### Hallazgo en los datos (para revisar con Derecho)
-
-En arriendo (submateria CIV01), `taxonomia.json` dice que la conciliación es "requisito". Pero `data/docs/ESTADO-VERIFICACION-12dic.md` (R04) corrigió que **en la restitución del inmueble no es obligatoria** (Ley 2220 de 2022 art. 68 inc. 2). Por ahora lo resuelve la regla `arriendo_restitucion` en `apps/api/app/rules/arriendo.yaml`. Conviene corregirlo también en la taxonomía.
-
-Todas las reglas YAML llevan la marca `# TODO: validar con abogado`.
+| **App** | https://enti-app.vercel.app |
+| **API** | https://ciudadania-api.vercel.app ([documentación interactiva](https://ciudadania-api.vercel.app/docs) · [estado de los servicios](https://ciudadania-api.vercel.app/v1/servicios)) |
+| **Contrato de la API** | versión 1.9.0 · [docs/contrato-api.md](docs/contrato-api.md) · [contracts/openapi.json](contracts/openapi.json) |
 
 ---
 
-## Estructura
+## Construido con
+
+### Aliados principales
+
+| | Para qué lo usamos |
+|---|---|
+| ![Croma](https://img.shields.io/badge/Croma-registros_oficiales-0B5FFF) | **Fuentes oficiales del Estado colombiano.** Por su API buscamos trámites (SUIT), normas (SIDN de la Rama Judicial y Gestor Normativo de Función Pública), sentencias (Corte Constitucional) y páginas oficiales de las entidades. Por su **servidor MCP conectado a Claude**, el asistente busca en esas fuentes cuando la persona pregunta "¿qué ley me respalda?" o "¿hay sentencias?", y cita solo enlaces gov.co. Con Croma el equipo verificó las normas y armó las sentencias ancla por tema. |
+| ![Claude](https://img.shields.io/badge/Claude-Anthropic-D97757?logo=anthropic&logoColor=white) | **Entender y explicar, nunca decidir la puerta.** Claude Haiku 5.5 extrae los hechos del relato (sin datos personales), lee la foto de un documento, responde las preguntas de seguimiento y consulta Croma por MCP. Claude Sonnet 5.5 redacta la explicación en palabras sencillas, arma casos nuevos con fuentes oficiales y revisa la calidad de las respuestas. |
+| ![TypeSafe](https://img.shields.io/badge/TypeSafe-Jev-111111) | **Juicios de sí o no con probabilidad.** Jev contrasta la clasificación: "¿el problema es de este tema?", "¿esta guía o este trámite le sirve?". Solo puede bajar la confianza, nunca cambiar la puerta; y cuando el encaje es bajo, activa la búsqueda en fuentes oficiales con Croma. |
+| ![ClickHouse](https://img.shields.io/badge/ClickHouse-Cloud-FFCC01?logo=clickhouse&logoColor=black) | **Datos.** ClickHouse Cloud guarda las métricas anónimas de cada consulta (tiempos, tema, si hubo aviso de peligro; nunca el relato). Su **Postgres administrado con pgvector** guarda la base de casos verificados que crece con cada consulta nueva, los documentos de LegalApp con sus vectores y el directorio de entidades y centros de conciliación. |
+
+### Otros servicios y datos
+
+| Servicio | Uso |
+|---|---|
+| ![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white) | Aloja la app (PWA) y la API (contenedor con Fluid compute). |
+| Voyage AI | Vectores para buscar casos y documentos parecidos. |
+| ![Upstash](https://img.shields.io/badge/Upstash-Redis-00E9A3?logo=redis&logoColor=white) | Sesiones anónimas (2 h), límites de uso y cachés (Croma, Jev, audio y respuestas sobre leyes). |
+| VoiceStudio (OmniVoice) | Voz de la app, generada en una GPU del equipo y publicada por un túnel. Una sola voz fija. |
+| Web Speech API | Dictado en el navegador (el audio nunca llega a nuestra API). |
+| Datos | LegalApp del Ministerio de Justicia, taxonomía de 71 temas y reglas del equipo de Derecho, 25.511 sedes georreferenciadas, centros de conciliación de datos.gov.co (SICAAC), 86 sentencias ancla de la Corte Constitucional. |
+
+---
+
+## Cómo se usa la app
+
+### 1. Cuenta tu problema
+
+Abre https://enti-app.vercel.app y toca **Ir al chat**. Toca el micrófono y habla, o escribe, como se lo contarías a alguien: *"El arrendador no me devuelve el depósito"*. También puedes tocar la cámara y subir la foto de una citación, una carta o una demanda: la app lee qué documento es y lo descarta.
+
+No hace falta saber de leyes ni dar nombres o cédulas.
+
+### 2. Confirma el tema
+
+El asistente te dice qué entendió (*"Tu caso es sobre arriendo. ¿Es eso?"*). Si dices que no, te muestra temas parecidos. Si cuentas algo de violencia o peligro, arriba aparece **"¿Estás en peligro ahora? Puedes llamar ya"** con botones para llamar al 155, 123, 141 u otra línea.
+
+<img src="docs/img/1-chat-peligro.png" width="260" alt="Aviso de peligro con botones para llamar y la pregunta de confirmación">
+
+### 3. Sigue conversando en el mismo chat
+
+Con la ruta lista, debajo aparecen tarjetas: **Tu puerta, Dónde queda, Qué llevar, ¿Conciliar antes?, Tu caso**. Tócalas o pregunta lo que no entiendas (*"no entiendo qué es conciliar"*, *"¿qué ley me respalda?"*). Las respuestas son cortas y traen su tarjeta.
+
+<img src="docs/img/2-chat-tarjetas.png" width="260" alt="Tarjetas de la ruta dentro del chat">
+
+### 4. Tu situación y tus opciones
+
+**Ver mi situación** explica en qué tipo de caso se enmarca lo que contaste. **Ver mis opciones** muestra la ruta completa: a qué entidad ir, si hay que conciliar y dónde gratis, la lista de qué llevar (se puede marcar), la sede más cercana con *Cómo llegar* y *Llamar*, **lo que ha dicho la Corte** y las fuentes oficiales.
+
+En ambas pantallas la barra de abajo sigue la conversación: pregunta por voz o texto, y **Chat** te devuelve al chat con todo lo que hablaste.
+
+<img src="docs/img/3-situacion-preguntas.png" width="260" alt="Preguntas en Tu situación"> <img src="docs/img/4-puertas-corte.png" width="260" alt="Lo que ha dicho la Corte en Tus puertas">
+
+### 5. Cuéntale cómo te fue
+
+Si ya fuiste a la primera puerta, dilo: *"ya conciliamos y no ha cumplido"*. La ruta cambia a la puerta siguiente (por ejemplo, del centro de conciliación al juzgado de familia) y te pide llevar el acta.
+
+### 6. Por voz, sin tocar la pantalla
+
+Si empiezas hablando, la app te responde en voz alta y vuelve a escucharte sola. Puedes decir:
+
+| Di | Qué pasa |
+|---|---|
+| "sí" / "no es eso" | Confirma o corrige el tema |
+| "ver mis opciones" / "ver mi situación" | Cambia de pantalla |
+| "volver al chat" | Regresa al chat |
+| "abre el mapa" / "¿cómo llego?" | Abre la ruta a la sede en el mapa |
+| "¿qué ley me respalda?" | Busca normas y sentencias en fuentes oficiales |
+| "contar otro problema" | Empieza un caso nuevo |
+
+El botón **Detener** corta la voz o la espera cuando quieras decir otra cosa.
+
+Más detalle, con los casos de demostración: [docs/como-usar.md](docs/como-usar.md).
+
+---
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    P([Persona]) -->|texto, voz, foto| W[App web PWA<br/>React · Vercel]
+    W -->|SSE / WebSocket| A[API FastAPI<br/>Vercel]
+    W -->|preguntas de seguimiento| A
+    W -->|audio| A
+    subgraph Decide["Decide la puerta (sin IA)"]
+        T[Triage de riesgo]
+        R[Motor de reglas<br/>taxonomía + YAML]
+    end
+    A --> T --> R
+    A <-->|extraer, explicar| CL[Claude<br/>Haiku · Sonnet]
+    A <-->|¿encaja? ¿sirve?| J[Jev · TypeSafe]
+    A <-->|SUIT · SIDN · Corte| CR[Croma<br/>API y MCP]
+    CL <-->|MCP| CR
+    A <--> PG[(Postgres + pgvector<br/>ClickHouse Cloud)]
+    A <--> RD[(Redis · Upstash)]
+    A --> CH[(ClickHouse<br/>métricas anónimas)]
+    A <-->|voz| VS[VoiceStudio<br/>GPU del equipo]
+```
+
+Principio central: **la IA entiende y explica; la puerta la decide un motor de reglas** con la taxonomía del equipo de Derecho. Cada dato que se muestra sale de `data/` o de una fuente oficial, y cada frase redactada pasa una verificación que quita normas o teléfonos que no estén en la ruta.
+
+Detalle de componentes, flujo de una consulta, qué se guarda y dónde, y cómo se degrada si un servicio falla: [docs/arquitectura.md](docs/arquitectura.md). Paso a paso del backend: [docs/secuencia-backend.md](docs/secuencia-backend.md).
+
+---
+
+## Estructura del proyecto
 
 ```
 /
 ├─ apps/
-│  ├─ web/                 # React + TS + Vite + Tailwind, PWA
-│  └─ api/                 # FastAPI (Python 3.12, uv)
+│  ├─ web/                    App: React 19 + TypeScript + Vite + Tailwind, PWA
+│  │  └─ src/
+│  │     ├─ chat/             Asistente, Tu situación, Tus puertas, hilo de preguntas, tarjetas, mapa
+│  │     ├─ hooks/            Orientación (SSE/WS), dictado y voz
+│  │     ├─ api/              Cliente y tipos del contrato
+│  │     └─ screens/ components/ lib/
+│  └─ api/                    API: FastAPI, Python 3.12, uv
 │     ├─ app/
-│     │  ├─ main.py  config.py
-│     │  ├─ api/           # health, chat SSE, websocket, sedes, seguridad
-│     │  ├─ pipeline/      # los 8 pasos + orchestrator.py
-│     │  ├─ rules/         # engine.py + reglas *.yaml + triage.yaml + tests/
-│     │  ├─ llm/           # cliente Claude (y mock), prompts, esquemas
-│     │  ├─ rag/           # embeddings (Voyage opcional) y retriever
-│     │  ├─ voice/         # interfaz SttProvider + proveedores (mock, esqueleto real)
-│     │  ├─ db/            # carga local de data/, Postgres y migración SQL
-│     │  ├─ observability/ # eventos anonimizados (JSONL o ClickHouse)
-│     │  └─ schemas/       # modelos Pydantic (RouteCard, mensajes WS)
-│     └─ tests/
-├─ data/                   # datos del equipo de Derecho (no se modifica)
-├─ eval/                   # casos de prueba y ejecutor
-├─ scripts/                # carga de datos a Postgres
-├─ docs/
-└─ README.md
+│     │  ├─ api/              Endpoints: chat SSE, WebSocket, explicar, voz, sedes, salud, monitor
+│     │  ├─ pipeline/         Triage, extracción, contraste (Jev/Croma), ruta, avance del caso, redacción, verificación
+│     │  ├─ rules/            Motor de reglas + reglas YAML + triage.yaml
+│     │  ├─ llm/              Cliente de Claude, Croma por MCP, prompts
+│     │  ├─ integrations/     Croma, Jev, Redis, VoiceStudio
+│     │  ├─ db/ rag/          Postgres, carga de data/, búsqueda de documentos
+│     │  └─ observability/    Eventos anónimos (ClickHouse)
+│     └─ tests/               331 pruebas, sin servicios externos
+├─ data/                      Datos del equipo de Derecho y de Croma (no se modifican desde el código)
+├─ contracts/openapi.json     Contrato generado desde el código
+├─ docs/                      Arquitectura, uso, contrato, despliegue
+├─ eval/                      Casos y ejecutor de la evaluación
+├─ scripts/                   Despliegue, carga de datos, voz en el PC
+└─ Dockerfile.vercel          Imagen de la API en Vercel
 ```
 
-Por defecto todo corre **local y sin servicios pagos**:
-- Los datos se leen desde `data/`.
-- La búsqueda de fuentes es léxica.
-- Las sedes se calculan en memoria.
-- Los eventos se guardan en `var/events.jsonl`.
+## Tecnologías
 
-Redis, Postgres (pgvector), Voyage, Jev, Croma y ClickHouse se activan con variables de entorno (`.env.example`). Cada uno tiene respaldo: si falla, la API sigue con los datos de `data/`.
+| Capa | Tecnologías |
+|---|---|
+| App | React 19, TypeScript 7, Vite 8, Tailwind 4, vite-plugin-pwa, Web Speech API, `speechSynthesis` de respaldo |
+| API | Python 3.12, FastAPI, Pydantic 2, uvicorn, SDK de Anthropic (con conector MCP), httpx, psycopg 3, redis-py, uv |
+| IA | Claude Haiku 5.5 y Sonnet 5.5 (Anthropic), Jev (TypeSafe), Voyage AI (`voyage-4-lite`), OmniVoice (VoiceStudio) |
+| Datos | Postgres + pgvector y ClickHouse (ClickHouse Cloud), Redis (Upstash), archivos JSON/CSV de `data/` |
+| Infraestructura | Vercel (app y API en contenedor), GitHub, túnel ngrok para la voz |
+| Calidad | pytest (331 pruebas), contrato OpenAPI verificado en las pruebas, pruebas de punta a punta con Playwright en Edge |
 
 ---
 
-## Desplegado
-
-API en producción: **https://ciudadania-api.vercel.app** (WebSocket `wss://ciudadania-api.vercel.app/v1/ws`, documentación en `/docs`). Acepta cualquier origen. Contrato 1.3.0. Cómo se despliega, cómo se conecta el front y cómo calentarla: [docs/despliegue.md](docs/despliegue.md).
-
-## Cómo correrlo
+## Cómo correrlo en local
 
 Requisitos: Python 3.12, [uv](https://docs.astral.sh/uv/) y Node 20 o superior.
 
-### API
-
 ```bash
+# API (sin claves: datos locales, búsqueda léxica, Claude simulado)
 cd apps/api
 uv sync
-cp ../../.env.example .env        # en PowerShell: Copy-Item ..\..\.env.example .env
-uv run uvicorn app.main:app --reload --port 8000
-```
+cp ../../.env.example .env          # PowerShell: Copy-Item ..\..\.env.example .env
+uv run uvicorn app.main:app --reload --port 8000     # http://localhost:8000/docs
+uv run pytest                        # 331 pruebas, sin servicios externos
 
-Abre http://localhost:8000/docs.
-
-Tests (no llaman a ningún servicio externo):
-
-```bash
-cd apps/api
-uv run pytest
-```
-
-> **Ojo con los créditos.** Con `LLM_PROVIDER=auto`, si tu sistema tiene definida `ANTHROPIC_API_KEY`, la API llama a Claude de verdad y gasta créditos. Para probar gratis, pon `LLM_PROVIDER=mock` en `apps/api/.env`.
-
-Modelos configurables en `.env`: `MODEL_FAST=claude-haiku-5-5` (extracción) y `MODEL_SMART=claude-sonnet-5-5` (redacción, con `COMPOSE_EFFORT=low`).
-
-### Web
-
-```bash
+# App
 cd apps/web
-npm install
-cp .env.example .env              # VITE_API_URL=http://localhost:8000
-npm run dev                       # http://localhost:5173
-npm run gen:api                   # con la API corriendo: genera los tipos desde el OpenAPI
+npm ci
+cp .env.example .env                 # VITE_API_URL=http://localhost:8000 y VITE_USE_MOCK=false para la API real
+npm run dev                          # http://localhost:5173
 ```
 
-**Windows:** si `uv` no se reconoce después de instalarlo con `winget install astral-sh.uv`, cierra y vuelve a abrir la terminal.
+> **Ojo con los créditos.** Con `LLM_PROVIDER=auto` y `ANTHROPIC_API_KEY` definida, la API llama a Claude de verdad. Para probar gratis: `LLM_PROVIDER=mock`.
+
+Cada servicio externo (Redis, Postgres, Voyage, Jev, Croma, ClickHouse, voz) se activa con su variable en `.env` y tiene respaldo local: si falla, la API sigue con los datos de `data/`.
+
+Despliegue: [docs/despliegue.md](docs/despliegue.md). Voz en el PC del equipo: [scripts/voz_pc/README.md](scripts/voz_pc/README.md).
 
 ---
 
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [docs/como-usar.md](docs/como-usar.md) | Guía de uso y casos de demostración |
+| [docs/arquitectura.md](docs/arquitectura.md) | Componentes, flujo, datos, privacidad, degradación |
+| [docs/secuencia-backend.md](docs/secuencia-backend.md) | Una consulta paso a paso (diagrama de secuencia) |
+| [docs/contrato-api.md](docs/contrato-api.md) | Endpoints, mensajes, tarjeta de ruta, errores y ejemplos |
+| [docs/contrato-front.md](docs/contrato-front.md) | Cómo usa el front el contrato |
+| [docs/despliegue.md](docs/despliegue.md) | URLs, cómo desplegar, arranque en frío, servicios |
+| [docs/ia-modelos-latencia-costos.md](docs/ia-modelos-latencia-costos.md) | Modelos, tiempos y costos medidos |
+| [data/README.md](data/README.md) | Origen y verificación de los datos |
+
 ## Reglas del proyecto
 
-- **Nunca inventar contenido jurídico.** Normas, entidades, requisitos, direcciones y horarios salen de `data/` o de reglas con `source` y la marca `# TODO: validar con abogado`.
-- **El LLM solo extrae y redacta.** La puerta y el paso previo los decide el motor de reglas.
-- **Sin datos personales** (Ley 1581 de 2012). No se guardan el audio ni el relato. La observabilidad solo registra categorías, la ruta, métricas y latencias.
-- **Ningún secreto en el repo.** Se usa `.env.example`, y `.env*` está en `.gitignore`.
-- **Idioma:** código en inglés; textos para el usuario y documentación en español.
-
-## Próximos pasos
-
-1. `eval/run_eval.py`: medir el acierto de entidad y de conciliación sobre `eval/cases.jsonl` y sobre los 120 casos de `data/csv/casos_taxonomia.csv` (meta del reto: 85 % o más).
-2. Commit de `apps/web` y `eval/`.
-3. `scripts/ingest_legalapp.py` con `--dry-run`.
-4. `docs/architecture.md`, `docs/ws-protocol.md`, `CLAUDE.md` y `Makefile`.
-5. Front: tarjeta de ruta, modo accesible, voz y modo sin conexión.
+- **Nunca inventar contenido jurídico.** Normas, entidades, requisitos, direcciones y horarios salen de `data/`, de fuentes oficiales o de reglas con su fuente y la marca `TODO: validar con abogado`.
+- **La IA no decide la puerta.** Extrae, explica y busca fuentes; la ruta la decide el motor de reglas.
+- **Sin datos personales** (Ley 1581 de 2012). No se guardan el relato, el audio ni la foto. Las métricas solo registran categorías, tiempos y resultados.
+- **Ningún secreto en el repo.** Variables en `.env` (ignorado por git); ejemplo en `.env.example`.
