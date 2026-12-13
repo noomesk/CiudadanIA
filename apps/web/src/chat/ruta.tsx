@@ -9,6 +9,7 @@ import type { Ubicacion } from "../hooks/usePrefs";
 import { useReadAloud } from "../hooks/useSpeech";
 import { useLlamar } from "./llamar";
 import municipios from "../mocks/municipios.json";
+import { fuenteSede, validacionLegible } from "../lib/fuentes";
 import { fromApi, parseTelefono, type Telefono } from "../lib/telefono";
 
 export type TipoRuta = "una" | "alternativas" | "secuencia" | "paralelo" | "persona";
@@ -171,7 +172,7 @@ export function PorQue({ card }: { card: RouteCard }) {
       )}
       <p className="mt-4 text-xs text-muted">
         {src ? <>Fuente: <a href={src.url!} target="_blank" rel="noreferrer" className="link-line hover:text-night">{src.titulo}</a>. </> : null}
-        Validación: {card.estado_validacion}.
+        {validacionLegible(card.estado_validacion) && <>{validacionLegible(card.estado_validacion)}.</>}
       </p>
     </div>
   );
@@ -272,7 +273,7 @@ export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: Route
             <a href={sede.como_llegar.waze} target="_blank" rel="noreferrer" className="link-line hover:opacity-70">Waze</a>
           </p>
         )}
-        <p className="mt-4 text-xs text-muted">Dato de: {sede.fuente}. Confírmalo antes de ir.</p>
+        <p className="mt-4 text-xs text-muted">{fuenteSede(sede.fuente) && <>Dato de: {fuenteSede(sede.fuente)}. </>}Confírmalo antes de ir.</p>
         {dialog}
       </Card>
     </div>
@@ -486,7 +487,7 @@ export function FundamentoLegal({ card }: { card: RouteCard }) {
           ))}
         </ul>
       )}
-      {card.estado_validacion && <p className="mt-4 text-xs text-white/50">Estado de validación: {card.estado_validacion}</p>}
+      {validacionLegible(card.estado_validacion) && <p className="mt-4 text-xs text-white/50">{validacionLegible(card.estado_validacion)}.</p>}
     </details>
   );
 }
