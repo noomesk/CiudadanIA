@@ -135,6 +135,17 @@ export function ResultScreen({ card, text, streaming, relato, onRestart, onEdit 
           ))}
         </ul>
 
+        {/* Canales oficiales en línea de la primera puerta (contrato 1.3.0) */}
+        {card.primera_puerta.some((d) => (d.en_linea ?? []).length > 0) && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {card.primera_puerta.flatMap((d) => d.en_linea ?? []).map((c) => (
+              <Button key={c.url} href={c.url} variant="secondary" trailing="arrow">
+                {c.tipo === "radicar" ? "Radicar en línea" : "Ver en línea"}: {c.nombre}
+              </Button>
+            ))}
+          </div>
+        )}
+
         {card.sede ? (
           <div className="mt-6 rounded-[1.25rem] bg-white p-5 sm:p-6">
             <p className="flex items-start justify-between gap-3 text-lg font-medium leading-snug">
@@ -182,6 +193,27 @@ export function ResultScreen({ card, text, streaming, relato, onRestart, onEdit 
               {conc.tone === "warning" ? <span className="serif-em text-lime">{conc.label}</span> : conc.label}
             </p>
             {conc.label !== card.conciliacion_previa && <p className="mt-3 text-white/65">{card.conciliacion_previa}</p>}
+            {card.conciliacion && (
+              <div className="mt-4 text-white/85">
+                {card.conciliacion.gratuitos.length > 0 && (
+                  <>
+                    <p className="font-medium">Concilia gratis en {card.conciliacion.municipio || "tu municipio"} ({card.conciliacion.gratuitos_en_municipio} centros gratuitos):</p>
+                    <ul className="mt-2 grid gap-2 text-sm">
+                      {card.conciliacion.gratuitos.map((c) => (
+                        <li key={c.nombre + c.direccion}>
+                          <span className="font-medium text-white">{c.nombre}</span> · {c.tipo}
+                          {c.direccion && <> · {c.direccion}</>}{c.telefono && <> · tel. {c.telefono}</>}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {card.conciliacion.nota && <p className="mt-3 text-sm text-white/65">{card.conciliacion.nota}</p>}
+                <a className="mt-3 inline-block text-sm underline" href={card.conciliacion.directorio_url} target="_blank" rel="noreferrer">
+                  Ver todos los centros (directorio SICAAC)
+                </a>
+              </div>
+            )}
           </Card>
         )}
 
