@@ -24,11 +24,11 @@ def _sse(msg) -> str:
     responses={200: {"content": {"text/event-stream": {}}, "description": "Eventos del protocolo (ver docs/ws-protocol.md)"}},
 )
 async def chat_stream(req: ChatRequest) -> StreamingResponse:
-    token = sessions.ensure(req.session_token)
+    token = await sessions.ensure(req.session_token)
 
     async def events() -> AsyncIterator[str]:
         yield _sse(SessionMsg(session_token=token))
-        if not sessions.allow(token):
+        if not await sessions.allow(token):
             yield _sse(ErrorMsg(code="rate_limited", message=RATE_LIMIT_MESSAGE))
             yield _sse(DoneMsg())
             return

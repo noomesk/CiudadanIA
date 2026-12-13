@@ -1,0 +1,112 @@
+# Excepciones que Derecho ya escribió en las notas y en req_requisito_previo de la taxonomía,
+# pero que no estaban reflejadas en la primera puerta.
+
+# TODO: validar con abogado
+- id: titulo_ejecutivo
+  description: Con pagaré, letra o cheque se va directo al proceso ejecutivo; no hay que conciliar.
+  source: data/json/taxonomia.json#CIV02 y #COM06 (req_requisito_previo); data/json/legalapp_rutas.json id 431 (Juzgado Civil; Juzgado de Pequeñas Causas)
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [CIV02, COM06]
+    text_any: ["un pagare", "el pagare", "letra de cambio", "firmo una letra", "cheque", "titulo valor"]
+  then:
+    primary_doors: "JCM CJU"
+    set_prior_step: ""
+    set_conciliation: "No es obligatoria si va a cobrar con un título como un pagaré, una letra o un cheque"
+
+# TODO: validar con abogado
+- id: hospital_publico
+  description: Daño en hospital público, la conciliación previa es ante la Procuraduría.
+  source: data/json/taxonomia.json#SSO06 (nota y req_requisito_previo)
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [SSO06]
+    text_any: ["hospital publico", "clinica publica", "hospital del estado"]
+  then:
+    primary_doors: "PRO CJU"
+
+# TODO: validar con abogado
+- id: citacion_fiscalia
+  description: Lo citaron a entrevista o interrogatorio; la Fiscalía informa en qué calidad y la Defensoría asigna defensor.
+  source: data/json/legalapp_rutas.json id 1084 (Fiscalía General de la Nación; Defensoría del Pueblo)
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [PEN06]
+    text_any: ["citacion", "me cito", "me citaron", "citado", "citada"]
+  then:
+    primary_doors: "DEF FIS"
+
+# TODO: validar con abogado
+- id: contratista_del_estado
+  description: Contrato de prestación de servicios con una entidad pública.
+  source: data/json/legalapp_rutas.json id 1092 (Juzgado administrativo; Ley 1437 de 2011 art. 104)
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [LAB01, LAB03]
+    text_any: ["prestacion de servicios"]
+    text_also: ["alcaldia", "gobernacion", "ministerio", "entidad publica", "hospital publico"]
+  then:
+    primary_doors: "JAD CJU"
+    clear_requirements: true
+    add_norms: ["Ley 1437 de 2011 art. 104"]
+    refer:
+      motivo: "Su contrato es con una entidad pública: lo debe revisar una persona."
+      a_quien: "Consultorio jurídico, Defensoría del Pueblo o personería"
+
+# TODO: validar con abogado
+- id: union_marital_por_muerte
+  description: Murió la pareja y no hay acuerdo con la familia, decide el juez de familia.
+  source: data/json/taxonomia.json#FAM05 (nota "si no, el juez"); data/json/legalapp_rutas.json id 1068 (Juzgado de Familia)
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [FAM05]
+    text_any: ["fallecio", "murio", "se murio", "viudo", "viuda"]
+  then:
+    primary_doors: "JFA CJU"
+
+# TODO: validar con abogado
+- id: marca_o_nombre_comercial
+  rescue: COM06
+  description: Uso de la marca, el nombre o el logo de un negocio.
+  source: data/json/legalapp_rutas.json id 789 (Superintendencia de Industria y Comercio)
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [COM06]
+    text_any: ["mi marca", "la marca", "el logo", "mi logo", "nombre de mi negocio", "nombre comercial"]
+  then:
+    primary_doors: "SIC"
+    clear_requirements: true
+    set_conciliation: ""
+
+# TODO: validar con abogado
+- id: colegio_documentos
+  description: El colegio retiene el diploma o los certificados.
+  source: data/json/taxonomia.json#ADM08 (nota "si el colegio no actúa, la secretaría de educación")
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [CIV04, COM01, ADM08]
+    text_any: ["diploma", "certificados del colegio", "notas del colegio"]
+    text_also: ["colegio", "escuela"]
+  then:
+    primary_doors: "SED"
+    clear_requirements: true
+    set_conciliation: ""
+
+# TODO: validar con abogado
+- id: demanda_laboral
+  description: Lo demandó alguien que trabajó con él, el proceso está en el juzgado laboral.
+  source: data/json/taxonomia.json#LAB01 (si_no_hay_acuerdo "Juzgado laboral") y #CIV08
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [CIV08]
+    text_any: ["exempleado", "exempleada", "ex empleado", "ex empleada", "extrabajador", "ex trabajador"]
+  then:
+    primary_doors: "CJU JLA"

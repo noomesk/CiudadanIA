@@ -34,6 +34,8 @@ CREATE TABLE IF NOT EXISTS ciudadania_events (
     rules_applied    Array(String),
     rules_version    String,
     verify_dropped   UInt16,
+    jev_fit          Nullable(Float32),
+    procedures_count UInt8,
     error_code       LowCardinality(String),
     latency_ms       Map(String, UInt32)
 ) ENGINE = MergeTree ORDER BY (ts, submateria_id)

@@ -1,0 +1,54 @@
+# Acciones constitucionales que la ficha de la taxonomía no menciona. Solo informan la vía; no cambian la puerta.
+
+# TODO: validar con abogado
+- id: habeas_corpus
+  description: Persona retenida o capturada. Se informa que existe el habeas corpus, sin decir si la captura es ilegal.
+  source: >
+    Ley 1095 de 2006 arts. 1 a 4, consultada en Croma funcion_publica_norm 22087
+    (https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22087)
+  validated: false
+  priority: 20
+  when:
+    submateria_in: [PEN06, PNT01]
+    text_any: ["capturaron", "capturado", "detuvieron", "detenido", "detenida", "retenido", "lo cogio la policia",
+               "la cogio la policia", "se lo llevo la policia", "se lo llevaron", "ante ningun juez", "habeas corpus"]
+  then:
+    add_note: >-
+      Si cree que la captura no es legal o se está alargando sin que lo vea un juez, existe el habeas corpus.
+      Se presenta ante cualquier juez, también de palabra, a nombre de otra persona y sin abogado.
+      Debe resolverse en 36 horas.
+    add_norms: ["Ley 1095 de 2006 arts. 1 a 4"]
+
+# TODO: validar con abogado
+- id: accion_de_cumplimiento
+  description: Una autoridad no cumple lo que le ordena una ley o un acto administrativo.
+  source: >
+    Ley 393 de 1997 arts. 3 y 8, consultada en Croma funcion_publica_norm 338
+    (https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=338)
+  validated: false
+  priority: 25
+  when:
+    submateria_in: [ADM01, CON02, CON03]
+    text_any: ["ley que obliga", "ley que ordena", "no cumple la ley", "no cumplen la ley", "no la cumple",
+               "accion de cumplimiento"]
+  then:
+    set_prior_step: "Pida por escrito a la entidad que cumpla la norma y espere 10 días"
+    add_note: "Si la entidad no responde o se niega, existe la acción de cumplimiento. La conoce el juez administrativo de su domicilio."
+    add_norms: ["Ley 393 de 1997 arts. 3 y 8"]
+
+# TODO: validar con abogado
+- id: accion_popular
+  description: Riesgo para toda la comunidad (parques, cables, contaminación).
+  source: >
+    data/json/taxonomia.json#CON03 (nota "Acción popular"); Ley 472 de 1998 arts. 2, 15 y 16, consultada en Croma
+    funcion_publica_norm 188 (https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188)
+  validated: false
+  priority: 25
+  when:
+    submateria_in: [POL03, CON03, AMB01]
+    text_any: ["peligro", "riesgo", "parque", "contamina", "residuos", "para todos", "del barrio", "la comunidad"]
+  then:
+    add_note: >-
+      Si el daño o el peligro es para toda la comunidad, existe la acción popular. La conoce el juez administrativo
+      si el responsable es una entidad pública, o el juez civil del circuito si es un particular.
+    add_norms: ["Ley 472 de 1998 arts. 2, 15 y 16"]

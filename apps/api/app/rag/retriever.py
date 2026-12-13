@@ -2,18 +2,28 @@
 
 - LexicalRetriever (por defecto): puntaje por raíces de palabras sobre título, tema y subcategoría
   de data/json/legalapp_rutas.json, filtrado por la categoría LegalApp de la rama. Sin claves.
-- VectorRetriever: embeddings (Voyage) + función SQL `match_documents` en Supabase/pgvector.
+- PostgresRetriever (DB_BACKEND=postgres): Voyage + texto con la función SQL `buscar_documentos`.
 """
 from __future__ import annotations
 
+import logging
 import re
+import time
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Protocol
 
+import httpx
+import psycopg
+from psycopg_pool import PoolTimeout
+
 from app.config import get_settings
+from app.db import postgres
 from app.db.local_store import LocalStore, get_store
+from app.rag.embeddings import VoyageEmbeddings
 from app.utils.text import norm, roots
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -26,13 +36,18 @@ class Doc:
     categoria: str
     score: float
     ref: str
+    autoridad: str = ""
 
 
 class Retriever(Protocol):
-    def search(self, query: str, categoria: str | None = None, k: int = 3) -> list[Doc]: ...
+    external: bool  # envía la consulta fuera de la API
+
+    def search(self, query: str, categoria: str | None = None, k: int = 3, submateria_id: str = "") -> list[Doc]: ...
 
 
 class LexicalRetriever:
+    external = False
+
     def __init__(self, store: LocalStore | None = None) -> None:
         self.store = store or get_store()
         self._index = [
@@ -40,7 +55,7 @@ class LexicalRetriever:
             for r in self.store.legalapp_rutas
         ]
 
-    def search(self, query: str, categoria: str | None = None, k: int = 3) -> list[Doc]:
+    def search(self, query: str, categoria: str | None = None, k: int = 3, submateria_id: str = "") -> list[Doc]:
         q = roots(query)
         cat = norm(categoria) if categoria else None
         scored = []
@@ -55,28 +70,43 @@ class LexicalRetriever:
             Doc(
                 id=r["id"], title=r["titulo"], url=r.get("url", ""), normas=r.get("normas", ""),
                 requisitos=r.get("requisitos", ""), categoria=r.get("categoria", ""), score=float(s),
-                ref=f"data/json/legalapp_rutas.json id {r['id']}",
+                ref=f"data/json/legalapp_rutas.json id {r['id']}", autoridad=r.get("autoridad", ""),
             )
             for s, r in scored[:k]
         ]
 
 
-class VectorRetriever:
-    def __init__(self) -> None:
-        from app.db.supabase_client import SupabaseClient
-        from app.rag.embeddings import VoyageEmbeddings
+class PostgresRetriever:
+    """Búsqueda híbrida (vector + texto). Respaldos: si Voyage no responde usa el vector guardado de la
+    submateria; si Postgres no responde, el buscador léxico local."""
 
-        self.emb = VoyageEmbeddings()
-        self.db = SupabaseClient()
+    external = True
 
-    def search(self, query: str, categoria: str | None = None, k: int = 3) -> list[Doc]:
-        vec = self.emb.embed([query], "query")[0]
-        rows = self.db.rpc("match_documents", {"query_embedding": vec, "match_count": k})
-        return [
-            Doc(id=r["id"], title=r["title"], url=r.get("source_url") or "", normas=r.get("normas") or "",
-                requisitos=r["content"], categoria=categoria or "", score=r["similarity"], ref=r["source_file"])
-            for r in rows
-        ]
+    def __init__(self, fallback: LexicalRetriever | None = None) -> None:
+        self.fallback = fallback or LexicalRetriever()
+        s = get_settings()
+        self.emb = VoyageEmbeddings() if s.embeddings_provider == "voyage" and s.voyage_api_key else None
+        self._voyage_paused_until = 0.0
+
+    def _vector(self, query: str, submateria_id: str) -> str | None:
+        if self.emb and time.monotonic() >= self._voyage_paused_until:
+            try:
+                return postgres.vector_literal(self.emb.embed([query], "query", timeout=2)[0])
+            except (httpx.HTTPError, KeyError, ValueError) as exc:
+                self._voyage_paused_until = time.monotonic() + 20  # límite por minuto o caída
+                log.warning("Voyage no disponible: %s", type(exc).__name__)
+        return postgres.submateria_embedding(submateria_id) if submateria_id else None
+
+    def search(self, query: str, categoria: str | None = None, k: int = 3, submateria_id: str = "") -> list[Doc]:
+        words = sorted(roots(query, size=40))
+        try:
+            rows = postgres.search_documents(self._vector(query, submateria_id), words, k)
+        except (psycopg.Error, PoolTimeout) as exc:
+            log.warning("Postgres no disponible, se usa la búsqueda local: %s", type(exc).__name__)
+            return self.fallback.search(query, categoria, k)
+        return [Doc(id=r["id"], title=r["titulo"], url=r["url"], normas=r["normas"], requisitos=r["requisitos"],
+                    categoria=r["categoria"], score=r["puntaje"], ref=r["ref"],
+                    autoridad=r["autoridad"]) for r in rows]
 
 
 def split_items(text: str, limit: int = 4, max_len: int = 160) -> list[str]:
@@ -91,6 +121,6 @@ def split_items(text: str, limit: int = 4, max_len: int = 160) -> list[str]:
 @lru_cache
 def get_retriever() -> Retriever:
     s = get_settings()
-    if s.embeddings_provider == "voyage" and s.db_backend == "supabase":
-        return VectorRetriever()
+    if s.db_backend == "postgres" and s.database_url:
+        return PostgresRetriever()
     return LexicalRetriever()

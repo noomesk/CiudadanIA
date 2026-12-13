@@ -21,13 +21,20 @@ class Settings(BaseSettings):
     # RAG
     embeddings_provider: Literal["lexical", "voyage"] = "lexical"
     voyage_api_key: str = ""
-    voyage_model: str = "voyage-3.5"
+    voyage_model: str = "voyage-4-lite"
 
     # DB
-    db_backend: Literal["local", "supabase"] = "local"
-    supabase_url: str = ""
-    supabase_service_key: str = ""
+    db_backend: Literal["local", "postgres"] = "local"
+    database_url: str = ""
+    redis_url: str = ""  # vacío = sesiones y límites en memoria
     data_dir: Path = REPO_ROOT / "data"
+
+    # Jev (TypeSafe) y Croma: se activan al poner la llave
+    typesafe_api_key: str = ""
+    typesafe_url: str = "https://api.typesafe.ai"
+    jev_timeout_s: float = 2.5
+    croma_api_key: str = ""
+    croma_timeout_s: float = 6.0
 
     # Observabilidad
     observability_backend: Literal["jsonl", "clickhouse", "none"] = "jsonl"

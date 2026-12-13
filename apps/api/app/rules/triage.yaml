@@ -4,6 +4,11 @@
 # TODO: validar con abogado (y con el equipo de Derecho) las palabras disparadoras.
 
 source: data/guia_respuesta.md
+# Choques de tránsito: se borran antes de buscar señales, así "un taxi me pegó" no activa violencia,
+# pero cualquier otra señal del mismo relato sí cuenta.
+# TODO: validar con abogado
+ignore_phrases: ["taxi me pego", "carro me pego", "moto me pego", "bus me pego", "buseta me pego", "camion me pego", "camioneta me pego"]
+
 lines:
   - id: violencia_mujer
     numero: "155"

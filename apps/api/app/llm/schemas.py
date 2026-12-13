@@ -22,6 +22,8 @@ class ExtractionLLM(BaseModel):
     confianza: float = Field(description="Entre 0 y 1")
     pregunta_si_dudas: str = Field(description="Una pregunta corta si duda, o cadena vacía")
 
+    busqueda: str = Field(description="2 a 4 palabras para buscar el trámite oficial, sin datos personales")
+
     def to_extraction(self) -> Extraction:
         data = self.model_dump()
         data["confianza"] = max(0.0, min(1.0, data["confianza"]))

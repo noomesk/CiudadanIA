@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.config import get_settings
+from app.integrations.redis_store import get_redis
 from app.db.local_store import get_store
 from app.rules.engine import default_rules
 
@@ -16,6 +17,10 @@ def health() -> dict:
         "llm_provider": s.effective_llm_provider,
         "stt_provider": s.stt_provider,
         "db_backend": s.db_backend,
+        "sessions": "redis" if get_redis() else "memory",
+        "embeddings": s.embeddings_provider,
+        "jev": bool(s.typesafe_api_key),
+        "croma": bool(s.croma_api_key),
         "taxonomy_version": store.taxonomy.get("version"),
         "submaterias": len(store.submaterias),
         "offices": sum(map(len, store.sedes.values())),

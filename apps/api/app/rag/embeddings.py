@@ -2,6 +2,7 @@
 
 - lexical: no usa embeddings (el retriever léxico trabaja con raíces de palabras). Sin claves.
 - voyage: API de Voyage AI con httpx (VOYAGE_API_KEY, VOYAGE_MODEL). Dimensión 1024.
+  Sin método de pago la cuenta permite 3 llamadas por minuto: al pasarse, quien llama usa su respaldo.
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ VOYAGE_URL = "https://api.voyageai.com/v1/embeddings"
 class EmbeddingsProvider(Protocol):
     dim: int
 
-    def embed(self, texts: list[str], kind: Literal["query", "document"]) -> list[list[float]]: ...
+    def embed(self, texts: list[str], kind: Literal["query", "document"], timeout: float = 60) -> list[list[float]]: ...
 
 
 class VoyageEmbeddings:
@@ -30,18 +31,13 @@ class VoyageEmbeddings:
         if not self.api_key:
             raise RuntimeError("Falta VOYAGE_API_KEY")
 
-    def embed(self, texts: list[str], kind: Literal["query", "document"]) -> list[list[float]]:
+    def embed(self, texts: list[str], kind: Literal["query", "document"], timeout: float = 60) -> list[list[float]]:
         r = httpx.post(
             VOYAGE_URL,
             headers={"Authorization": f"Bearer {self.api_key}"},
-            json={"input": texts, "model": self.model, "input_type": kind},
-            timeout=60,
+            json={"input": texts, "model": self.model, "input_type": kind, "output_dimension": self.dim},
+            timeout=timeout,
         )
         r.raise_for_status()
         return [d["embedding"] for d in r.json()["data"]]
 
-
-def get_embeddings() -> EmbeddingsProvider | None:
-    if get_settings().embeddings_provider == "voyage":
-        return VoyageEmbeddings()
-    return None

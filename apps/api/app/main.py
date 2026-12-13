@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import chat_sse, health, offices, ws
 from app.config import get_settings
 from app.db.local_store import get_store
+from app.db.postgres import get_pool
 from app.rules.engine import default_rules
 
 
@@ -14,6 +15,9 @@ from app.rules.engine import default_rules
 async def lifespan(_: FastAPI):
     get_store()       # carga data/ una sola vez (~2 s)
     default_rules()   # valida los YAML al arrancar
+    s = get_settings()
+    if s.db_backend == "postgres" and s.database_url:
+        get_pool()    # abre la conexión antes de la primera consulta
     yield
 
 

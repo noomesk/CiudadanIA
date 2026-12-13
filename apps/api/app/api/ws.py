@@ -47,7 +47,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
 
     async def run_pipeline(text: str, mode: str) -> None:
         assert token is not None
-        if not sessions.allow(token):
+        if not await sessions.allow(token):
             await _send(ws, ErrorMsg(code="rate_limited", message=RATE_LIMIT_MESSAGE))
             await _send(ws, DoneMsg())
             return
@@ -80,7 +80,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
                 continue
 
             if isinstance(msg, StartSession):
-                token = sessions.ensure(msg.session_token)
+                token = await sessions.ensure(msg.session_token)
                 await _send(ws, SessionMsg(session_token=token))
                 continue
             if token is None:

@@ -25,6 +25,12 @@ def test_triage_quiet_for_ordinary_case():
     assert not triage.run("El vecino pone música muy duro").triggered
 
 
+def test_triage_traffic_crash_is_not_domestic_violence():
+    assert not triage.run("Un taxi me pegó por detrás en el semáforo").triggered
+    assert triage.run("Un taxi me pegó y cuando llegué a la casa mi esposo me pegó").triggered
+    assert triage.run("Mi esposo me pegó en el carro").triggered
+
+
 def test_triage_child_and_self_harm_lines():
     assert "141" in {l.numero for l in triage.run("soy menor y tengo 14 años").lineas}
     assert "106" in {l.numero for l in triage.run("ya no quiero vivir").lineas}
@@ -63,7 +69,7 @@ def test_clarify_max_three_and_only_when_low_confidence(store):
 def test_retrieve_returns_legalapp_sources(store):
     ext = make_ext("CIV01")
     found = retrieve.run(LexicalRetriever(store), store, ext, "el inquilino no me paga el arriendo")
-    refs = [s.ref for s in found.sources]
+    refs = [s.ref for s in found.all_sources()]
     assert refs[0] == "data/json/taxonomia.json#CIV01"
     assert any("legalapp_rutas.json" in r for r in refs)
 

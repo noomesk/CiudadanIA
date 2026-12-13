@@ -5,10 +5,11 @@ Orden de eventos: [clarifying_question] -> route_card -> token* -> done
 """
 from __future__ import annotations
 
+import asyncio
 import re
 import time
 from collections.abc import AsyncIterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 
 from pydantic import BaseModel
@@ -17,10 +18,11 @@ from app.config import get_settings
 from app.db.local_store import LocalStore, get_store
 from app.llm.client import LLMClient, LLMError, get_llm
 from app.observability.anonymize import hash_session
-from app.pipeline import clarify, compose, extract, locate, retrieve, route, triage, verify_log
-from app.rag.retriever import Retriever, get_retriever
-from app.rules.engine import default_rules
-from app.schemas.models import RouteCard, RouteDecision, Source
+from app.integrations.croma import Procedure
+from app.pipeline import clarify, compose, contrast, extract, locate, retrieve, route, triage, verify_log
+from app.rag.retriever import Doc, Retriever, get_retriever
+from app.rules.engine import default_rules, rescue
+from app.schemas.models import Extraction, RouteCard, RouteDecision, Source
 from app.schemas.ws import LLM_FAILURE_MESSAGE, ClarifyingQuestion, DoneMsg, ErrorMsg, RouteCardMsg, TokenMsg
 
 _SENTENCE_END = re.compile(r"((?<=[.!?])[ \t]+|\n+)")
@@ -49,15 +51,50 @@ class Deps:
         return cls(store=get_store(), llm=get_llm(), retriever=get_retriever())
 
 
-def assemble_card(decision: RouteDecision, found: retrieve.Retrieved, office) -> RouteCard:
+@dataclass
+class Evidence:
+    ext: Extraction  # con la confianza ya ajustada por Jev
+    found: retrieve.Retrieved
+    fit: float | None = None
+    guides: list[Doc] = field(default_factory=list)
+    procedures: list[Procedure] = field(default_factory=list)
+
+
+async def gather_evidence(deps: Deps, ext: Extraction, relato: str) -> Evidence:
+    """Busca guías (en un hilo: Voyage y Postgres son síncronos) y las contrasta con Jev.
+    Si el tema no encaja, suma guías de LegalApp y trámites de SUIT confirmados."""
+    ext = rescue(ext, relato)
+    found = await asyncio.to_thread(retrieve.run, deps.retriever, deps.store, ext, relato, 6)
+    fit = await contrast.check(ext, deps.store.submaterias.get(ext.submateria_id), found)
+    ev = Evidence(ext=contrast.cap_confidence(ext, fit), found=found, fit=fit)
+    if contrast.needs_official(ext, fit):
+        docs = await asyncio.to_thread(retrieve.guides, deps.retriever, ext)
+        ev.guides, ev.procedures = await contrast.official(ext, docs)
+    return ev
+
+
+def assemble_card(decision: RouteDecision, ev: Evidence, office) -> RouteCard:
+    found, guides, procedures = ev.found, ev.guides, ev.procedures
+    notas = decision.notas + [
+        f"LegalApp (MinJusticia) tiene la guía «{d.title}». Autoridades que menciona: {d.autoridad}."
+        for d in guides if d.autoridad] + [
+        f"En el registro nacional de trámites (SUIT) aparece «{p.nombre}», de {p.entidad}. Puede servirle."
+        for p in procedures]
+    seen = {d.id for d in found.docs}
+    found = replace(found, docs=found.docs + [d for d in guides if d.id not in seen])
+    if decision.tramite:
+        found.sources = [s for s in found.sources if s.ref != retrieve.SUIT_REF] + [decision.tramite]
+    suit = [Source(titulo=f"Trámite oficial · {p.nombre} ({p.entidad})", ref=f"Croma/SUIT {p.id}", url=p.url)
+            for p in procedures]
     return RouteCard(
         submateria_id=decision.submateria_id, submateria=decision.submateria, rama=decision.rama,
         certeza=decision.certeza, paso_previo=decision.paso_previo,
         conciliacion_previa=decision.conciliacion_previa, primera_puerta=decision.primera_puerta,
         otras_puertas=decision.otras_puertas, si_no_hay_acuerdo=decision.si_no_hay_acuerdo,
-        que_llevar=found.que_llevar, normas=decision.normas, notas=decision.notas,
+        que_llevar=decision.que_llevar or found.que_llevar, normas=decision.normas, notas=notas,
+        requisito_previo=decision.requisito_previo, plazo=decision.plazo, abogado=decision.abogado,
         preguntas=decision.preguntas[:3],
-        fuentes=found.sources + [Source(titulo="Reglas aplicadas: " + ", ".join(decision.reglas_aplicadas),
+        fuentes=found.all_sources() + suit + [Source(titulo="Reglas aplicadas: " + ", ".join(decision.reglas_aplicadas),
                                         ref="apps/api/app/rules/*.yaml")],
         sede=office, remitir_a_persona=decision.remitir_a_persona, estado_validacion=decision.estado_validacion,
     )
@@ -139,6 +176,12 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         return
     t = mark("extract", t)
 
+    # 4 · Fuentes y contraste con Jev y Croma
+    ev = await gather_evidence(deps, ext, inp.text)
+    ext = ev.ext
+    event.update(jev_fit=ev.fit, procedures_count=len(ev.procedures))
+    t = mark("evidence", t)
+
     # 5 · Ruta (motor determinista) — va antes de clarify porque la certeza sale del motor
     decision = route.run(deps.store, ext, inp.text)
     t = mark("route", t)
@@ -150,15 +193,11 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     if questions:
         yield ClarifyingQuestion(questions=questions)
 
-    # 4 · Recuperación de fuentes
-    found = retrieve.run(deps.retriever, deps.store, ext, inp.text)
-    t = mark("retrieve", t)
-
     # 6 · Sede
     office = locate.run(deps.store, decision, inp.codigo_dane, inp.lat, inp.lon)
     t = mark("locate", t)
 
-    card = assemble_card(decision, found, office)
+    card = assemble_card(decision, ev, office)
     yield RouteCardMsg(card=card)
 
     # 7 · Redacción + 8 · verificación por frase

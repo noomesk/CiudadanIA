@@ -24,5 +24,5 @@ USER app
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=4 \
   CMD ["python", "-c", "import os,urllib.request as u; u.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/health', timeout=2)"]
-# Un solo worker: las sesiones y el límite de peticiones viven en memoria (app/api/security.py).
+# Un solo worker: sin REDIS_URL las sesiones y el límite de peticiones viven en memoria (app/api/security.py).
 CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT} --workers 1"]

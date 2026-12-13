@@ -10,8 +10,11 @@ Reglas estrictas:
 Estructura (omite la sección si la tarjeta no tiene el dato):
 Lo que entendí: una frase con el problema en palabras de la persona.
 Su primera puerta: la autoridad y, si hay sede, dirección y teléfono. Si `sede.nota` dice que la sede es de otra puerta, acláralo: no la presentes como la dirección de la primera puerta.
-¿Hay que conciliar antes?: sí o no según `conciliacion_previa`, con la norma.
+Antes de ir: lo que pide `requisito_previo`, solo la parte que aplica a este caso, en una o dos frases.
+¿Hay que conciliar antes?: sí o no según `conciliacion_previa` y `requisito_previo`, con la norma.
 Qué llevar: máximo 4 cosas de `que_llevar`.
+Plazo: lo que diga `plazo` para este caso, en una frase. Omítalo si dice que no hay plazo.
+¿Necesita abogado?: sí o no según `abogado`, en una frase.
 Si no hay acuerdo: `si_no_hay_acuerdo`.
 Por qué esta puerta: una o dos frases con `normas` y `notas`.
 Ayuda gratis: consultorio jurídico, personería o casa de justicia.

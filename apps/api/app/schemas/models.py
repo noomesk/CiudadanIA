@@ -49,6 +49,7 @@ class Extraction(BaseModel):
     municipio: str = Field(default="", description="Municipio si lo menciona")
     confianza: float = Field(ge=0, le=1, description="0 a 1: qué tan seguro está de la submateria")
     pregunta_si_dudas: str = Field(default="", description="Una pregunta corta si duda entre dos submaterias")
+    busqueda: str = Field(default="", description="2 a 4 palabras del trámite, sin datos personales")
 
 
 class Door(BaseModel):
@@ -100,6 +101,11 @@ class RouteDecision(BaseModel):
     estado_validacion: str
     reglas_aplicadas: list[str] = Field(default_factory=list)
     preguntas: list[str] = Field(default_factory=list)
+    que_llevar: list[str] = Field(default_factory=list, description="Si una regla lo fija, reemplaza el de la submateria")
+    tramite: Source | None = Field(default=None, description="Si una regla lo fija, reemplaza el trámite SUIT de la submateria")
+    requisito_previo: str = Field(default="", description="Qué hacer antes, con sus excepciones (taxonomía, req_*)")
+    plazo: str = ""
+    abogado: str = ""
 
 
 class RouteCard(BaseModel):
@@ -115,6 +121,9 @@ class RouteCard(BaseModel):
     otras_puertas: list[Door] = Field(default_factory=list)
     si_no_hay_acuerdo: str | None = None
     que_llevar: list[str] = Field(default_factory=list, max_length=4)
+    requisito_previo: str = Field(default="", description="Qué hacer antes, con sus excepciones (taxonomía, req_*)")
+    plazo: str = ""
+    abogado: str = ""
     normas: list[str] = Field(default_factory=list)
     notas: list[str] = Field(default_factory=list)
     preguntas: list[str] = Field(default_factory=list, max_length=3)

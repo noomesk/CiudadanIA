@@ -1,0 +1,53 @@
+# Impuestos nacionales y aportes (ADM02 mezcla comparendos, multas e impuestos locales).
+# DIAN y UGPP no están en taxonomia.json#entidades: aquí se nombran hasta que Derecho las agregue.
+
+# TODO: validar con abogado
+- id: impuestos_dian
+  rescue: ADM02
+  description: Renta, IVA, factura electrónica y cartas de la DIAN no los atiende la alcaldía ni tránsito.
+  source: >
+    Decreto 1742 de 2020 arts. 1 y 3 (competencia de la DIAN), consultado en Croma funcion_publica_norm 153986
+    (https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=153986)
+  validated: false
+  priority: 15
+  when:
+    submateria_in: [ADM02]
+    text_any: [" la dian", " de renta", "declarar renta", "declare renta", "declaro renta", "facturar electronic",
+               "factura electronica", "facturacion electronica"]
+  then:
+    primary_doors: "DIAN"
+    door_names: {DIAN: "DIAN (Dirección de Impuestos y Aduanas Nacionales)"}
+    set_prior_step: ""
+    set_bring: ["cédula", "RUT, si lo tiene", "la carta o el aviso que recibió"]
+    clear_requirements: true
+    set_procedure:
+      titulo: "Trámite oficial · Presentación y pago de declaraciones tributarias (DIAN)"
+      ref: "Croma/SUIT 4076"
+      url: "https://www.gov.co/ficha-tramites-y-servicios/T4076"
+    set_norms: ["Decreto 1742 de 2020 arts. 1 y 3"]
+    add_note: "Si recibió una carta, revise la fecha límite para responder y no la deje pasar."
+
+# TODO: validar con abogado
+- id: aportes_ugpp
+  rescue: ADM02
+  description: Cobros y requerimientos de la UGPP por aportes a seguridad social.
+  source: >
+    Registro SUIT trámite 34024, "Facilidades de Pago cobro obligaciones con la UGPP"
+    (https://www.gov.co/ficha-tramites-y-servicios/T34024), consultado en Croma suit/procedures-search
+  validated: false
+  priority: 15
+  when:
+    submateria_in: [ADM02, LAB03]
+    text_any: ["ugpp"]
+  then:
+    primary_doors: "UGPP"
+    door_names: {UGPP: "UGPP (Unidad de Gestión Pensional y Parafiscales)"}
+    set_prior_step: ""
+    set_bring: ["cédula", "la carta que recibió", "los comprobantes de los aportes que pagó"]
+    clear_requirements: true
+    set_procedure:
+      titulo: "Trámite oficial · Facilidades de pago con la UGPP"
+      ref: "Croma/SUIT 34024"
+      url: "https://www.gov.co/ficha-tramites-y-servicios/T34024"
+    set_norms: []
+    add_note: "Revise en la carta la fecha límite para responder y no la deje pasar."

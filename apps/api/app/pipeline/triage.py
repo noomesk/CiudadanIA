@@ -13,7 +13,7 @@ import yaml
 
 from app.db.local_store import LocalStore
 from app.schemas.models import Door, EmergencyLine, Referral, RouteCard, Source, TriageResult
-from app.utils.text import contains_any
+from app.utils.text import contains_any, norm
 
 TRIAGE_FILE = Path(__file__).resolve().parents[1] / "rules" / "triage.yaml"
 
@@ -25,6 +25,9 @@ def load_triage_rules(path: Path = TRIAGE_FILE) -> dict[str, Any]:
 
 def run(relato: str, rules: dict[str, Any] | None = None) -> TriageResult:
     rules = rules or load_triage_rules()
+    relato = norm(relato)
+    for phrase in rules.get("ignore_phrases", []):
+        relato = relato.replace(norm(phrase), " ")
     reasons, lines, enfoques = [], [], []
     for line in rules["lines"]:
         if contains_any(relato, line["triggers"]):

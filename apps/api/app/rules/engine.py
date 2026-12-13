@@ -18,7 +18,7 @@ from typing import Any
 import yaml
 
 from app.db.local_store import LocalStore
-from app.schemas.models import Certainty, Door, Extraction, Referral, RouteDecision
+from app.schemas.models import Certainty, Door, Extraction, Referral, RouteDecision, Source
 from app.utils.text import contains_any, norm
 
 RULES_DIR = Path(__file__).parent
@@ -35,6 +35,7 @@ class Rule:
     when: dict[str, Any]
     then: dict[str, Any]
     priority: int = 100
+    rescue: str = ""  # submateria a la que entra un relato "fuera de alcance" que cumple el texto
 
     def matches(self, ext: Extraction, relato: str) -> bool:
         w = self.when
@@ -43,6 +44,8 @@ class Rule:
         if "rama_in" in w and ext.rama_id not in w["rama_in"]:
             return False
         if "text_any" in w and not contains_any(relato, w["text_any"]):
+            return False
+        if "text_also" in w and not contains_any(relato, w["text_also"]):  # segunda condición obligatoria
             return False
         if "text_none" in w and contains_any(relato, w["text_none"]):
             return False
@@ -78,6 +81,7 @@ def load_rules(directory: Path = RULES_DIR) -> RuleSet:
                     when=item["when"],
                     then=item["then"],
                     priority=int(item.get("priority", 100)),
+                    rescue=item.get("rescue", ""),
                 )
             )
     rules.sort(key=lambda r: r.priority)
@@ -144,6 +148,19 @@ def _free_help_decision(store: LocalStore, ext: Extraction) -> RouteDecision:
     )
 
 
+def rescue(ext: Extraction, relato: str, rules: RuleSet | None = None) -> Extraction:
+    """La extracción a veces deja "fuera de alcance" un tema que una regla sí reconoce (DIAN, marcas)."""
+    if ext.submateria_id != "FUERA_DE_ALCANCE":
+        return ext
+    for rule in (rules or default_rules()).rules:
+        if rule.rescue:
+            cand = ext.model_copy(update={"submateria_id": rule.rescue, "rama_id": rule.rescue[:3],
+                                          "confianza": max(ext.confianza, 0.6)})
+            if rule.matches(cand, relato):
+                return cand
+    return ext
+
+
 def decide(store: LocalStore, ext: Extraction, relato: str, rules: RuleSet | None = None) -> RouteDecision:
     rules = rules or default_rules()
     sub = store.submaterias.get(ext.submateria_id)
@@ -181,6 +198,9 @@ def decide(store: LocalStore, ext: Extraction, relato: str, rules: RuleSet | Non
         remitir_a_persona=referral,
         estado_validacion=f"{estado} (taxonomia.json)",
         reglas_aplicadas=applied,
+        requisito_previo=sub.get("req_requisito_previo", ""),
+        plazo=sub.get("req_plazo", ""),
+        abogado=sub.get("req_abogado", ""),
     )
 
     for rule in rules.rules:
@@ -202,13 +222,23 @@ def _apply(store: LocalStore, d: RouteDecision, rule: Rule) -> RouteDecision:
     if "set_conciliation" in t:
         upd.conciliacion_previa = t["set_conciliation"]
     if "set_prior_step" in t:
-        upd.paso_previo = t["set_prior_step"]
+        upd.paso_previo = t["set_prior_step"] or None
+    if "set_norms" in t:
+        upd.normas = list(t["set_norms"])
+    if t.get("clear_requirements"):  # la ficha base no aplica a este caso
+        upd.requisito_previo = upd.plazo = upd.abogado = ""
+    if "set_procedure" in t:
+        upd.tramite = Source(**t["set_procedure"])
+    if "set_bring" in t:
+        upd.que_llevar = list(t["set_bring"])
     if "add_note" in t:
         upd.notas.append(t["add_note"])
     if "add_norms" in t:
         upd.normas.extend(n for n in t["add_norms"] if n not in upd.normas)
     if "primary_doors" in t:
-        upd.primera_puerta = _doors(store, t["primary_doors"])
+        names = t.get("door_names", {})  # entidades que la taxonomía aún no tiene
+        upd.primera_puerta = [d.model_copy(update={"nombre": names.get(d.codigo, d.nombre)})
+                              for d in _doors(store, t["primary_doors"])]
     if "cap_certainty" in t:
         upd.certeza = _cap(upd.certeza, t["cap_certainty"])
     if "refer" in t:
