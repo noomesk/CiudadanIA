@@ -10,17 +10,32 @@ import hashlib
 import re
 from typing import Any
 
-_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
-_PHONE = re.compile(r"(?<!\d)(?:\+?57\s?)?(?:3\d{2}|60\d)[\s-]?\d{3}[\s-]?\d{4}(?!\d)")
-_ID = re.compile(r"(?<!\d)\d{1,3}(?:[.\s]?\d{3}){2,3}(?!\d)")
-_NAME = re.compile(r"\b((?i:me llamo|mi nombre es|soy))\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){0,3})")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+PHONE = re.compile(r"(?<!\d)(?:\+?57\s?)?(?:3\d{2}|60\d)[\s-]?\d{3}[\s-]?\d{4}(?!\d)")
+ID = re.compile(r"(?<!\d)\d{1,3}(?:[.\s]?\d{3}){2,3}(?!\d)")
+NAME = re.compile(r"\b((?i:me llamo|mi nombre es|soy))\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){0,3})")
 
 
 def scrub(text: str) -> str:
-    text = _EMAIL.sub("[correo]", text or "")
-    text = _PHONE.sub("[teléfono]", text)
-    text = _ID.sub("[número]", text)
-    return _NAME.sub(lambda m: f"{m.group(1)} [nombre]", text)
+    text = EMAIL.sub("[correo]", text or "")
+    text = PHONE.sub("[teléfono]", text)
+    text = ID.sub("[número]", text)
+    return NAME.sub(lambda m: f"{m.group(1)} [nombre]", text)
+
+
+def scrub_keeping(text: str, official: str) -> str:
+    """Como scrub, pero deja los correos y números que vienen de `official` (la tarjeta: sedes, centros de
+    conciliación y líneas oficiales son datos públicos, no de la persona)."""
+    digits = re.sub(r"\D", "", official)
+    low = official.lower()
+
+    def keep_or(label: str, is_official):
+        return lambda m: m.group(0) if is_official(m.group(0)) else label
+
+    text = EMAIL.sub(keep_or("[correo]", lambda v: v.rstrip(".,;:").lower() in low), text or "")
+    text = PHONE.sub(keep_or("[teléfono]", lambda v: re.sub(r"\D", "", v) in digits), text)
+    text = ID.sub(keep_or("[número]", lambda v: re.sub(r"\D", "", v) in digits), text)
+    return NAME.sub(lambda m: f"{m.group(1)} [nombre]", text)
 
 
 def hash_session(token: str | None) -> str:

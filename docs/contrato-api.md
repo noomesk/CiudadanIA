@@ -1,136 +1,783 @@
 # Contrato de la API · versión 1.3.0
 
-Lo que el front puede esperar del backend (`apps/api`) por HTTP, SSE y WebSocket.
+Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
-- **Fuente de verdad:** `contracts/openapi.json`, generado desde los modelos Pydantic con `scripts/exportar_contrato.py`. Una prueba (`apps/api/tests/test_contract.py`) falla si el código cambia y el archivo no.
-- **Tipos del front:** `apps/web/src/api/schema.d.ts`, generados con `npm run gen:api`. `src/api/protocol.ts` solo les pone nombres cortos. No se escriben a mano.
-- **Versión:** llega en el primer mensaje (`session.version`) y en `info.version` del OpenAPI. Un cambio que rompe (quitar un mensaje o un campo, o volver obligatorio algo que no lo era) sube la versión mayor. Agregar un mensaje o un campo sube la menor. **El cliente debe ignorar los mensajes y campos que no conozca.**
+- **Fuente de verdad técnica:** `contracts/openapi.json`, generado desde los modelos Pydantic con `scripts/exportar_contrato.py`. `apps/api/tests/test_contract.py` falla si el código cambia y el archivo no. Este documento explica ese archivo; si alguna vez no coinciden, manda el OpenAPI y este documento se corrige.
+- **Versión:** llega en el primer mensaje de cada turno (`session.version`) y en `info.version` del OpenAPI. Un cambio que rompe (quitar un mensaje o un campo, o volver obligatorio algo que no lo era) sube la versión mayor; agregar un mensaje o un campo sube la menor. **El cliente debe ignorar los mensajes y campos que no conozca.**
 
-## HTTP
+## Índice
 
-| Método y ruta | Para qué | Respuesta |
+1. [Inicio rápido](#1-inicio-rápido)
+2. [Conceptos](#2-conceptos)
+3. [Conexión: URL, orígenes, arranque en frío y límites](#3-conexión-url-orígenes-arranque-en-frío-y-límites)
+4. [Endpoints](#4-endpoints)
+5. [Mensajes del servidor](#5-mensajes-del-servidor)
+6. [Reglas del turno](#6-reglas-del-turno-ws-y-sse)
+7. [La tarjeta (`RouteCard`)](#7-la-tarjeta-routecard)
+8. [Manejo de errores](#8-manejo-de-errores)
+9. [Flujos completos con ejemplos](#9-flujos-completos-con-ejemplos)
+10. [Privacidad: lo que el front debe cuidar](#10-privacidad-lo-que-el-front-debe-cuidar)
+11. [Límites](#11-límites)
+12. [Front de `main` frente al contrato: pendientes](#12-front-de-main-frente-al-contrato-pendientes)
+13. [Rendimiento medido](#13-rendimiento-medido)
+14. [Cambios, fuentes de verdad y cómo cambiar el contrato](#14-cambios-fuentes-de-verdad-y-cómo-cambiar-el-contrato)
+
+---
+
+## 1. Inicio rápido
+
+```bash
+# apps/web/.env
+VITE_API_URL=https://ciudadania-api.vercel.app
+VITE_USE_MOCK=false        # sin esto, el front de main usa datos de ejemplo y no llama a la API
+```
+
+1. Al abrir la app: `fetch(API_URL + "/health")` sin esperar la respuesta (calienta la instancia, ver §3.3).
+2. Para cada consulta: `POST /v1/chat/stream` (SSE) o un mensaje `text` por el WebSocket `/v1/ws`.
+3. Pinte `status` como avance, la `route_card` en cuanto llegue, concatene los `token` como explicación y deje de cargar con `done`.
+4. Si llega `clarifying_question`, muestre las preguntas y reenvíe **el mismo relato** con `answers`.
+5. Si llega `error`, muestre `message` tal cual; con `fallback: "guided_mode"`, ofrezca el modo guiado.
+
+Tipos TypeScript desde la API desplegada: en `apps/web`, `VITE_API_URL=https://ciudadania-api.vercel.app npm run gen:api` (escribe `src/api/schema.d.ts`).
+
+## 2. Conceptos
+
+| Concepto | Qué es |
+|---|---|
+| **Sesión** | Un token anónimo (`session_token`, ~32 caracteres) que crea **siempre el servidor**. Sirve para el límite de consultas y para borrar la sesión. Vive 2 horas sin uso (Redis). No está ligado a ninguna identidad y nunca guarda el relato. Si el cliente envía un token que no existe o expiró, el servidor crea uno nuevo y lo devuelve en `session`: el cliente siempre guarda el último que recibió. |
+| **Turno** | Una consulta y su respuesta: empieza con `session` (SSE) o con el envío de `text` (WS) y **termina siempre con `done`**. |
+| **Relato** | Lo que cuenta la persona (`text`, hasta 4.000 caracteres), opcionalmente con una foto de un documento. |
+| **Tarjeta** (`route_card`) | La respuesta estructurada: a qué autoridad acudir primero, por qué, qué llevar, qué hacer antes, sede y canales. **Sale de la taxonomía y de reglas, nunca de la IA.** |
+| **Explicación** (`token`) | Texto en lenguaje sencillo que explica la tarjeta, en trozos que se concatenan. Lo redacta la IA con los datos de la tarjeta y lo revisa un verificador. |
+| **Aclaración** (`clarifying_question`) | Cuando falta un dato para decidir la ruta. Cierra el turno sin tarjeta. |
+| **Canal** | SSE (`POST /v1/chat/stream`, un turno por petición) o WebSocket (`/v1/ws`, muchos turnos por conexión). Los mensajes del servidor son **los mismos** en los dos. |
+
+**Orientar, no asesorar.** La API dice a qué puerta tocar y por qué; no da asesoría legal. El campo `aviso` de la tarjeta se muestra siempre.
+
+## 3. Conexión: URL, orígenes, arranque en frío y límites
+
+### 3.1 URLs
+
+| | Producción | Local |
 |---|---|---|
-| `GET /health` | Qué está configurado (proveedor de IA, base, sesiones) y versiones de datos | 200 |
-| `GET /health/deep` | Llama de verdad a cada servicio externo; guarda el resultado 60 s | 200 si todo responde, 503 si alguno falla |
-| `GET /v1/servicios` | Estado de cada servicio: `fuente` (`nube`, `local` o `apagado`), `estado`, `ms`, `usos` y `respaldos` desde que arrancó la API. Sin URLs, llaves ni textos de error | 200 si todo está en la nube, responde y no usó el respaldo en 5 min; si no, 503 con el mismo cuerpo |
-| `POST /v1/chat/stream` | Una consulta, respuesta en streaming (SSE) | 200 `text/event-stream`; 422 si el cuerpo no es válido |
-| `POST /v1/session/delete` | Borra la sesión anónima `{ "session_token": "…" }` | 200 `{ "type": "session_deleted" }` |
-| `GET /v1/offices?codigo=PER&lat=&lon=` o `&codigo_dane=` | Sedes cercanas de una puerta | 200 lista de `Office`; 404 código desconocido; 422 sin ubicación |
-| `GET /docs` | Documentación interactiva | |
+| HTTP | `https://ciudadania-api.vercel.app` | `http://localhost:8000` |
+| WebSocket | `wss://ciudadania-api.vercel.app/v1/ws` | `ws://localhost:8000/v1/ws` |
+| Documentación interactiva | https://ciudadania-api.vercel.app/docs | http://localhost:8000/docs |
+| OpenAPI | https://ciudadania-api.vercel.app/openapi.json | http://localhost:8000/openapi.json |
 
-### `POST /v1/chat/stream`
+`src/api/ws.ts` del front convierte `http(s)` en `ws(s)` a partir de `VITE_API_URL`.
+
+### 3.2 Orígenes, CORS y autenticación
+
+- **No hay autenticación ni cookies.** La API es pública y anónima.
+- **En producción se acepta cualquier origen** (`ALLOWED_ORIGINS=*`): CORS responde `Access-Control-Allow-Origin: *` y el WebSocket acepta cualquier `Origin`.
+- CORS permite los métodos `GET` y `POST` y la cabecera `Content-Type`. **No envíe cabeceras propias** (por ejemplo `Authorization` o `X-Algo`): el navegador las bloquearía en la comprobación previa.
+- Si en el futuro se limita `ALLOWED_ORIGINS`, un origen no permitido recibe **HTTP 403** al abrir el WebSocket (el navegador lo reporta como `close` con código 1006) y las respuestas HTTP llegan sin cabecera CORS.
+
+### 3.3 Arranque en frío y cómo calentar
+
+Vercel apaga la instancia tras ~5 minutos sin tráfico. **La primera petición en frío tarda ~4 s más** (medido el 13-dic-2026; caliente, `/health` responde en ~0,35 s).
+
+- **El front llama `GET /health` al abrir la app, sin esperar la respuesta.** Mientras la persona escribe o habla, la instancia arranca.
+- Para demos: `scripts/mantener_caliente.sh` (llama `/health` cada 4 min). Más opciones en `docs/despliegue.md`.
+
+### 3.4 Límites de uso y tiempos
+
+| | Producción |
+|---|---|
+| Consultas por minuto por sesión | 60 |
+| Consultas por minuto por IP | 240 (IP real de `x-forwarded-for`; solo se usa con hash) |
+| Duración máxima de un turno | 55 s (las fuentes externas tienen 30 s; si no responden, llega `tipo: "mas_cercano"`) |
+| Duración máxima de una conexión WebSocket | **300 s** (límite de Vercel; ver §4.5.5) |
+| Tamaño máximo de una petición HTTP | 4,5 MB (límite de Vercel; la foto ya está limitada a 1,5 MB) |
+
+## 4. Endpoints
+
+| Método y ruta | Para qué | Respuestas |
+|---|---|---|
+| [`GET /health`](#41-get-health) | Calentar la instancia y ver qué está configurado | 200 |
+| [`GET /health/deep`](#42-get-healthdeep) | Probar de verdad cada servicio externo | 200 / 503 |
+| [`GET /v1/servicios`](#43-get-v1servicios) | Estado de cada servicio en la nube | 200 / 503 |
+| [`POST /v1/chat/stream`](#44-post-v1chatstream-sse) | Una consulta con respuesta en streaming (SSE) | 200 stream / 422 |
+| [`WS /v1/ws`](#45-websocket-v1ws) | Conversación por WebSocket (texto y voz) | 101 / 403 |
+| [`POST /v1/session/delete`](#46-post-v1sessiondelete) | Borrar la sesión anónima | 200 / 422 |
+| [`GET /v1/offices`](#47-get-v1offices) | Sedes de una puerta cerca de la persona | 200 / 404 / 422 |
+| `GET /docs`, `GET /openapi.json` | Documentación interactiva y esquema | 200 |
+| `GET /monitor` | Tablero interno (HTTP Basic). **No es para el front**; está fuera del contrato | 200 / 401 / 404 |
+
+### 4.1 `GET /health`
+
+Responde rápido y sin llamar servicios externos. Úselo para **calentar** la instancia al abrir la app y como chequeo básico.
 
 ```json
 {
-  "text": "Mi arrendador no me devuelve el depósito",
-  "foto": { "mime": "image/jpeg", "base64": "…" },
-  "codigo_dane": "11001",
-  "lat": 4.65, "lon": -74.06,
-  "session_token": "…",
-  "answers": ["Sí, firmé contrato"]
+  "status": "ok",
+  "llm_provider": "anthropic",
+  "stt_provider": "mock",
+  "db_backend": "postgres",
+  "sessions": "redis",
+  "embeddings": "voyage",
+  "jev": true,
+  "croma": true,
+  "taxonomy_version": "2026-12-12",
+  "submaterias": 71,
+  "offices": 25511,
+  "rules_version": "d2e6c2bfd1bc"
 }
 ```
 
-Todo es opcional menos tener `text` o `foto`. Cada evento llega como `data: <ServerMessage>` seguido de una línea en blanco. El primero es `session` y el último siempre `done`.
+El front no necesita leer el cuerpo. Si falla la red o no es 200, no bloquee la app: la primera consulta reintentará el arranque.
 
-## WebSocket `/v1/ws`
+### 4.2 `GET /health/deep`
 
-URL en producción: `wss://ciudadania-api.vercel.app/v1/ws` (local: `ws://localhost:8000/v1/ws`).
+Llama de verdad a Redis, Postgres, Voyage, Anthropic, Jev, Croma y ClickHouse (el resultado se guarda 60 s). **200** si todos responden; **503** con el mismo cuerpo si alguno falla.
 
-Se abre con el header `Origin` de un dominio permitido (`ALLOWED_ORIGINS`); si no, el servidor rechaza la conexión (HTTP 403). **En producción `ALLOWED_ORIGINS=*`: se acepta cualquier origen**, y HTTP/SSE responden CORS para cualquier origen. La API no usa cookies ni credenciales, así que abrirla no expone datos de nadie; el abuso lo frenan los límites por sesión y por IP.
+```json
+{
+  "status": "ok",
+  "checks": {
+    "redis":    {"status": "ok", "ms": 2337, "detail": "ping"},
+    "postgres": {"status": "ok", "ms": 2283, "detail": "891 documentos, 8 casos verificados"},
+    "anthropic":{"status": "ok", "ms": 2477, "detail": "claude-haiku-5-5, claude-sonnet-5-5"}
+  }
+}
+```
 
-### Duración de la conexión y reconexión
+`status`: `ok` o `degraded`; cada `checks.*.status`: `ok`, `error` u `off`. Es para diagnóstico, no para el flujo de la persona.
 
-- **Vercel cierra toda conexión WebSocket a los 300 s** (máximo del plan Hobby), aunque haya actividad. También puede cerrarse por un despliegue nuevo o una falla de red.
-- Al cerrarse (`close`), el cliente **reconecta con espera creciente** (1 s, 2 s, 4 s… máximo 30 s) y envía `start_session` **con el mismo `session_token`**. La sesión vive en Redis 2 horas, así que el servidor la reconoce y no crea otra. Si la sesión ya expiró, llega un `session` con un token nuevo: el cliente lo reemplaza.
-- Si había `location`, se envía otra vez después de reconectar (la ubicación no sobrevive a la conexión).
-- **Un turno en curso no se recupera** si la conexión se cae antes de `done`: el cliente reenvía el último `text` tras reconectar, o muestra el error y ofrece reintentar. Para no perder turnos, conviene reconectar de forma preventiva cuando la conexión lleve ~280 s abierta y no haya un turno en curso.
-- Si el WebSocket no abre después de 3 intentos, use `POST /v1/chat/stream` (SSE): es el mismo turno y los mismos mensajes, y no tiene este límite.
+### 4.3 `GET /v1/servicios`
 
-### Arranque en frío
+Estado de cada servicio sin URLs, llaves ni textos de error. **200** si todo está en la nube, responde y no usó su alternativa local en los últimos 5 minutos; si no, **503** con el mismo cuerpo.
 
-Tras ~5 minutos sin tráfico Vercel apaga la instancia; la primera petición siguiente espera a que arranque (ver `docs/despliegue.md` para la cifra medida). **El front debe llamar `GET /health` al abrir la app** (sin esperar la respuesta): así la instancia está lista cuando la persona termina de hablar o escribir.
+```json
+{
+  "status": "ok",
+  "todos_en_nube": true,
+  "activo_hace_s": 13,
+  "servicios": {
+    "postgres":   {"fuente": "nube", "estado": "ok", "ms": 1713, "usos": 1, "respaldos": 0, "ultimo_respaldo_hace_s": null},
+    "clickhouse": {"fuente": "nube", "estado": "ok", "ms": 309,  "usos": 1, "respaldos": 0, "ultimo_respaldo_hace_s": null}
+  }
+}
+```
+
+| Campo | Valores |
+|---|---|
+| `status` | `ok` o `degradado` |
+| `servicios.*.fuente` | `nube`, `local` (alternativa local) o `apagado` |
+| `servicios.*.estado` | `ok`, `error` u `off` |
+| `usos` / `respaldos` | Veces que se usó el servicio o su alternativa local desde que arrancó la instancia |
+
+Útil para una pantalla de estado o antes de una demo. `degradado` no impide responder: la API sigue con la alternativa local.
+
+### 4.4 `POST /v1/chat/stream` (SSE)
+
+Una consulta por petición; la respuesta es un stream de eventos. **Es el canal más simple y no tiene el corte de 300 s del WebSocket.**
+
+#### Petición
+
+`Content-Type: application/json` (UTF-8).
+
+```json
+{
+  "text": "Mi arrendador no me quiere devolver el depósito del apartamento",
+  "codigo_dane": "11001",
+  "session_token": "kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR",
+  "via": "texto"
+}
+```
+
+| Campo | Tipo | Obligatorio | Reglas |
+|---|---|---|---|
+| `text` | string | Sí, o `foto` | Hasta 4.000 caracteres |
+| `foto` | `{mime, base64}` | Sí, o `text` | `mime`: `image/jpeg`, `image/png` o `image/webp`. Hasta 1,5 MB ya decodificada. Se lee y se descarta |
+| `codigo_dane` | string | No | 5 dígitos (municipio). Mejora la sede y los centros de conciliación |
+| `lat`, `lon` | number | No | Dentro de Colombia (lat −5 a 14, lon −82 a −66). Si vienen, la sede es la más cercana con distancia |
+| `session_token` | string | No | El último recibido en `session`. Sin él, el servidor crea uno |
+| `answers` | string[] | No | Hasta 3. Respuestas a una `clarifying_question` (ver §6 regla 3) |
+| `via` | string | No | `texto` (por defecto), `nota_voz` o `voz_tiempo_real`. En voz la respuesta es corta y empieza con una frase inmediata (§6 regla 7) |
+
+#### Respuesta
+
+`200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
+
+```
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.3.0"}
+
+data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
+
+data: {"type":"route_card","card":{...}}
+
+data: {"type":"token","text":"Esto es lo que corresponde a su caso.\n\n"}
+
+data: {"type":"done"}
+
+```
+
+- El **primer** evento es siempre `session`; el **último**, siempre `done`.
+- No hay `id:`, `event:` ni comentarios: solo `data:`.
+- `EventSource` no admite `POST`: use `fetch` y lea `res.body` (así lo hace `apps/web/src/api/sse.ts`).
+
+```ts
+const res = await fetch(`${API_URL}/v1/chat/stream`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+  signal: abort.signal,                     // para cancelar (otra consulta, 60 s sin done…)
+});
+if (!res.ok) {                              // 422: el cuerpo es JSON, no un stream (ver §8.1)
+  const err = await res.json().catch(() => null);
+  throw new HttpError(res.status, err);
+}
+const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
+let buf = "";
+for (;;) {
+  const { value, done } = await reader.read();
+  if (done) break;
+  buf += value;
+  let i;
+  while ((i = buf.indexOf("\n\n")) !== -1) {
+    const line = buf.slice(0, i); buf = buf.slice(i + 2);
+    if (line.startsWith("data: ")) onEvent(JSON.parse(line.slice(6)));
+  }
+}
+// Si el stream terminó sin "done", trátelo como corte de red (ver §8.3).
+```
+
+#### Errores HTTP
+
+| Código | Cuándo | Cuerpo |
+|---|---|---|
+| 422 | Sin `text` ni `foto` | `{"detail":[{"type":"value_error","loc":["body"],"msg":"Value error, Falta el relato o la foto",…}]}` |
+| 422 | `text` de más de 4.000 caracteres, más de 3 `answers`, `codigo_dane` sin 5 dígitos, `lat`/`lon` fuera de Colombia, `mime` no permitido | `{"detail":[{"type":"string_too_long","loc":["body","text"],"msg":"String should have at most 4000 characters",…}]}` |
+| 422 | El cuerpo no es JSON válido o no está en UTF-8 | `{"detail":"There was an error parsing the body"}` |
+| 413 | Petición de más de 4,5 MB (Vercel) | Página de error de Vercel |
+| 5xx | Caída de la plataforma (no de la API: la API responde con `error` dentro del stream) | Variable |
+
+Los errores **dentro** del turno (IA caída, foto ilegible, límite de consultas…) no son errores HTTP: llegan como mensaje `error` dentro del stream con `200` (ver §8.2).
+
+### 4.5 WebSocket `/v1/ws`
+
+Una conexión para muchos turnos. Mismos mensajes del servidor que SSE, más el ciclo de sesión.
+
+#### 4.5.1 Mensajes del cliente
+
+Cada mensaje es un JSON de texto con `type`:
+
+| `type` | Campos | Para qué |
+|---|---|---|
+| `start_session` | `session_token?` (el último recibido), `mode?`: `text` (por defecto) o `voice` | Abre o retoma la sesión. **Debe ser el primer mensaje.** Con `mode: "voice"`, todas las respuestas de la conexión son para escuchar |
+| `location` | `lat` + `lon`, o `codigo_dane` | Ubicación para **esta conexión** (no sobrevive a una reconexión). Opcional |
+| `text` | `text?`, `foto?`, `answers?`, `via?` | Una consulta (mismas reglas que el cuerpo de SSE). Inicia un turno |
+| `delete_session` | — | Borra la sesión; responde `session_deleted` |
+| `audio_chunk` / `audio_end` | `data` (base64), `seq` | **No usar en producción**: el reconocimiento de voz del servidor está en modo simulado (`stt_provider: "mock"`) y devolvería una transcripción falsa. La voz se reconoce en el navegador (Web Speech) y se envía como `text` con `via: "voz_tiempo_real"` o `"nota_voz"` |
+
+#### 4.5.2 Ciclo
 
 ```
 cliente  → start_session {session_token?, mode?}
 servidor → session {session_token, version}
-cliente  → location {lat, lon} | {codigo_dane}          (opcional, vale para la sesión)
-cliente  → text {text?, foto?, answers?}                 (o audio_chunk… + audio_end)
-servidor → status* → route_card → status → token* → done
-         | status* → clarifying_question → done         (falta un dato)
+cliente  → location {lat, lon} | {codigo_dane}            (opcional)
+cliente  → text {text?, foto?, answers?, via?}
+servidor → status* → route_card → status → token* → done   (respuesta)
+         | status* → clarifying_question → done           (falta un dato)
+         | status? → error → done                         (no se pudo)
+cliente  → text …                                          (otro turno, misma conexión)
 cliente  → delete_session
 servidor → session_deleted
 ```
 
-Un mensaje que no cumple el contrato responde `error` con `bad_message` y la conexión sigue abierta. Si se envía `text` antes de `start_session`, llega `error` con `no_session`.
+- **Un turno a la vez.** Espere `done` antes de enviar otro `text`; los mensajes enviados durante un turno se procesan cuando termina.
+- Un mensaje que no cumple el contrato responde `error` con `bad_message` y **la conexión sigue abierta**.
+- `text` antes de `start_session` responde `error` con `no_session`.
+- Después de `delete_session` la conexión sigue abierta pero sin sesión: para otra consulta, envíe `start_session` (sin token).
 
-## Reglas del turno (WS y SSE)
+#### 4.5.3 Ejemplo
 
-1. **`done` llega siempre, una sola vez, y es lo último del turno.** Pasa también con errores y con errores inesperados del servidor. El front puede dejar de mostrar "cargando" al recibirlo.
-2. **`status` llega en menos de 300 ms** y se repite con textos distintos mientras se espera. Sirve para mostrar avance. Etapas: `recibido`, `leyendo_foto`, `buscando`, `consultando_fuentes`, `redactando`.
-3. **`clarifying_question` cierra el turno:** sigue `done`, sin tarjeta. Con la respuesta, se envía otra vez el mismo relato con `answers` (máximo 3), y ese turno ya no pregunta.
-4. **`route_card` llega como mucho una vez por turno y antes de cualquier `token`.** Los `token` se concatenan en orden: son la explicación en lenguaje sencillo.
-5. **Emergencia:** si hay riesgo para la vida, llega una `route_card` con `submateria_id: "EMERGENCIA"` y `emergencia.lineas`, un solo `token` con un texto fijo (no lo escribe la IA) y luego `done`.
-6. **`error`** trae un `message` que se puede mostrar tal cual. Si `fallback` es `guided_mode`, ofrezca el modo guiado.
-7. **Voz (`via`: `nota_voz` o `voz_tiempo_real`, o sesión WS con `mode: "voice"`):** el primer `token` sale junto con la `route_card` y es una frase sin IA con la primera puerta y la sede. Después llegan 2 a 4 frases cortas para escuchar, que terminan en "En la pantalla tiene todo el detalle." La tarjeta trae todo lo demás. Mientras espera, el front cuenta en voz alta qué es la app, una frase corta a la vez; al terminar cada frase, si ya llegó un `token` (o una pregunta o un error) lo lee, y si no, dice otra. A los 30 s dice que está consultando las fuentes y a los 60 s que no se pudo procesar la solicitud, y cancela. Ninguna frase se corta a la mitad. Si empieza otra consulta, deja de leer. El audio nunca sale del navegador (spec 07 R5.4).
+```ts
+const ws = new WebSocket(API_URL.replace(/^http/, "ws") + "/v1/ws");
+ws.onopen = () => {
+  ws.send(JSON.stringify({ type: "start_session", session_token: saved ?? undefined, mode: "text" }));
+  if (ubicacion) ws.send(JSON.stringify({ type: "location", codigo_dane: "11001" }));
+};
+ws.onmessage = (e) => {
+  const msg = JSON.parse(e.data);
+  if (msg.type === "session") saved = msg.session_token;   // guarde siempre el último
+  else onEvent(msg);                                         // status, route_card, token, error, done…
+};
+ws.send(JSON.stringify({ type: "text", text: "Mi expareja no paga la cuota de alimentos", via: "texto" }));
+```
 
-## Cambios
+#### 4.5.4 Cierres
 
-| Versión | Qué cambió |
+| Evento | Causa | Qué hacer |
+|---|---|---|
+| No abre: HTTP 403 (en el navegador, `close` 1006) | Origen no permitido (hoy no pasa en producción: se acepta cualquiera) | Revisar `ALLOWED_ORIGINS` |
+| `close` tras ~300 s | Límite de duración de Vercel | Reconectar (§4.5.5) |
+| `close` 1006 en cualquier momento | Red, despliegue nuevo o reinicio de la instancia | Reconectar (§4.5.5) |
+
+#### 4.5.5 Duración de la conexión y reconexión
+
+- **Vercel cierra toda conexión WebSocket a los 300 s** (máximo del plan Hobby), aunque haya actividad. También puede cerrarse por un despliegue nuevo o una falla de red.
+- Al cerrarse, el cliente **reconecta con espera creciente** (1 s, 2 s, 4 s… máximo 30 s) y envía `start_session` **con el mismo `session_token`**. La sesión vive en Redis 2 horas, así que el servidor la reconoce y devuelve el mismo token. Si expiró, llega otro: el cliente lo reemplaza.
+- Si había `location`, se envía otra vez después de reconectar.
+- **Un turno en curso no se recupera** si la conexión se cae antes de `done`: reenvíe el último `text` tras reconectar, o muestre el error y ofrezca reintentar. Para no perder turnos, reconecte de forma preventiva cuando la conexión lleve ~280 s abierta y no haya un turno en curso.
+- Si el WebSocket no abre después de 3 intentos, use `POST /v1/chat/stream`: es el mismo turno y los mismos mensajes, sin este límite.
+
+```ts
+let delay = 1000, openedAt = 0;
+function connect() {
+  const ws = new WebSocket(WS_URL);
+  ws.onopen = () => { delay = 1000; openedAt = Date.now(); ws.send(JSON.stringify({ type: "start_session", session_token: saved })); };
+  ws.onclose = () => {
+    if (turnoEnCurso) reenviarUltimoTexto = true;
+    setTimeout(connect, delay); delay = Math.min(delay * 2, 30000);
+  };
+}
+// Cada 10 s: si Date.now() - openedAt > 280_000 y no hay turno en curso, ws.close() para reconectar limpio.
+```
+
+### 4.6 `POST /v1/session/delete`
+
+Borra la sesión anónima (el límite de consultas y el token). El relato nunca se guarda, así que no hay más que borrar.
+
+```json
+// petición
+{ "session_token": "kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR" }
+// respuesta 200 (también si el token no existía)
+{ "type": "session_deleted" }
+```
+
+422 si falta `session_token` o tiene más de 200 caracteres. Úselo en "Borrar mi conversación" o "Salir rápido"; después, borre también lo que el front guarde localmente (§10).
+
+### 4.7 `GET /v1/offices`
+
+Sedes de una puerta (autoridad) cerca de la persona. La tarjeta ya trae la sede más cercana de la primera puerta (`card.sede`); este endpoint sirve para **otras puertas**, para "ver más sedes" o para un mapa.
+
+| Parámetro | Tipo | Por defecto | Reglas |
+|---|---|---|---|
+| `codigo` | string | `PER` | Código de puerta de la taxonomía (`COM`, `INS`, `PER`, `CC`, `ICBF`, `JCM`, `NOT`, `COLP`…): el `codigo` de un `Door` de la tarjeta |
+| `lat`, `lon` | number | — | Dentro de Colombia. Con los dos: las `limit` más cercanas, con `distancia_km` |
+| `codigo_dane` | string | — | 5 dígitos. Sin `lat`/`lon`: una sede del municipio (sin distancia) |
+| `limit` | int | 3 | 1 a 10 (solo con `lat`/`lon`) |
+
+```http
+GET /v1/offices?codigo=COM&lat=4.65&lon=-74.06&limit=1
+```
+
+```json
+[{
+  "nombre": "COMISARÍA DE FAMILIA DE CHAPINERO",
+  "tipo": "COM",
+  "direccion": "CL 45 No 13-16PS 2 CASA DE JUSTICIA",
+  "telefono": "3808331 EXT 67520/21/22",
+  "horario": "Lunes a Viernes 8:00 a.m. a 6:00 p.m.",
+  "municipio": "BOGOTÁ",
+  "distancia_km": 0.2,
+  "fuente": "data/geo/salida/matriz_puntos (id LA799, LegalApp (MinJusticia))",
+  "nota": "",
+  "correo": "dmartinezh@sdis.gov.co",
+  "lat": 4.648954,
+  "lon": -74.061462,
+  "mapa_url": "https://www.google.com/maps/search/?api=1&query=4.648954%2C-74.061462"
+}]
+```
+
+| Respuesta | Cuándo | Cuerpo |
+|---|---|---|
+| 200 `[]` | Con `codigo_dane`, el municipio no tiene sede de esa puerta | Lista vacía: muestre "No encontramos una sede en su municipio" y los canales en línea de la puerta |
+| 404 | `codigo` desconocido | `{"detail":"Sin sedes para el código XYZ"}` |
+| 422 | Sin `lat`+`lon` ni `codigo_dane`, o fuera de rango | `{"detail":"Envía lat y lon, o codigo_dane"}` o el detalle de validación |
+
+Los campos de `Office` están en §7.4.
+
+## 5. Mensajes del servidor
+
+Todos llegan como JSON con `type`, por SSE (`data: …`) o por WebSocket (un mensaje de texto cada uno).
+
+| `type` | Campos | Cuándo | Qué hace el front |
+|---|---|---|---|
+| `session` | `session_token`, `version` | Primer evento de cada turno SSE; respuesta a `start_session` en WS | Guardar el token (reemplaza el anterior). Si `version` cambia de mayor, avisar en consola |
+| `status` | `stage`, `text` | En menos de 300 ms y luego mientras se espera | Mostrar `text` como avance (o leerlo en voz). No es un error |
+| `route_card` | `card` (§7) | Como mucho una vez por turno, antes de cualquier `token` | Pintar la tarjeta de inmediato |
+| `token` | `text` | Después de la tarjeta, varios | Concatenar en orden; es la explicación en lenguaje sencillo (con saltos de línea `\n`) |
+| `clarifying_question` | `questions` (1 a 3) | Falta un dato para decidir | Mostrar las preguntas; con las respuestas, reenviar el mismo relato con `answers` |
+| `error` | `code`, `message`, `fallback` | Algo no se pudo hacer (§8.2) | Mostrar `message` tal cual; si `fallback` es `guided_mode`, ofrecer el modo guiado |
+| `done` | — | Siempre, una vez, al final del turno | Quitar el "cargando"; habilitar otra consulta |
+| `session_deleted` | — | Respuesta a `delete_session` (WS) o a `POST /v1/session/delete` | Borrar el token y lo local |
+| `transcript_partial` / `transcript_final` | `text` | Solo con `audio_chunk` (no usar en producción) | — |
+
+Etapas de `status` (`stage`) y sus textos actuales:
+
+| `stage` | Texto |
 |---|---|
-| 1.3.0 (despliegue) | Sin cambios de mensajes: producción en `https://ciudadania-api.vercel.app`, cualquier origen permitido, reconexión del WebSocket (corte a los 300 s) y arranque en frío |
-| 1.3.0 | Cada puerta trae `en_linea`: canales oficiales para radicar o informarse (`tipo` radicar o informacion, costo, si pide abogado, fecha de verificación). La tarjeta trae `conciliacion` cuando la submateria se concilia (requisito, opcional o depende): hasta 3 centros gratuitos del municipio, cuántos hay, una nota y el enlace al directorio SICAAC; es `null` si no aplica. Sugerencia para el front: mostrar `conciliacion` junto al paso previo y los canales como botones en cada puerta |
-| 1.2.0 | Cada puerta (`Door`) trae `rol`, `que_atiende` y `norma` según la matriz de materias por entidades (vacíos si la matriz no la cubre). En voz, la primera frase y la respuesta usan el trato de la persona (usted, tú o sumercé) |
-| 1.1.0 | `via` en `POST /v1/chat/stream` y en el mensaje WS `text`; regla 7 (voz); `GET /v1/servicios` |
-| 1.0.0 | Primera versión |
+| `recibido` | "Con mucho gusto. Ya estoy revisando su caso." |
+| `leyendo_foto` | "Estoy mirando el documento para entender de qué se trata." |
+| `buscando` | "Estoy buscando en las rutas de justicia del Ministerio de Justicia." |
+| `consultando_fuentes` | Uno de: "Un momento, por favor. Lo estoy buscando en fuentes oficiales." · "Estoy confirmando que la información venga de fuentes oficiales." · "Sigo con su consulta. Ya casi tengo a dónde puede acudir." |
+| `redactando` | "Listo, ya casi. Le explico en palabras sencillas." |
 
-## La tarjeta (`RouteCard`)
+Use `stage` para la lógica (por ejemplo, un ícono) y `text` para mostrar; los textos pueden cambiar.
 
-El servidor envía todos los campos, aunque estén vacíos (`""`, `[]` o `null`).
+## 6. Reglas del turno (WS y SSE)
+
+1. **`done` llega siempre, una sola vez, y es lo último del turno.** Pasa también con errores y con errores inesperados del servidor. El front deja de mostrar "cargando" al recibirlo.
+2. **`status` llega en menos de 300 ms** y se repite con textos distintos mientras se espera.
+3. **`clarifying_question` cierra el turno:** sigue `done`, sin tarjeta. Con la respuesta, se envía **otra vez el mismo relato** (`text`) con `answers` (máximo 3, en el orden de las preguntas), y ese turno ya no pregunta: siempre responde con tarjeta o error.
+4. **`route_card` llega como mucho una vez por turno y antes de cualquier `token`.** Los `token` se concatenan en orden.
+5. **Emergencia:** si hay riesgo para la vida, llega una `route_card` con `submateria_id: "EMERGENCIA"` y `emergencia.lineas`, un solo `token` con un texto fijo (no lo escribe la IA) y luego `done`. Las líneas se muestran primero y grandes.
+6. **`error`** trae un `message` que se puede mostrar tal cual. Si `fallback` es `guided_mode`, ofrezca el modo guiado.
+7. **Voz (`via`: `nota_voz` o `voz_tiempo_real`, o sesión WS con `mode: "voice"`):** el primer `token` sale junto con la `route_card` y es una frase sin IA con la primera puerta y la sede (usa el trato de la persona: usted, tú o sumercé). Después llegan 2 a 4 frases cortas para escuchar, que terminan en "En la pantalla tiene todo el detalle." La tarjeta trae todo lo demás. Mientras espera, el front cuenta en voz alta qué es la app, una frase corta a la vez; al terminar cada frase, si ya llegó un `token` (o una pregunta o un error) lo lee, y si no, dice otra. A los 30 s dice que está consultando las fuentes y a los 60 s que no se pudo procesar la solicitud, y cancela. Ninguna frase se corta a la mitad. Si empieza otra consulta, deja de leer. **El audio nunca sale del navegador** (spec 07 R5.4).
+8. **Sin `done` en 60 s, el cliente cancela** (aborte el `fetch` o descarte el turno en WS) y muestra el error de §8.3. El servidor corta en 55 s, así que esto solo pasa por red.
+
+## 7. La tarjeta (`RouteCard`)
+
+El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `null`). Pinte una sección solo si tiene contenido.
+
+### 7.1 Campos
+
+| Campo | Tipo | Qué es y cómo mostrarlo |
+|---|---|---|
+| `submateria_id` | string | Código del tema (p. ej. `CIV01`). Especiales: `EMERGENCIA` (§6 regla 5) y `FUERA_DE_ALCANCE` (no es un tema de justicia que se oriente aquí) |
+| `submateria`, `rama` | string | Nombre del tema y rama (p. ej. "Arriendo", "Civil") |
+| `certeza` | `alta` \| `media` \| `baja` | Con `baja`, destaque la ayuda gratuita y `remitir_a_persona` |
+| `tipo` | `coincidencia` \| `nueva_verificada` \| `mas_cercano` | De la base; recién hallada en el registro oficial de trámites; o lo más parecido (mostrar con cautela: "Esto es lo más parecido que encontramos") |
+| `primera_puerta` | `Door[]` | **A dónde ir primero.** Puede haber varias alternativas. Siempre salen de la taxonomía, nunca de la IA (§7.2) |
+| `otras_puertas` | `Door[]` | Otras autoridades que aplican u orientan |
+| `requisito_previo` | string | Qué hacer antes, con sus excepciones. Texto para mostrar completo |
+| `paso_previo` | string \| null | Un paso previo puntual, si lo hay |
+| `conciliacion_previa` | string | `requisito`, `opcional`, `depende` o `""` |
+| `conciliacion` | `ConciliacionInfo` \| null | Dónde conciliar gratis en el municipio (§7.5). `null` si no aplica |
+| `si_no_hay_acuerdo` | string \| null | A dónde ir si no hay acuerdo |
+| `que_llevar` | string[] (≤ 4) | Documentos para llevar |
+| `plazo` | string | Plazos generales |
+| `abogado` | string | Si necesita abogado y opciones gratuitas |
+| `normas` | string[] | Base legal (p. ej. "Ley 820 de 2003") |
+| `notas` | string[] | Aclaraciones importantes |
+| `preguntas` | string[] (≤ 3) | Preguntas que conviene llevar o hacerse (no son una aclaración; no cierran el turno) |
+| `fuentes` | `Source[]` | De dónde sale cada dato (§7.7) |
+| `sede` | `Office` \| null | Sede sugerida de la primera puerta (§7.4) |
+| `remitir_a_persona` | `Referral` \| null | `{motivo, a_quien}`: recomendar que una persona revise el caso. Mostrar destacado |
+| `documento` | `PhotoReading` \| null | Lo que se entendió de la foto, sin datos personales (§7.8) |
+| `emergencia` | `TriageResult` \| null | Líneas de emergencia (§7.6) |
+| `estado_validacion` | string | Estado de validación jurídica (p. ej. "verificada (taxonomia.json)"). Informativo |
+| `aviso` | string | Aviso legal: **mostrar siempre** |
+
+### 7.2 `Door` (una puerta)
 
 | Campo | Qué es |
 |---|---|
-| `tipo` | `coincidencia` (de la taxonomía), `nueva_verificada` (recién hallada en el registro oficial de trámites) o `mas_cercano` (lo más parecido; mostrar con cautela) |
-| `submateria_id`, `submateria`, `rama` | El tema. `EMERGENCIA` y `FUERA_DE_ALCANCE` son especiales |
-| `certeza` | `alta`, `media` o `baja`. Con `baja`, destacar la ayuda gratuita |
-| `primera_puerta`, `otras_puertas` | Autoridades `{codigo, nombre}`. Siempre salen de la taxonomía, nunca de la IA |
-| `requisito_previo`, `paso_previo`, `conciliacion_previa` | Qué hacer antes de ir |
-| `que_llevar` | Hasta 4 documentos |
-| `plazo`, `abogado`, `si_no_hay_acuerdo` | Plazo general, si necesita abogado y a dónde ir después |
-| `normas`, `notas`, `fuentes` | Base legal y de dónde sale cada dato (`fuentes[].url` solo de dominios oficiales) |
-| `sede` | La sede más cercana, o `null`. Si `sede.nota` empieza por "Esta sede es de otra puerta", no es la de la primera puerta |
-| `remitir_a_persona` | `{motivo, a_quien}`: recomendar que una persona revise el caso |
-| `documento` | Lo que se entendió de la foto (sin datos personales), o `null` |
-| `emergencia` | Líneas de emergencia, o `null` |
-| `aviso` | Aviso legal que se muestra siempre |
+| `codigo` | Código de la autoridad (`CC`, `COM`, `ICBF`, `JCM`, `PER`, `INS`, `NOT`, `COLP`…). Úselo en `GET /v1/offices?codigo=` |
+| `nombre` | Nombre para mostrar |
+| `rol` | `Primera puerta`, `Aplica` o `Solo orienta` (puede venir vacío) |
+| `que_atiende` | **Por qué esta entidad**: qué atiende en esta materia |
+| `norma` | La norma que le da esa función |
+| `en_linea` | `Canal[]`: canales oficiales en línea (§7.3). Muéstrelos como botones |
 
-## Errores (`error.code`)
+### 7.3 `Canal` (canal en línea)
 
-| Código | Cuándo | Qué hacer en el front |
+| Campo | Qué es |
+|---|---|
+| `nombre`, `url` | Nombre y enlace oficial (abrir en pestaña nueva) |
+| `tipo` | `radicar` (se puede radicar ahí) o `informacion` (solo orienta) |
+| `costo` | p. ej. `gratis` (puede venir vacío) |
+| `requiere_abogado` | Texto, puede venir vacío |
+| `verificado_en` | Fecha de la última verificación (AAAA-MM-DD) |
+
+### 7.4 `Office` (sede)
+
+| Campo | Qué es |
+|---|---|
+| `nombre`, `tipo` | Nombre y código de puerta |
+| `direccion`, `municipio` | Para mostrar |
+| `telefono` | Puede traer varios números y extensiones en un solo texto: para "Llamar", tome el primer número (solo dígitos) |
+| `correo`, `horario` | Pueden venir vacíos |
+| `lat`, `lon` | Coordenadas o `null` |
+| `mapa_url` | Enlace listo para "Cómo llegar" (Google Maps). Vacío si no hay coordenadas |
+| `distancia_km` | Solo si se envió `lat`/`lon`; si no, `null` |
+| `nota` | Mostrar si no está vacía. Ejemplos: "Hay 94 sedes en su municipio: comparta su ubicación para ver la más cercana." Si empieza por "Esta sede es de otra puerta", la sede no es de la primera puerta |
+| `fuente` | De dónde sale el dato |
+
+### 7.5 `ConciliacionInfo`
+
+| Campo | Qué es |
+|---|---|
+| `requisito` | `requisito`, `opcional` o `depende` (igual a `conciliacion_previa`) |
+| `municipio` | Municipio de la búsqueda |
+| `gratuitos` | Hasta 3 `CentroConciliacion` (`nombre`, `tipo`, `gratuito`, `direccion`, `telefono`, `correo`), gratuitos primero |
+| `total_en_municipio`, `gratuitos_en_municipio` | Cuántos centros hay y cuántos son gratuitos |
+| `nota` | Explicación para mostrar |
+| `directorio_url` | Enlace al directorio oficial SICAAC |
+
+### 7.6 `TriageResult` (emergencia)
+
+| Campo | Qué es |
+|---|---|
+| `triggered` | `true` si hay riesgo |
+| `lineas` | `[{numero, descripcion}]`: muéstrelas primero, con botón de llamar (`tel:`) |
+| `reasons`, `enfoques` | Motivos y enfoques (p. ej. `violencia_mujer`, `MUJ`). Para lógica interna, no para mostrar |
+| `source` | De dónde salen las líneas |
+
+### 7.7 `Source`, `Referral` y `PhotoReading`
+
+- `Source`: `titulo`, `ref` (archivo y llave del dato) y `url` (solo dominios oficiales, o `null`).
+- `Referral`: `motivo` y `a_quien`.
+- `PhotoReading`: `tipo_documento`, `entidad_emisora`, `asunto_general` y `menciona_plazo` (bool). Nunca trae nombres, cédulas ni direcciones.
+
+### 7.8 Ejemplo real (producción, caso de arriendo, recortado)
+
+```json
+{
+  "submateria_id": "CIV01", "submateria": "Arriendo", "rama": "Civil",
+  "certeza": "alta", "tipo": "coincidencia",
+  "documento": null, "emergencia": null, "paso_previo": null,
+  "conciliacion_previa": "requisito",
+  "primera_puerta": [
+    {"codigo": "CC", "nombre": "Centro de conciliación", "rol": "Primera puerta",
+     "que_atiende": "Arriendo: cobrar cánones, devolver depósito", "norma": "Ley 2220 art. 68", "en_linea": []},
+    {"codigo": "CEQ", "nombre": "Conciliador en equidad", "rol": "Primera puerta",
+     "que_atiende": "Convivencia y arriendo", "norma": "Ley 2220", "en_linea": []}
+  ],
+  "otras_puertas": [
+    {"codigo": "JCM", "nombre": "Juzgado civil o promiscuo municipal", "rol": "Aplica",
+     "que_atiende": "Restitución del inmueble (sin conciliar antes) y cobros",
+     "norma": "CGP arts. 17 y 384; Ley 2220 art. 68 inc. 2",
+     "en_linea": [{"nombre": "Demanda en línea - Seccional Bogotá (civil, familia, administrativo y otras no laborales)",
+                   "url": "https://procesojudicial.ramajudicial.gov.co/demandaenlinea",
+                   "tipo": "radicar", "costo": "gratis", "requiere_abogado": "", "verificado_en": "2026-12-13"}]}
+  ],
+  "si_no_hay_acuerdo": "Juzgado civil o promiscuo municipal",
+  "que_llevar": ["contrato de arrendamiento firmado", "si fue verbal, confesión o declaración de testigos",
+                 "dirección y linderos del inmueble", "recibos o consignaciones de pago"],
+  "requisito_previo": "Depende: para pedir que te devuelvan el inmueble arrendado (restitución) no tienes que conciliar. …",
+  "plazo": "Si te demandan por no pagar el arriendo, …",
+  "abogado": "depende: si el asunto es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; …",
+  "normas": ["Ley 820 de 2003", "Ley 1564 de 2012 art. 384", "Ley 2220 de 2022"],
+  "notas": ["Para cobrar el depósito, el primer paso gratuito es una conciliación."],
+  "preguntas": [],
+  "fuentes": [{"titulo": "Taxonomía · Arriendo", "ref": "data/json/taxonomia.json#CIV01", "url": null}],
+  "sede": {"nombre": "CENTRO DE ARBITRAJE Y CONCILIACIÓN DE BOGOTÁ", "tipo": "CC",
+           "direccion": "Avenida Calle 26 # 68D-35 Piso 8", "telefono": "(571)5941000, 383030",
+           "horario": "Lunes a viernes de 8:00 a. m. a 5:00 p. m.", "municipio": "BOGOTÁ", "distancia_km": null,
+           "nota": "Hay 94 sedes en su municipio: comparta su ubicación para ver la más cercana.",
+           "correo": "ccbsalitre@ccb.org.co", "lat": 4.685444, "lon": -74.055489,
+           "mapa_url": "https://www.google.com/maps/search/?api=1&query=4.685444%2C-74.055489",
+           "fuente": "data/geo/salida/matriz_puntos (id LA11330, LegalApp (MinJusticia))"},
+  "remitir_a_persona": null,
+  "estado_validacion": "verificada (taxonomia.json)",
+  "conciliacion": {"requisito": "requisito", "municipio": "BOGOTÁ, D.C.",
+                   "gratuitos": [{"nombre": "COLEGIO MAYOR DE NUESTRA SEÑORA DEL ROSARIO", "tipo": "Consultorio jurídico (gratis)",
+                                  "gratuito": true, "direccion": "CALLE 12 C # 6 - 25", "telefono": "2970200 Ext: 2362", "correo": "…"}],
+                   "total_en_municipio": 126, "gratuitos_en_municipio": 43,
+                   "nota": "Los consultorios jurídicos de las universidades y las entidades públicas concilian gratis; …",
+                   "directorio_url": "…"},
+  "aviso": "Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado. Los datos de contacto pueden cambiar: confírmalos antes de ir."
+}
+```
+
+### 7.9 Orden sugerido para pintarla
+
+1. Emergencia (`emergencia.lineas`), si existe, arriba y grande.
+2. `remitir_a_persona`, si existe.
+3. **Primera puerta**: nombre, `que_atiende` (por qué), `norma`, botones de `en_linea`.
+4. Sede (`sede`): dirección, horario, botones **Cómo llegar** (`mapa_url`), **Llamar** (`tel:`) y, si hay, correo; la `nota` si no está vacía.
+5. Antes de ir: `requisito_previo`, `paso_previo`, `conciliacion` (centros gratuitos y enlace SICAAC).
+6. Qué llevar, plazo, abogado.
+7. Otras puertas y "si no hay acuerdo".
+8. Normas, notas, fuentes (plegables).
+9. `aviso`, siempre al final y visible.
+
+## 8. Manejo de errores
+
+Hay tres capas. El front debe cubrir las tres.
+
+### 8.1 Errores HTTP (antes de empezar el turno)
+
+Solo en endpoints HTTP. El cuerpo es JSON (`{"detail": …}`), **no** un stream.
+
+| Código | Endpoint | Causa | Qué hacer |
+|---|---|---|---|
+| 422 | `POST /v1/chat/stream` | Cuerpo inválido (§4.4) | Es un error del front: valide antes de enviar (texto no vacío y ≤ 4.000, foto ≤ 1,5 MB, ≤ 3 respuestas). Muestre "No pudimos enviar su consulta" y registre el `detail` en consola |
+| 422 | `GET /v1/offices` | Falta ubicación o rango inválido | Pida la ubicación o el municipio |
+| 404 | `GET /v1/offices` | Código de puerta desconocido | Oculte "ver más sedes" para esa puerta |
+| 413 | Cualquiera | Petición de más de 4,5 MB | Comprima la foto |
+| 503 | `/health/deep`, `/v1/servicios` | Algún servicio falla o usa el respaldo | Solo diagnóstico: no bloquea la app |
+| 5xx / sin respuesta | Cualquiera | Plataforma caída o red | Igual que §8.3 |
+
+### 8.2 Mensajes `error` (dentro del turno)
+
+Llegan con HTTP 200 dentro del stream o por el WebSocket, **seguidos de `done`** (salvo `bad_message` y `no_session`, que no abren turno).
+
+| `code` | Cuándo | `message` (se puede mostrar tal cual) | `fallback` | Qué hacer en el front |
+|---|---|---|---|---|
+| `rate_limited` | Más de 60 consultas/min en la sesión o 240 en la IP | "Recibimos muchas consultas seguidas. Espera un minuto e inténtalo de nuevo." | `null` | Mostrar el mensaje y deshabilitar el envío ~60 s |
+| `llm_unavailable` | La IA no respondió a tiempo o falló | "No pudimos procesar tu relato en este momento. Puedes usar el modo guiado: elige tu tema paso a paso y te mostramos a qué puerta tocar." | `guided_mode` | Mostrar el mensaje, botón "Reintentar" y botón "Modo guiado" |
+| `internal` | Error inesperado del servidor | El mismo de `llm_unavailable` | `guided_mode` | Igual que `llm_unavailable` |
+| `bad_photo` | La foto no se abre o no es una imagen (solo si **no** hay texto) | "No pudimos abrir la foto. Tómela de nuevo." o "Ese archivo no es una foto que podamos leer." | `guided_mode` | Pedir otra foto o que escriba |
+| `photo_too_big` | Foto de más de 1,5 MB (solo si no hay texto) | "La foto pesa mucho. Envíela con menos tamaño." | `guided_mode` | Comprimir en el navegador antes de enviar (recomendado: lado mayor ≤ 1600 px, JPEG calidad 0,8) |
+| `photo_unreadable` | No se entiende el documento (solo si no hay texto) | "No logramos leer el documento. Tome la foto con más luz o cuéntenos con sus palabras qué dice." | `guided_mode` | Pedir otra foto o que lo cuente |
+| `bad_message` | (WS) Mensaje que no cumple el contrato | "Mensaje no válido." | `null` | Error de programación del front; la conexión sigue abierta. No llega `done` |
+| `no_session` | (WS) `text` antes de `start_session` | "Primero envía start_session." | `null` | Enviar `start_session` y reintentar. No llega `done` |
+| `bad_audio` | (WS) Audio inválido | "No pudimos recibir el audio." | `null` | No aplica en producción (no use audio por WS) |
+
+**Foto con texto:** si la foto falla pero hay `text`, **no llega error**: el turno sigue solo con el texto y `card.documento` es `null`.
+
+### 8.3 Fallas de red y de conexión
+
+| Situación | Cómo detectarla | Qué hacer |
 |---|---|---|
-| `rate_limited` | Más consultas por minuto de las permitidas en la sesión o en la IP (producción: 60 por sesión y 240 por IP) | Pedir que espere un minuto |
-| `bad_message` | Mensaje WS fuera del contrato | Error de programación del front |
-| `no_session` | `text` sin `start_session` | Enviar `start_session` |
-| `bad_audio` | Audio inválido | Pedir que escriba |
-| `llm_unavailable` | La IA no responde | Modo guiado |
-| `internal` | Error inesperado del servidor | Modo guiado |
-| `bad_photo` | La foto no se abre o no es una imagen | Pedir otra foto |
-| `photo_too_big` | La foto pesa más de 1,5 MB | Comprimir antes de enviar |
-| `photo_unreadable` | No se entiende el documento | Pedir otra foto o que lo cuente |
+| El stream SSE termina sin `done` | `reader.read()` devuelve `done` sin haber recibido `{"type":"done"}` | Mostrar "Se cortó la conexión" con "Reintentar" (reenvía el mismo cuerpo) |
+| `fetch` lanza excepción | `TypeError: Failed to fetch` | Sin internet o API caída: mensaje y "Reintentar"; ofrecer modo guiado |
+| WebSocket se cierra en un turno | `onclose` antes de `done` | Reconectar (§4.5.5) y reenviar el último `text` |
+| 60 s sin `done` | Temporizador del cliente | Cancelar, mostrar el mensaje de `llm_unavailable` y ofrecer modo guiado |
+| Primera petición lenta | ~4 s más de lo normal | Arranque en frío (§3.3): no es un error; los `status` lo cubren |
 
-## Límites
+**Nunca deje a la persona sin salida:** todo error muestra un texto claro y al menos una acción (reintentar, modo guiado o llamar a una línea).
+
+## 9. Flujos completos con ejemplos
+
+Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
+
+### 9.1 Consulta con tarjeta (caso de arriendo, SSE)
+
+Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
+
+```
+0,6 s  session      {"session_token":"kvJO…","version":"1.3.0"}
+0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
+       status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
+2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
+2,4 s  status       redactando · "Listo, ya casi. Le explico en palabras sencillas."
+3,0 s  token ×31    "Esto es lo que corresponde a su caso.\n\nLo que entendí: su arrendador no le quiere devolver el depósito…"
+8,2 s  done
+```
+
+### 9.2 Aclaración y respuesta
+
+Turno 1: `{"text": "tengo un problema con una plata"}`
+
+```
+session → status (recibido) → status
+clarifying_question {"questions":["¿Qué pasó con el dinero: le deben plata, se la sacaron de la cuenta, o es una deuda que no puede pagar?","¿En qué municipio vive?"]}
+done
+```
+
+Turno 2 (mismo relato y las respuestas, en el orden de las preguntas):
+`{"text": "tengo un problema con una plata", "answers": ["Me deben plata de un trabajo que hice", "Bogotá"], "session_token": "…"}`
+
+```
+session → status (recibido) → status (buscando)
+route_card   CIV02 · certeza media
+status (redactando) → token ×34 ("Esto es lo más parecido que encontramos. …") → done
+```
+
+### 9.3 Emergencia
+
+Petición: `{"text": "mi pareja me pegó anoche y me amenazó con matarme", "codigo_dane": "05001"}`
+
+```
+session → status (recibido)
+route_card   submateria_id "EMERGENCIA"
+             emergencia.lineas: 155 (orientación a mujeres víctimas de violencia), 106 (salud mental, 24 h) y 123
+             remitir_a_persona: {"motivo":"Tu relato muestra un posible riesgo. Primero comunícate con estas líneas.","a_quien":"Línea 155, Línea 106"}
+             primera_puerta: Comisaría de familia · sede: Comisaría de Familia de Permanencia (24/7)
+token ×1     texto fijo, sin IA: "Primero, comuníquese con: Línea 155 …"
+done
+```
+
+Muestre las líneas primero, con botón de llamar. No hay `status redactando` ni explicación de la IA.
+
+### 9.4 Con foto
+
+```json
+{"text": "Me llegó esto", "foto": {"mime": "image/jpeg", "base64": "<sin el prefijo data:image/jpeg;base64,>"}}
+```
+
+```
+session → status (recibido) → status (leyendo_foto) → status (buscando) → route_card (documento: {tipo_documento, entidad_emisora, asunto_general, menciona_plazo}) → … → done
+```
+
+Si la foto no se lee y hay texto, sigue sin error y `documento` es `null`. Si solo hay foto y falla: `error` (`bad_photo`, `photo_too_big` o `photo_unreadable`) y `done`.
+
+### 9.5 Ubicación
+
+- **SSE:** envíe `codigo_dane` o `lat`/`lon` en el cuerpo de cada consulta que la necesite.
+- **WebSocket:** envíe `location` después de `start_session`; vale para los turnos de esa conexión y se reenvía tras reconectar.
+- Sin ubicación, `sede` puede ser `null` o traer una `nota` pidiendo compartirla. Pida la ubicación **solo cuando la persona toque "Cómo llegar" o "Ver sede"** y no la guarde (§10).
+
+### 9.6 Voz
+
+1. El navegador reconoce la voz (Web Speech API). El audio no sale del navegador.
+2. Envíe el texto reconocido con `via: "voz_tiempo_real"` (dictado en vivo) o `"nota_voz"` (grabación). En WS puede abrir la sesión con `mode: "voice"`.
+3. Llega `route_card` y, enseguida, un primer `token` con una frase para leer de inmediato; luego 2 a 4 frases cortas. Léalas en orden con `speechSynthesis` (§6 regla 7).
+
+### 9.7 Borrar la conversación
+
+`POST /v1/session/delete {"session_token": "…"}` (o `delete_session` por WS) → `{"type":"session_deleted"}`. Después borre el token y lo que el front guarde en el navegador.
+
+### 9.8 Límite de consultas
+
+```
+session → error {"code":"rate_limited","message":"Recibimos muchas consultas seguidas. Espera un minuto e inténtalo de nuevo.","fallback":null} → done
+```
+
+## 10. Privacidad: lo que el front debe cuidar
+
+- **El relato no se guarda en el servidor** ligado a la persona: la sesión solo tiene el token. Los turnos que se guardan para revisión de calidad quedan redactados (sin nombres, cédulas, teléfonos ni correos personales) y se borran a los 7 días; ClickHouse solo guarda números.
+- **El audio nunca sale del navegador.** La foto se lee y se descarta; nunca se guarda.
+- **Ubicación:** pídala solo cuando haga falta (al tocar "Cómo llegar" o "Ver sede") y **no la guarde** en `localStorage` ni en cookies. Use el municipio (`codigo_dane`) cuando baste.
+- **No envíe datos personales en otros campos** (por ejemplo, no ponga el nombre de la persona en `answers`).
+- **Sin cabeceras ni parámetros de rastreo** hacia la API. Use `Referrer-Policy: no-referrer` en el front.
+- **Lo que guarde el front en el navegador** (token, conversación) debe poder borrarse con un botón visible, y se borra al llamar `session/delete`.
+
+## 11. Límites
 
 | | |
 |---|---|
 | `text` | Hasta 4.000 caracteres |
-| `foto` | JPEG, PNG o WebP, hasta 1,5 MB (base64). Se lee y se descarta, no se guarda |
+| `foto` | JPEG, PNG o WebP, hasta 1,5 MB decodificada (el campo `base64` admite hasta 8 MB de texto, pero se rechaza lo que pase de 1,5 MB). Sin el prefijo `data:…;base64,` (con él, llega `bad_photo`). El `mime` debe coincidir con el contenido real del archivo |
 | `answers` | Hasta 3 |
 | `codigo_dane` | 5 dígitos |
 | `lat`, `lon` | Dentro de Colombia (lat −5 a 14, lon −82 a −66) |
-| Sesión | 2 horas sin uso. Solo guarda el token, nunca el relato |
-| Turno | Máximo 55 s. Las fuentes externas tienen 30 s; si no responden, llega `tipo: "mas_cercano"` |
+| `session_token` | Hasta 200 caracteres |
+| Sesión | 2 horas sin uso |
+| Turno | Máximo 55 s en el servidor; el cliente cancela a los 60 s |
+| WebSocket | 300 s por conexión |
+| Petición HTTP | 4,5 MB |
+| Consultas | 60/min por sesión y 240/min por IP |
 
-## Medido el 12 de diciembre de 2026 (contenedor de pruebas, servicios reales)
+## 12. Front de `main` frente al contrato: pendientes
+
+Revisión del 13-dic-2026 de `apps/web/src/api/protocol.ts` y los clientes de `main` (front de noomesk, la fuente de verdad del front) contra este contrato. Son los ajustes para conectar la API real:
+
+| Dónde | Qué falta |
+|---|---|
+| `.env` | `VITE_USE_MOCK=false` y `VITE_API_URL=https://ciudadania-api.vercel.app`. Sin `VITE_USE_MOCK=false` la app usa datos de ejemplo |
+| Al abrir la app | Llamar `GET /health` para calentar (§3.3) |
+| `ServerEvent` | Falta `status` (`{type, stage, text}`) y `session_deleted`; `SessionEvent` no tiene `version` |
+| `Puerta` | Solo `{codigo, nombre}`: faltan `rol`, `que_atiende`, `norma` y `en_linea` (§7.2, §7.3) |
+| `RouteCard` | Faltan `tipo`, `requisito_previo`, `plazo`, `abogado`, `documento`, `conciliacion`; `emergencia` sin `enfoques`/`source` |
+| `Sede` | Faltan `correo`, `lat`, `lon` y `mapa_url` |
+| `TextMessage` (WS) | Solo `text`: faltan `foto`, `answers` y `via`. Falta el mensaje `delete_session` |
+| `ChatStreamRequest` (SSE) | Faltan `foto` y `via` |
+| `ws.ts` | Sin reconexión ni reconexión preventiva a los ~280 s (§4.5.5) |
+| `sse.ts` | No detecta el fin del stream sin `done` ni cancela a los 60 s (§8.3) |
+| Campos solo del front | `tipo_ruta` y `explicacion` de `RouteCard` no los envía la API: el front debe deducirlos o dejarlos opcionales |
+
+La forma más rápida: `VITE_API_URL=https://ciudadania-api.vercel.app npm run gen:api` y usar los tipos de `src/api/schema.d.ts` en lugar del espejo manual.
+
+## 13. Rendimiento medido
+
+**Producción (Vercel, 13-dic-2026, servicios reales, instancia caliente):**
+
+| Canal | Caso | `route_card` | Primer `token` | `done` |
+|---|---|---|---|---|
+| SSE | Arriendo | 2,4–2,6 s | 3,0–3,2 s | 6,6–8,6 s |
+| WebSocket | Alimentos / despido | 1,9–2,5 s | 2,4–3,1 s | 7,2–7,9 s |
+
+Arranque en frío: +~4 s en la primera petición.
+
+**Contenedor de pruebas (12-dic-2026, redacción con esfuerzo por defecto):**
 
 | Conversaciones a la vez | Errores | Primer `status` p50 | `route_card` p50 / p90 | `done` p50 / p90 |
 |---|---|---|---|---|
@@ -138,26 +785,29 @@ El servidor envía todos los campos, aunque estén vacíos (`""`, `[]` o `null`)
 | 5 (10 consultas) | 0 | 0,30 s | 5,1 / 7,5 s | 15,2 / 19,4 s |
 | 10 (20 consultas) | 0 | 0,29 s | 5,4 / 8,2 s | 18,0 / 22,4 s |
 
-Por etapa (p50 / p90): extracción 2,8 / 4,1 s; búsqueda y contraste 1,2 / 3,8 s; redacción 11,3 / 14,6 s.
+Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s en lugar de ~5 s; en 16 casos del equipo los textos tienen unas 309 palabras de media (263–377).
 
-Esas cifras son con la redacción en esfuerzo por defecto. Con `COMPOSE_EFFORT=low` (el valor actual), en la API local con servicios reales, para el caso de arriendo (3 corridas):
+## 14. Cambios, fuentes de verdad y cómo cambiar el contrato
 
-| Momento | Antes | Ahora |
-|---|---|---|
-| `route_card` | 3,8 s | 2,3–3,2 s |
-| Primer `token` | 10,0 s | 3,5–4,4 s |
-| `done` | 14 s | 7,7–8,5 s |
+### Cambios
 
-Con esfuerzo bajo, Sonnet empieza a escribir en ~0,5 s en lugar de ~5 s. En 16 casos del equipo los textos tienen unas 309 palabras de media (263–377), todas las secciones y 0 frases bloqueadas por el verificador.
+| Versión | Qué cambió |
+|---|---|
+| 1.3.0 (guía) | Sin cambios de mensajes: guía de integración completa (endpoints, errores, flujos, privacidad y pendientes del front), producción en `https://ciudadania-api.vercel.app`, cualquier origen permitido, reconexión del WebSocket (corte a los 300 s) y arranque en frío |
+| 1.3.0 | Cada puerta trae `en_linea`: canales oficiales para radicar o informarse. La tarjeta trae `conciliacion` cuando la submateria se concilia: hasta 3 centros gratuitos del municipio, cuántos hay, una nota y el enlace al directorio SICAAC; es `null` si no aplica |
+| 1.2.0 | Cada puerta (`Door`) trae `rol`, `que_atiende` y `norma` según la matriz de materias por entidades. En voz, la primera frase y la respuesta usan el trato de la persona (usted, tú o sumercé) |
+| 1.1.0 | `via` en `POST /v1/chat/stream` y en el mensaje WS `text`; regla 7 (voz); `GET /v1/servicios` |
+| 1.0.0 | Primera versión |
 
-## Fuentes de verdad
+### Fuentes de verdad
 
-- **Backend:** el contrato refleja siempre lo último de `feat/backend`. Se regenera desde el código (paso 2 de abajo); no se copia de otra rama. Si el código cambia y el contrato no, `tests/test_contract.py` falla.
-- **Front:** la fuente de verdad es el front de noomesk en `main`. Un front de prueba en otra rama no manda; en conflictos de `apps/web` gana `main`.
+- **Backend:** el contrato refleja siempre lo último de `feat/backend`. Se regenera desde el código; no se copia de otra rama. Si el código cambia y el contrato no, `tests/test_contract.py` falla.
+- **Front:** la fuente de verdad es el front de noomesk en `main`. En conflictos de `apps/web` gana `main`.
 - **Producción** (`https://ciudadania-api.vercel.app`) se despliega desde `main` (ver `docs/despliegue.md`).
 
-## Cambiar el contrato
+### Cambiar el contrato
 
-1. Cambie los modelos en `apps/api/app/schemas/` y, si rompe compatibilidad, `CONTRACT_VERSION`.
+1. Cambie los modelos en `apps/api/app/schemas/` y, si rompe compatibilidad, `CONTRACT_VERSION` (`apps/api/app/schemas/ws.py`).
 2. Desde `apps/api`: `uv run python ../../scripts/exportar_contrato.py`.
-3. Desde `apps/web`: `npm run gen:api` y `npx tsc -b`. El compilador señala lo que hay que ajustar en el front.
+3. Actualice este documento (campos, ejemplos y la tabla de cambios).
+4. Desde `apps/web`: `npm run gen:api` y `npx tsc -b`. El compilador señala lo que hay que ajustar en el front.

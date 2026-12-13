@@ -125,3 +125,21 @@ Las preguntas y respuestas se guardan **redactadas** (sin correos, teléfonos, c
 `GET /monitor` es un tablero sencillo de prueba (el definitivo es del front) y `GET /monitor/datos` da lo mismo en JSON. Pide usuario y contraseña (HTTP Basic, `MONITOR_USER` y `MONITOR_PASSWORD`); sin contraseña configurada responde 404. No está en el contrato público ni en `openapi.json`. Muestra: resumen (turnos, sesiones, p50 y p95, costo total y por turno, errores, conciliación y canales mostrados), latencia por etapa, uso por vía, tokens por modelo, llamadas de hoy frente al cupo de Croma, tipo y certeza, submaterias más consultadas, errores, turnos por hora, la base de casos que crece y las últimas 30 preguntas y respuestas redactadas.
 
 Primera medición real (1 hora, 4 turnos con la versión nueva): texto ≈ US$0,014 por turno, nota de voz ≈ US$0,007, voz en tiempo real ≈ US$0,011.
+
+## Curaduría automática (spec 06)
+
+Después de responder, sin frenar a la persona (`app/pipeline/curate.py`):
+
+1. **Revisión por código, siempre:** un dato personal que no viene de la tarjeta (los teléfonos y correos de sedes y centros de conciliación son públicos y se aceptan), o una frase con una norma o un teléfono sin respaldo. Si hay algo grave, no se llama al modelo.
+2. **Revisión con Sonnet** (effort low, checklist en `app/llm/prompts/curaduria.md`): todas las respuestas `nueva_verificada` y `mas_cercano`, y el 30 % de las `coincidencia` (`CURADURIA_MUESTREO`). Recibe el relato redactado, la tarjeta, la respuesta (con los contactos oficiales intactos) y el tipo.
+3. **Acciones con hallazgos graves:**
+   - de fuente sobre una entrada automática de `casos_verificados`: se retira y, si era un caso enriquecido, se vuelve a buscar (spec 05);
+   - de fuente sobre la taxonomía de Derecho: no se toca, queda `revisar_fuente`;
+   - de redacción: el turno redactado va a `regresion_prompts`.
+   Los medios y bajos solo se registran.
+
+Tablas: `curaduria_hallazgos` y `regresion_prompts` (migración 007; el texto redactado se borra a los 7 días). En ClickHouse cada revisión es un evento `mode = 'curaduria'` con su costo. `/monitor` muestra hallazgos por tipo, los últimos y los casos retirados.
+
+**Costo medido:** ≈ US$0,01 por revisión con Sonnet (la tarjeta completa es la mayor parte de la entrada); la revisión por código es gratis. Con el muestreo, ≈ US$0,004 por turno en promedio si la mayoría sale de la base.
+
+**Primeros hallazgos reales (13-dic):** "registrar la marca de mi emprendimiento" sale por Negocio propio (COM06) con la SIC como puerta de reclamos de consumo, y lleva requisitos de cobros: hallazgo alto de fuente, queda para el equipo de Derecho. Varios hallazgos bajos de lenguaje: términos sin explicar (conciliación, querella, prescripción).
