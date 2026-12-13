@@ -54,7 +54,7 @@ def test_a_pipeline_turn_records_via_and_cost(monkeypatch):
         r = c.post("/v1/chat/stream", json={"text": "Mi expareja no paga la cuota de alimentos de mi hijo",
                                              "codigo_dane": "11001", "via": "nota_voz"})
         assert r.status_code == 200
-    ev = sent[-1]
+    ev = next(e for e in reversed(sent) if e.get("mode") not in ("curaduria", "enriquecimiento"))  # el del turno
     assert ev["via"] == "nota_voz" and "cost_usd" in ev and ev["conciliacion"] is True
 
 
