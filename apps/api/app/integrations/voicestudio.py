@@ -76,6 +76,7 @@ async def sintetizar(texto: str, habla: str | None = None) -> tuple[bytes, str]:
     body = cuerpo(texto, habla)
     cache, key = get_redis(), f"voz:{digest(body)}"
     if cache and (hit := await cache.get_json(key)):
+        meter.call("voicestudio:cache")  # sin volver a la GPU (tablero /monitor)
         return base64.b64decode(hit), MEDIA[s.voz_formato]
     try:
         async with httpx.AsyncClient(timeout=s.voz_timeout_s) as client:

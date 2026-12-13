@@ -1,5 +1,5 @@
 // Tipos del protocolo cliente/servidor. Espejo manual de los modelos Pydantic del backend
-// (apps/api/app/schemas, versión 1.9.0 de docs/contrato-api.md). Contrato del front: docs/contrato-front.md.
+// (apps/api/app/schemas, versión 1.9.1 de docs/contrato-api.md). Contrato del front: docs/contrato-front.md.
 // `npm run gen:api` genera los tipos oficiales.
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000";

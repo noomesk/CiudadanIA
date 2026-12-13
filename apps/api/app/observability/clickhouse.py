@@ -1,4 +1,8 @@
-"""Sumideros de eventos anonimizados: JSONL local (por defecto), ClickHouse o ninguno."""
+"""Sumideros de eventos anonimizados: JSONL local (por defecto), ClickHouse o ninguno.
+
+Dos tablas: `ciudadania_events` (un evento por turno, más curaduría, enriquecimiento, voz y explicar) y
+`ciudadania_interacciones` (lo que reporta el front: clics en el mapa, en una sede, "Tus puertas", llamadas).
+En local van a var/events.jsonl y var/interacciones.jsonl."""
 from __future__ import annotations
 
 import json
@@ -53,7 +57,35 @@ EVENTS_COLUMNS = [
     "conciliacion Bool DEFAULT false",      # la tarjeta mostró dónde conciliar gratis
     "canales UInt8 DEFAULT 0",              # canales en línea en la primera puerta
     "resultado LowCardinality(String) DEFAULT ''",  # enriquecimiento: caso_nuevo, version_nueva, sin_fuente_oficial…
+    # Métricas ciudadanas (contrato 1.12.0, app/observability/campos.py)
+    "other_doors Array(String)",                    # puertas siguientes de la ruta
+    "materia LowCardinality(String) DEFAULT ''",     # rama de la taxonomía (FAM, LAB, PEN…)
+    "departamento LowCardinality(String) DEFAULT ''",  # 2 dígitos del código DANE
+    "ubicacion LowCardinality(String) DEFAULT ''",   # dane | coordenadas (municipio más cercano) | ''
+    "canal LowCardinality(String) DEFAULT ''",       # texto | voz
+    "primer_nivel LowCardinality(String) DEFAULT ''",  # regla de primer nivel
+    "croma Bool DEFAULT false",
+    "proteccion Bool DEFAULT false",
+    "etapa LowCardinality(String) DEFAULT ''",
+    "contraparte_rol LowCardinality(String) DEFAULT ''",
+    "acciones Array(String)",
+    "llm_calls Map(String, UInt16)",                # respuestas de Claude por modelo
+    "calls_ms Map(String, UInt32)",                 # ms sumados por servicio
+    "calls_err Map(String, UInt16)",                # servicios que no respondieron
 ]
+
+INTERACCIONES_DDL = """
+CREATE TABLE IF NOT EXISTS ciudadania_interacciones (
+    ts           DateTime64(3, 'America/Bogota'),
+    tipo         LowCardinality(String),
+    entidad      LowCardinality(String),
+    sede_id      String,
+    codigo_dane  LowCardinality(String),
+    departamento LowCardinality(String),
+    linea        LowCardinality(String),
+    session_hash String
+) ENGINE = MergeTree ORDER BY (ts, tipo)
+"""
 
 
 class EventSink(Protocol):
@@ -76,14 +108,17 @@ class JsonlSink:
 
 
 class ClickHouseSink:
-    def __init__(self, url: str, user: str, password: str) -> None:
+    def __init__(self, url: str, user: str, password: str, table: str = "ciudadania_events",
+                 ddl: str = EVENTS_DDL, columns: list[str] | None = None) -> None:
         self.url, self.auth = url.rstrip("/"), (user, password)
+        self.table, self.ddl = table, ddl
+        self.columns = EVENTS_COLUMNS if columns is None else columns
         self._pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="clickhouse")  # no bloquea la respuesta
 
     def start(self) -> None:
         """Crea la tabla sin frenar el arranque: ClickHouse Cloud puede tardar en despertar."""
         def ddl() -> None:
-            for q in [EVENTS_DDL, *(f"ALTER TABLE ciudadania_events ADD COLUMN IF NOT EXISTS {c}" for c in EVENTS_COLUMNS)]:
+            for q in [self.ddl, *(f"ALTER TABLE {self.table} ADD COLUMN IF NOT EXISTS {c}" for c in self.columns)]:
                 httpx.post(self.url, params={"query": q}, auth=self.auth, timeout=60).raise_for_status()
 
         self._pool.submit(self._safe, ddl)
@@ -93,8 +128,10 @@ class ClickHouseSink:
 
     def _insert(self, event: dict[str, Any]) -> None:
         # async_insert: ClickHouse agrupa las filas en lotes
-        httpx.post(self.url, params={"query": "INSERT INTO ciudadania_events FORMAT JSONEachRow", "async_insert": 1,
-                                     "wait_for_async_insert": 1, "date_time_input_format": "best_effort"},
+        # input_format_skip_unknown_fields: si la columna nueva aún no existe, la fila entra igual sin ese campo
+        httpx.post(self.url, params={"query": f"INSERT INTO {self.table} FORMAT JSONEachRow", "async_insert": 1,
+                                     "wait_for_async_insert": 1, "date_time_input_format": "best_effort",
+                                     "input_format_skip_unknown_fields": 1},
                    content=json.dumps(event, default=str), auth=self.auth, timeout=30).raise_for_status()
 
     @staticmethod
@@ -118,3 +155,15 @@ def get_sink() -> EventSink:
     if s.observability_backend == "none":
         return NullSink()
     return JsonlSink(s.events_path)
+
+
+@lru_cache
+def get_interaction_sink() -> EventSink:
+    """Donde van los eventos de interacción del front (POST /v1/metricas/eventos)."""
+    s = get_settings()
+    if s.observability_backend == "clickhouse" and s.clickhouse_url:
+        return ClickHouseSink(s.clickhouse_url, s.clickhouse_user, s.clickhouse_password,
+                              table="ciudadania_interacciones", ddl=INTERACCIONES_DDL, columns=[])
+    if s.observability_backend == "none":
+        return NullSink()
+    return JsonlSink(s.interacciones_path)

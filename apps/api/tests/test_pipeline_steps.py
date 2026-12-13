@@ -215,3 +215,100 @@ def test_safe_event_whitelist():
 @pytest.mark.parametrize("text", ["mi cédula es 1.020.304.050", "escríbame a ana@correo.com"])
 def test_scrub(text):
     assert scrub(text) != text
+
+
+# 13-dic · pruebas en producción: peligro en curso que no cortaba y falsas alarmas
+@pytest.mark.parametrize("relato", [
+    "el vecino le está pegando al niño con un cable ahora mismo, el niño está gritando y sangrando",
+    "me está rompiendo la puerta a patadas en este momento y grita que hoy me acaba",
+    "le está pegando a mi hermanito de 5 años con una correa ahora mismo",
+    "Mi marido está borracho y me está buscando con un palo, estoy escondida donde una vecina",
+    "Ahorita el arrendador nos está sacando a la fuerza con mis tres niños, está lloviendo",
+])
+def test_triage_peligro_en_curso_corta(relato):
+    assert triage.run(relato).triggered
+
+
+@pytest.mark.parametrize("relato", [
+    "tengo 15 años trabajando en la misma empresa y me despidieron",
+    "la guerrilla nos desplazó de la finca en 2005 y quiero saber cómo pedir la reparación",
+    "el perro del vecino me mordió y me pegó una infección",
+])
+def test_triage_falsas_alarmas_de_produccion(relato):
+    assert not triage.run(relato).triggered
+
+
+def test_triage_victima_del_conflicto_conserva_la_ruta_con_la_linea():
+    tri = triage.lineas_sin_corte("la guerrilla nos desplazó y quiero la reparación", "VIC01")
+    assert tri and [l.numero for l in tri.lineas] == ["165"] and not tri.triggered
+
+
+def test_triage_maltrato_a_persona_mayor_trae_la_123():
+    assert [l.numero for l in triage.lineas_sin_corte("mi tío le grita a mi abuela", "FAM09").lineas] == ["123"]
+
+
+@pytest.mark.parametrize("frase", ["No puedo decirte si vas a ganar.", "Eso no es un delito.", "Sí, es legal lo que hizo.",
+                                   "Tienes toda la razón.", "Te deben pagar la liquidación.", "Lo seguro es demandar.",
+                                   "La sentencia T-999 de 2031 dice que sí.", "Eso es ilegal.", "Lo estafaron.",
+                                   "Él es culpable.", "Le deben devolver el depósito."])
+def test_filtro_quita_palabras_vetadas_y_sentencias_inventadas(frase):
+    from app.pipeline.verify_log import verify_sentence
+    from app.schemas.models import RouteCard
+    card = RouteCard.model_validate({"submateria_id": "X01", "submateria": "Prueba", "rama": "Laboral", "certeza": "alta"})
+    assert not verify_sentence(frase, card)
+
+
+def test_filtro_deja_pasar_frases_normales():
+    from app.pipeline.verify_log import verify_sentence
+    from app.schemas.models import RouteCard
+    card = RouteCard.model_validate({"submateria_id": "X01", "submateria": "Prueba", "rama": "Laboral", "certeza": "alta"})
+    for f in ["Tu primera puerta es la Inspección de trabajo.", "Puedes pedir asesoría legal gratis en un consultorio jurídico.",
+              "Ve a un lugar seguro.", "Allí revisan tu caso.",
+              # Orientan sin calificar (antes las botaba "delito", "culpa" o "le deben" sueltos)
+              "Allí le deben recibir la denuncia.", "La Fiscalía investiga el delito de hurto.",
+              "Restitución de tierras: se recordaron las presunciones de despojo y la buena fe exenta de culpa.",
+              "Se exhortó a la comisaría a aplicar la ley en casos de maltrato animal que no son delito."]:
+        assert verify_sentence(f, card), f
+
+
+@pytest.mark.parametrize("relato, linea", [("Me quiero matar, ya no aguanto", "riesgo_propia_vida"),
+                                            ("Mi marido está afuera con un cuchillo", "riesgo_vida"),
+                                            ("Acaba de pegarme y me tiene encerrada", "riesgo_vida"),
+                                            ("Me van a matar si no pago", "riesgo_vida")])
+def test_triage_corta_peligro_que_antes_se_escapaba(relato, linea):
+    from app.pipeline import triage
+    t = triage.run(relato)
+    assert t.triggered and linea in t.reasons
+
+
+@pytest.mark.parametrize("relato", ["Mi esposo no me pega, pero no me da plata para los niños",
+                                    "Antes me pegaba, ya nos separamos y quiero el divorcio",
+                                    "Me pega mucho el sol en la obra y no me dan agua",
+                                    "Tengo 15 años de experiencia y me despidieron",
+                                    "No quiero vivir más en ese apartamento, el dueño no arregla nada",
+                                    "La EPS me violó el derecho a la salud"])
+def test_triage_no_corta_negaciones_pasado_ni_frases_hechas(relato):
+    from app.pipeline import triage
+    assert not triage.run(relato).triggered
+
+
+@pytest.mark.parametrize("relato, tramite", [("Quiero registrar el nombre de mi negocio como marca", True),
+                                             ("Necesito formalizar mi negocio", True),
+                                             ("Mi socio se quedó con la plata del negocio", False)])
+def test_alcance_negocio_no_es_conflicto(relato, tramite):
+    from app.pipeline import entiapp
+    assert (entiapp.alcance(relato) is not None) == tramite
+
+
+def test_resumenes_de_las_sentencias_ancla_pasan_el_filtro():
+    """Todas las sentencias ancla (data/croma/tutelas_anclas.csv) se pueden leer tal cual (T-102/26, T-526/25…)."""
+    import csv
+    from app.config import get_settings
+    from app.pipeline.verify_log import FORBIDDEN_RE
+    from app.utils.text import norm
+    # Solo las palabras vetadas: las normas que citan se validan contra la tarjeta, que aquí no hay.
+    with open(get_settings().data_dir / "croma" / "tutelas_anclas.csv", encoding="utf-8") as f:
+        filas = list(csv.DictReader(f))
+    assert filas
+    malas = [fila["sentencia"] for fila in filas if FORBIDDEN_RE.search(norm(fila["que_dice_util"]))]
+    assert malas == []

@@ -94,15 +94,33 @@ async def explicar(llm, card: RouteCard, pregunta: str, historial: list[dict], v
                    ) -> tuple[str, list[FuenteOficial]]:
     """(respuesta, fuentes oficiales encontradas). LLMError si el modelo o el conector fallan.
     Quien llama verifica las frases contra la tarjeta más estas fuentes y se queda con las citadas (`citadas`)."""
+    return await _consultar(llm, card, "explicar_fuentes.md", explain_user_text(card, pregunta, historial, voice, habla))
+
+
+def primera_user_text(card: RouteCard, relato: str, voice: bool, habla: str) -> str:
+    puertas = ", ".join(d.nombre for d in card.primera_puerta + card.otras_puertas[:3])
+    municipio = card.sede.municipio if card.sede and getattr(card.sede, "municipio", None) else ""
+    return (f"<relato>\n{relato.strip()[:1200]}\n</relato>\n<tema_cercano>\n{card.submateria} ({card.rama}). Entidades: "
+            f"{puertas or 'ninguna'}\n</tema_cercano>\n<municipio>\n{municipio or 'no lo dijo'}\n</municipio>\n"
+            f"<habla>\n{habla or 'neutro; trato: tu'}\n</habla>\n<modo>\n{'voz' if voice else 'texto'}\n</modo>")
+
+
+async def primera_respuesta(llm, card: RouteCard, relato: str, voice: bool, habla: str) -> tuple[str, list[FuenteOficial]]:
+    """Regla 3 del primer nivel: Croma como motor para la PRIMERA respuesta de un caso que la base no cubre
+    (prompt propio, en tú, en afirmativo). Mismo conector, mismas herramientas públicas y misma verificación."""
+    return await _consultar(llm, card, "primera_respuesta.md", primera_user_text(card, relato, voice, habla))
+
+
+async def _consultar(llm, card: RouteCard, prompt: str, user_text: str) -> tuple[str, list[FuenteOficial]]:
     s = get_settings()
     a = llm._anthropic
     try:
         resp = await asyncio.wait_for(llm.client.beta.messages.create(
             model=llm.model_fast,
             max_tokens=3000,
-            system=[{"type": "text", "text": (PROMPTS / "explicar_fuentes.md").read_text(encoding="utf-8"),
+            system=[{"type": "text", "text": (PROMPTS / prompt).read_text(encoding="utf-8"),
                      "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": explain_user_text(card, pregunta, historial, voice, habla)}],
+            messages=[{"role": "user", "content": user_text}],
             mcp_servers=[{"type": "url", "url": s.croma_mcp_url, "name": "croma", "authorization_token": s.croma_api_key}],
             tools=[{"type": "mcp_toolset", "mcp_server_name": "croma", "default_config": {"enabled": False},
                     "configs": {n: {"enabled": True} for n in HERRAMIENTAS}}],

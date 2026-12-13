@@ -70,10 +70,10 @@ def extract_system_prompt(data_dir: Path) -> str:
 
 
 def explain_user_text(card: RouteCard, pregunta: str, historial: list[dict], voice: bool, habla: str) -> str:
-    payload = card.model_dump(exclude={"aviso", "fuentes"}, exclude_none=True)
+    payload = card.model_dump(exclude={"aviso", "fuentes", "ruta_entiapp"}, exclude_none=True)  # una sola ruta ante la persona: la de la tarjeta
     turnos = "\n".join(f"Persona: {t['pregunta']}\nAsistente: {t['respuesta']}" for t in historial)
     return (f"<tarjeta>\n{json.dumps(payload, ensure_ascii=False)}\n</tarjeta>\n<historial>\n{turnos}\n</historial>\n"
-            f"<habla>\n{habla or 'neutro; trato: usted'}\n</habla>\n<modo>\n{'voz' if voice else 'texto'}\n</modo>\n"
+            f"<habla>\n{habla or 'neutro; trato: tu'}\n</habla>\n<modo>\n{'voz' if voice else 'texto'}\n</modo>\n"
             f"<pregunta>\n{pregunta}\n</pregunta>")
 
 
@@ -217,7 +217,7 @@ class AnthropicLLM:
     async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
                              said: str = "", habla: str = "") -> AsyncIterator[str]:
         a = self._anthropic
-        payload = card.model_dump(exclude={"aviso"}, exclude_none=True)
+        payload = card.model_dump(exclude={"aviso", "ruta_entiapp"}, exclude_none=True)  # el texto sigue a la tarjeta
         content = f"<relato>\n{relato}\n</relato>\n<tarjeta>\n{json.dumps(payload, ensure_ascii=False)}\n</tarjeta>"
         if voice:
             content += f"\n<ya_dicho>\n{said}\n</ya_dicho>"

@@ -33,6 +33,9 @@ def fallback(service: str) -> None:
         c = _counts[service]
         c.respaldo += 1
         c.ultimo_respaldo = time.time()
+    from app.observability import meter
+
+    meter.error(service)  # también en el evento del turno (tablero /monitor)
 
 
 def snapshot() -> dict[str, _Count]:

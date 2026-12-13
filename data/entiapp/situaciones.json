@@ -20531,7 +20531,7 @@
    }
   ],
   "remitir_si": [
-   "Hay agresión física, amenazas o síntomas graves de salud mental."
+   "Hay agresión física, amenazas o síntomas fuertes de salud mental."
   ],
   "enfoques": [
    "LGB"
@@ -22236,7 +22236,7 @@
   },
   "pregunta": {
    "id": "CP11_P1",
-   "texto": "¿Hay riesgo para la vida o la demora le causa un daño grave?",
+   "texto": "¿Hay riesgo para la vida o esperar le causaría un daño que después no se podría reparar?",
    "opciones": [
     {
      "valor": "si",
@@ -22476,7 +22476,7 @@
   ],
   "prioridad": "alta",
   "tipo_ruta_tabla": "alternativas",
-  "pregunta_desempate_tabla": "¿Hay riesgo para la vida o la demora le causa un daño grave? Sí → tutela de inmediato (JCM); No → reclamo a la EPS y, si no responde, demanda ante la Supersalud (SNS, función jurisdiccional)."
+  "pregunta_desempate_tabla": "¿Hay riesgo para la vida o esperar le causaría un daño que después no se podría reparar? Sí → tutela de inmediato (JCM); No → reclamo a la EPS y, si no responde, demanda ante la Supersalud (SNS, función jurisdiccional)."
  },
  {
   "id": "CP12",
@@ -22980,7 +22980,7 @@
       "Las lesiones culposas son querellables: la conciliación es obligatoria dentro del proceso penal; si la víctima no asiste, se entiende que desiste. Para cobrar los daños ante el juez civil también se concilia antes.",
       "La inspección de policía no decide los daños; el organismo de tránsito no indemniza."
      ],
-     "si_no_te_resuelven": "Muerte o heridas graves."
+     "si_no_te_resuelven": "Muerte o heridas que necesitan hospitalización."
     }
    },
    {
@@ -23103,7 +23103,7 @@
       "Las lesiones culposas son querellables: la conciliación es obligatoria dentro del proceso penal; si la víctima no asiste, se entiende que desiste. Para cobrar los daños ante el juez civil también se concilia antes.",
       "La inspección de policía no decide los daños; el organismo de tránsito no indemniza."
      ],
-     "si_no_te_resuelven": "Muerte o heridas graves."
+     "si_no_te_resuelven": "Muerte o heridas que necesitan hospitalización."
     }
    },
    {
@@ -23212,12 +23212,12 @@
       "Las lesiones culposas son querellables: la conciliación es obligatoria dentro del proceso penal; si la víctima no asiste, se entiende que desiste. Para cobrar los daños ante el juez civil también se concilia antes.",
       "La inspección de policía no decide los daños; el organismo de tránsito no indemniza."
      ],
-     "si_no_te_resuelven": "Muerte o heridas graves."
+     "si_no_te_resuelven": "Muerte o heridas que necesitan hospitalización."
     }
    }
   ],
   "remitir_si": [
-   "Muerte o heridas graves."
+   "Muerte o heridas que necesitan hospitalización."
   ],
   "enfoques": [
    "DIS",

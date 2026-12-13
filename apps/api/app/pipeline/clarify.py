@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from app.schemas.models import Extraction, RouteDecision
 
-MUNICIPIO_Q = "¿En qué municipio vive?"  # data/guia_respuesta.md ("Preguntas que puede hacer")
+MUNICIPIO_Q = "¿En qué municipio vives?"  # data/guia_respuesta.md ("Preguntas que puede hacer")
 
 
 def run(ext: Extraction, decision: RouteDecision, threshold: float, has_location: bool, max_q: int = 3) -> list[str]:

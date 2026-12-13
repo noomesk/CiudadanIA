@@ -25,20 +25,28 @@ _MARKERS: list[tuple[str, str]] = [
 ]
 
 
+# "usted" también por formas de cortesía ("le cuento", "disculpe", "ayúdeme"); "ustedes" (plural) no cuenta.
+_USTED = (r"\busted\b|\ble cuento\b|\ble explico\b|\ble pregunto\b|\bdisculpe\b|\bperdone\b|\bay[uú]deme\b"
+          r"|\bcolab[oó]reme\b|\bori[eé]nteme\b|\bd[ií]game\b|\bquisiera que me\b")
+_SUMERCE = r"\bsumerc[eé]\b|\bsu merced\b|\bsumers[eé]\b"
+
+
 def detect(text: str) -> tuple[str, str]:
     low = text.lower()
     habla = next((h for h, rx in _MARKERS if re.search(rx, low)), "neutro")
-    if re.search(r"\bsumerc[eé]\b|\bsu merced\b", low):
+    if re.search(_SUMERCE, low):
         trato = "sumerce"
-    elif re.search(r"\b(t[uú]|te|ti|contigo|puedes|sabes|dime|ayúdame|ayudame)\b", low) and not re.search(r"\busted\b", low):
-        trato = "tu"
-    else:
+    elif re.search(_USTED, low):
         trato = "usted"
+    else:
+        trato = "tu"  # la pantalla tutea: mezclar "usted" en el texto y "tú" en los botones se siente raro
     return habla, trato
 
 
 def checked_trato(trato: str, relato: str) -> str:
     """"Sumercé" solo si la persona lo dijo: dicho a quien no lo usa suena impostado."""
-    if trato == "sumerce" and not re.search(r"\bsumerc[eé]\b|\bsu merced\b", relato.lower()):
-        return "usted"
-    return trato if trato in ("usted", "tu", "sumerce") else "usted"
+    if trato == "sumerce" and not re.search(_SUMERCE, relato.lower()):
+        return "usted" if re.search(_USTED, relato.lower()) else "tu"
+    if trato == "usted" and not re.search(_USTED, relato.lower()):
+        return "tu"
+    return trato if trato in ("usted", "tu", "sumerce") else "tu"

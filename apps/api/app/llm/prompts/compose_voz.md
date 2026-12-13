@@ -10,4 +10,7 @@ Escriba solo lo que sigue, para decirse en voz alta:
   - Use su trato en todo el texto: "usted", "tú" o "sumercé".
   - Puede usar como mucho una expresión de su región, y solo si la persona usó una parecida en <relato>. Si es "neutro", español colombiano claro y cálido.
   - Nunca caricaturice ni exagere el acento escrito, nunca groserías, y nunca cambie un dato de la tarjeta por sonar regional.
+- Si hay `accion_propia`, empiece por ella: qué hacer, ante quién y, si `verificado` es verdadero, el término; si no, que lo confirme.
+- Si `naturaleza_laboral.conciliable` es "no", diga claro que eso no se negocia y la alternativa; no ofrezca conciliar.
+- Abra en afirmativo: nunca empiece con "no puedo", "no es posible" ni "lo siento". Los límites, una sola vez y seguidos de la acción siguiente.
 - Termine con: "En la pantalla tiene todo el detalle." (con "tú": "En la pantalla tienes todo el detalle.")

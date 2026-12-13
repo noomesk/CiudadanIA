@@ -6,6 +6,7 @@ gasta créditos y el endpoint tiene un límite diario. Solo se aceptan enlaces h
 from __future__ import annotations
 
 import logging
+import time
 from urllib.parse import urlsplit
 
 import httpx
@@ -48,6 +49,7 @@ async def _post(path: str, body: dict, key: str, timeout_s: float | None = None)
     cache = get_redis()
     if cache and (hit := await cache.get_json(key)) is not None:
         return hit
+    t0 = time.perf_counter()
     try:
         async with httpx.AsyncClient(timeout=timeout_s or s.croma_timeout_s) as client:
             r = await client.post(f"{BASE}{path}", json=body, headers={"Authorization": f"Bearer {s.croma_api_key}"})
@@ -57,9 +59,11 @@ async def _post(path: str, body: dict, key: str, timeout_s: float | None = None)
         log.warning("Croma no disponible (%s): %s", path, type(exc).__name__)
         usage.fallback("croma")
         meter.call(f"croma:{path}")  # la llamada fallida también gasta cupo
+        meter.latency("croma", round((time.perf_counter() - t0) * 1000))
         return None
     usage.ok("croma")
     meter.call(f"croma:{path}")
+    meter.latency("croma", round((time.perf_counter() - t0) * 1000))
     if cache:
         await cache.set_json(key, rows, TTL_S)
     return rows

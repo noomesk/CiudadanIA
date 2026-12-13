@@ -7,3 +7,13 @@
 {"id_caso": "FA-07", "relato": "Otra tienda está usando mi marca sin permiso, quiero registrar la marca ya", "esperado": "en_alcance", "tramite": "", "por_que": "Hay un conflicto o un derecho negado: sí entra."}
 {"id_caso": "FA-08", "relato": "Me negaron el registro de la marca y no entiendo por qué", "esperado": "en_alcance", "tramite": "", "por_que": "Hay un conflicto o un derecho negado: sí entra."}
 {"id_caso": "FA-09", "relato": "¿Cómo registro mi marca para que nadie me la copie?", "esperado": "fuera_de_alcance", "tramite": "marca", "por_que": "Antes era COM06-08: pedía registrar la marca, sin conflicto todavía."}
+{"id_caso": "FA-10", "relato": "Mi papá murió y quiero que quede a mi nombre la casa", "esperado": "en_alcance", "tramite": "", "por_que": "Herencia: hay un derecho en juego (revisión de código 13-dic)."}
+{"id_caso": "FA-11", "relato": "Quiero registrar mi empresa pero mi socio me robó la plata", "esperado": "en_alcance", "tramite": "", "por_que": "Conflicto con el socio (revisión de código 13-dic)."}
+{"id_caso": "FA-12", "relato": "Mi exsocio registró la marca de mi negocio a su nombre", "esperado": "en_alcance", "tramite": "", "por_que": "Conflicto por la marca (revisión de código 13-dic)."}
+{"id_caso": "FA-13", "relato": "Quiero crear una empresa con mi hermano y él me engañó con los aportes", "esperado": "en_alcance", "tramite": "", "por_que": "Conflicto por los aportes (revisión de código 13-dic)."}
+{"id_caso": "FA-14", "relato": "Necesito registrar mi libro de poemas", "esperado": "fuera_de_alcance", "tramite": "obra", "por_que": "Trámite sin conflicto ni derecho en juego: no entra en el reto."}
+{"id_caso": "FA-15", "relato": "Voy a montar una empresa de aseo, ¿cómo saco la matrícula mercantil?", "esperado": "fuera_de_alcance", "tramite": "empresa", "por_que": "Trámite sin conflicto ni derecho en juego: no entra en el reto."}
+{"id_caso": "FA-16", "relato": "Quiero registrar mi marca pero la Superintendencia me la rechazó", "esperado": "en_alcance", "tramite": "", "por_que": "Derecho negado por la entidad."}
+{"id_caso": "FA-17", "relato": "Quiero patentar un invento y la empresa donde trabajo dice que es de ella", "esperado": "en_alcance", "tramite": "", "por_que": "Conflicto por la titularidad (señal: dice que es de ella)."}
+{"id_caso": "FA-18", "relato": "¿Cómo hago para constituir una SAS?", "esperado": "fuera_de_alcance", "tramite": "empresa", "por_que": "Trámite sin conflicto ni derecho en juego: no entra en el reto."}
+{"id_caso": "FA-19", "relato": "Quiero registrar mi marca pero no me alcanza la plata, ¿cuánto cuesta?", "esperado": "fuera_de_alcance", "tramite": "marca", "por_que": "\"No me alcanza\" no es un conflicto (pruebas en producción 13-dic)."}

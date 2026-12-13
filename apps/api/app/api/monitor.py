@@ -22,6 +22,9 @@ from psycopg_pool import PoolTimeout
 
 from app.config import get_settings
 from app.db import turnos
+from app.observability import tablero
+from app.observability.almacen import get_almacen
+from app.observability.campos import MODOS_NO_TURNO
 
 log = logging.getLogger(__name__)
 router = APIRouter(include_in_schema=False)  # herramienta interna: fuera del contrato público
@@ -31,7 +34,8 @@ CROMA_DAILY_LIMIT = 100  # por endpoint y por día
 PAGE = Path(__file__).with_name("monitor.html")
 
 # Turnos de personas (el enriquecimiento va aparte). {h:UInt32} es un parámetro de ClickHouse, no texto pegado.
-_TURNS = "ts >= now() - INTERVAL {h:UInt32} HOUR AND mode NOT IN ('enriquecimiento', 'curaduria')"
+_TURNS = ("ts >= now() - INTERVAL {h:UInt32} HOUR AND mode NOT IN ("
+          + ", ".join(f"'{m}'" for m in MODOS_NO_TURNO) + ")")  # sin curaduría, enriquecimiento, voz ni explicar
 QUERIES: dict[str, str] = {
     "resumen": f"""
         SELECT count() AS turnos, countIf(error_code != '') AS errores, uniqExact(session_hash) AS sesiones,
@@ -131,6 +135,15 @@ def _postgres() -> dict[str, Any]:
             "curaduria": {"por_tipo_7_dias": hallazgos, "ultimos": ultimos, "retirados": retirados}}
 
 
+def _tablero(horas: int) -> dict[str, Any] | None:
+    """Uso y proceso (app/observability/tablero.py) con el JSONL local o con ClickHouse. None si no respondió."""
+    almacen = get_almacen()
+    filas = almacen.filas(horas)
+    if filas is None:
+        return None
+    return {"fuente": almacen.nombre, **tablero.calcular(filas)}
+
+
 @router.get("/monitor/datos", dependencies=[Depends(require_monitor)])
 async def datos(horas: Annotated[int, Query(ge=1, le=720)] = 24):
     names = list(QUERIES)
@@ -140,9 +153,11 @@ async def datos(horas: Annotated[int, Query(ge=1, le=720)] = 24):
         if row["servicio"].startswith("croma:"):
             row["cupo_diario"] = CROMA_DAILY_LIMIT
     pg = await asyncio.to_thread(_postgres)
+    tab = await asyncio.to_thread(_tablero, horas)
     from fastapi.responses import JSONResponse
 
-    return JSONResponse({"horas": horas, "clickhouse": ch, "postgres": pg,
+    return JSONResponse({"horas": horas, "clickhouse": ch, "postgres": pg, "tablero": tab,
+                         "clickhouse_configurado": bool(get_settings().clickhouse_url),
                          "notas": {"costo": "Estimado con los precios de app/observability/meter.py; la factura real "
                                             "está en la consola de Anthropic.",
                                    "turnos": "Texto redactado (sin correos, teléfonos, cédulas ni nombres); se "

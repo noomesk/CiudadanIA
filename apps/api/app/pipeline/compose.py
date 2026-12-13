@@ -16,18 +16,23 @@ from app.schemas.models import RouteCard
 def template_text(card: RouteCard) -> str:
     lines: list[str] = []
     if card.emergencia and card.emergencia.lineas:
-        lines.append("Primero, comuníquese con: " + "; ".join(l.descripcion for l in card.emergencia.lineas) + ".")
+        lines.append("Primero, comunícate con: " + "; ".join(l.descripcion for l in card.emergencia.lineas) + ".")
     if card.remitir_a_persona:
-        lines.append(f"Le recomendamos hablar con una persona: {card.remitir_a_persona.motivo} "
-                     f"Puede acudir a: {card.remitir_a_persona.a_quien}.")
+        lines.append(f"Te recomendamos hablar con una persona: {card.remitir_a_persona.motivo} "
+                     f"Puedes acudir a: {card.remitir_a_persona.a_quien}.")
     if card.certeza == "baja":
-        lines.append("No tenemos certeza de la ruta. Confírmela en la personería o en un consultorio jurídico.")
+        lines.append("Confirma esta ruta en la personería o en un consultorio jurídico: es la más cercana que encontramos.")
+    if card.accion_propia:  # R4: el acto de la persona va antes de cualquier puerta
+        from app.pipeline.accion_propia import texto as texto_accion
+        lines.append(texto_accion(card.accion_propia))
     if card.submateria_id not in ("EMERGENCIA",):
-        lines.append(f"Lo que entendí: su caso es sobre {card.submateria.lower()}.")
+        lines.append(f"Lo que entendí: tu caso es sobre {card.submateria.lower()}.")
+    if card.naturaleza_laboral:  # R1: si el asunto laboral se puede conciliar
+        lines.append(f"{card.naturaleza_laboral.motivo} {card.naturaleza_laboral.alternativa}".strip())
     if card.paso_previo:
         lines.append(f"Antes de ir: {card.paso_previo}.")
     if card.primera_puerta:
-        lines.append("Su primera puerta: " + " o ".join(d.nombre for d in card.primera_puerta) + ".")
+        lines.append("Tu primera puerta: " + " o ".join(d.nombre for d in card.primera_puerta) + ".")
     if card.sede:
         s = card.sede
         parts = [s.nombre, s.direccion, f"tel. {s.telefono}" if s.telefono else "", s.horario]
@@ -38,19 +43,22 @@ def template_text(card: RouteCard) -> str:
         c = card.conciliacion.gratuitos[0]
         parts = [c.nombre, c.direccion, f"tel. {c.telefono}" if c.telefono else ""]
         lines.append(f"Conciliar gratis: {', '.join(p for p in parts if p)}. Hay {card.conciliacion.gratuitos_en_municipio} "
-                     f"centros gratuitos en su municipio; la lista está en la tarjeta.")
+                     f"centros gratuitos en tu municipio; la lista está en tu ruta.")
     if card.que_llevar:
         lines.append("Qué llevar: " + "; ".join(card.que_llevar) + ".")
     if card.si_no_hay_acuerdo:
         lines.append(f"Si no hay acuerdo: {card.si_no_hay_acuerdo}.")
+    for d in card.otras_puertas[:3]:  # competencia paralela: qué hace cada una, no solo el nombre
+        lines.append(f"También te puede atender {d.nombre}" + (f": {d.que_atiende.rstrip('.')}" if d.que_atiende else "")
+                     + (f" ({d.norma})" if d.norma else "") + ".")
     if card.normas:
         lines.append("Por qué esta puerta: " + "; ".join(card.normas) + ".")
     lines.append("Ayuda gratis: consultorio jurídico, personería o casa de justicia.")
     return "\n".join(l.replace("..", ".") for l in lines) + "\n"
 
 
-CUT_TEXT = "\nEn la tarjeta está la ruta completa.\n"
-VOICE_END = "En la pantalla tiene todo el detalle.\n"
+CUT_TEXT = "\nEn la pantalla está la ruta completa.\n"
+VOICE_END = "En la pantalla tienes todo el detalle.\n"
 
 
 _LEAD = {  # el mismo contenido en el trato de la persona
@@ -61,14 +69,14 @@ _LEAD = {  # el mismo contenido en el trato de la persona
 }
 
 
-def spoken_lead(card: RouteCard, trato: str = "usted") -> str:
+def spoken_lead(card: RouteCard, trato: str = "tu") -> str:
     """Primera frase en modo voz, solo con datos de la tarjeta (sin IA): sale apenas está la tarjeta."""
-    refer, confirm, first, go, case = _LEAD.get(trato, _LEAD["usted"])
+    refer, confirm, first, go, case = _LEAD.get(trato, _LEAD["tu"])
     if card.remitir_a_persona:
         return f"{refer}: {card.remitir_a_persona.a_quien}.\n"
     parts = []
     if card.certeza == "baja":
-        parts.append(f"No tenemos certeza de la ruta; {confirm} en la personería o en un consultorio jurídico.")
+        parts.append(f"{confirm.capitalize()} en la personería o en un consultorio jurídico: es la más cercana que encontramos.")
     if card.primera_puerta:
         parts.append(f"{first} " + " o ".join(d.nombre for d in card.primera_puerta) + ".")
     s = card.sede
@@ -78,7 +86,7 @@ def spoken_lead(card: RouteCard, trato: str = "usted") -> str:
 
 
 async def run(llm: LLMClient, card: RouteCard, relato: str, budget_s: float = 55.0,
-              voice: bool = False, habla: str = "neutro", trato: str = "usted") -> AsyncIterator[str]:
+              voice: bool = False, habla: str = "neutro", trato: str = "tu") -> AsyncIterator[str]:
     """Emite trozos de texto. Si el LLM falla o se acaba el tiempo antes de empezar, usa la plantilla.
     En voz: primero una frase inmediata con la puerta y la sede, y luego un texto corto para escuchar."""
     emitted, end = False, time.monotonic() + budget_s

@@ -59,7 +59,8 @@ def test_conflicto_sigue_en_el_alcance(relato):
 # ---------------------------------------------------------------- Datos del caso
 def test_hechos_salen_del_relato_con_palabras_claras():
     hs = entiapp.hechos("Mi esposo y yo queremos divorciarnos de mutuo acuerdo, no tenemos hijos")
-    assert hs == ["acuerdo_en_todo=si", "estado_vinculo=casados", "hijos_menores=no", "quiere=terminar"]
+    # "de mutuo acuerdo" también da acuerdo=si (señal de hechos_api.json); la lista es exacta: nada inventado.
+    assert hs == ["acuerdo=si", "acuerdo_en_todo=si", "estado_vinculo=casados", "hijos_menores=no", "quiere=terminar"]
 
 
 def test_una_negacion_no_se_vuelve_hecho():
@@ -112,3 +113,57 @@ def test_la_tarjeta_trae_la_explicacion_del_equipo_de_derecho(client):
     card = _card(_events(client, {"text": "El papá de mi hija no le da la cuota", "codigo_dane": "11001"}))
     assert card["submateria_id"] == "FAM01"
     assert card["explicacion"]["titulo"] and card["explicacion"]["norma"]
+
+
+def test_con_puente_la_tarjeta_muestra_las_puertas_del_motor(client):
+    msgs = _events(client, {"text": "Mi esposo y yo queremos divorciarnos", "codigo_dane": "11001",
+                            "hechos": ["estado_vinculo=casados", "quiere=terminar", "acuerdo_en_todo=no"]})
+    card = _card(msgs)
+    r = card["ruta_entiapp"]
+    assert r["puente_desde"] and card["primera_puerta"][0]["codigo"] == r["puerta_1"]
+    assert "NOT" not in [d["codigo"] for d in card["primera_puerta"]]  # sin acuerdo no va a notaría
+    assert card["conciliacion_previa"] == "requisito"
+    assert "entiapp:" in card["fuentes"][-1]["titulo"]  # "Reglas aplicadas: …, entiapp:FX-R09,…"
+    # El puente conserva a dónde ir si no hay acuerdo: sin eso el avance del caso no podría mover la ruta.
+    assert card["si_no_hay_acuerdo"]
+
+
+def test_sin_puente_la_tarjeta_no_cambia():
+    from app.db.local_store import get_store
+    from app.rules.engine import decide
+    from tests.helpers import make_ext
+    relato = "El papá de mi hija no le da la cuota"
+    d = decide(get_store(), make_ext("FAM01"), relato)
+    r = entiapp.ruta("FAM01", relato, entiapp.hechos(relato))
+    assert entiapp.aplicar_puente(d, r, get_store()) == d
+
+
+def test_la_redaccion_no_recibe_la_ruta_del_motor():
+    import inspect
+    from app.llm import client as c
+    assert inspect.getsource(c).count('"ruta_entiapp"') >= 2
+
+
+def test_llevamos_anos_separados_es_un_hecho():
+    assert "separados=si" in entiapp.hechos("Llevamos dos años separados y quiero el divorcio")
+
+
+def test_divorcio_con_el_otro_en_el_exterior_y_sin_acuerdo_va_a_fx14():
+    t = "esposo en españa no kiere divorsio yo en colombia tengo la direcsion de el alla"
+    r = entiapp.ruta("FAM04", t, entiapp.hechos(t))
+    assert r["id_situacion"] == "FX14" and r["puerta_1"] == "CC"
+
+
+def test_casarse_en_el_exterior_no_es_que_el_otro_viva_afuera():
+    assert "el_otro_vive=exterior" not in entiapp.hechos("Me casé en Estados Unidos y quiero saber si el divorcio de allá vale acá")
+
+
+def test_casados_que_viven_aparte_sin_tramite_van_a_fx01():
+    t = "yo con mi marido estamos casados por notaría pero cada quien coge por su lado hace como seis años"
+    r = entiapp.ruta("FAM04", t, entiapp.hechos(t))
+    assert r["id_situacion"] == "FX01" and "quiere=desconocido" in r["hechos_usados"]
+
+
+def test_fuera_de_alcance_del_clasificador_trae_mensaje():
+    al = entiapp.alcance_sin_tramite()
+    assert al.mensaje and al.tramite is None and not al.en_alcance

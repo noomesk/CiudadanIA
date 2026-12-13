@@ -1,6 +1,7 @@
 import taxonomia from "../mocks/taxonomia-guiada.json";
 import { BottomNav } from "../components/BottomNav";
 import { DoorArt } from "../components/DoorArt";
+import { LineasEmergencia } from "../components/LineasEmergencia";
 import { ArrowRow, Button, Eyebrow } from "../components/ui";
 import { openChat } from "../lib/router";
 import { vozSoportada } from "../hooks/useSpeech";
@@ -24,11 +25,14 @@ export function HomeScreen({ onGuided }: Props) {
   return (
     <div className="pb-32">
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1440px] flex-col px-5 pb-10 pt-6 sm:px-10">
-        <Eyebrow>Orientación jurídica gratuita · Colombia</Eyebrow>
+      {/* pb-28: deja libre la franja de la barra inferior fija para que no tape la nota al pie. */}
+      <section className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1440px] flex-col px-5 pb-28 pt-6 sm:px-10 xl:pb-10">
+        {/* Espacios duros: si no cabe, corta en "Orientación jurídica / gratuita · Colombia" y no deja el punto colgando. */}
+        <Eyebrow>Orientación jurídica gratuita · Colombia</Eyebrow>
 
-        <div className="relative flex flex-1 flex-col justify-center py-10 lg:py-0">
-          <DoorArt className="pointer-events-none absolute -right-4 top-2 w-36 animate-float sm:w-52 lg:right-[3%] lg:top-1/2 lg:w-[min(24vw,22rem)] lg:-translate-y-1/2" />
+        <div className="relative flex flex-1 flex-col justify-center py-8 sm:py-10 lg:py-0">
+          {/* En celular la puerta va en el flujo, encima del título (nunca lo tapa); desde sm flota a la derecha. */}
+          <DoorArt className="pointer-events-none -mb-2 w-24 self-end animate-float sm:absolute sm:-right-4 sm:top-2 sm:mb-0 sm:w-40 md:w-52 lg:right-[3%] lg:top-1/2 lg:w-[min(24vw,22rem)] lg:-translate-y-1/2" />
           <h1 className="billboard relative z-10 text-[clamp(3.4rem,10.5vw,9rem)] font-normal leading-[0.92] tracking-[-0.045em]">
             {/* Lectores de pantalla: leen ambos mensajes una sola vez, sin animación. */}
             <span className="sr-only">¿A qué puerta toco? ¿Tienes un problema? Aquí vas a entender a dónde acudir.</span>
@@ -152,9 +156,10 @@ export function HomeScreen({ onGuided }: Props) {
           ¿No sabes a qué puerta tocar? <span className="serif-em">Empecemos.</span>
         </p>
         <p className="mt-6 max-w-lg text-lg text-white/85">
-          Si tu vida o la de alguien corre peligro, te mostramos primero las líneas de emergencia.
+          Si tu vida o la de alguien corre peligro, llama ya a una de estas líneas. Si nos cuentas tu caso, también te las mostramos primero.
         </p>
         <Button variant="light" icon={micIcon} trailing="arrow" onClick={hablar} className="mt-8 min-h-14 px-8 text-base">Contar mi caso</Button>
+        <LineasEmergencia />
       </section>
 
       <BottomNav

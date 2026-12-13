@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     # Observabilidad
     observability_backend: Literal["jsonl", "clickhouse", "none"] = "jsonl"
     events_path: Path = REPO_ROOT / "var" / "events.jsonl"
+    interacciones_path: Path = REPO_ROOT / "var" / "interacciones.jsonl"  # clics del front, en local
     clickhouse_url: str = ""
     clickhouse_user: str = ""
     clickhouse_password: str = ""
@@ -66,6 +67,13 @@ class Settings(BaseSettings):
     # Tablero /monitor (HTTP Basic). Sin contraseña, /monitor responde 404.
     monitor_user: str = "monitor"
     monitor_password: str = ""
+    # Métricas ciudadanas públicas (GET /v1/publico/metricas/*, POST /v1/metricas/eventos)
+    metricas_publicas: bool = True
+    metricas_k_min: int = 5               # k-anonimato: no se publica ningún conteo menor (no baja de 5)
+    metricas_k_proteccion: int = 10       # más alto para protección y violencia
+    metricas_cache_s: int = 60
+    metricas_por_minuto: int = 60         # consultas GET por IP
+    metricas_eventos_por_minuto: int = 60  # eventos del front por IP
     # true: la API no arranca si algún servicio quedó en su alternativa local (ver GET /v1/servicios)
     require_cloud: bool = False
 
