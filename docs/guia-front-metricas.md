@@ -42,9 +42,7 @@ No hace falta reportar los turnos del chat: el backend ya los registra.
 
 ```ts
 // Eventos de métricas ciudadanas (POST /v1/metricas/eventos). De mejor esfuerzo: nunca bloquea ni muestra errores.
-import type { RouteCard } from "./protocol";
-
-const API = import.meta.env.VITE_API_URL as string;
+import { API_URL as API, type RouteCard } from "./protocol";
 
 export type TipoEvento =
   | "clic_mapa" | "clic_sede" | "como_llegar" | "abrir_puertas" | "llamar_linea" | "llamar_sede";
@@ -120,7 +118,7 @@ onClick={() => reportar({ tipo: "llamar_linea", linea: l.numero })}
 reportar({ tipo: "llamar_sede", ...desdeSede(card) });
 ```
 
-Después de `npm run gen:api`, `Office` trae `id` en los tipos. Hasta entonces, `card.sede?.id` puede no existir en el tipo: use `(card.sede as { id?: string } | null)?.id`.
+En `apps/web/src/api/protocol.ts` agregue al tipo `Sede` el campo `id?: string; // desde 1.12.0: Office.id` (o regenere los tipos con `npm run gen:api`). Con una API anterior a 1.12.0 `id` no llega y `desdeSede` manda solo `entidad`.
 
 ## 4. Probarlo
 
