@@ -55,7 +55,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
             return
         inp = orchestrator.PipelineInput(text=text, session_token=token, channel="ws", mode=mode,
                                          **location, **extra)
-        async for msg in orchestrator.run(inp):
+        async for msg in orchestrator.run_safe(inp):
             await _send(ws, msg)
 
     async def run_stt(q: asyncio.Queue[bytes | None]) -> None:

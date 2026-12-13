@@ -141,6 +141,9 @@ async def test_help_office_is_not_presented_as_the_first_door(store):
 @pytest.mark.parametrize("text,ok", [
     ("Eso es ilegal.", False), ("Le conviene demandar.", False), ("Usted va a ganar.", False),
     ("Tiene 20 días hábiles para contestar.", False), ("Usted tiene derecho a que le paguen.", False),
+    ("Le quedan 3 días.", False), ("Le conviene denunciar.", False),
+    ("La entidad tiene 15 días hábiles para responder.", True),
+    ("Le conviene presentar primero una petición escrita a la EPS.", True),
     ("El plazo general es de 20 días.", True), ("Su mamá tiene 82 años.", True),
     ("Si hubo violencia, la Fiscalía recibe la denuncia.", True)])
 def test_forbidden_sentences_are_dropped(text, ok):

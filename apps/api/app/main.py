@@ -1,10 +1,11 @@
 """CiudadanIA · ¿A qué puerta toco? — API."""
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import chat_sse, health, offices, ws
+from app.api import chat_sse, checks, health, offices, ws
 from app.config import get_settings
 from app.db.local_store import get_store
 from app.db.postgres import get_pool
@@ -21,7 +22,10 @@ async def lifespan(_: FastAPI):
         get_pool()    # abre la conexión antes de la primera consulta
     if isinstance(sink := get_sink(), ClickHouseSink):
         sink.start()
+    # Abre las conexiones (Redis, Postgres, Anthropic, ClickHouse) antes de la primera persona
+    warm = asyncio.create_task(checks.run_all(use_cache=False))
     yield
+    warm.cancel()
 
 
 def create_app() -> FastAPI:

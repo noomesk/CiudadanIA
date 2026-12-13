@@ -16,9 +16,12 @@ NORM_RE = re.compile(r"\b(ley|decreto|resolucion)\s+(\d+)\s+de\s+(\d{4})", re.I)
 PHONE_RE = re.compile(r"(?<!\d)(\d[\d\s\-()]{5,}\d)(?!\d)")
 # Guardarraíles (data/guia_respuesta.md y spec 03): orientar sin calificar, aconsejar ni calcular plazos.
 FORBIDDEN_RE = re.compile(
-    r"\b(es|seria|fue) (algo )?(un |una )?(ilegal|delito|estafa|abuso)\b|\blo estafaron\b|\ble conviene\b"
-    r"|\ble recomiendo demandar\b|\bva a (ganar|perder)\b|\bno tiene caso\b|\btiene derecho a que\b"
-    r"|\btiene (hasta |solo )?\d+ (dias|meses)( habiles| calendario)? para\b")
+    r"\b(es|seria|fue) (algo )?(un |una )?(ilegal|delito|estafa|abuso)\b|\blo estafaron\b"
+    # "Le conviene pedir por escrito..." es un paso que Derecho escribió en la taxonomía; la estrategia no
+    r"|\b(le|te) (conviene|recomiendo) (demandar|denunciar|aceptar|no aceptar|firmar|no firmar|ir a juicio)\b"
+    r"|\bva a (ganar|perder)\b|\bno tiene caso\b|\btiene derecho a que\b"
+    # el plazo de la persona no se calcula ni se afirma; el plazo general de la entidad sí se puede decir
+    r"|(^|\busted |\ble )(tiene|quedan?) (hasta |solo )?\d+ (dias|meses)( habiles| calendario)?\b")
 SHORT_LINE_RE = re.compile(r"\b(?:linea|línea)\s+(\d{3})\b", re.I)
 
 

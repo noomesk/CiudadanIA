@@ -1,4 +1,6 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
+
+from app.api.checks import DeepHealth, run_all
 
 from app.config import get_settings
 from app.integrations.redis_store import get_redis
@@ -26,3 +28,12 @@ def health() -> dict:
         "offices": sum(map(len, store.sedes.values())),
         "rules_version": default_rules().version,
     }
+
+
+@router.get("/health/deep", response_model=DeepHealth, responses={503: {"model": DeepHealth}})
+async def health_deep(response: Response) -> DeepHealth:
+    """Llama de verdad a cada servicio externo (resultado guardado 60 s). 503 si alguno falla."""
+    report = await run_all()
+    if report.status != "ok":
+        response.status_code = 503
+    return report

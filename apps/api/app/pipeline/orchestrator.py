@@ -6,6 +6,7 @@ Orden de eventos: status* -> [clarifying_question] -> route_card -> token* -> do
 from __future__ import annotations
 
 import asyncio
+import logging
 import re
 import time
 from collections.abc import AsyncIterator
@@ -32,6 +33,8 @@ from app.schemas.ws import (
 
 _SENTENCE_END = re.compile(r"((?<=[.!?])[ \t]+|\n+)")
 
+
+log = logging.getLogger(__name__)
 
 # Textos neutros de espera (spec 03 R7)
 RECEIVED = StatusMsg(stage="recibido", text="Con mucho gusto. Ya estoy revisando su caso.")
@@ -166,6 +169,19 @@ async def _stream_verified(chunks: AsyncIterator[str], card: RouteCard, stats: d
             yield buf
         else:
             stats["verify_dropped"] += 1
+
+
+async def run_safe(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[BaseModel]:
+    """Lo que usan WS y SSE: pase lo que pase, la conversación termina con `done`."""
+    try:
+        async for msg in run(inp, deps):
+            yield msg
+            if isinstance(msg, DoneMsg):
+                return
+    except Exception as exc:  # noqa: BLE001 - un error inesperado no deja al front esperando
+        log.exception("Error inesperado en el flujo: %s", type(exc).__name__)
+        yield ErrorMsg(code="internal", message=LLM_FAILURE_MESSAGE, fallback="guided_mode")
+    yield DoneMsg()
 
 
 async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[BaseModel]:
