@@ -1370,7 +1370,7 @@
             "type": "string"
           },
           "version": {
-            "default": "1.6.0",
+            "default": "1.6.1",
             "description": "Versión del contrato de la API",
             "title": "Version",
             "type": "string"
@@ -1838,7 +1838,7 @@
   "info": {
     "description": "Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
     "title": "CiudadanIA · ¿A qué puerta toco?",
-    "version": "1.6.0"
+    "version": "1.6.1"
   },
   "openapi": "3.1.0",
   "paths": {

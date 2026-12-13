@@ -138,3 +138,16 @@ def test_ws_emergency_cuts_flow(client):
     card = next(m["card"] for m in msgs if m["type"] == "route_card")
     assert card["submateria_id"] == "EMERGENCIA"
     assert any(l["numero"] == "155" for l in card["emergencia"]["lineas"])
+
+
+def test_violencia_sin_frase_de_peligro_trae_las_lineas_y_la_ruta(client):
+    """Tema de violencia en la familia: la ruta sigue (no es EMERGENCIA) y se ofrecen las líneas para llamar."""
+    with client.websocket_connect("/v1/ws", headers=ORIGIN) as ws:
+        ws.send_text(json.dumps({"type": "start_session"}))
+        ws.receive_text()
+        ws.send_text(json.dumps({"type": "text", "text": "Quiero saber qué hacer por violencia intrafamiliar"}))
+        msgs = _collect_until_done(ws)
+    card = next(m["card"] for m in msgs if m["type"] == "route_card")
+    assert card["submateria_id"] in ("FAM03", "PEN03") and card["primera_puerta"]  # el LLM simulado dice PEN03
+    assert card["emergencia"]["triggered"] is False
+    assert [l["numero"] for l in card["emergencia"]["lineas"]] == ["155", "123"]

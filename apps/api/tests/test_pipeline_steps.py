@@ -36,6 +36,45 @@ def test_triage_child_and_self_harm_lines():
     assert "106" in {l.numero for l in triage.run("ya no quiero vivir").lineas}
 
 
+@pytest.mark.parametrize("relato, linea", [
+    ("Me quiere matar mi pareja, estoy encerrada", "123"),
+    ("Mi expareja me amenazó de muerte", "123"),
+    ("Mi esposo me tiene encerrada en la casa", "123"),
+    ("Mi papá le pega a mi mamá", "155"),
+    ("Mi pareja me golpea y me empujó", "155"),
+    ("El padrastro le pega a mi hija", "141"),
+])
+def test_triage_frases_de_peligro_de_la_prueba_en_produccion(relato, linea):
+    tri = triage.run(relato)
+    assert tri.triggered and linea in {l.numero for l in tri.lineas}
+
+
+def test_triage_amenaza_de_otro_no_es_riesgo_de_la_propia_vida():
+    tri = triage.run("Mi exnovio amenazó con matarme")
+    assert "123" in {l.numero for l in tri.lineas} and "106" not in {l.numero for l in tri.lineas}
+    assert "106" in {l.numero for l in triage.run("a veces pienso matarme").lineas}
+
+
+@pytest.mark.parametrize("relato", ["Se me quemó la nevera cuando se fue la luz", "Me demandaron por una deuda y me amenazan con embargarme",
+                                    "Estoy encerrado en un problema con el banco", "El vecino me pegó la gripa"])
+def test_triage_sin_falsas_alarmas(relato):
+    assert not triage.run(relato).triggered
+
+
+def test_lineas_sin_corte_por_tema_y_por_avisos():
+    fam = triage.lineas_sin_corte("Quiero saber qué hacer por violencia intrafamiliar", "FAM03")
+    assert fam and not fam.triggered and [l.numero for l in fam.lineas] == ["155", "123"]
+    assert all(l.tel_url for l in fam.lineas)
+    assert [l.numero for l in triage.lineas_sin_corte("mi sobrino", "FAM08").lineas] == ["141"]
+    assert triage.lineas_sin_corte("El arrendador no me devuelve el depósito", "CIV01") is None
+    # "me empujó" en el trabajo no corta la ruta (va a la Fiscalía), pero ofrece las líneas
+    jefe = "El jefe de bodega me empujó contra la pared y me amenazó si contaba algo."
+    assert not triage.run(jefe).triggered
+    assert {"155", "123"} <= {l.numero for l in triage.lineas_sin_corte(jefe, "PEN02").lineas}
+    assert not triage.run("Mi esposo me grita y no me deja salir sola").triggered
+    assert [l.numero for l in triage.lineas_sin_corte("Mi esposo me grita y no me deja salir sola", "FAM03").lineas] == ["155", "123"]
+
+
 # 2 · extract
 async def test_extract_with_mock_llm(mock_llm):
     ext = await extract.run(mock_llm, "El papá de mi hijo no paga la cuota de alimentos")
