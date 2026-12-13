@@ -16,6 +16,7 @@ from app.config import get_settings
 from app.db.local_store import LocalStore, get_store
 from app.llm.schemas import ExtractionLLM
 from app.observability import usage
+from app.schemas.caso import AutoridadPropuesta, CasoPropuesta
 from app.schemas.models import Extraction, Photo, PhotoReading, RouteCard
 from app.utils.text import roots
 
@@ -34,6 +35,17 @@ class LLMClient(Protocol):
     async def read_photo(self, photo: Photo) -> PhotoReading: ...
 
     def compose_stream(self, card: RouteCard, relato: str, voice: bool = False, said: str = "") -> AsyncIterator[str]: ...
+
+    async def structure_case(self, consulta: dict, evidencia: dict) -> CasoPropuesta: ...
+
+
+def case_user_text(consulta: dict, evidencia: dict) -> str:
+    """Solo el tema abstraído y la evidencia oficial: nunca el relato."""
+    def block(tag: str, rows: list[dict]) -> str:
+        return f"<{tag}>\n" + "\n".join(json.dumps(x, ensure_ascii=False) for x in rows) + f"\n</{tag}>"
+    return "\n".join([f"<consulta>\n{json.dumps(consulta, ensure_ascii=False)}\n</consulta>",
+                      block("tramites", evidencia.get("tramites", [])), block("paginas", evidencia.get("paginas", [])),
+                      block("normas", evidencia.get("normas", []))])
 
 
 def _user_text(relato: str, answers: list[str]) -> str:
@@ -117,6 +129,24 @@ class AnthropicLLM:
             raise LLMError(f"foto sin lectura (stop_reason={resp.stop_reason})")
         return resp.parsed_output
 
+    async def structure_case(self, consulta: dict, evidencia: dict) -> CasoPropuesta:
+        a = self._anthropic
+        try:
+            resp = await self.client.messages.parse(
+                model=self.model_fast,
+                max_tokens=3000,
+                system=(PROMPTS / "caso.md").read_text(encoding="utf-8"),
+                messages=[{"role": "user", "content": case_user_text(consulta, evidencia)}],
+                output_format=CasoPropuesta,
+            )
+        except (a.APIConnectionError, a.RateLimitError, a.APIStatusError) as exc:
+            usage.fallback("anthropic")
+            raise LLMError(type(exc).__name__) from exc
+        usage.ok("anthropic")
+        if resp.stop_reason == "refusal" or resp.parsed_output is None:
+            raise LLMError(f"caso sin resultado (stop_reason={resp.stop_reason})")
+        return resp.parsed_output
+
     async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
                              said: str = "") -> AsyncIterator[str]:
         a = self._anthropic
@@ -173,6 +203,18 @@ class MockLLM:
 
     async def read_photo(self, photo: Photo) -> PhotoReading:
         return PhotoReading(tipo_documento="documento", asunto_general="un asunto por aclarar")
+
+    async def structure_case(self, consulta: dict, evidencia: dict) -> CasoPropuesta:
+        """Sin modelo: la primera entidad oficial y la primera norma vigente, tal cual."""
+        found = [(x["entidad"], x["url"]) for x in evidencia.get("tramites", []) + evidencia.get("paginas", [])]
+        norm = next((n["titulo"] for n in evidencia.get("normas", []) if not n.get("derogada")), "")
+        tema = consulta.get("busqueda") or "Trámite oficial"
+        return CasoPropuesta(
+            tema=tema.capitalize(), categoria=next(iter(consulta.get("ramas_validas") or {}), ""),
+            palabras_clave=tema.split(), casos_ejemplo=[],
+            autoridades=[AutoridadPropuesta(nombre=e, tipo_entidad="administrativa", para_que_sirve="Atiende este trámite.",
+                                            norma_aplicable=norm, evidencia_url=u) for e, u in found[:1]],
+        )
 
     async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
                              said: str = "") -> AsyncIterator[str]:
