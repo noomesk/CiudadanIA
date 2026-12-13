@@ -145,6 +145,8 @@ export type RouteCard = {
   ruta_entiapp?: RutaEntiapp | null;
   /** Desde 1.9.0: sentencias ancla de la Corte Constitucional para el tema, con enlace oficial. */
   jurisprudencia?: Sentencia[];
+  /** Desde 1.9.0: la persona ya pasó por la primera puerta; `primera_puerta` es la del paso siguiente. */
+  etapa?: "acuerdo_incumplido" | "sin_acuerdo" | null;
 };
 export type Sentencia = { numero: string; fecha?: string; resumen?: string; url: string };
 /** Norma o sentencia oficial (enlace gov.co) que cita una respuesta de seguimiento. */
@@ -244,4 +246,6 @@ export type ExplicarResponse = {
   seccion?: SeccionRuta | null;
   /** Desde 1.9.0: normas y sentencias oficiales que cita la respuesta (preguntas sobre leyes o jurisprudencia). */
   fuentes?: FuenteOficial[];
+  /** Desde 1.9.0: la persona contó que ya pasó por la primera puerta: pedir la ruta otra vez con la pregunta en `answers`. */
+  rehacer_ruta?: boolean;
 };

@@ -47,6 +47,8 @@ class Settings(BaseSettings):
     # que `croma_confianza_min`. Antes era 0,50 fijo y sin Jev nunca se consultaba.
     croma_encaje_min: float = 0.65
     croma_confianza_min: float = 0.80
+    # Sin Jev, un caso ya guardado en la base se usa si se parece al menos esto (coseno de Voyage): así no se vuelve a Croma.
+    base_similitud_min: float = 0.85
     # Preguntas sobre leyes o sentencias en /v1/explicar: Claude consulta Croma por MCP (solo herramientas públicas).
     croma_mcp: bool = True
     croma_mcp_url: str = "https://api.croma.run/mcp"

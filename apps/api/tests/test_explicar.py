@@ -39,7 +39,7 @@ def test_responde_con_la_tarjeta_y_pasa_voz_habla_e_historial(client, monkeypatc
                                           "historial": [{"pregunta": "¿Dónde?", "respuesta": "En el centro."}]})
     assert r.status_code == 200
     assert r.json() == {"respuesta": "Conciliar es sentarse a hablar con un conciliador. Lleve el contrato.",
-                        "nuevo_caso": False, "emergencia": None, "seccion": "conciliacion", "fuentes": []}
+                        "nuevo_caso": False, "emergencia": None, "seccion": "conciliacion", "fuentes": [], "rehacer_ruta": False}
     c = llm.calls[0]
     assert c["pregunta"] == "¿Qué es conciliar?" and c["voice"] and c["habla"] == "paisa; trato: tu"
     assert c["historial"] == [{"pregunta": "¿Dónde?", "respuesta": "En el centro."}]

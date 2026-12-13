@@ -21,6 +21,10 @@ from app.llm import fuentes_mcp
 from app.llm.client import LLMError, get_llm
 from app.llm.fuentes_mcp import FuenteOficial
 from app.llm.schemas import Seccion
+from app.db.local_store import get_store
+from app.integrations.redis_store import digest, get_redis
+from app.utils.text import norm
+from app.pipeline import etapa as avance
 from app.pipeline import triage, verify_log
 from app.schemas.models import RouteCard, TriageResult, Via
 from app.utils.habla import Habla
@@ -63,9 +67,23 @@ class ExplicarResponse(BaseModel):
     fuentes: list[FuenteOficial] = Field(default_factory=list, description=(
         "Desde 1.9.0: normas y sentencias oficiales (enlaces gov.co) que cita la respuesta, cuando la pregunta es sobre "
         "leyes o jurisprudencia y se consultó Croma"))
+    rehacer_ruta: bool = Field(default=False, description=(
+        "Desde 1.9.0: la persona contó que ya pasó por la primera puerta (\"ya concilié y no cumplió\"). El front pide la ruta "
+        "otra vez con la pregunta en `answers` (mismo relato) y muestra la nueva primera puerta"))
     seccion: Seccion | None = Field(default=None, description=(
         "Dónde ve la persona ese dato en \"Tus puertas\": `puertas` (a qué entidad ir), `sede` (dirección, teléfono, horario), "
         "`checklist` (qué llevar, plazo, abogado), `conciliacion` (si hay que conciliar antes) o `explicacion` (qué es su caso)"))
+
+
+RESPUESTAS_TTL_S = 30 * 24 * 3600
+_VACIAS = {"que", "me", "mi", "el", "la", "los", "las", "de", "del", "en", "y", "a", "un", "una", "hay", "es", "lo", "se",
+           "sobre", "para", "por", "con", "caso", "algo", "alguna", "algun", "tengo", "puedo", "dice", "esto", "eso"}
+
+
+def _clave_fuentes(card: RouteCard, pregunta: str, voz: bool) -> str:
+    """Misma pregunta sobre el mismo tema (sin tildes, signos, palabras vacías ni orden) -> la misma respuesta guardada."""
+    palabras = sorted({w for w in re.findall(r"[a-z0-9]+", norm(pregunta)) if w not in _VACIAS})
+    return f"explicar:fuentes:{digest(card.submateria_id, card.etapa or '', voz, ' '.join(palabras))}"
 
 
 def _con_fuentes(card: RouteCard, fuentes: list[FuenteOficial]) -> RouteCard:
@@ -107,9 +125,21 @@ async def explicar(req: ExplicarRequest, request: Request):
         return ExplicarResponse(respuesta=f"Lo que me cuentas es importante. Si estás en peligro ahora, llama ya a {lineas}.",
                                 nuevo_caso=True, emergencia=tri)
 
+    # Avance del caso: la ruta cambia de puerta; no es una pregunta para el modelo.
+    paso = avance.detectar(req.pregunta)
+    if paso and paso != req.card.etapa and (siguientes := avance.puertas_siguientes(get_store(), req.card.si_no_hay_acuerdo)):
+        puertas = " o ".join(p.nombre.split(" (")[0].lower() for p in siguientes)
+        return ExplicarResponse(respuesta=f"Entiendo: {avance.DICHO[paso]}. Entonces tu siguiente puerta es {puertas}. Te actualizo la ruta.",
+                                nuevo_caso=False, rehacer_ruta=True, seccion="puertas")
+
     habla = f"{req.habla or 'neutro'}; trato: {req.trato}"
     llm = get_llm()
     if fuentes_mcp.pide_fuentes(req.pregunta) and fuentes_mcp.disponible() and hasattr(llm, "client"):
+        # Lo que ya se respondió con Croma para este tema se responde de la base, sin volver a buscar.
+        cache, clave = get_redis(), _clave_fuentes(req.card, req.pregunta, req.via != "texto")
+        if cache and (hit := await cache.get_json(clave)):
+            return ExplicarResponse(respuesta=hit["respuesta"], nuevo_caso=False, seccion="explicacion",
+                                    fuentes=[FuenteOficial(**f) for f in hit["fuentes"]])
         try:
             texto, encontradas = await fuentes_mcp.explicar(llm, req.card, req.pregunta,
                                                            [t.model_dump() for t in req.historial[-6:]],
@@ -118,8 +148,10 @@ async def explicar(req: ExplicarRequest, request: Request):
             if req.via != "texto":
                 respuesta = " ".join(_FRASE.split(respuesta)[:4])
             if respuesta:
-                return ExplicarResponse(respuesta=respuesta, nuevo_caso=False, seccion="explicacion",
-                                        fuentes=fuentes_mcp.citadas(respuesta, encontradas))
+                citadas = fuentes_mcp.citadas(respuesta, encontradas)
+                if cache:
+                    await cache.set_json(clave, {"respuesta": respuesta, "fuentes": [f.model_dump() for f in citadas]}, RESPUESTAS_TTL_S)
+                return ExplicarResponse(respuesta=respuesta, nuevo_caso=False, seccion="explicacion", fuentes=citadas)
         except LLMError:
             pass  # sin Croma o sin respuesta: se responde con la tarjeta, como cualquier pregunta
     try:

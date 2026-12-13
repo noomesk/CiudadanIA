@@ -53,3 +53,29 @@ def test_preguntas_que_piden_fuentes():
     assert pide_fuentes("¿Qué ley me protege?") and pide_fuentes("¿hay jurisprudencia?")
     assert pide_fuentes("¿Qué dice la Corte Constitucional?")
     assert not pide_fuentes("¿Dónde queda?") and not pide_fuentes("No entiendo qué es conciliar")
+
+
+def test_sin_jev_se_usa_un_caso_muy_parecido_de_la_base(monkeypatch):
+    import asyncio
+    from app.integrations.croma import Procedure
+    from app.pipeline import contrast as c
+
+    async def sin_jev(*a, **k):
+        return None
+    monkeypatch.setattr(c.jev, "ask", sin_jev)
+    monkeypatch.setattr(get_settings(), "base_similitud_min", 0.85)
+    cerca = Procedure(id="caso:1", nombre="A", entidad="X", url="https://a.gov.co", similitud=0.91)
+    lejos = Procedure(id="caso:2", nombre="B", entidad="Y", url="https://b.gov.co", similitud=0.6)
+    croma = Procedure(id="9", nombre="C", entidad="Z", url="https://c.gov.co")
+    _, procs = asyncio.run(c.official(_ext(), [], [lejos, cerca, croma]))
+    assert [p.id for p in procs] == ["caso:1"]
+
+
+def test_la_misma_pregunta_dicha_distinto_usa_la_misma_respuesta_guardada():
+    from app.api.explicar import _clave_fuentes
+    from app.schemas.models import RouteCard
+    card = RouteCard(submateria_id="SSO01", submateria="Salud", rama="Salud", certeza="alta")
+    a = _clave_fuentes(card, "¿Hay sentencias de la Corte sobre mi caso?", False)
+    assert a == _clave_fuentes(card, "hay sentencias sobre mi caso de la corte", False)
+    assert a != _clave_fuentes(card, "¿Qué ley me respalda?", False)
+    assert a != _clave_fuentes(card.model_copy(update={"submateria_id": "CIV01"}), "¿Hay sentencias de la Corte sobre mi caso?", False)

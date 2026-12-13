@@ -37,9 +37,13 @@ const DATOS = new Set(["cierre", "llevar", "telefono", "horario", "sede", "plazo
 const PELIGRO = /(pega|golpe|mata|amenaz|abus|viol|encerr|peligro|miedo|suicid|morir|hacerme dano|lastim|agred|empuj)/;
 const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-type Opciones = { card: RouteCard | null; habla?: Habla; sessionToken: () => string | undefined; relato: string; explicacion: string };
+type Opciones = {
+  card: RouteCard | null; habla?: Habla; sessionToken: () => string | undefined; relato: string; explicacion: string;
+  /** "Ya concilié y no cumplió": la ruta cambia de puerta; se pide otra vez con esta frase como dato del caso. */
+  onRehacerRuta?: (dato: string, via: Via) => void;
+};
 
-export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opciones) {
+export function useHilo({ card, habla, sessionToken, relato, explicacion, onRehacerRuta }: Opciones) {
   const [turnos, setTurnos] = useState<TurnoHilo[]>([]);
   const [pensando, setPensando] = useState(false);
   // Pregunta por leyes o sentencias en curso: la pantalla dice "Buscando en fuentes oficiales…".
@@ -48,8 +52,8 @@ export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opci
   turnosRef.current = turnos;
   const idRef = useRef(1);
   const pedido = useRef<AbortController | null>(null);
-  const ctx = useRef({ card, habla, sessionToken, explicacion });
-  ctx.current = { card, habla, sessionToken, explicacion };
+  const ctx = useRef({ card, habla, sessionToken, explicacion, onRehacerRuta });
+  ctx.current = { card, habla, sessionToken, explicacion, onRehacerRuta };
 
   // Un caso nuevo empieza un hilo nuevo.
   useEffect(() => {
@@ -72,7 +76,7 @@ export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opci
 
   const preguntar = useCallback(async (pregunta: string, via: Via, donde: Donde): Promise<RespuestaHilo | null> => {
     const q = pregunta.trim();
-    const { card, habla, sessionToken, explicacion } = ctx.current;
+    const { card, habla, sessionToken, explicacion, onRehacerRuta } = ctx.current;
     if (q.length < 2 || !card) return null;
     // El historial va sin la pregunta actual: pares pregunta → respuesta, los más recientes.
     const previos = turnosRef.current;
@@ -101,6 +105,7 @@ export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opci
       if (pedido.current !== ctrl) return null;
       const lineas = r.emergencia?.lineas.length ? { ...card, emergencia: r.emergencia } : undefined;
       const seccion = r.nuevo_caso ? undefined : (r.seccion ?? (local.sinRespuesta ? undefined : local.seccion));
+      if (r.rehacer_ruta) onRehacerRuta?.(q, via);
       return responder({ texto: r.respuesta, seccion, nuevoCaso: r.nuevo_caso, lineas, fuentes: r.fuentes?.length ? r.fuentes : undefined });
     } catch (e) {
       if ((e as Error).name === "AbortError" || pedido.current !== ctrl) return null;
@@ -113,7 +118,15 @@ export function useHilo({ card, habla, sessionToken, relato, explicacion }: Opci
     }
   }, []);
 
-  return { turnos, pensando, buscandoFuentes, preguntar, decir, anotar };
+  /** "Detener": se deja de esperar la respuesta en curso (la persona quiere decir otra cosa). */
+  const cancelar = useCallback(() => {
+    pedido.current?.abort();
+    pedido.current = null;
+    setPensando(false);
+    setBuscandoFuentes(false);
+  }, []);
+
+  return { turnos, pensando, buscandoFuentes, preguntar, decir, anotar, cancelar };
 }
 
 export type Hilo = ReturnType<typeof useHilo>;

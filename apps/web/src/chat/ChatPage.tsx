@@ -58,7 +58,12 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
   }, [state.card?.submateria_id, modoVoz]);
 
   // Un solo hilo de preguntas sobre la ruta para el chat, "Tu situación" y "Tus puertas".
-  const hilo = useHilo({ card, habla: state.habla, sessionToken, relato: state.relato, explicacion: state.text });
+  // "Ya concilié y no cumplió": mismo caso, otra etapa. La ruta se pide de nuevo con ese dato y cambia de puerta.
+  const rehacerRuta = useCallback((dato: string, via: Via) => {
+    answersRef.current = [...answersRef.current, dato];
+    void run(state.relato, answersRef.current, { silent: true, via });
+  }, [run, state.relato]);
+  const hilo = useHilo({ card, habla: state.habla, sessionToken, relato: state.relato, explicacion: state.text, onRehacerRuta: rehacerRuta });
 
   // Hasta dónde llegó la persona en esta ruta: al volver al chat, el botón la lleva de regreso ahí.
   const [visto, setVisto] = useState<"situacion" | "puertas" | null>(null);

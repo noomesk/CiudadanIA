@@ -80,7 +80,13 @@ async def official(ext: Extraction, docs: list[Doc], procs: list[Procedure]) -> 
         "El trámite atiende justo lo que la persona necesita hacer.",
         "El trámite es para otra situación, otro tipo de persona u otro asunto.",
     ) for i, p in enumerate(procs)}
-    answers = await jev.ask(_state(ext), questions) or {}
+    answers = await jev.ask(_state(ext), questions)
+    if answers is None:
+        # Sin Jev: lo que ya está en la base y se parece mucho se usa igual (no hace falta volver a Croma);
+        # lo demás no se muestra, como antes.
+        minimo = get_settings().base_similitud_min
+        cercanos = sorted((p for p in procs if p.similitud is not None and p.similitud >= minimo), key=lambda p: -p.similitud)
+        return [], cercanos[:MAX_OFFICIAL]
 
     def confirmed(prefix: str, items: list) -> list:
         good = sorted(((answers.get(f"{prefix}_{i}", 0.0), i) for i in range(len(items))), reverse=True)

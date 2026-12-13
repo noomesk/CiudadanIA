@@ -404,6 +404,16 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
     setMode("voz");
     mic.start();
   };
+  // "Detener": se calla y deja de esperar la respuesta; no vuelve a escuchar sola (la persona decide qué sigue).
+  const ocupado = voice.speaking || aviso.speaking || buscando;
+  const detener = () => {
+    voice.cancel();
+    aviso.cancel();
+    hilo?.cancelar();
+    avanzarRef.current = false;
+    nuevoPendiente.current = null;
+    if (phase === "listo") setChips(chipsListo());
+  };
   const submitDraft = () => {
     if (!draft.trim()) return;
     const t = draft;
@@ -534,6 +544,19 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         </div>
       </div>
 
+      {ocupado && (
+        <div className="mx-auto flex w-full max-w-[680px] justify-center gap-2 px-4 pb-2 sm:px-6">
+          <button type="button" onClick={detener} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-night shadow transition hover:bg-lime">
+            <Icon name="stop" className="size-4" strokeWidth={2} /> Detener
+          </button>
+          {mic.supported && (
+            <button type="button" onClick={() => { detener(); toggleMic(); }} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 px-5 text-sm font-medium transition hover:bg-white hover:text-night">
+              <Icon name="mic" className="size-4" strokeWidth={1.8} /> Detener y hablar yo
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Caja de texto, siempre visible (Aa la enfoca) */}
       <form className="mx-auto w-full max-w-[680px] px-4 sm:px-6" onSubmit={(e) => { e.preventDefault(); submitDraft(); }}>
           <div className="flex items-end gap-2 rounded-[1.5rem] bg-white/10 p-2 focus-within:ring-2 focus-within:ring-lime">
@@ -557,7 +580,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         <BarBtn label="Empezar de nuevo" icon="refresh" onClick={() => setConfirmReset(true)} />
         <BarBtn label="Escribir" text="Aa" on={mode === "texto"} onClick={() => { setMode("texto"); inputRef.current?.focus(); }} />
         {mic.supported && (
-          <button onClick={toggleMic} aria-pressed={mic.listening} aria-label={mic.listening ? "Pausar el micrófono" : "Hablar"}
+          <button onClick={toggleMic} aria-pressed={mic.listening} aria-label={mic.listening ? "Pausar el micrófono" : ocupado ? "Interrumpir y hablar" : "Hablar"}
           className={`relative grid size-16 place-items-center rounded-full transition disabled:opacity-35 ${mic.listening ? "bg-flame text-white" : "bg-lime text-night hover:bg-lime-strong"}`}>
           {mic.listening && <span className="absolute inset-0 rounded-full bg-flame animate-pulse-ring" aria-hidden="true" />}
           <Icon name={mic.listening ? "stop" : "mic"} className="relative size-7" strokeWidth={1.8} />

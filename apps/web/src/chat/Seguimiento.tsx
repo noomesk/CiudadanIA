@@ -137,6 +137,9 @@ export function Seguimiento({ card, onUbicacion, hilo, donde, habla, modoVoz, on
     setDraft("");
     void preguntar(t, false);
   };
+  // "Detener": se calla y deja de esperar la respuesta; el micrófono no se abre solo.
+  const ocupado = voice.speaking || aviso.speaking || hilo.pensando;
+  const detener = () => { voice.cancel(); aviso.cancel(); hilo.cancelar(); nuevoPendiente.current = null; };
   const estado = mic.listening ? "Te escucho…" : hilo.pensando ? (hilo.buscandoFuentes ? "Buscando en fuentes oficiales…" : "Buscando en tu ruta…") : voice.speaking ? "Hablando…" : "";
 
   return (
@@ -211,10 +214,17 @@ export function Seguimiento({ card, onUbicacion, hilo, donde, habla, modoVoz, on
             <input id="seguimiento-input" value={draft} onChange={(e) => setDraft(e.target.value)} onFocus={() => setAbierto(true)} maxLength={500}
               placeholder={estado || "¿Dudas? Pregúntame"} autoComplete="off"
               className="min-h-12 min-w-0 flex-1 rounded-full bg-white/10 px-4 text-white outline-none placeholder:text-white/60 focus:ring-2 focus:ring-lime" />
-            <button type="submit" disabled={!draft.trim() || hilo.pensando} aria-label="Enviar pregunta"
-              className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-night disabled:opacity-35">
-              <Icon name="arrow" className="size-5" strokeWidth={1.8} />
-            </button>
+            {ocupado && !draft.trim() ? (
+              <button type="button" onClick={detener} aria-label="Detener" title="Detener"
+                className="grid size-12 shrink-0 place-items-center rounded-full bg-flame text-white">
+                <Icon name="stop" className="size-5" strokeWidth={2} />
+              </button>
+            ) : (
+              <button type="submit" disabled={!draft.trim() || hilo.pensando} aria-label="Enviar pregunta"
+                className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-night disabled:opacity-35">
+                <Icon name="arrow" className="size-5" strokeWidth={1.8} />
+              </button>
+            )}
           </form>
         </div>
       </div>

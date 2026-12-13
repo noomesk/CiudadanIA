@@ -842,6 +842,12 @@
             "title": "Nuevo Caso",
             "type": "boolean"
           },
+          "rehacer_ruta": {
+            "default": false,
+            "description": "Desde 1.9.0: la persona contó que ya pasó por la primera puerta (\"ya concilié y no cumplió\"). El front pide la ruta otra vez con la pregunta en `answers` (mismo relato) y muestra la nueva primera puerta",
+            "title": "Rehacer Ruta",
+            "type": "boolean"
+          },
           "respuesta": {
             "description": "Lista para mostrar o leer en voz alta",
             "title": "Respuesta",
@@ -1261,6 +1267,23 @@
             "title": "Estado Validacion",
             "type": "string"
           },
+          "etapa": {
+            "anyOf": [
+              {
+                "enum": [
+                  "acuerdo_incumplido",
+                  "sin_acuerdo"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Desde 1.9.0: la persona contó que ya pasó por la primera puerta (\"ya concilié y no cumplió\", \"no hubo acuerdo\"). `primera_puerta` es entonces la del paso siguiente (la de `si_no_hay_acuerdo`) y la anterior pasa a `otras_puertas`",
+            "title": "Etapa"
+          },
           "explicacion": {
             "anyOf": [
               {
@@ -1448,6 +1471,7 @@
           "notas",
           "preguntas",
           "fuentes",
+          "etapa",
           "jurisprudencia",
           "sede",
           "remitir_a_persona",
