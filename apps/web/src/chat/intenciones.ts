@@ -1,19 +1,22 @@
-import type { RouteCard } from "../api/protocol";
-import { concDetail, conciliation, isEmergencia } from "./ruta";
+import type { RouteCard, SeccionRuta } from "../api/protocol";
+import { concDetail, conciliation, hayLineas } from "./ruta";
 
 /**
- * Preguntas de seguimiento sobre la ruta que ya se mostró ("¿qué llevo?", "¿dónde queda?"…).
+ * Respuestas inmediatas a preguntas de seguimiento sobre la ruta ("¿qué llevo?", "¿dónde queda?"…),
+ * armadas SOLO con los campos de la tarjeta (taxonomía y reglas, nunca la IA). Si el dato no está,
+ * se dice que no lo tenemos.
  *
- * Mientras el backend no tenga un endpoint de seguimiento, la respuesta se arma aquí SOLO con
- * los campos de la tarjeta (que vienen de la taxonomía y de reglas, nunca de la IA) y con la
- * explicación que ya mandó el backend. No se inventa nada: si el dato no está en la tarjeta,
- * se dice que no lo tenemos. Ver `api/seguimiento.ts` para el cambio al endpoint.
+ * `useHilo` las usa para los datos exactos (dirección, teléfono, horario, qué llevar…), que salen al
+ * instante; lo que pide explicar ("no entiendo", "explícamelo más fácil") va a POST /v1/explicar,
+ * y estas respuestas quedan de respaldo si la API no responde.
  */
 
 /** Sección de "Tus puertas" relacionada con la respuesta, para llevar ahí a la persona. */
-export type Seccion = "sede" | "checklist" | "conciliacion" | "puertas" | "explicacion";
+export type Seccion = SeccionRuta;
 
 export type Respuesta = {
+  /** Qué regla respondió (para decidir si basta o hay que preguntarle a la API). */
+  intencion?: string;
   /** Texto para mostrar (y leer en voz alta). */
   texto: string;
   seccion?: Seccion;
@@ -51,7 +54,7 @@ const LISTA: Intencion[] = [
     id: "emergencia",
     re: /\b(linea|llamo|llamar|urgencia|emergencia|peligro|policia|123|155)\b/,
     responder: ({ card }) => {
-      if (!isEmergencia(card)) return null;
+      if (!hayLineas(card)) return null;
       const ls = card.emergencia!.lineas.map((l) => `la línea ${l.numero}${l.descripcion ? ` (${minus(l.descripcion)})` : ""}`);
       return { texto: `Primero comunícate con ${lista(ls)}. Están en la parte de arriba de la pantalla.`, seccion: "puertas" };
     },
@@ -170,7 +173,7 @@ const INTENCIONES = ORDEN.map((id) => LISTA.find((i) => i.id === id)!);
 /** Resumen de la ruta en pocas frases, en el orden en que la persona debe actuar. */
 export function resumen({ card }: Contexto): string {
   const partes: string[] = [];
-  if (isEmergencia(card)) partes.push(`Primero comunícate con la ${card.emergencia!.lineas.map((l) => `línea ${l.numero}`).join(" o la ")}.`);
+  if (hayLineas(card)) partes.push(`Primero comunícate con la ${card.emergencia!.lineas.map((l) => `línea ${l.numero}`).join(" o la ")}.`);
   if (card.paso_previo) partes.push(`Primero: ${minus(punto(card.paso_previo))}`);
   if (card.primera_puerta.length) partes.push(`${card.paso_previo ? "Después" : "Tu primera puerta es"}: ${puertas(card)}.`);
   if (card.sede?.direccion) partes.push(`Queda en ${card.sede.direccion}.`);
@@ -185,7 +188,7 @@ export function responderLocal(pregunta: string, ctx: Contexto): Respuesta {
   for (const i of INTENCIONES) {
     if (!i.re.test(n)) continue;
     const r = i.responder(ctx);
-    if (r) return r;
+    if (r) return { ...r, intencion: i.id };
   }
   return {
     texto: "Eso no lo tengo en tu ruta. Puedo decirte qué llevar, dónde queda, el teléfono, el horario, si hay que conciliar o qué otras opciones tienes. Si es otro problema, cuéntamelo y busco otra ruta.",

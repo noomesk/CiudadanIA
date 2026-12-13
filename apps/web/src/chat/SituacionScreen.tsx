@@ -95,7 +95,7 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, se
         )}
       </div>
       <p className="px-2 pt-2 text-center text-sm text-muted">EntiApp no da asesoría legal ni califica conductas: te dice a qué puerta ir.</p>
-      <Seguimiento card={card} {...seguir} intro={`${leer} Para ver a dónde ir, di: ver mis opciones.`}
+      <Seguimiento {...seguir} donde="situacion" intro={`${leer} Para ver a dónde ir, di: ver mis opciones.`}
         comandos={A_PUERTAS.map((patron) => ({ patron, accion: onNext }))} siguiente={{ label: "Ver mis opciones", onClick: onNext }} />
     </div>
   );

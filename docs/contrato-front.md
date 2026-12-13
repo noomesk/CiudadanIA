@@ -119,16 +119,15 @@ Campos opcionales que el front acepta y la API no manda: `tipo_ruta` y `explicac
 front usa lo de arriba. Con datos de ejemplo (sin `telefonos`), el front normaliza el teléfono con
 `src/lib/telefono.ts` (plan de la CRC).
 
-## Preguntas de seguimiento (continuar la conversación)
+## Preguntas de seguimiento: un solo hilo (continuar la conversación)
 
-Con la ruta ya mostrada, la persona puede seguir preguntando, por voz o por texto, desde el chat, desde "Tu situación" y desde "Tus puertas" (botón **Pregúntame** junto al título y botón **Volver al chat**). Todo queda en la misma conversación del asistente, que se mantiene en memoria al cambiar de pantalla.
+Con la ruta ya mostrada, la persona sigue conversando, por voz o por texto, en el chat, en "Tu situación" y en "Tus puertas", y todo queda en **un solo hilo** (`src/chat/useHilo.ts`, en memoria; se reinicia con un caso nuevo).
 
-- **Hoy (sin endpoint):** `src/chat/seguimiento.ts` responde en el navegador solo con los campos de la tarjeta (`que_llevar`, `sede`, `conciliacion_previa`/`requisito_previo`/`conciliacion`, `plazo`, `abogado`, `en_linea`, `otras_puertas`, `si_no_hay_acuerdo`, `normas`, `primera_puerta[].que_atiende`/`rol`). Si el dato no está, lo dice; si la pregunta no encaja, ofrece "Es otro problema: buscar ruta", que manda un turno nuevo a `/v1/chat/stream`. No se usa IA ni se inventa contenido.
-- **Cuando exista el endpoint:** `src/api/seguimiento.ts` lo llama si `VITE_SEGUIMIENTO_API=true` (y la API real está activa). Propuesta, pendiente del contrato del backend:
-  - `POST /v1/chat/seguimiento` con `{ pregunta, submateria_id, session_token?, via? }`
-  - Respuesta `{ texto, seccion? }`, donde `seccion` es `sede`, `checklist`, `conciliacion`, `puertas` o `explicacion` (para llevar a esa parte de la pantalla).
-  - No se envía el relato ni la tarjeta. Si responde con error o tarda más de 12 s, el front responde con la tarjeta.
-- Las respuestas se leen en voz alta cuando la persona preguntó por voz (`via: "voz_tiempo_real"`).
+- **En el chat** (`AsistenteScreen`): con la ruta lista, lo que escriba o diga es una pregunta sobre su ruta. Debajo hay accesos ("Tu puerta", "Dónde queda", "Qué llevar", "¿Conciliar antes?", "Tu caso") que abren **tarjetas pequeñas** en el chat (`src/chat/TarjetasChat.tsx`): sede con "Cómo llegar" y "Llamar", lista para marcar (la misma de "Tus puertas"), conciliación y caso. Cada respuesta con `seccion` trae su tarjeta y el enlace "Ver en mis opciones". Por voz: "ver mis opciones", "ver mi situación", "contar otro problema".
+- **En "Tu situación" y "Tus puertas"** (`src/chat/Seguimiento.tsx`): barra fija con **Chat** (volver al chat), micrófono y caja de texto. El panel muestra el hilo completo. En "Tus puertas" la respuesta desplaza la pantalla a su parte (`id` = `puertas`, `sede`, `checklist`, `conciliacion`, `explicacion`); en "Tu situación" ofrece "Verlo en mis opciones". Por voz: "volver al chat", "ver mis opciones", "volver a mi situación".
+- **Voz:** si la persona habla, la app responde con la voz del PC (`POST /v1/voz`, con la `habla` de la ruta) y vuelve a abrir el micrófono; al cambiar de pantalla dice lo esencial y sigue escuchando. Al volver al chat: "Aquí sigo con tu caso…".
+- **Quién responde:** los datos exactos se responden al instante con la tarjeta (`src/chat/intenciones.ts`, sin IA). Lo que pide explicar, o trae palabras de miedo o agresión, va a `POST /v1/explicar` (contrato §4.9), que responde solo con la tarjeta, marca `nuevo_caso`, sugiere la `seccion` y responde con las líneas si hay peligro. Si falla, se responde con la tarjeta lo que se pueda.
+- **Caso nuevo:** si la pregunta cuenta otro problema, el asistente lo dice en una frase y lo orienta como un caso nuevo.
 
 ## Privacidad (§10)
 

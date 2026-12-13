@@ -264,13 +264,33 @@ export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: Route
   );
 }
 
+/**
+ * Casillas de "Qué llevar", guardadas solo en el teléfono. La misma lista se marca en el chat y en
+ * "Tus puertas": un evento avisa a las demás copias.
+ */
+export function useChecklist(card: RouteCard) {
+  const key = `entiapp.checklist.${card.submateria_id}`;
+  const leer = (): number[] => { try { return JSON.parse(localStorage.getItem(key) ?? "[]"); } catch { return []; } };
+  const [checked, setChecked] = useState<number[]>(leer);
+  useEffect(() => {
+    setChecked(leer());
+    const sync = (e: Event) => { if ((e as CustomEvent<string>).detail === key) setChecked(leer()); };
+    window.addEventListener("entiapp-checklist", sync);
+    return () => window.removeEventListener("entiapp-checklist", sync);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  const toggle = (i: number) => {
+    const next = checked.includes(i) ? checked.filter((x) => x !== i) : [...checked, i];
+    setChecked(next);
+    try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* sin espacio: queda en pantalla */ }
+    window.dispatchEvent(new CustomEvent("entiapp-checklist", { detail: key }));
+  };
+  return { checked, toggle };
+}
+
 /** Checklist de qué llevar: las casillas quedan guardadas solo en el teléfono. */
 export function Checklist({ card, id }: { card: RouteCard; id?: string }) {
-  const key = `entiapp.checklist.${card.submateria_id}`;
-  const [checked, setChecked] = useState<number[]>(() => {
-    try { return JSON.parse(localStorage.getItem(key) ?? "[]"); } catch { return []; }
-  });
-  useEffect(() => { localStorage.setItem(key, JSON.stringify(checked)); }, [key, checked]);
+  const { checked, toggle } = useChecklist(card);
   const conc = conciliation(card.conciliacion_previa);
   if (!card.que_llevar.length) return null;
   return (
@@ -284,7 +304,7 @@ export function Checklist({ card, id }: { card: RouteCard; id?: string }) {
               <li key={i} className="border-t border-night/10 first:border-t-0">
                 <label className="flex cursor-pointer items-start gap-3 py-3">
                   <input type="checkbox" className="mt-0.5 size-6 shrink-0 accent-night" checked={on}
-                    onChange={() => setChecked((s) => (on ? s.filter((x) => x !== i) : [...s, i]))} />
+                    onChange={() => toggle(i)} />
                   <span className={on ? "text-muted line-through" : ""}>{item}</span>
                 </label>
               </li>

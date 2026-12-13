@@ -1,4 +1,4 @@
-import type { Foto, Via } from "../api/protocol";
+import type { Foto, SeccionRuta, Via } from "../api/protocol";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LocationSheet } from "../components/LocationSheet";
 import { useOrientation } from "../hooks/useOrientation";
@@ -8,6 +8,7 @@ import { AsistenteScreen } from "./AsistenteScreen";
 import { PuertasScreen } from "./PuertasScreen";
 import { SituacionScreen } from "./SituacionScreen";
 import { isEmergencia, sedeFor } from "./ruta";
+import { useHilo } from "./useHilo";
 
 type Props = {
   hash: string;
@@ -45,6 +46,28 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, [step]);
 
+  // Un solo hilo de preguntas sobre la ruta para el chat, "Tu situación" y "Tus puertas".
+  const hilo = useHilo({ card, habla: state.habla, sessionToken, relato: state.relato, explicacion: state.text });
+
+  // Hasta dónde llegó la persona en esta ruta: al volver al chat, el botón la lleva de regreso ahí.
+  const [visto, setVisto] = useState<"situacion" | "puertas" | null>(null);
+  useEffect(() => {
+    if (!state.card) setVisto(null);
+    else if (step === "puertas") setVisto("puertas");
+    else if (step === "situacion") setVisto((v) => v ?? "situacion");
+  }, [step, state.card]);
+
+  const toChat = useCallback(() => navigate("/chat"), []);
+  const irA = useCallback((dest: "situacion" | "puertas") => navigate(`/chat#${dest}`), []);
+  // Llevar a una parte de "Tus puertas": si hace falta, cambia de pantalla y luego desplaza.
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  const irSeccion = useCallback((s: SeccionRuta) => {
+    const cambia = stepRef.current !== "puertas";
+    if (cambia) navigate("/chat#puertas");
+    setTimeout(() => document.getElementById(s)?.scrollIntoView({ behavior: "smooth", block: "start" }), cambia ? 400 : 60);
+  }, []);
+
   // Al elegir o cambiar la ubicación en "Tus puertas", se pide de nuevo la ruta para traer la sede que corresponde.
   const lastUbicacion = useRef(ubicacion);
   useEffect(() => {
@@ -61,7 +84,7 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
   const close = () => { reset(); navigate("/"); };
   const restart = () => { reset(); setNuevoRelato(null); setChatKey((k) => k + 1); navigate("/chat", null, true); };
   const notMine = restart;
-  const seguir = { habla: state.habla, sessionToken, modoVoz, onModoVoz, onNuevoCaso };
+  const seguir = { hilo, habla: state.habla, modoVoz, onModoVoz, onNuevoCaso, onChat: toChat, onIrSeccion: irSeccion };
 
   return (
     <>
@@ -74,19 +97,27 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
           reset={reset}
           initialRelato={entry?.relato}
           startWithVoice={entry?.voz}
-          onListo={() => navigate(card && isEmergencia(card) ? "/chat#puertas" : "/chat#situacion")}
+          onListo={() => irA(visto === "puertas" || (card && isEmergencia(card)) ? "puertas" : "situacion")}
+          onIr={irA}
+          card={card}
+          hilo={hilo}
+          visto={visto}
+          activo={step === "asistente"}
+          onIrSeccion={irSeccion}
+          onUbicacion={() => setSheet(true)}
           onClose={close}
           onTemas={() => { reset(); navigate("/#temas"); }}
           a11y={a11y}
           onToggleA11y={onToggleA11y}
           onModoVoz={onModoVoz}
+          modoVoz={modoVoz}
           nuevoRelato={nuevoRelato}
         />
       </div>
 
       {step === "situacion" && card && (
         <SituacionScreen card={card} onNext={() => navigate("/chat#puertas")} onNotMine={notMine}
-          onBack={() => navigate("/chat")} onRestart={restart} seguir={seguir} />
+          onBack={toChat} onRestart={restart} seguir={seguir} />
       )}
 
       {step === "puertas" && card && (

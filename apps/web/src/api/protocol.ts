@@ -223,12 +223,18 @@ export type ExplicarRequest = {
   historial?: TurnoExplicar[];
   via?: Via;
   habla?: Habla;
+  /** Cómo tratar a la persona; la app le habla de "tú". */
+  trato?: "usted" | "tu" | "sumerce";
   session_token?: string;
 };
+/** Parte de "Tus puertas" donde se ve el dato (para llevar ahí a la persona). */
+export type SeccionRuta = "puertas" | "sede" | "checklist" | "conciliacion" | "explicacion";
 export type ExplicarResponse = {
   respuesta: string;
   /** La pregunta cuenta otro problema: se manda como relato nuevo al asistente. */
   nuevo_caso: boolean;
   /** Si la pregunta muestra peligro: las líneas para llamar. */
   emergencia?: RouteCard["emergencia"];
+  /** Desde 1.8.0: dónde ve la persona ese dato en "Tus puertas". */
+  seccion?: SeccionRuta | null;
 };

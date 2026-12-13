@@ -516,7 +516,7 @@ Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y
 | `historial` | no | Hasta 6 pares anteriores de esta conversación, los más recientes al final (`pregunta` ≤ 500, `respuesta` ≤ 1.500). Sin la pregunta actual |
 | `via` | no | `texto` (por defecto) o `voz_tiempo_real` / `nota_voz` si la respuesta se va a escuchar: así llega en 1 a 4 frases cortas |
 | `habla` | no | La `habla` del último `route_card` (§4.8) |
-| `trato` | no | `usted` (por defecto), `tu` o `sumerce` |
+| `trato` | no | `usted` (por defecto), `tu` o `sumerce`. El front de noomesk manda `tu`, como habla el resto de la app |
 | `session_token` | no | El de la sesión, si hay |
 
 #### Respuesta 200
@@ -525,7 +525,8 @@ Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y
 {
   "respuesta": "Conciliar es sentarse con la otra persona, con alguien neutral que los ayuda a llegar a un acuerdo…",
   "nuevo_caso": false,
-  "emergencia": null
+  "emergencia": null,
+  "seccion": "conciliacion"
 }
 ```
 
@@ -533,6 +534,7 @@ Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y
 |---|---|
 | `respuesta` | Mostrarla y, en modo voz, leerla con `POST /v1/voz` (con la misma `habla`) y reabrir el micrófono al terminar |
 | `nuevo_caso` | `true` si la pregunta cuenta **otro** problema ("y además mi jefe no me paga"): diga la respuesta (una frase corta) y mande la pregunta como relato nuevo a `POST /v1/chat/stream` |
+| `seccion` | Desde 1.8.0. Dónde ve la persona ese dato en "Tus puertas": `puertas` (a qué entidad ir), `sede` (dirección, teléfono, horario), `checklist` (qué llevar, plazo, abogado), `conciliacion` o `explicacion` (qué es su caso). `null` si no aplica o es un caso nuevo. Úsela para desplazar la pantalla a esa parte o mostrar su tarjeta en el chat |
 | `emergencia` | Si la pregunta muestra peligro claro ("me quiere matar"): llega un `TriageResult` (§7.6) con `lineas`, la respuesta es fija ("Si estás en peligro ahora, llama ya a la línea…"), no pasa por el modelo y `nuevo_caso` es `true`. Muestre el aviso con los botones de llamar |
 
 #### Errores
@@ -543,7 +545,7 @@ Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y
 | 429 | Más de 20 preguntas por minuto desde la misma IP | Mostrar `detail` |
 | 503 | El modelo no respondió o ninguna frase pasó la verificación | Mostrar `detail` (sugiere consultorio jurídico, personería o Defensoría) y dejar volver a preguntar |
 
-El front de noomesk ya lo usa en `chat/Seguimiento.tsx` (barra fija "¿Tienes dudas? Pregúntame" con micrófono, preguntas rápidas y comandos de voz como "ver mis opciones").
+En el front de noomesk (`chat/useHilo.ts`) hay un solo hilo de preguntas para el chat, "Tu situación" y "Tus puertas". Los datos exactos (dirección, teléfono, horario, qué llevar, plazo, abogado) se responden al instante con la tarjeta (`chat/intenciones.ts`, sin IA); lo que pide explicar, o trae palabras de miedo o agresión, va a este endpoint. Si el endpoint falla, se responde con la tarjeta lo que se pueda.
 
 ## 5. Mensajes del servidor
 
