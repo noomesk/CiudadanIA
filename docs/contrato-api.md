@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.3.0
+# Contrato de la API · versión 1.4.0
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -202,7 +202,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 `200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
 
 ```
-data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.3.0"}
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.4.0"}
 
 data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
 
@@ -490,13 +490,98 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 |---|---|
 | `nombre`, `tipo` | Nombre y código de puerta |
 | `direccion`, `municipio` | Para mostrar |
-| `telefono` | Puede traer varios números y extensiones en un solo texto: para "Llamar", tome el primer número (solo dígitos) |
+| `telefono` | Texto de la fuente, tal cual (puede traer varios números, extensiones e indicativos viejos). Para mostrar como respaldo; **para los botones use `telefonos`** |
+| `telefonos` | `Telefono[]` (§7.4.1): hasta 3 números listos para marcar. Vacía si el texto no trae un número que se pueda interpretar con seguridad: entonces no pinte el botón Llamar |
 | `correo`, `horario` | Pueden venir vacíos |
+| `correo_url` | `mailto:` del primer correo válido, en minúscula. Vacío si no hay |
 | `lat`, `lon` | Coordenadas o `null` |
-| `mapa_url` | Enlace listo para "Cómo llegar" (Google Maps). Vacío si no hay coordenadas |
+| `mapa_url` | Ver el lugar en Google Maps (igual a `como_llegar.ver_mapa`) |
+| `como_llegar` | `ComoLlegar` (§7.4.2): rutas en carro, transporte público, a pie, bicicleta y Waze. `null` si no hay ni coordenadas ni dirección |
+| `vcard` | Tarjeta de contacto vCard 3.0 (texto) para "Agregar a contactos". Si viene vacía, no pinte el botón |
 | `distancia_km` | Solo si se envió `lat`/`lon`; si no, `null` |
 | `nota` | Mostrar si no está vacía. Ejemplos: "Hay 94 sedes en su municipio: comparta su ubicación para ver la más cercana." Si empieza por "Esta sede es de otra puerta", la sede no es de la primera puerta |
 | `fuente` | De dónde sale el dato |
+
+#### 7.4.1 `Telefono`
+
+Normalizado con el plan de marcación de la CRC (vigente desde el 1-dic-2021): los fijos son de 10 dígitos `60X` + 7 (el indicativo viejo de un dígito es la `X`: `(571)5941000` → `(601) 594 1000`), los celulares `3XX` de 10 dígitos y las líneas gratuitas `01 8000`. Lo que no se puede interpretar con seguridad se descarta; el texto original sigue en `telefono`.
+
+| Campo | Qué es |
+|---|---|
+| `texto` | Para mostrar: `(601) 594 1000 ext. 67520`, `300 123 4567`, `01 8000 912 345` |
+| `marcar` | `+57` y 10 dígitos (fijo o celular), `018000…` o línea corta (`123`) |
+| `ext` | Extensión, solo dígitos; vacía si no hay |
+| `tipo` | `fijo`, `celular`, `linea_gratuita` o `corto` |
+| `tel_url` | Enlace del botón **Llamar**: `tel:+576015941000` o `tel:+576015941000,67520` (la coma hace que el teléfono marque la extensión después de contestar) |
+| `whatsapp_url` | `https://wa.me/57…` solo en celulares; `null` en los demás. Que el número sea celular no garantiza que la entidad atienda por WhatsApp: rotule el botón "WhatsApp (si lo atienden)" o similar |
+
+#### 7.4.2 `ComoLlegar`
+
+Los enlaces **no llevan el origen**: la app de mapas usa la ubicación del teléfono, así que la API nunca la conoce. Abra los enlaces en pestaña nueva (en el celular abren la app de Google Maps o Waze si está instalada).
+
+| Campo | Qué es |
+|---|---|
+| `precision` | `exacta` (punto oficial de la sede), `cuadra` (la cuadra o un punto cercano), `aproximada` (solo el municipio; la ruta usa la dirección escrita) o `direccion` (sin coordenadas; la ruta usa la dirección escrita) |
+| `nota` | Advertencia para mostrar junto a los botones; vacía si la ubicación es exacta |
+| `ver_mapa` | Ver el lugar en Google Maps |
+| `carro`, `transporte_publico`, `a_pie`, `bicicleta` | Ruta en Google Maps con ese modo (en Bogotá, transporte público incluye TransMilenio y SITP) |
+| `waze` | Navegar con Waze |
+
+Ejemplo real (la sede del ejemplo de §7.8):
+
+```json
+"telefonos": [{"texto": "(601) 594 1000", "marcar": "+576015941000", "ext": "", "tipo": "fijo",
+               "tel_url": "tel:+576015941000", "whatsapp_url": null}],
+"correo_url": "mailto:ccbsalitre@ccb.org.co",
+"como_llegar": {"precision": "exacta", "nota": "",
+  "ver_mapa": "https://www.google.com/maps/search/?api=1&query=4.685444%2C-74.055489",
+  "carro": "https://www.google.com/maps/dir/?api=1&destination=4.685444%2C-74.055489&travelmode=driving",
+  "transporte_publico": "https://www.google.com/maps/dir/?api=1&destination=4.685444%2C-74.055489&travelmode=transit",
+  "a_pie": "https://www.google.com/maps/dir/?api=1&destination=4.685444%2C-74.055489&travelmode=walking",
+  "bicicleta": "https://www.google.com/maps/dir/?api=1&destination=4.685444%2C-74.055489&travelmode=bicycling",
+  "waze": "https://waze.com/ul?ll=4.685444,-74.055489&navigate=yes"},
+"vcard": "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:CENTRO DE ARBITRAJE Y CONCILIACIÓN DE BOGOTÁ\r\n…\r\nTEL;TYPE=WORK,VOICE:+576015941000\r\nEMAIL;TYPE=WORK:ccbsalitre@ccb.org.co\r\nADR;TYPE=WORK:;;Avenida Calle 26 # 68D-35 Piso 8;BOGOTÁ;;;Colombia\r\nNOTE:Horario: Lunes a viernes de 8:00 a. m. a 5:00 p. m.\r\nEND:VCARD\r\n"
+```
+
+#### 7.4.3 Botones de contacto (ejemplo para el front)
+
+```tsx
+function AccionesSede({ sede }: { sede: Office }) {
+  const ruta = sede.como_llegar;
+  const guardarContacto = () => {
+    const url = URL.createObjectURL(new Blob([sede.vcard], { type: "text/vcard" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: `${sede.nombre}.vcf` });
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  return (
+    <>
+      {sede.telefonos.map((t) => (
+        <span key={t.tel_url}>
+          <a href={t.tel_url}>Llamar {t.texto}</a>
+          {t.whatsapp_url && <a href={t.whatsapp_url} target="_blank" rel="noopener">WhatsApp</a>}
+        </span>
+      ))}
+      {sede.correo_url && <a href={sede.correo_url}>Escribir correo</a>}
+      {ruta && (
+        <>
+          {ruta.nota && <p>{ruta.nota}</p>}
+          <a href={ruta.transporte_publico} target="_blank" rel="noopener">En transporte público</a>
+          <a href={ruta.a_pie} target="_blank" rel="noopener">A pie</a>
+          <a href={ruta.carro} target="_blank" rel="noopener">En carro</a>
+          <a href={ruta.bicicleta} target="_blank" rel="noopener">En bicicleta</a>
+          <a href={ruta.waze} target="_blank" rel="noopener">Waze</a>
+        </>
+      )}
+      <button onClick={guardarContacto}>Agregar a contactos</button>
+    </>
+  );
+}
+```
+
+- Si `telefonos` viene vacía, no pinte "Llamar" (muestre `telefono` como texto si no está vacío).
+- Con `precision` `aproximada` o `direccion`, muestre la `nota` **antes** de los botones de ruta.
+- Las mismas reglas valen para los centros de conciliación (§7.5) y las líneas de emergencia (§7.6).
 
 ### 7.5 `ConciliacionInfo`
 
@@ -504,7 +589,7 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 |---|---|
 | `requisito` | `requisito`, `opcional` o `depende` (igual a `conciliacion_previa`) |
 | `municipio` | Municipio de la búsqueda |
-| `gratuitos` | Hasta 3 `CentroConciliacion` (`nombre`, `tipo`, `gratuito`, `direccion`, `telefono`, `correo`), gratuitos primero |
+| `gratuitos` | Hasta 3 `CentroConciliacion` (`nombre`, `tipo`, `gratuito`, `direccion`, `telefono`, `correo`, `telefonos`, `correo_url`), gratuitos primero. `telefonos` y `correo_url` funcionan igual que en la sede (§7.4.1) |
 | `total_en_municipio`, `gratuitos_en_municipio` | Cuántos centros hay y cuántos son gratuitos |
 | `nota` | Explicación para mostrar |
 | `directorio_url` | Enlace al directorio oficial SICAAC |
@@ -514,7 +599,7 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 | Campo | Qué es |
 |---|---|
 | `triggered` | `true` si hay riesgo |
-| `lineas` | `[{numero, descripcion}]`: muéstrelas primero, con botón de llamar (`tel:`) |
+| `lineas` | `[{numero, descripcion, tel_url}]`: muéstrelas primero, con botón de llamar (`tel_url`, p. ej. `tel:155`) |
 | `reasons`, `enfoques` | Motivos y enfoques (p. ej. `violencia_mujer`, `MUJ`). Para lógica interna, no para mostrar |
 | `source` | De dónde salen las líneas |
 
@@ -580,7 +665,7 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 1. Emergencia (`emergencia.lineas`), si existe, arriba y grande.
 2. `remitir_a_persona`, si existe.
 3. **Primera puerta**: nombre, `que_atiende` (por qué), `norma`, botones de `en_linea`.
-4. Sede (`sede`): dirección, horario, botones **Cómo llegar** (`mapa_url`), **Llamar** (`tel:`) y, si hay, correo; la `nota` si no está vacía.
+4. Sede (`sede`): dirección, horario y los botones de §7.4.3 (**Llamar** con `telefonos`, **Cómo llegar** con `como_llegar`, correo con `correo_url`, **Agregar a contactos** con `vcard`); la `nota` si no está vacía.
 5. Antes de ir: `requisito_previo`, `paso_previo`, `conciliacion` (centros gratuitos y enlace SICAAC).
 6. Qué llevar, plazo, abogado.
 7. Otras puertas y "si no hay acuerdo".
@@ -643,7 +728,7 @@ Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
 Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
 
 ```
-0,6 s  session      {"session_token":"kvJO…","version":"1.3.0"}
+0,6 s  session      {"session_token":"kvJO…","version":"1.4.0"}
 0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
        status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
 2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
@@ -799,6 +884,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.4.0 | Acciones de contacto. La sede (`Office`) trae `telefonos` (hasta 3, listos para marcar con el plan de la CRC: `texto`, `marcar`, `ext`, `tipo`, `tel_url` y `whatsapp_url` en celulares), `correo_url`, `como_llegar` (rutas en carro, transporte público, a pie, bicicleta y Waze, con `precision` y `nota`; sin el origen de la persona) y `vcard`. Los centros de conciliación traen `telefonos` y `correo_url`; las líneas de emergencia, `tel_url`. Solo se agregan campos: `telefono`, `correo` y `mapa_url` siguen igual |
 | 1.3.0 (voz) | Sin cambios de mensajes: se corrige la privacidad de la voz. La API no recibe audio, pero el navegador puede enviarlo a su proveedor (Google en Chrome y Edge, Apple en Safari); aviso junto al micrófono (§10) |
 | 1.3.0 (guía) | Sin cambios de mensajes: guía de integración completa (endpoints, errores, flujos, privacidad y pendientes del front), producción en `https://ciudadania-api.vercel.app`, cualquier origen permitido, reconexión del WebSocket (corte a los 300 s) y arranque en frío |
 | 1.3.0 | Cada puerta trae `en_linea`: canales oficiales para radicar o informarse. La tarjeta trae `conciliacion` cuando la submateria se concilia: hasta 3 centros gratuitos del municipio, cuántos hay, una nota y el enlace al directorio SICAAC; es `null` si no aplica |
