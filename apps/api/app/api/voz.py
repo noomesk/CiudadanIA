@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field, field_validator
 from app.api.security import client_ip, sessions
 from app.config import get_settings
 from app.integrations import voicestudio
+from app.utils.habla import Habla
 
 router = APIRouter(prefix="/v1", tags=["voz"])
 NO_DISPONIBLE = "La lectura en voz alta no está disponible en este momento."
@@ -21,6 +22,8 @@ MUCHAS = "Pediste muchos audios seguidos. Espera un minuto e inténtalo de nuevo
 class VozRequest(BaseModel):
     texto: str = Field(min_length=1, description="Texto de la respuesta que se va a leer (no el relato de la persona)")
     session_token: str | None = Field(default=None, max_length=200, description="El de la sesión del chat, si hay")
+    habla: Habla | None = Field(default=None, description="La `habla` del último `route_card`: elige la voz colombiana "
+                                "de esa región. Sin ella, o sin voz para esa región, se usa la neutra")
 
     @field_validator("texto")
     @classmethod
@@ -39,6 +42,8 @@ class VozEstado(BaseModel):
     ms: int | None = None
     max_caracteres: int
     formato: str
+    regiones: list[str] = Field(default_factory=list, description="Regiones (`habla`) con voz propia; las demás usan "
+                                "la neutra")
 
 
 @router.post(
@@ -54,7 +59,7 @@ async def voz(req: VozRequest, request: Request) -> Response:
     if not await sessions.under(quien, s.voz_por_minuto) or not await sessions.under("voz:global", s.voz_global_por_minuto):
         return JSONResponse({"detail": MUCHAS}, status_code=429)
     try:
-        audio, media = await voicestudio.sintetizar(req.texto)
+        audio, media = await voicestudio.sintetizar(req.texto, req.habla)
     except voicestudio.VozNoDisponible:
         return JSONResponse({"detail": NO_DISPONIBLE}, status_code=503)
     return Response(content=audio, media_type=media, headers={"Cache-Control": "no-store"})
@@ -65,4 +70,5 @@ async def voz_estado() -> VozEstado:
     """Si la lectura en voz alta está disponible ahora (consulta guardada 30 s). Nunca devuelve la URL."""
     ok, ms = await voicestudio.estado()
     s = get_settings()
-    return VozEstado(disponible=ok, ms=ms, max_caracteres=s.voz_max_caracteres, formato=s.voz_formato)
+    return VozEstado(disponible=ok, ms=ms, max_caracteres=s.voz_max_caracteres, formato=s.voz_formato,
+                     regiones=voicestudio.regiones())

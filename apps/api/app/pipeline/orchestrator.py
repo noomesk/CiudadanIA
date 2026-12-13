@@ -29,6 +29,7 @@ from app.pipeline import (
 from app.rag.retriever import Doc, LexicalRetriever, Retriever, get_retriever
 from app.rules.engine import default_rules, rescue
 from app.schemas.models import Extraction, Photo, RouteCard, RouteDecision, Source
+from app.utils.habla import HABLAS, detect as detect_habla
 from app.schemas.ws import (
     LLM_FAILURE_MESSAGE, ClarifyingQuestion, DoneMsg, ErrorMsg, RouteCardMsg, StatusMsg, TokenMsg,
 )
@@ -255,7 +256,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
                                 primera_puerta=card.primera_puerta, otras_puertas=card.otras_puertas,
                                 si_no_hay_acuerdo=None, normas=card.normas, estado_validacion="")
             card.sede = locate.run(deps.store, dec, inp.codigo_dane, inp.lat, inp.lon)
-        yield RouteCardMsg(card=card)
+        yield RouteCardMsg(card=card, habla=detect_habla(relato)[0])
         yield TokenMsg(text=compose.template_text(card))
         event.update(submateria_id="EMERGENCIA", rama="Emergencia", certeza="alta", referred=True,
                      primary_doors=[d.codigo for d in card.primera_puerta], has_office=card.sede is not None,
@@ -322,7 +323,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         card.documento = document
         if document.menciona_plazo:
             card.notas.append("El documento menciona un plazo; revíselo con atención.")
-    yield RouteCardMsg(card=card)
+    yield RouteCardMsg(card=card, habla=ext.habla if ext.habla in HABLAS else "neutro")
 
     # 7 · Redacción + 8 · verificación por frase, dentro del tiempo que quede
     yield WRITING

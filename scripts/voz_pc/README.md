@@ -42,9 +42,27 @@ En Vercel (proyecto `ciudadania-api`), y luego redesplegar:
 | `VOZ_API_KEY` | La misma `VOICESTUDIO_API_KEY` |
 | `VOZ_VOZ` | `alloy` (voz por defecto del motor) o el id de un perfil creado en VoiceStudio |
 | `VOZ_VELOCIDAD` | `1.0` (0,25 a 4,0) |
-| `VOZ_INSTRUCCIONES` | Estilo opcional, p. ej. `tono cálido y pausado` |
+| `VOZ_VOCES` | Voz colombiana por región: `{"neutro":"co-neutro","paisa":"co-paisa",…}` (ver abajo). En producción: `{"neutro":"co-neutro"}` |
+| `VOZ_INSTRUCCIONES` | Etiquetas de OmniVoice, p. ej. `female, middle-aged, low pitch`. El texto libre ("tono cálido") se ignora |
 
 Otras: `VOZ_FORMATO` (`mp3`), `VOZ_MAX_CARACTERES` (1500), `VOZ_POR_MINUTO` (10 por IP), `VOZ_TIMEOUT_S` (120).
+
+## Voz colombiana (perfiles clonados)
+
+OmniVoice habla español (`VOZ_IDIOMA=es`), pero no tiene un ajuste de acento para el español: la voz por defecto suena con acento de España. Para la demo del 13-dic-2026 se dejó así. Para que suene colombiana se **clona** una voz a partir de una grabación corta. Solo se clonan voces de personas que lo autoricen (la propia o de alguien del equipo que firme su consentimiento); nunca voces de terceros, de internet ni de otros sistemas de voz.
+
+1. Graben 10 a 20 s, en un lugar sin ruido, leyendo con naturalidad (celular o micrófono del PC; WAV o MP3):
+
+   > "Hola, le habla la asistente de orientación en justicia. Cuénteme con calma qué le pasó y le digo a qué entidad puede acudir primero, qué documentos llevar y dónde queda la sede más cercana."
+
+2. En este PC abran VoiceStudio (`http://127.0.0.1:3900`; la página no se publica por el túnel), vayan a las voces o perfiles y creen una voz **clonada** con esa grabación:
+   - nombre: **`co-neutro`** (exacto) para la voz general; para una región, `co-` más la `habla`: `co-rolo`, `co-cundiboyacense`, `co-paisa`, `co-costeno`, `co-santandereano`, `co-valluno`, `co-pastuso`, `co-llanero`;
+   - idioma: español; texto de referencia: lo que se leyó, palabra por palabra;
+   - acepten el registro de consentimiento que pide VoiceStudio.
+3. `co-neutro` ya está en `VOZ_VOCES` de Vercel, así que se usa apenas exista: no hay que redesplegar. Mientras no exista, VoiceStudio usa su voz por defecto (en español, acento sin controlar) y la app no falla.
+4. Para una región nueva agreguen su perfil a `VOZ_VOCES` en Vercel y redesplieguen. Sin voz propia, esa región usa `co-neutro`.
+
+Prueba local: `POST http://127.0.0.1:3900/v1/audio/speech` con `{"model":"omnivoice","input":"…","voice":"co-neutro","language":"es"}` y la clave de `.env`.
 
 ## Operar
 

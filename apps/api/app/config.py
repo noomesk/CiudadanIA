@@ -1,9 +1,11 @@
 """Configuración leída de variables de entorno (apps/api/.env)."""
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+import json
+from typing import Annotated, Literal
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -65,9 +67,23 @@ class Settings(BaseSettings):
     voz_api_key: str = ""                 # la VOICESTUDIO_API_KEY del contenedor
     voz_modelo: str = "omnivoice"
     voz_voz: str = "alloy"                # perfil de voz de VoiceStudio o nombre OpenAI (= voz por defecto del motor)
+    # Voz colombiana por región: JSON {habla: perfil de VoiceStudio}, p. ej. {"neutro": "co-bogota", "paisa": "co-paisa"}.
+    # Cada perfil es una voz clonada de una grabación (con consentimiento). Sin la región, usa "neutro" y luego VOZ_VOZ.
+    voz_voces: Annotated[dict[str, str], NoDecode] = {}
+
+    @field_validator("voz_voces", mode="before")
+    @classmethod
+    def _voces(cls, v: object) -> object:
+        """Vacía o mal escrita = sin voces por región (la voz no debe tumbar la API)."""
+        if isinstance(v, str):
+            try:
+                v = json.loads(v) if v.strip() else {}
+            except ValueError:
+                return {}
+        return {str(k): str(p) for k, p in v.items()} if isinstance(v, dict) else {}
     voz_idioma: str = "es"
     voz_velocidad: float = 1.0            # 0,25 a 4,0
-    voz_instrucciones: str = ""           # estilo, p. ej. "tono cálido y pausado"
+    voz_instrucciones: str = ""           # etiquetas de OmniVoice, p. ej. "female, middle-aged, low pitch" (el texto libre se ignora)
     voz_formato: Literal["mp3", "opus", "aac", "wav"] = "mp3"
     voz_timeout_s: float = 120.0  # la 1.ª generación tras reiniciar el PC puede pasar de 60 s
     voz_max_caracteres: int = 1500
