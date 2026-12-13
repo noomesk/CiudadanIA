@@ -7638,9 +7638,9 @@
       "que_haces": "Pregunta por la división de común acuerdo",
       "por_que_aqui": "si todos los dueños están de acuerdo, la división puede hacerse por escritura pública",
       "para_que": "dividir sin juicio si todos están de acuerdo",
-      "norma": "Código Civil (escritura pública de división)",
-      "norma_fuente": "sin leer",
-      "norma_verificada": false,
+      "norma": "Decreto 960 de 1970 arts. 3 num. 1 y 12",
+      "norma_fuente": "Función Pública 149249",
+      "norma_verificada": true,
       "costo": "tarifa",
       "abogado": "no"
      },
@@ -9385,6 +9385,177 @@
    "SIDN N53253",
    "SIDN N5838",
    "falta_codigo: Superintendencia de Sociedades (conflictos entre socios)"
+  ]
+ },
+ {
+  "id": "COM07",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Uso de tu marca, invento u obra sin permiso",
+  "frase_ciudadana": "Otro negocio está usando mi marca sin permiso",
+  "senales": [
+   "usan mi marca sin permiso",
+   "me copiaron la marca",
+   "copiaron mi logo",
+   "están usando mi nombre comercial",
+   "copiaron mi invento",
+   "copiaron mi canción",
+   "plagio de mi obra",
+   "usan mi software sin permiso"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM06",
+    "si": "es un cobro o un conflicto con un socio o un cliente"
+   },
+   {
+    "id": "PEN05",
+    "si": "suplantaron tu identidad o hackearon tus cuentas"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la protección de la propiedad intelectual.",
+   "texto": "La ley prevé que quien registró una marca o una patente pueda pedir que otros dejen de usarla sin permiso. Las obras y el software se protegen desde su creación, sin necesidad de registro.",
+   "lo_que_puedes_solicitar": "solicitar que dejen de usar tu marca, invento u obra sin permiso.",
+   "norma": "Decisión 486 de 2000 art. 154; Ley 23 de 1982 art. 9",
+   "norma_fuente": "CAN Decisión 486 (comunidadandina.org/StaticFiles/DocOf/DEC486.pdf); Función Pública 3431",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "COM07_P1",
+   "texto": "¿Lo que usan sin permiso es una marca o un invento, o una obra o un software?",
+   "opciones": [
+    {
+     "valor": "marca",
+     "etiqueta": "Una marca, un logo o un invento",
+     "variante": "COM07_V1"
+    },
+    {
+     "valor": "obra",
+     "etiqueta": "Una obra, una canción o un software",
+     "variante": "COM07_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "COM07_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "COM07_V1",
+    "nombre": "Uso de marca o invento sin permiso",
+    "tipo_ruta": "alternativas",
+    "conciliar": "si",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "SIC",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Industria y Comercio",
+      "que_haces": "Presenta la demanda por infracción",
+      "por_que_aqui": "la ley le da funciones de juez en procesos de infracción de propiedad industrial",
+      "para_que": "que se decida si deben dejar de usar tu marca o invento",
+      "norma": "Ley 1564 de 2012 art. 24 num. 3 lit. a",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría gratis antes de demandar",
+      "por_que_aqui": "los consultorios jurídicos asesoran gratis a quien no puede pagar abogado",
+      "para_que": "revisar el registro y las pruebas del uso",
+      "norma": "Ley 2113 de 2021 arts. 2 y 6",
+      "norma_fuente": "Croma sidn N52183",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "certificado del registro, si lo tienes",
+      "fotos, enlaces o facturas donde aparece el uso",
+      "datos de quien lo usa"
+     ],
+     "ten_en_cuenta": [
+      "Sin registro no hay uso exclusivo de la marca.",
+      "Antes de demandar se intenta conciliar, salvo que pidas medidas cautelares.",
+      "La entidad conoce a prevención: también puede conocer un juez."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, con la constancia puedes demandar ante la SIC o el juez."
+    }
+   },
+   {
+    "id": "COM07_V2",
+    "nombre": "Uso de obra o software sin permiso",
+    "tipo_ruta": "alternativas",
+    "conciliar": "si",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "DNDA",
+      "alternativa": false,
+      "nombre_ciudadano": "Dirección Nacional de Derecho de Autor",
+      "que_haces": "Presenta la demanda por uso de tu obra",
+      "por_que_aqui": "la ley le da funciones de juez en procesos sobre derechos de autor",
+      "para_que": "que se decida si deben dejar de usar tu obra",
+      "norma": "Ley 1564 de 2012 art. 24 num. 3 lit. b",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría gratis antes de demandar",
+      "por_que_aqui": "los consultorios jurídicos asesoran gratis a quien no puede pagar abogado",
+      "para_que": "revisar el registro y las pruebas del uso",
+      "norma": "Ley 2113 de 2021 arts. 2 y 6",
+      "norma_fuente": "Croma sidn N52183",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "certificado del registro, si lo tienes",
+      "fotos, enlaces o facturas donde aparece el uso",
+      "datos de quien lo usa"
+     ],
+     "ten_en_cuenta": [
+      "La obra está protegida desde su creación; la inscripción ayuda como prueba.",
+      "Antes de demandar se intenta conciliar, salvo que pidas medidas cautelares.",
+      "La entidad conoce a prevención: también puede conocer un juez."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, con la constancia puedes demandar ante Derecho de Autor o el juez."
+    }
+   }
+  ],
+  "remitir_si": "Siempre conviene asesoría: remitir a consultorio jurídico.",
+  "enfoques": [],
+  "fuentes": [
+   "Ley 1564 de 2012 art. 24 (SIDN N5838)",
+   "Decisión 486 de 2000 (CAN)",
+   "Ley 23 de 1982 (Función Pública 3431)",
+   "Ley 2220 de 2022 arts. 67 y 68 (SIDN N53253)"
   ]
  },
  {
@@ -17006,7 +17177,7 @@
     "nombre": "Unión marital de hecho: separación sin acuerdo y bienes (plazo de 1 año) · si respondes \"1 año o más\"",
     "tipo_ruta": "persona",
     "conciliar": "si",
-    "remitir_a_persona": true,
+    "remitir_a_persona": false,
     "pasos": [
      {
       "orden": 1,
@@ -19780,7 +19951,7 @@
   "id": "CP03",
   "tipo": "compleja",
   "rama": "PEN",
-  "nombre": "Violencia en la familia",
+  "nombre": "Violencia sexual contra niñas y niños",
   "grupo": "Violencia en la familia",
   "submateria_actual": "PEN03, FAM08 y FAM03",
   "por_que_es_compleja": "Hay cuatro puertas al mismo tiempo y el orden importa: primero la salud (prueba y profilaxis), luego Fiscalía e ICBF. Aquí la comisaría no es la puerta principal aunque el agresor sea de la familia: la ley le da al ICBF la violencia sexual contra menores. El clasificador ya falló este caso (C98).",
@@ -19839,7 +20010,7 @@
   "variantes": [
    {
     "id": "CP03_V1",
-    "nombre": "Violencia en la familia",
+    "nombre": "Violencia sexual contra niñas y niños",
     "tipo_ruta": "paralelo",
     "conciliar": "no",
     "remitir_a_persona": true,
@@ -19852,8 +20023,8 @@
       "que_haces": "Lleva a la niña a urgencias de inmediato",
       "por_que_aqui": "la ley prevé atención gratuita; dentro de 72 horas hay profilaxis y toma de muestras",
       "para_que": "solicitar atención en salud y toma de muestras",
-      "norma": "Ley 1719 de 2014",
-      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57716",
+      "norma": "Ley 1719 de 2014 art. 23",
+      "norma_fuente": "Función Pública 57716",
       "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
@@ -19909,7 +20080,7 @@
       "por_que_aqui": "hace el examen pericial, una sola vez, por orden de la Fiscalía",
       "para_que": "contar con un examen sin repetirlo a la niña",
       "norma": "Ley 1719 de 2014",
-      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57716",
+      "norma_fuente": "Función Pública 57716",
       "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
@@ -19931,7 +20102,7 @@
    },
    {
     "id": "CP03_V2",
-    "nombre": "Violencia en la familia · si respondes \"No\"",
+    "nombre": "Violencia sexual contra niñas y niños · si respondes \"No\"",
     "tipo_ruta": "paralelo",
     "conciliar": "no",
     "remitir_a_persona": true,
@@ -19986,8 +20157,8 @@
       "que_haces": "Lleva a la niña a urgencias de inmediato",
       "por_que_aqui": "la ley prevé atención gratuita; dentro de 72 horas hay profilaxis y toma de muestras",
       "para_que": "solicitar atención en salud y toma de muestras",
-      "norma": "Ley 1719 de 2014",
-      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57716",
+      "norma": "Ley 1719 de 2014 art. 23",
+      "norma_fuente": "Función Pública 57716",
       "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
@@ -20001,7 +20172,7 @@
       "por_que_aqui": "hace el examen pericial, una sola vez, por orden de la Fiscalía",
       "para_que": "contar con un examen sin repetirlo a la niña",
       "norma": "Ley 1719 de 2014",
-      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57716",
+      "norma_fuente": "Función Pública 57716",
       "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
@@ -20410,7 +20581,7 @@
    "titulo": "Lo que cuentas se puede enmarcar en acoso sexual laboral, según la ley.",
    "texto": "La ley prevé que la empresa active un procedimiento de protección y que la Fiscalía reciba la denuncia, en paralelo. No se ofrece conciliación con la persona señalada.",
    "lo_que_puedes_solicitar": "solicitar medidas de protección en el trabajo y presentar una denuncia.",
-   "norma": "Ley 2365 de 2024 (objeto); Ley 1010 de 2006 art. 18; Ley 1257 de 2008",
+   "norma": "Ley 2365 de 2024 (acoso sexual en el ámbito laboral); Ley 1010 de 2006 art. 18; Ley 1257 de 2008",
    "norma_fuente": "SIDN N71062 (objeto leído); SIDN N1864; SIDN N3889",
    "norma_verificada": true
   },
@@ -20466,8 +20637,8 @@
       "que_haces": "Presenta la queja por el canal de acoso sexual",
       "por_que_aqui": "la ley prevé que la empresa active un procedimiento con medidas de protección",
       "para_que": "solicitar medidas como la separación de la persona señalada",
-      "norma": "Ley 2365 de 2024",
-      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=244636",
+      "norma": "Ley 2365 de 2024 (acoso sexual en el ámbito laboral)",
+      "norma_fuente": "Función Pública 244636",
       "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
@@ -20480,8 +20651,8 @@
       "que_haces": "Presenta la queja si la empresa no actúa",
       "por_que_aqui": "vigila que el empleador cumpla y atiende quejas por represalias",
       "para_que": "solicitar que se verifique el cumplimiento de la empresa",
-      "norma": "Ley 2365 de 2024",
-      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=244636",
+      "norma": "Ley 2365 de 2024 (acoso sexual en el ámbito laboral)",
+      "norma_fuente": "Función Pública 244636",
       "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
@@ -20560,8 +20731,8 @@
       "que_haces": "Presenta la queja por el canal de acoso sexual",
       "por_que_aqui": "la ley prevé que la empresa active un procedimiento con medidas de protección",
       "para_que": "solicitar medidas como la separación de la persona señalada",
-      "norma": "Ley 2365 de 2024",
-      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=244636",
+      "norma": "Ley 2365 de 2024 (acoso sexual en el ámbito laboral)",
+      "norma_fuente": "Función Pública 244636",
       "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
@@ -20574,8 +20745,8 @@
       "que_haces": "Presenta la queja si la empresa no actúa",
       "por_que_aqui": "vigila que el empleador cumpla y atiende quejas por represalias",
       "para_que": "solicitar que se verifique el cumplimiento de la empresa",
-      "norma": "Ley 2365 de 2024",
-      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=244636",
+      "norma": "Ley 2365 de 2024 (acoso sexual en el ámbito laboral)",
+      "norma_fuente": "Función Pública 244636",
       "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
@@ -22491,7 +22662,7 @@
     "nombre": "Salud · si respondes \"De 181 a 540 días\"",
     "tipo_ruta": "secuencia",
     "conciliar": "no",
-    "remitir_a_persona": true,
+    "remitir_a_persona": false,
     "pasos": [
      {
       "orden": 1,
@@ -24552,7 +24723,7 @@
     "nombre": "Servicios públicos · si respondes \"Sí\"",
     "tipo_ruta": "secuencia",
     "conciliar": "no",
-    "remitir_a_persona": true,
+    "remitir_a_persona": false,
     "pasos": [
      {
       "orden": 1,
@@ -24701,7 +24872,7 @@
     "nombre": "Vivienda",
     "tipo_ruta": "secuencia",
     "conciliar": "no",
-    "remitir_a_persona": true,
+    "remitir_a_persona": false,
     "pasos": [
      {
       "orden": 1,
@@ -28924,29 +29095,15 @@
      },
      {
       "orden": 2,
-      "puerta": "ALC",
-      "alternativa": false,
-      "nombre_ciudadano": "Alcaldía",
-      "que_haces": "Reúne pruebas y certificados de la explotación",
-      "por_que_aqui": "pueden expedir certificados y orientar sobre las pruebas que pide el trámite",
-      "para_que": "solicitar apoyo para completar la solicitud",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
-      "costo": "gratis",
-      "abogado": "no"
-     },
-     {
-      "orden": 2,
       "puerta": "PER",
-      "alternativa": true,
+      "alternativa": false,
       "nombre_ciudadano": "Personería",
-      "que_haces": "Reúne pruebas y certificados de la explotación",
-      "por_que_aqui": "pueden expedir certificados y orientar sobre las pruebas que pide el trámite",
-      "para_que": "solicitar apoyo para completar la solicitud",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "que_haces": "Pide orientación para reunir las pruebas",
+      "por_que_aqui": "la ley le asigna orientar a los habitantes en el ejercicio de sus derechos ante las autoridades",
+      "para_que": "solicitar apoyo para completar la solicitud ante la Agencia",
+      "norma": "Ley 136 de 1994 art. 178 num. 15 (sustituido por Ley 1551 de 2012 art. 38)",
+      "norma_fuente": "Función Pública 329",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -29003,29 +29160,15 @@
      },
      {
       "orden": 2,
-      "puerta": "ALC",
-      "alternativa": false,
-      "nombre_ciudadano": "Alcaldía",
-      "que_haces": "Reúne pruebas y certificados de la explotación",
-      "por_que_aqui": "pueden expedir certificados y orientar sobre las pruebas que pide el trámite",
-      "para_que": "solicitar apoyo para completar la solicitud",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
-      "costo": "gratis",
-      "abogado": "no"
-     },
-     {
-      "orden": 2,
       "puerta": "PER",
-      "alternativa": true,
+      "alternativa": false,
       "nombre_ciudadano": "Personería",
-      "que_haces": "Reúne pruebas y certificados de la explotación",
-      "por_que_aqui": "pueden expedir certificados y orientar sobre las pruebas que pide el trámite",
-      "para_que": "solicitar apoyo para completar la solicitud",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "que_haces": "Pide orientación para reunir las pruebas",
+      "por_que_aqui": "la ley le asigna orientar a los habitantes en el ejercicio de sus derechos ante las autoridades",
+      "para_que": "solicitar apoyo para completar la solicitud ante la Agencia",
+      "norma": "Ley 136 de 1994 art. 178 num. 15 (sustituido por Ley 1551 de 2012 art. 38)",
+      "norma_fuente": "Función Pública 329",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -31400,7 +31543,7 @@
     "nombre": "Migrantes · si respondes \"No\"",
     "tipo_ruta": "una",
     "conciliar": "no_aplica",
-    "remitir_a_persona": true,
+    "remitir_a_persona": false,
     "pasos": [
      {
       "orden": 1,
@@ -31568,8 +31711,8 @@
       "que_haces": "Pide orientación sobre la situación migratoria",
       "por_que_aqui": "le corresponde orientar sobre la situación migratoria de posibles víctimas de trata",
       "para_que": "solicitar orientación sobre la situación migratoria",
-      "norma": "Ley 2136 de 2021",
-      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168067",
+      "norma": "Ley 985 de 2005 arts. 7 y 14; Ley 2136 de 2021",
+      "norma_fuente": "Función Pública 17416; Función Pública 168067",
       "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"

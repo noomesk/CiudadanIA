@@ -48,9 +48,34 @@ class ChatRequest(BaseModel):
 
 
 # ---------------------------------------------------------------- Pasos intermedios
+class Telefono(BaseModel):
+    """Un teléfono listo para marcar (normalizado del texto de la fuente con el plan de marcación de la CRC)."""
+    texto: str = Field(description="Para mostrar: '(601) 594 1000 ext. 67520', '300 123 4567', '01 8000 912 345'")
+    marcar: str = Field(description="Número para marcar: +57 y 10 dígitos (fijo 60X o celular 3XX), 018000… o línea corta (123)")
+    ext: str = Field(default="", description="Extensión, solo dígitos; vacía si no hay")
+    tipo: Literal["fijo", "celular", "linea_gratuita", "corto"]
+    tel_url: str = Field(description="Enlace para el botón Llamar: 'tel:+576015941000' o 'tel:+576015941000,67520' (la coma marca la extensión)")
+    whatsapp_url: str | None = Field(default=None, description="https://wa.me/57… solo si es celular; null en fijos")
+
+
+class ComoLlegar(BaseModel):
+    """Enlaces de ruta (Google Maps y Waze). No llevan el origen: la app de mapas usa la ubicación del teléfono."""
+    precision: Literal["exacta", "cuadra", "aproximada", "direccion"] = Field(
+        description="exacta: punto oficial de la sede; cuadra: cuadra o punto cercano; aproximada: solo el municipio "
+                    "(la ruta usa la dirección escrita); direccion: sin coordenadas, la ruta usa la dirección escrita")
+    nota: str = Field(default="", description="Advertencia para mostrar junto a los botones; vacía si la ubicación es exacta")
+    ver_mapa: str = Field(description="Ver el lugar en Google Maps")
+    carro: str = Field(description="Ruta en carro (Google Maps)")
+    transporte_publico: str = Field(description="Ruta en transporte público (Google Maps; en Bogotá incluye TransMilenio y SITP)")
+    a_pie: str = Field(description="Ruta caminando (Google Maps)")
+    bicicleta: str = Field(description="Ruta en bicicleta (Google Maps)")
+    waze: str = Field(description="Navegar con Waze")
+
+
 class EmergencyLine(BaseModel):
     numero: str
     descripcion: str
+    tel_url: str = Field(default="", description="Enlace para llamar: 'tel:155'")
 
 
 class TriageResult(BaseModel):
@@ -93,8 +118,10 @@ class CentroConciliacion(BaseModel):
     tipo: str = Field(description="Consultorio jurídico (gratis), Entidad pública (gratis), Centro privado (puede cobrar)…")
     gratuito: bool
     direccion: str = ""
-    telefono: str = ""
+    telefono: str = Field(default="", description="Texto original de la fuente")
     correo: str = ""
+    telefonos: list[Telefono] = Field(default_factory=list, description="Teléfonos listos para marcar (máximo 3)")
+    correo_url: str = Field(default="", description="mailto: del primer correo válido; vacío si no hay")
 
 
 class ConciliacionInfo(BaseModel):
@@ -136,7 +163,11 @@ class Office(BaseModel):
     correo: str = ""
     lat: float | None = None
     lon: float | None = None
-    mapa_url: str = ""
+    mapa_url: str = Field(default="", description="Ver el lugar en Google Maps (igual a como_llegar.ver_mapa)")
+    telefonos: list[Telefono] = Field(default_factory=list, description="Teléfonos listos para marcar (máximo 3); vacía si el texto no trae un número válido")
+    correo_url: str = Field(default="", description="mailto: del primer correo válido; vacío si no hay")
+    como_llegar: ComoLlegar | None = Field(default=None, description="Rutas en carro, transporte público, a pie, bicicleta y Waze; null si no hay ni coordenadas ni dirección")
+    vcard: str = Field(default="", description="Tarjeta de contacto vCard 3.0 para 'Agregar a contactos' (descargar como .vcf)")
 
 
 class Referral(BaseModel):

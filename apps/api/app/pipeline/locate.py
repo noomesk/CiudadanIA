@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 
 from app.db.local_store import LocalStore
+from app.pipeline import contacto
 from app.schemas.models import Office, RouteDecision
 
 MAX_KM = 50.0  # más lejos que esto se prefiere otra puerta cercana
@@ -49,7 +50,7 @@ def _join(*notes: str) -> str:
 
 def _office_from_rec(rec: dict, code: str, dist: float | None = None) -> Office:
     approx = rec["precision"] in APPROX
-    return Office(
+    office = Office(
         nombre=rec["nombre"], tipo=code, direccion=rec["direccion"], telefono=rec["telefono"],
         horario=rec["horario"], municipio=rec["municipio"], correo=rec["correo"],
         distancia_km=round(dist, 1) if dist is not None else None,
@@ -58,6 +59,7 @@ def _office_from_rec(rec: dict, code: str, dist: float | None = None) -> Office:
         fuente=f"data/geo/salida/matriz_puntos (id {rec['id']}, {rec['fuente_registro']})",
         nota="La distancia es aproximada: confirme la dirección antes de ir." if approx and dist is not None else "",
     )
+    return contacto.completar(office, rec.get("codigo_dane"), rec["precision"])
 
 
 def nearest(store: LocalStore, code: str, lat: float, lon: float, limit: int = 1,
@@ -78,9 +80,9 @@ def from_directory(store: LocalStore, code: str, codigo_dane: str) -> Office | N
     if not row:
         return None
     if code == "JFA" and row.get("puerta_familia_juzgado"):
-        return Office(nombre=row["puerta_familia_juzgado"], tipo=code, municipio=row["municipio"],
+        return contacto.completar(Office(nombre=row["puerta_familia_juzgado"], tipo=code, municipio=row["municipio"],
                       fuente="data/json/directorio_puertas.json (puerta_familia_juzgado)",
-                      correo=row.get("puerta_familia_correo", ""), nota=row.get("puerta_familia_nota", ""))
+                      correo=row.get("puerta_familia_correo", ""), nota=row.get("puerta_familia_nota", "")), codigo_dane)
     local = [r for r in store.sedes.get(code, []) if r["codigo_dane"] == codigo_dane and _usable(r, code)]
     many = (f"Hay {len(local)} sedes en su municipio: comparta su ubicación para ver la más cercana."
             if len(local) > 1 else "")
@@ -92,10 +94,10 @@ def from_directory(store: LocalStore, code: str, codigo_dane: str) -> Office | N
             note = DIRECTORY_NOTES.get(code, "")
             if code == "PER" and row.get("personeria_validacion"):
                 note = "Confirma el correo en la página de la alcaldía."  # data/guia_respuesta.md
-            return Office(nombre=name, tipo=code, direccion=addr, telefono=row.get(f"{prefix}_telefono", ""),
+            return contacto.completar(Office(nombre=name, tipo=code, direccion=addr, telefono=row.get(f"{prefix}_telefono", ""),
                           horario=row.get(f"{prefix}_horario", ""), municipio=row["municipio"],
                           fuente=f"data/json/directorio_puertas.json ({row.get(f'{prefix}_fuente', prefix)})",
-                          nota=_join(note, many))
+                          nota=_join(note, many)), codigo_dane)
     if not local:
         return None
     office = _office_from_rec(local[0], code)

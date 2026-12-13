@@ -1,0 +1,1023 @@
+{
+ "ADM01": [
+  "CJU",
+  "ENT",
+  "JAD",
+  "JCM",
+  "PER",
+  "PRO"
+ ],
+ "ADM02": [
+  "ALC",
+  "CJU",
+  "ENT",
+  "JAD",
+  "PER",
+  "TTO"
+ ],
+ "ADM03": [
+  "CONS",
+  "JCM",
+  "NOT",
+  "REG"
+ ],
+ "ADM04": [
+  "DEF",
+  "MIG",
+  "PER",
+  "REG"
+ ],
+ "ADM05": [
+  "FIS",
+  "PER",
+  "PRO"
+ ],
+ "ADM06": [
+  "JAD",
+  "PRO"
+ ],
+ "ADM07": [
+  "ALC",
+  "JCM",
+  "PER",
+  "SIS"
+ ],
+ "ADM08": [
+  "CCV",
+  "COM",
+  "ICBF",
+  "JCM",
+  "PER",
+  "SED"
+ ],
+ "AGR01": [
+  "JRT",
+  "URT"
+ ],
+ "AGR02": [
+  "ANT",
+  "JCM"
+ ],
+ "AGR03": [
+  "CC",
+  "CEQ",
+  "INS",
+  "JCM"
+ ],
+ "AMB01": [
+  "ALC",
+  "CAR",
+  "FIS",
+  "JAD",
+  "PER",
+  "PNN"
+ ],
+ "CIV01": [
+  "CC",
+  "CEQ",
+  "CJU",
+  "JCM"
+ ],
+ "CIV02": [
+  "CC",
+  "CEQ",
+  "CJ",
+  "CJU",
+  "JCM"
+ ],
+ "CIV03": [
+  "CC",
+  "CJU",
+  "JCM",
+  "NOT"
+ ],
+ "CIV04": [
+  "CC",
+  "CEQ",
+  "CJU",
+  "JCM"
+ ],
+ "CIV05": [
+  "CC",
+  "CEQ",
+  "CJU",
+  "JCM",
+  "TTO"
+ ],
+ "CIV06": [
+  "ALC",
+  "CC",
+  "CJU",
+  "JCM",
+  "NOT",
+  "ORIP"
+ ],
+ "CIV07": [
+  "CC",
+  "CCV",
+  "CEQ",
+  "CJU",
+  "JCM",
+  "PHA"
+ ],
+ "CIV08": [
+  "CJ",
+  "CJU",
+  "JCM"
+ ],
+ "COM01": [
+  "CJU",
+  "EMP",
+  "JCM",
+  "SIC"
+ ],
+ "COM02": [
+  "BAN",
+  "DCF",
+  "JCM",
+  "SFC"
+ ],
+ "COM03": [
+  "CJU",
+  "EMP",
+  "SIC"
+ ],
+ "COM04": [
+  "BAN",
+  "CRI",
+  "EMP",
+  "JCM",
+  "SIC"
+ ],
+ "COM05": [
+  "BAN",
+  "DCF",
+  "FIS",
+  "POL",
+  "SFC"
+ ],
+ "COM06": [
+  "CC",
+  "CJU",
+  "JCM",
+  "SIC"
+ ],
+ "COM07": [
+  "CJU",
+  "DNDA",
+  "SIC"
+ ],
+ "CON01": [
+  "DEF",
+  "FIS",
+  "JCM",
+  "PER"
+ ],
+ "CON02": [
+  "CJU",
+  "DEF",
+  "JCM",
+  "PER"
+ ],
+ "CON03": [
+  "DEF",
+  "ENT",
+  "JAD",
+  "PER"
+ ],
+ "CP01": [
+  "COM",
+  "FIS",
+  "LIN",
+  "MED",
+  "MLG",
+  "POL"
+ ],
+ "CP02": [
+  "COM",
+  "FIS",
+  "ICBF",
+  "LIN",
+  "MED",
+  "MLG"
+ ],
+ "CP03": [
+  "COM",
+  "FIS",
+  "ICBF",
+  "IPS",
+  "LIN",
+  "MED",
+  "MLG",
+  "SAL"
+ ],
+ "CP04": [
+  "CCV",
+  "DEF",
+  "EMP",
+  "INS",
+  "ITR",
+  "JLA",
+  "PER",
+  "PRO"
+ ],
+ "CP05": [
+  "EMP",
+  "FIS",
+  "ITR",
+  "JLA",
+  "LIN"
+ ],
+ "CP06": [
+  "ALC",
+  "CJU",
+  "DEF",
+  "ITR",
+  "JCM",
+  "JLA"
+ ],
+ "CP07": [
+  "EPS",
+  "ITR",
+  "JCM",
+  "JLA"
+ ],
+ "CP08": [
+  "CJU",
+  "EMP",
+  "ITR",
+  "JCM",
+  "JLA",
+  "PER"
+ ],
+ "CP09": [
+  "COLP",
+  "EMP",
+  "ITR",
+  "JLA",
+  "SFC",
+  "UGPP"
+ ],
+ "CP10": [
+  "ARL",
+  "EPS",
+  "ITR",
+  "JCI",
+  "JLA"
+ ],
+ "CP11": [
+  "DEF",
+  "EPS",
+  "JCM",
+  "PER",
+  "SNS"
+ ],
+ "CP12": [
+  "COLP",
+  "EMP",
+  "EPS",
+  "ITR",
+  "JCM",
+  "JLA",
+  "SNS"
+ ],
+ "CP13": [
+  "ADRES",
+  "ASE",
+  "CC",
+  "FIS",
+  "IPS",
+  "JCM",
+  "LIN",
+  "POL",
+  "SAL",
+  "TTO"
+ ],
+ "CP14": [
+  "EMP",
+  "JCM",
+  "PER",
+  "SIC"
+ ],
+ "CP15": [
+  "BAN",
+  "DCF",
+  "FIS",
+  "JCM",
+  "POL",
+  "SFC"
+ ],
+ "CP16": [
+  "BAN",
+  "CRI",
+  "DCF",
+  "EMP",
+  "FIS",
+  "JCM",
+  "SFC",
+  "SIC"
+ ],
+ "CP17": [
+  "CJ",
+  "FIS",
+  "GAU",
+  "LIN",
+  "PER"
+ ],
+ "CP18": [
+  "CC",
+  "CJU",
+  "JCM",
+  "NOT"
+ ],
+ "CP19": [
+  "EMP",
+  "JCM",
+  "SSP"
+ ],
+ "CP20": [
+  "CC",
+  "CEQ",
+  "COM",
+  "ICBF",
+  "INS",
+  "JCM",
+  "POL"
+ ],
+ "CP21": [
+  "CC",
+  "CCV",
+  "CEQ",
+  "JCM",
+  "PHA"
+ ],
+ "CP22": [
+  "ALC",
+  "CC",
+  "CEQ",
+  "ENT",
+  "INS",
+  "JAD",
+  "JCM",
+  "PRO"
+ ],
+ "CP23": [
+  "ALC",
+  "CAR",
+  "CEQ",
+  "CJ",
+  "INS",
+  "POL"
+ ],
+ "CP24": [
+  "ENT",
+  "JAD",
+  "JCM",
+  "PER",
+  "PRO"
+ ],
+ "CP25": [
+  "ENT",
+  "JAD",
+  "TTO"
+ ],
+ "CP26": [
+  "ALC",
+  "CJU",
+  "ENT",
+  "JAD",
+  "PER"
+ ],
+ "CP27": [
+  "BAN",
+  "CC",
+  "DCF",
+  "EMP",
+  "NOT",
+  "SFC",
+  "SIC"
+ ],
+ "FAM01": [
+  "CC",
+  "CJ",
+  "ICBF",
+  "JFA"
+ ],
+ "FAM02": [
+  "CC",
+  "ICBF",
+  "JFA"
+ ],
+ "FAM03": [
+  "CJ",
+  "COM",
+  "FIS",
+  "LIN",
+  "MED",
+  "MLG",
+  "POL"
+ ],
+ "FAM04": [
+  "CC",
+  "JFA",
+  "NOT"
+ ],
+ "FAM05": [
+  "CC",
+  "JFA",
+  "NOT"
+ ],
+ "FAM06": [
+  "JCM",
+  "JFA",
+  "NOT",
+  "ORIP"
+ ],
+ "FAM07": [
+  "ICBF",
+  "JFA",
+  "MED",
+  "MLG",
+  "REG"
+ ],
+ "FAM08": [
+  "COM",
+  "ICBF",
+  "LIN"
+ ],
+ "FAM09": [
+  "COM",
+  "ICBF",
+  "JFA"
+ ],
+ "FAM10": [
+  "CC",
+  "JFA",
+  "NOT"
+ ],
+ "FX01": [
+  "CJU",
+  "DEF",
+  "JFA",
+  "NOT"
+ ],
+ "FX02": [
+  "CJU",
+  "NOT",
+  "REG"
+ ],
+ "FX03": [
+  "CJU",
+  "ICBF",
+  "NOT"
+ ],
+ "FX04": [
+  "CC",
+  "CJU",
+  "DEF",
+  "ICBF",
+  "JFA",
+  "NOT"
+ ],
+ "FX05": [
+  "CJU",
+  "COM",
+  "DEF",
+  "FIS",
+  "ICBF",
+  "JFA",
+  "POL"
+ ],
+ "FX06": [
+  "JFA",
+  "NOT",
+  "TEC"
+ ],
+ "FX07": [
+  "CC",
+  "DEF",
+  "JFA",
+  "NOT",
+  "REG"
+ ],
+ "FX08": [
+  "CC",
+  "CJU",
+  "DEF",
+  "JFA",
+  "NOT",
+  "PRO"
+ ],
+ "FX09": [
+  "CC",
+  "DEF",
+  "NOT",
+  "ORIP"
+ ],
+ "FX10": [
+  "CJU",
+  "DEF",
+  "JFA"
+ ],
+ "FX11": [
+  "JFA",
+  "NOT",
+  "ORIP"
+ ],
+ "FX12": [
+  "CJU",
+  "JFA",
+  "NOT",
+  "SFC"
+ ],
+ "FX13": [
+  "CJU",
+  "DEF",
+  "JFA"
+ ],
+ "FX14": [
+  "CONS",
+  "ICBF",
+  "NOT"
+ ],
+ "FX15": [
+  "CC",
+  "NOT"
+ ],
+ "FX16": [
+  "CC",
+  "CJU",
+  "DEF",
+  "ICBF",
+  "JFA",
+  "NOT"
+ ],
+ "FX17": [
+  "CC",
+  "CJU",
+  "DEF",
+  "JCM",
+  "JFA"
+ ],
+ "FX18": [
+  "CC",
+  "CJU",
+  "DEF",
+  "JFA",
+  "NOT"
+ ],
+ "FX19": [
+  "CC",
+  "JFA",
+  "NOT"
+ ],
+ "FX20": [
+  "CC",
+  "CJU",
+  "COLP",
+  "DEF",
+  "JCM",
+  "JFA",
+  "NOT"
+ ],
+ "FX21": [
+  "CJU",
+  "DEF",
+  "JFA"
+ ],
+ "FX22": [
+  "CC",
+  "CJU",
+  "DEF",
+  "JCM",
+  "JFA",
+  "NOT",
+  "PRO"
+ ],
+ "FX23": [
+  "CC",
+  "CJU",
+  "JFA",
+  "NOT"
+ ],
+ "FX24": [
+  "CC",
+  "COM",
+  "ICBF",
+  "JCM",
+  "JFA",
+  "PER"
+ ],
+ "FX25": [
+  "CC",
+  "CJU",
+  "COM",
+  "DEF",
+  "ICBF",
+  "JCM",
+  "JFA",
+  "NOT",
+  "PER"
+ ],
+ "LAB01": [
+  "CC",
+  "CJU",
+  "EMP",
+  "ITR",
+  "JLA",
+  "PER"
+ ],
+ "LAB02": [
+  "CCV",
+  "DEF",
+  "EMP",
+  "ITR",
+  "JLA",
+  "PER",
+  "PRO"
+ ],
+ "LAB03": [
+  "CC",
+  "CJU",
+  "EMP",
+  "ITR",
+  "JLA",
+  "UGPP"
+ ],
+ "LAB04": [
+  "ARL",
+  "CJU",
+  "ITR",
+  "JCI",
+  "JLA"
+ ],
+ "LAB05": [
+  "CJU",
+  "DEF",
+  "ITR",
+  "JCM",
+  "JLA",
+  "PER"
+ ],
+ "PEN01": [
+  "FIS",
+  "GAU",
+  "POL"
+ ],
+ "PEN02": [
+  "FIS",
+  "GAU",
+  "MED",
+  "MLG",
+  "POL"
+ ],
+ "PEN03": [
+  "COM",
+  "FIS",
+  "ICBF",
+  "IPS",
+  "LIN",
+  "MED",
+  "MLG",
+  "POL",
+  "SAL"
+ ],
+ "PEN04": [
+  "CC",
+  "CEQ",
+  "CJU",
+  "FIS",
+  "JCM"
+ ],
+ "PEN05": [
+  "BAN",
+  "CRI",
+  "FIS",
+  "POL"
+ ],
+ "PEN06": [
+  "CJU",
+  "DEF",
+  "PER"
+ ],
+ "PEN07": [
+  "ADRES",
+  "ASE",
+  "CC",
+  "FIS",
+  "MED",
+  "MLG",
+  "SAL",
+  "TTO"
+ ],
+ "PNT01": [
+  "DEF",
+  "INPC",
+  "JEP",
+  "PER"
+ ],
+ "POL01": [
+  "CCV",
+  "CEQ",
+  "CJ",
+  "INS",
+  "POL"
+ ],
+ "POL02": [
+  "CC",
+  "CEQ",
+  "CJU",
+  "INS",
+  "JCM"
+ ],
+ "POL03": [
+  "ALC",
+  "INS",
+  "PER",
+  "POL"
+ ],
+ "POL04": [
+  "ALC",
+  "CC",
+  "INS",
+  "JCM"
+ ],
+ "POL05": [
+  "FIS",
+  "INS",
+  "POL"
+ ],
+ "POL06": [
+  "CEQ",
+  "FIS",
+  "INS",
+  "POL"
+ ],
+ "SPD01": [
+  "CJU",
+  "EMP",
+  "PER",
+  "SSP"
+ ],
+ "SPD02": [
+  "EMP",
+  "JCM",
+  "PER",
+  "SSP"
+ ],
+ "SPD03": [
+  "ALC",
+  "EMP",
+  "PER",
+  "SSP"
+ ],
+ "SSO01": [
+  "DEF",
+  "EPS",
+  "JCM",
+  "PER",
+  "SNS"
+ ],
+ "SSO02": [
+  "DEF",
+  "EPS",
+  "JCM",
+  "PER",
+  "SIS",
+  "SNS",
+  "SSM"
+ ],
+ "SSO03": [
+  "CJU",
+  "COLP",
+  "JLA",
+  "PER",
+  "SFC"
+ ],
+ "SSO04": [
+  "ARL",
+  "CJU",
+  "COLP",
+  "EMP",
+  "EPS",
+  "ITR",
+  "JLA",
+  "PER",
+  "SNS"
+ ],
+ "SSO05": [
+  "ARL",
+  "CJU",
+  "COLP",
+  "ENT",
+  "EPS",
+  "JCI",
+  "JLA"
+ ],
+ "SSO06": [
+  "CC",
+  "CJU",
+  "IPS",
+  "JAD",
+  "JCM",
+  "PRO",
+  "SNS"
+ ],
+ "TR01": [
+  "ALC",
+  "DEF",
+  "PER",
+  "PRO",
+  "UV"
+ ],
+ "TR02": [
+  "CJU",
+  "DEF",
+  "PER",
+  "PRO",
+  "UV"
+ ],
+ "TR03": [
+  "DEF",
+  "FIS",
+  "PER",
+  "POL",
+  "UNP"
+ ],
+ "TR04": [
+  "ALC",
+  "DEF",
+  "PER",
+  "UV"
+ ],
+ "TR05": [
+  "FIS",
+  "JPAZ",
+  "MED",
+  "MLG",
+  "PER",
+  "UBPD",
+  "UV"
+ ],
+ "TR06": [
+  "DEF",
+  "FIS",
+  "ICBF",
+  "MED",
+  "MLG",
+  "PER",
+  "POL"
+ ],
+ "TR07": [
+  "DEF",
+  "FIS",
+  "ICBF",
+  "PER",
+  "UV"
+ ],
+ "TR08": [
+  "ADRES",
+  "IPS",
+  "PER",
+  "POL",
+  "SAL",
+  "UV"
+ ],
+ "TR09": [
+  "JRT",
+  "PER",
+  "URT"
+ ],
+ "TR10": [
+  "ANT",
+  "JCM",
+  "PER"
+ ],
+ "TR11": [
+  "CEQ",
+  "INS",
+  "JCM"
+ ],
+ "TR12": [
+  "CC",
+  "CEQ",
+  "CJU",
+  "JCM",
+  "PER"
+ ],
+ "TR13": [
+  "ANT",
+  "CJU",
+  "JCM",
+  "NOT",
+  "PER"
+ ],
+ "TR14": [
+  "ANT",
+  "CC",
+  "INS",
+  "JCM",
+  "PER"
+ ],
+ "TR15": [
+  "ANT",
+  "AUT",
+  "DEF",
+  "INS",
+  "JCM"
+ ],
+ "TR16": [
+  "AUT",
+  "COM",
+  "DEF",
+  "FIS",
+  "POL"
+ ],
+ "TR17": [
+  "AUT",
+  "CPV",
+  "DEF",
+  "JCM",
+  "PRO"
+ ],
+ "TR18": [
+  "ANT",
+  "AUT",
+  "INS",
+  "URT"
+ ],
+ "TR19": [
+  "DEF",
+  "IPS",
+  "MIG",
+  "PER",
+  "SAL",
+  "SED",
+  "SSM"
+ ],
+ "TR20": [
+  "DEF",
+  "PER",
+  "REG"
+ ],
+ "TR21": [
+  "FIS",
+  "ITR",
+  "MIG",
+  "MIN"
+ ],
+ "TR22": [
+  "ALC",
+  "GRD",
+  "JCM",
+  "PER"
+ ],
+ "TR23": [
+  "ALC",
+  "CAR",
+  "DEF",
+  "FIS",
+  "JAD",
+  "PER",
+  "PNN",
+  "POL"
+ ],
+ "TR24": [
+  "DEF",
+  "INPC",
+  "JCM",
+  "JEP",
+  "PER"
+ ],
+ "TR25": [
+  "CJ",
+  "DEF",
+  "FIS",
+  "JCM",
+  "PER"
+ ],
+ "VIC01": [
+  "DEF",
+  "PER",
+  "PRO",
+  "UV"
+ ],
+ "VIC02": [
+  "JCM",
+  "PER",
+  "UV"
+ ],
+ "VIC03": [
+  "FIS",
+  "JPAZ",
+  "MED",
+  "MLG",
+  "UBPD",
+  "UV"
+ ],
+ "VIC04": [
+  "DEF",
+  "FIS",
+  "UNP"
+ ]
+}

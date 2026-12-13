@@ -34,6 +34,15 @@ def _digits(text: str) -> set[str]:
     return {re.sub(r"\D", "", m.group(1)) for m in PHONE_RE.finditer(text)}
 
 
+def _converted(telefonos) -> set[str]:
+    """Los números ya convertidos al plan de marcación (contrato 1.4): con y sin el +57."""
+    out: set[str] = set()
+    for t in telefonos:
+        d = re.sub(r"\D", "", t.marcar)
+        out |= {d, d.removeprefix("57")}
+    return out
+
+
 def allowed_refs(card: RouteCard) -> tuple[set[tuple[str, str, str]], set[str]]:
     doors = [f"{d.que_atiende} {d.norma}" for d in card.primera_puerta + card.otras_puertas]
     corpus = " ".join(card.normas + card.notas + doors + [card.conciliacion_previa or "", card.requisito_previo, card.plazo, card.abogado])
@@ -41,9 +50,9 @@ def allowed_refs(card: RouteCard) -> tuple[set[tuple[str, str, str]], set[str]]:
     phones: set[str] = set()
     if card.conciliacion:  # teléfonos de los centros de conciliación del municipio
         for c in card.conciliacion.gratuitos:
-            phones |= _digits(c.telefono)
+            phones |= _digits(c.telefono) | _converted(c.telefonos)
     if card.sede:
-        phones |= _digits(card.sede.telefono)
+        phones |= _digits(card.sede.telefono) | _converted(card.sede.telefonos)
     if card.emergencia:
         phones |= {line.numero for line in card.emergencia.lineas}
     return norms, phones

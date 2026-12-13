@@ -106,3 +106,36 @@ def test_the_reviewer_sees_official_contacts_but_not_personal_ones(saved):
     asyncio.run(curate.review(llm, card, "Soy Ana Pérez, cel 3001234567", "Llame al (572)4882525.", "0123456789abcdef"))
     sent = llm.calls[0]
     assert "4882525" in sent["respuesta"] and "3001234567" not in sent["relato"] and "Ana" not in sent["relato"]
+
+
+def _card_con_sede():
+    from app.pipeline import contacto
+    from app.schemas.models import CentroConciliacion, ConciliacionInfo, Office
+    sede = contacto.completar(Office(nombre="Comisaría de Familia", tipo="COMISARIA", direccion="Cra 7 # 10-20",
+                                     municipio="Bogotá", telefono="(571)5941000 EXT 1735, 3102719206",
+                                     correo="Atencion@Bogota.gov.co", fuente="prueba"), "11001")
+    centro = CentroConciliacion(nombre="Consultorio Jurídico", tipo="consultorio jurídico", gratuito=True,
+                                telefono="3808331", telefonos=contacto.telefonos("3808331", "11001"),
+                                correo="cj@uni.edu.co", correo_url=contacto.correo_url("cj@uni.edu.co"))
+    return _card(sede=sede, conciliacion=ConciliacionInfo(requisito="requisito", gratuitos=[centro], directorio_url="https://www.sicaac.gov.co"))
+
+
+@pytest.mark.parametrize("respuesta", [
+    "Llame a la comisaría al (571)5941000 ext. 1735.",          # como viene en la fuente
+    "Llame a la comisaría al (601) 594 1000 ext. 1735.",        # ya convertido (texto del botón)
+    "Llame al +57 601 594 1000 o al 310 271 9206.",             # con +57 y el celular de la sede
+    "Marque tel:+576015941000,1735 o escriba por https://wa.me/573102719206.",
+    "Escriba a atencion@bogota.gov.co.",                        # el correo en minúscula (mailto)
+    "El consultorio jurídico atiende gratis en el (601) 380 8331.",
+])
+def test_official_phones_already_converted_are_not_personal_data(respuesta):
+    card = _card_con_sede()
+    assert card.sede.telefonos and card.sede.vcard  # la tarjeta trae los campos del contrato 1.4
+    assert not curate.personal_data(card, respuesta)
+    assert curate.by_code(card, respuesta) == []
+
+
+def test_a_personal_phone_next_to_the_official_ones_is_still_caught():
+    card = _card_con_sede()
+    assert curate.personal_data(card, "Llame al (601) 594 1000 o a mi celular 300 123 4567.")
+    assert curate.personal_data(card, "Escriba a ana.perez@gmail.com.")
