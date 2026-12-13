@@ -82,11 +82,13 @@ const A_SITUACION = /\b(ver|muestrame|ir a|vamos a|volver a)\s+(mi|la)\s+situaci
 const OTRO_PROBLEMA = /\b(contar|tengo|es)\s+otro\s+(problema|caso)\b/;
 
 /** Momentos en que la app espera que la persona hable: al terminar de hablar, se vuelve a abrir el micrófono. */
+// Al entrar el micrófono no se enciende solo: la persona elige escribir o tocar el micrófono.
+const SALUDO = "Hola. Escribe o da clic en el micrófono para empezar. Cuéntame qué te pasó, con tus palabras: no necesitas saber de leyes.";
 const ESPERA_RESPUESTA: Phase[] = ["contar", "pregunta", "confirmar", "no-es", "error"];
 
 export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoice, onListo, onClose, onTemas, a11y, onToggleA11y, onModoVoz, nuevoRelato,
   modoVoz, card: cardVista, hilo, visto, activo = true, onIr, onIrSeccion, onUbicacion }: Props) {
-  const greeting: Msg = { id: 0, who: "asistente", node: "Hola. Cuéntame qué te pasó, con tus palabras. No necesitas saber de leyes.", speak: "Hola. Cuéntame qué te pasó, con tus palabras. No necesitas saber de leyes." };
+  const greeting: Msg = { id: 0, who: "asistente", node: SALUDO, speak: SALUDO };
   const [msgs, setMsgs] = useState<Msg[]>([greeting]);
   const [phase, setPhase] = useState<Phase>("contar");
   const [chips, setChips] = useState<{ label: string; primary?: boolean; onClick: () => void }[]>([]);
@@ -367,14 +369,14 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   const onFinal = useCallback((t: string) => onVoice.current(t), []);
   const mic = useDictation(onFinal);
 
-  // Arranque: con relato escrito en la landing, o con el micrófono activo.
+  // Arranque: con relato escrito en la landing, o con el saludo (el micrófono solo se activa con un clic).
   const started = useRef(false);
   useEffect(() => {
     if (started.current) return;
     started.current = true;
     if (!mic.supported) setMode("texto");
     if (initialRelato) send(initialRelato);
-    else if (startWithVoice && mic.supported) mic.start();
+    else if (startWithVoice) void speakOut(SALUDO, hablaRef.current); // si entró por voz, se lo dice; el micrófono espera el clic
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
