@@ -1,0 +1,153 @@
+codigo_dane,departamento,municipio,codigo_entidad,entidad,alerta
+05390,ANTIOQUIA,LA PINTADA,COM,Comisaría de familia,sin sede en las fuentes
+05579,ANTIOQUIA,PUERTO BERRÍO,COM,Comisaría de familia,solo ubicación aproximada
+05585,ANTIOQUIA,PUERTO NARE,COM,Comisaría de familia,solo ubicación aproximada
+08638,ATLÁNTICO,SABANALARGA,INS,Inspección de policía,sin sede en las fuentes
+13212,BOLÍVAR,CÓRDOBA,COM,Comisaría de familia,solo ubicación aproximada
+13440,BOLÍVAR,MARGARITA,INS,Inspección de policía,solo ubicación aproximada
+13655,BOLÍVAR,SAN JACINTO DEL CAUCA,COM,Comisaría de familia,solo ubicación aproximada
+13673,BOLÍVAR,SANTA CATALINA,INS,Inspección de policía,solo ubicación aproximada
+13810,BOLÍVAR,TIQUISIO,COM,Comisaría de familia,solo ubicación aproximada
+13894,BOLÍVAR,ZAMBRANO,COM,Comisaría de familia,solo ubicación aproximada
+15106,BOYACÁ,BRICEÑO,INS,Inspección de policía,sin sede en las fuentes
+15131,BOYACÁ,CALDAS,INS,Inspección de policía,sin sede en las fuentes
+15248,BOYACÁ,EL ESPINO,COM,Comisaría de familia,solo ubicación aproximada
+15248,BOYACÁ,EL ESPINO,INS,Inspección de policía,solo ubicación aproximada
+15368,BOYACÁ,JERICÓ,INS,Inspección de policía,sin sede en las fuentes
+15816,BOYACÁ,TOGÜÍ,COM,Comisaría de familia,solo ubicación aproximada
+15816,BOYACÁ,TOGÜÍ,INS,Inspección de policía,solo ubicación aproximada
+15822,BOYACÁ,TOTA,INS,Inspección de policía,solo ubicación aproximada
+17442,CALDAS,MARMATO,INS,Inspección de policía,solo ubicación aproximada
+18860,CAQUETÁ,VALPARAÍSO,INS,Inspección de policía,sin sede en las fuentes
+19050,CAUCA,ARGELIA,INS,Inspección de policía,sin sede en las fuentes
+19100,CAUCA,BOLÍVAR,INS,Inspección de policía,sin sede en las fuentes
+19137,CAUCA,CALDONO,INS,Inspección de policía,solo ubicación aproximada
+19290,CAUCA,FLORENCIA,INS,Inspección de policía,sin sede en las fuentes
+19473,CAUCA,MORALES,INS,Inspección de policía,sin sede en las fuentes
+19533,CAUCA,PIAMONTE,INS,Inspección de policía,solo ubicación aproximada
+19701,CAUCA,SANTA ROSA,INS,Inspección de policía,sin sede en las fuentes
+20443,CESAR,MANAURE BALCÓN DEL CESAR,INS,Inspección de policía,sin sede en las fuentes
+23079,CÓRDOBA,BUENAVISTA,INS,Inspección de policía,sin sede en las fuentes
+23574,CÓRDOBA,PUERTO ESCONDIDO,COM,Comisaría de familia,solo ubicación aproximada
+23678,CÓRDOBA,SAN CARLOS,INS,Inspección de policía,sin sede en las fuentes
+23682,CÓRDOBA,SAN JOSÉ DE URÉ,INS,Inspección de policía,solo ubicación aproximada
+25258,CUNDINAMARCA,EL PEÑÓN,INS,Inspección de policía,sin sede en las fuentes
+25312,CUNDINAMARCA,GRANADA,COM,Comisaría de familia,sin sede en las fuentes
+25312,CUNDINAMARCA,GRANADA,INS,Inspección de policía,sin sede en las fuentes
+25402,CUNDINAMARCA,LA VEGA,INS,Inspección de policía,sin sede en las fuentes
+25483,CUNDINAMARCA,NARIÑO,INS,Inspección de policía,sin sede en las fuentes
+25506,CUNDINAMARCA,VENECIA,INS,Inspección de policía,sin sede en las fuentes
+25645,CUNDINAMARCA,SAN ANTONIO DEL TEQUENDAMA,COM,Comisaría de familia,solo ubicación aproximada
+25658,CUNDINAMARCA,SAN FRANCISCO,INS,Inspección de policía,sin sede en las fuentes
+27025,CHOCÓ,ALTO BAUDÓ,COM,Comisaría de familia,solo ubicación aproximada
+27025,CHOCÓ,ALTO BAUDÓ,INS,Inspección de policía,solo ubicación aproximada
+27050,CHOCÓ,ATRATO,COM,Comisaría de familia,solo ubicación aproximada
+27150,CHOCÓ,CARMEN DEL DARIÉN,INS,Inspección de policía,solo ubicación aproximada
+27425,CHOCÓ,MEDIO ATRATO,COM,Comisaría de familia,solo ubicación aproximada
+27425,CHOCÓ,MEDIO ATRATO,INS,Inspección de policía,solo ubicación aproximada
+27430,CHOCÓ,MEDIO BAUDÓ,COM,Comisaría de familia,solo ubicación aproximada
+27430,CHOCÓ,MEDIO BAUDÓ,INS,Inspección de policía,solo ubicación aproximada
+27491,CHOCÓ,NÓVITA,INS,Inspección de policía,solo ubicación aproximada
+27493,CHOCÓ,NUEVO BELÉN DE BAJIRÁ,COM,Comisaría de familia,solo ubicación aproximada
+27493,CHOCÓ,NUEVO BELÉN DE BAJIRÁ,INS,Inspección de policía,solo ubicación aproximada
+27580,CHOCÓ,RÍO IRÓ,COM,Comisaría de familia,solo ubicación aproximada
+27600,CHOCÓ,RÍO QUITO,COM,Comisaría de familia,solo ubicación aproximada
+27600,CHOCÓ,RÍO QUITO,INS,Inspección de policía,solo ubicación aproximada
+27615,CHOCÓ,RIOSUCIO,COM,Comisaría de familia,sin sede en las fuentes
+27615,CHOCÓ,RIOSUCIO,INS,Inspección de policía,sin sede en las fuentes
+27745,CHOCÓ,SIPÍ,COM,Comisaría de familia,solo ubicación aproximada
+27745,CHOCÓ,SIPÍ,INS,Inspección de policía,solo ubicación aproximada
+41319,HUILA,GUADALUPE,INS,Inspección de policía,sin sede en las fuentes
+41530,HUILA,PALESTINA,INS,Inspección de policía,sin sede en las fuentes
+41676,HUILA,SANTA MARÍA,COM,Comisaría de familia,solo ubicación aproximada
+41676,HUILA,SANTA MARÍA,INS,Inspección de policía,sin sede en las fuentes
+44035,LA GUAJIRA,ALBANIA,INS,Inspección de policía,sin sede en las fuentes
+44874,LA GUAJIRA,VILLANUEVA,INS,Inspección de policía,sin sede en las fuentes
+47058,MAGDALENA,ARIGUANÍ,COM,Comisaría de familia,solo ubicación aproximada
+47205,MAGDALENA,CONCORDIA,INS,Inspección de policía,sin sede en las fuentes
+47318,MAGDALENA,GUAMAL,INS,Inspección de policía,solo ubicación aproximada
+47675,MAGDALENA,SALAMINA,INS,Inspección de policía,sin sede en las fuentes
+47960,MAGDALENA,ZAPAYÁN,INS,Inspección de policía,solo ubicación aproximada
+50313,META,GRANADA,INS,Inspección de policía,sin sede en las fuentes
+50318,META,GUAMAL,COM,Comisaría de familia,sin sede en las fuentes
+50318,META,GUAMAL,INS,Inspección de policía,sin sede en las fuentes
+50590,META,PUERTO RICO,COM,Comisaría de familia,sin sede en las fuentes
+50590,META,PUERTO RICO,INS,Inspección de policía,sin sede en las fuentes
+50686,META,SAN JUANITO,COM,Comisaría de familia,solo ubicación aproximada
+50689,META,SAN MARTÍN,COM,Comisaría de familia,sin sede en las fuentes
+50689,META,SAN MARTÍN,INS,Inspección de policía,sin sede en las fuentes
+52019,NARIÑO,ALBÁN,INS,Inspección de policía,sin sede en las fuentes
+52083,NARIÑO,BELÉN,INS,Inspección de policía,sin sede en las fuentes
+52215,NARIÑO,CÓRDOBA,INS,Inspección de policía,sin sede en las fuentes
+52256,NARIÑO,EL ROSARIO,COM,Comisaría de familia,solo ubicación aproximada
+52256,NARIÑO,EL ROSARIO,INS,Inspección de policía,solo ubicación aproximada
+52260,NARIÑO,EL TAMBO,INS,Inspección de policía,sin sede en las fuentes
+52390,NARIÑO,LA TOLA,COM,Comisaría de familia,solo ubicación aproximada
+52399,NARIÑO,LA UNIÓN,COM,Comisaría de familia,sin sede en las fuentes
+52399,NARIÑO,LA UNIÓN,INS,Inspección de policía,sin sede en las fuentes
+52418,NARIÑO,LOS ANDES,INS,Inspección de policía,solo ubicación aproximada
+52435,NARIÑO,MALLAMA,COM,Comisaría de familia,solo ubicación aproximada
+52473,NARIÑO,MOSQUERA,INS,Inspección de policía,sin sede en las fuentes
+52480,NARIÑO,NARIÑO,INS,Inspección de policía,sin sede en las fuentes
+52490,NARIÑO,OLAYA HERRERA,INS,Inspección de policía,solo ubicación aproximada
+52506,NARIÑO,OSPINA,COM,Comisaría de familia,solo ubicación aproximada
+52520,NARIÑO,FRANCISCO PIZARRO,INS,Inspección de policía,solo ubicación aproximada
+52565,NARIÑO,PROVIDENCIA,INS,Inspección de policía,sin sede en las fuentes
+52612,NARIÑO,RICAURTE,INS,Inspección de policía,sin sede en las fuentes
+52685,NARIÑO,SAN BERNARDO,INS,Inspección de policía,sin sede en las fuentes
+52693,NARIÑO,SAN PABLO,INS,Inspección de policía,sin sede en las fuentes
+52696,NARIÑO,SANTA BÁRBARA,INS,Inspección de policía,sin sede en las fuentes
+54673,NORTE DE SANTANDER,SAN CAYETANO,INS,Inspección de policía,sin sede en las fuentes
+54743,NORTE DE SANTANDER,SILOS,INS,Inspección de policía,solo ubicación aproximada
+54820,NORTE DE SANTANDER,TOLEDO,INS,Inspección de policía,sin sede en las fuentes
+63111,QUINDÍO,BUENAVISTA,INS,Inspección de policía,sin sede en las fuentes
+63212,QUINDÍO,CÓRDOBA,INS,Inspección de policía,sin sede en las fuentes
+63302,QUINDÍO,GÉNOVA,COM,Comisaría de familia,solo ubicación aproximada
+66075,RISARALDA,BALBOA,INS,Inspección de policía,sin sede en las fuentes
+66088,RISARALDA,BELÉN DE UMBRÍA,COM,Comisaría de familia,solo ubicación aproximada
+66687,RISARALDA,SANTUARIO,COM,Comisaría de familia,solo ubicación aproximada
+68020,SANTANDER,ALBANIA,INS,Inspección de policía,sin sede en las fuentes
+68077,SANTANDER,BARBOSA,INS,Inspección de policía,sin sede en las fuentes
+68092,SANTANDER,BETULIA,INS,Inspección de policía,sin sede en las fuentes
+68121,SANTANDER,CABRERA,INS,Inspección de policía,sin sede en las fuentes
+68207,SANTANDER,CONCEPCIÓN,INS,Inspección de policía,sin sede en las fuentes
+68209,SANTANDER,CONFINES,COM,Comisaría de familia,solo ubicación aproximada
+68250,SANTANDER,EL PEÑÓN,INS,Inspección de policía,sin sede en las fuentes
+68266,SANTANDER,ENCISO,COM,Comisaría de familia,solo ubicación aproximada
+68320,SANTANDER,GUADALUPE,INS,Inspección de policía,sin sede en las fuentes
+68377,SANTANDER,LA BELLEZA,COM,Comisaría de familia,solo ubicación aproximada
+68397,SANTANDER,LA PAZ,INS,Inspección de policía,sin sede en las fuentes
+68615,SANTANDER,RIONEGRO,INS,Inspección de policía,sin sede en las fuentes
+68669,SANTANDER,SAN ANDRÉS,INS,Inspección de policía,sin sede en las fuentes
+68686,SANTANDER,SAN MIGUEL,INS,Inspección de policía,sin sede en las fuentes
+68705,SANTANDER,SANTA BÁRBARA,INS,Inspección de policía,sin sede en las fuentes
+68773,SANTANDER,SUCRE,INS,Inspección de policía,sin sede en las fuentes
+68872,SANTANDER,VILLANUEVA,INS,Inspección de policía,sin sede en las fuentes
+70110,SUCRE,BUENAVISTA,INS,Inspección de policía,sin sede en las fuentes
+70400,SUCRE,LA UNIÓN,INS,Inspección de policía,sin sede en las fuentes
+70717,SUCRE,SAN PEDRO,INS,Inspección de policía,sin sede en las fuentes
+70771,SUCRE,SUCRE,INS,Inspección de policía,sin sede en las fuentes
+73678,TOLIMA,SAN LUIS,INS,Inspección de policía,sin sede en las fuentes
+73770,TOLIMA,SUÁREZ,INS,Inspección de policía,sin sede en las fuentes
+76054,VALLE DEL CAUCA,ARGELIA,INS,Inspección de policía,sin sede en las fuentes
+76109,VALLE DEL CAUCA,BUENAVENTURA,COM,Comisaría de familia,solo ubicación aproximada
+76130,VALLE DEL CAUCA,CANDELARIA,INS,Inspección de policía,sin sede en las fuentes
+76364,VALLE DEL CAUCA,JAMUNDÍ,COM,Comisaría de familia,solo ubicación aproximada
+76400,VALLE DEL CAUCA,LA UNIÓN,INS,Inspección de policía,sin sede en las fuentes
+76403,VALLE DEL CAUCA,LA VICTORIA,INS,Inspección de policía,sin sede en las fuentes
+76606,VALLE DEL CAUCA,RESTREPO,COM,Comisaría de familia,sin sede en las fuentes
+76606,VALLE DEL CAUCA,RESTREPO,INS,Inspección de policía,sin sede en las fuentes
+76670,VALLE DEL CAUCA,SAN PEDRO,INS,Inspección de policía,sin sede en las fuentes
+85001,CASANARE,YOPAL,COM,Comisaría de familia,solo ubicación aproximada
+85136,CASANARE,LA SALINA,COM,Comisaría de familia,solo ubicación aproximada
+85300,CASANARE,SABANALARGA,INS,Inspección de policía,sin sede en las fuentes
+85440,CASANARE,VILLANUEVA,INS,Inspección de policía,sin sede en las fuentes
+86219,PUTUMAYO,COLÓN,INS,Inspección de policía,sin sede en las fuentes
+86755,PUTUMAYO,SAN FRANCISCO,INS,Inspección de policía,sin sede en las fuentes
+86760,PUTUMAYO,SANTIAGO,INS,Inspección de policía,sin sede en las fuentes
+88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,COM,Comisaría de familia,sin sede en las fuentes
+88001,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",SAN ANDRÉS,INS,Inspección de policía,sin sede en las fuentes
+88564,"ARCHIPIÉLAGO DE SAN ANDRÉS, PROVIDENCIA Y SANTA CATALINA",PROVIDENCIA,COM,Comisaría de familia,solo ubicación aproximada
+94343,GUAINÍA,BARRANCOMINAS,INS,Inspección de policía,sin sede en las fuentes
+95015,GUAVIARE,CALAMAR,INS,Inspección de policía,sin sede en las fuentes
+95200,GUAVIARE,MIRAFLORES,INS,Inspección de policía,sin sede en las fuentes
