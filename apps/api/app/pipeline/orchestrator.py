@@ -16,11 +16,11 @@ from datetime import datetime, timezone
 from pydantic import BaseModel
 
 from app.config import get_settings
-from app.db import directorio, entities
+from app.db import directorio, entities, turnos
 from app.db.local_store import LocalStore, get_store
 from app.llm.client import LLMClient, LLMError, get_llm
+from app.observability import meter, usage
 from app.observability.anonymize import hash_session
-from app.observability import usage
 from app.integrations import croma
 from app.integrations.croma import Procedure
 from app.pipeline import (
@@ -207,9 +207,10 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         lat[step] = int((now - start) * 1000)
         return now
 
+    meter.start()  # tokens, costo y llamadas de este turno (verify_log los agrega al evento)
     event: dict = {
         "ts": datetime.now(timezone.utc).isoformat(), "session_hash": hash_session(inp.session_token),
-        "channel": inp.channel, "mode": inp.mode, "llm_provider": deps.llm.name,
+        "channel": inp.channel, "mode": inp.mode, "via": inp.via, "llm_provider": deps.llm.name,
         "has_location": inp.lat is not None or bool(inp.codigo_dane), "codigo_dane": inp.codigo_dane or "",
         "rules_version": default_rules().version, "verify_dropped": 0, "error_code": "",
     }
@@ -307,6 +308,8 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
                      rules_applied=decision.reglas_aplicadas)
         lat["total"] = int((time.perf_counter() - t0) * 1000)
         verify_log.log_event({**event, "latency_ms": lat})
+        turnos.save_in_background(turnos.row(event["session_hash"], inp.via, None, relato,
+                                             "Pregunta: " + " / ".join(questions), lat["total"]))
         yield DoneMsg()
         return
 
@@ -324,7 +327,9 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     # 7 · Redacción + 8 · verificación por frase, dentro del tiempo que quede
     yield WRITING
     left = max(1.0, s.turn_budget_s - (time.perf_counter() - t0))
+    said: list[str] = []
     async for piece in _stream_verified(compose.run(deps.llm, card, relato, left, voice=inp.voice, habla=ext.habla, trato=ext.trato), card, stats):
+        said.append(piece)
         yield TokenMsg(text=piece)
     mark("compose", t)
 
@@ -333,7 +338,9 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         primary_doors=[d.codigo for d in card.primera_puerta], referred=card.remitir_a_persona is not None,
         clarify_count=len(questions), has_office=office is not None, rules_applied=decision.reglas_aplicadas,
         verify_dropped=stats["verify_dropped"],
+        conciliacion=card.conciliacion is not None, canales=sum(len(d.en_linea) for d in card.primera_puerta),
     )
     lat["total"] = int((time.perf_counter() - t0) * 1000)
     verify_log.log_event({**event, "latency_ms": lat})
+    turnos.save_in_background(turnos.row(event["session_hash"], inp.via, card, relato, "".join(said), lat["total"]))
     yield DoneMsg()

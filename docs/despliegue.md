@@ -48,9 +48,13 @@ Medido al desplegar (13-dic-2026, servicios reales, caso de arriendo y de alimen
 
 Anthropic, Postgres + pgvector, Voyage, Redis (Upstash), Jev (TypeSafe), Croma y ClickHouse. Si alguno queda en su alternativa local, la API no arranca; las caídas en marcha se ven en `/v1/servicios`.
 
+## Tablero interno `/monitor`
+
+La API trae un tablero en `/monitor` (HTTP Basic, fuera del contrato público). En producción está **apagado** (responde 404) hasta que se configure `MONITOR_PASSWORD` como variable de Vercel y se vuelva a desplegar.
+
 ## Volver a desplegar
 
-Se despliega desde la línea de comandos (el proyecto no está conectado a GitHub). Requiere el token de Vercel (está en `CiudadanIA-pruebas/.env`, fuera del repo; nunca en el repo).
+Se despliega **desde `main`**, con la línea de comandos (el proyecto no está conectado a GitHub). Requiere el token de Vercel (está en `CiudadanIA-pruebas/.env`, fuera del repo; nunca en el repo).
 
 ```bash
 VERCEL_TOKEN=… scripts/desplegar_vercel.sh

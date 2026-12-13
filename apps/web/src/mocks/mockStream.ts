@@ -46,7 +46,7 @@ export async function mockStream(
 ): Promise<void> {
   const key = pick(`${body.text} ${(body.answers ?? []).join(" ")}`);
   const c = CASES[key];
-  onEvent({ type: "session", session_token: "demo", version: "maqueta" });
+  onEvent({ type: "session", session_token: "demo" });
   await wait(900, signal);
   if (c.questions.length && !(body.answers && body.answers.length)) {
     onEvent({ type: "clarifying_question", questions: c.questions });

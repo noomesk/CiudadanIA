@@ -1,0 +1,358 @@
+// Piezas de la ruta reutilizadas por "Tu situación" y "Tus puertas".
+// Migradas de la antigua ResultScreen: mismo contenido, mismos datos, sin inventar nada.
+import { useEffect, useState, type ReactNode } from "react";
+import type { RouteCard } from "../api/protocol";
+import { Icon } from "../components/Icon";
+import { NormaDesplegable } from "../components/NormaDesplegable";
+import { Button, Card, Eyebrow, Pill } from "../components/ui";
+import type { Ubicacion } from "../hooks/usePrefs";
+import { useReadAloud } from "../hooks/useSpeech";
+
+export type TipoRuta = "una" | "alternativas" | "secuencia" | "paralelo" | "persona";
+
+/** Si el backend no manda `tipo_ruta`, se deduce de la tarjeta que ya existe. */
+export function tipoRuta(card: RouteCard): TipoRuta {
+  if (card.tipo_ruta) return card.tipo_ruta;
+  if (card.remitir_a_persona || card.certeza === "baja") return "persona";
+  if (card.emergencia?.lineas.length && card.otras_puertas.length) return "paralelo";
+  if (card.paso_previo) return "secuencia";
+  if (card.primera_puerta.length > 1) return "alternativas";
+  return "una";
+}
+
+export const isEmergencia = (card: RouteCard) => Boolean(card.emergencia?.lineas.length);
+
+export const CERTEZA = {
+  alta: { label: "Certeza alta", tone: "success" as const },
+  media: { label: "Certeza media", tone: "warning" as const },
+  baja: { label: "Sin certeza", tone: "danger" as const },
+};
+
+/** Conciliar: siempre un sí, un no o "no hace falta". */
+export function conciliation(raw: string): { label: string; short: string; tone: "warning" | "success" | "neutral" } | null {
+  const t = raw.toLowerCase();
+  if (!t) return null;
+  if (t.startsWith("requisito") || t.startsWith("sí")) return { label: "Sí, primero hay que conciliar", short: "Primero concilia", tone: "warning" };
+  if (t.includes("no es obligatoria") || t.startsWith("opcional")) return { label: "No hace falta conciliar antes", short: "No tienes que conciliar antes", tone: "success" };
+  if (t.startsWith("no se concilia")) return { label: "No: este caso no se concilia", short: "No se concilia", tone: "success" };
+  if (t.startsWith("no aplica")) return { label: "No hace falta conciliar", short: "No hace falta conciliar", tone: "neutral" };
+  if (t.startsWith("depende")) return { label: "Depende del caso", short: "Conciliar: depende", tone: "neutral" };
+  return { label: raw, short: raw, tone: "neutral" };
+}
+
+export const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+/** Primer número marcable del texto del directorio (ignora "No tiene" y listas de extensiones). */
+function dialable(t: string): string | null {
+  for (const token of t.split(/[\s,;/]+|\by\b/)) {
+    if ((token.match(/-/g) ?? []).length > 1) continue;
+    const d = token.replace(/[^\d+]/g, "");
+    if (d.replace("+", "").length >= 7 && d.replace("+", "").length <= 12) return d;
+  }
+  return null;
+}
+
+const normTxt = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+
+/** Solo mostramos una sede si corresponde a donde la persona dijo estar: nunca suponemos su ciudad. */
+export function sedeFor(card: RouteCard, ubicacion: Ubicacion): RouteCard["sede"] {
+  const sede = card.sede;
+  if (!sede || !ubicacion) return null;
+  if (ubicacion.kind === "gps") return sede.distancia_km != null ? sede : null;
+  const a = normTxt(sede.municipio), b = normTxt(ubicacion.nombre);
+  return a && b && (a.includes(b) || b.includes(a)) ? sede : null;
+}
+
+export function speechSummary(card: RouteCard): string {
+  const parts: string[] = [];
+  if (card.emergencia?.lineas.length) parts.push(`Primero comuníquese con la ${card.emergencia.lineas.map((l) => `línea ${l.numero}`).join(" o la ")}.`);
+  if (card.primera_puerta.length) parts.push(`Su primera puerta es: ${card.primera_puerta.map((d) => d.nombre).join(" o ")}.`);
+  if (card.sede?.direccion) parts.push(`Queda en ${card.sede.direccion}.`);
+  const c = conciliation(card.conciliacion_previa);
+  if (c) parts.push(`¿Hay que conciliar antes? ${c.label}.`);
+  if (card.si_no_hay_acuerdo) parts.push(`Si no hay acuerdo, puede ir a: ${card.si_no_hay_acuerdo}.`);
+  parts.push("Recuerde: esta herramienta orienta, no es asesoría legal.");
+  return parts.join(" ");
+}
+
+/** Compartir manda el resumen de las puertas, nunca el relato. */
+export async function shareRoute(card: RouteCard) {
+  const msg = `Mi ruta en EntiApp: ${card.primera_puerta.map((d) => d.nombre).join(" o ")}${card.sede ? ` · ${card.sede.nombre}, ${card.sede.direccion}` : ""}. ${card.aviso}`;
+  if (navigator.share) {
+    try { await navigator.share({ title: "¿A qué puerta toco?", text: msg }); } catch { /* cancelado */ }
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+}
+
+export function BlockTitle({ eyebrow, children }: { eyebrow: string; children: ReactNode }) {
+  return (
+    <div>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="mt-3 text-2xl leading-tight tracking-tight sm:text-3xl">{children}</h2>
+    </div>
+  );
+}
+
+/** Aviso de urgencia: va arriba de todo y no se puede cerrar. */
+export function UrgenciaBanner({ card, compact }: { card: RouteCard; compact?: boolean }) {
+  const lineas = card.emergencia?.lineas ?? [];
+  if (!lineas.length) return null;
+  return (
+    <section role="alert" className={`on-dark rounded-[1.5rem] bg-flame text-white ${compact ? "p-4" : "p-6 sm:p-8"}`}>
+      <p className={compact ? "text-lg leading-tight" : "text-[clamp(1.8rem,4.5vw,3rem)] leading-none tracking-[-0.03em]"}>
+        ¿Estás en peligro ahora? <span className="serif-em">Puedes llamar ya.</span>
+      </p>
+      <div className={`mt-3 flex flex-wrap gap-2 ${compact ? "" : "sm:mt-5"}`}>
+        {lineas.map((l) => (
+          <a key={l.numero} href={`tel:${l.numero}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-night transition hover:bg-lime">
+            <Icon name="phone" className="size-4" strokeWidth={1.8} />
+            <span className="font-semibold">{l.numero}</span>
+            {!compact && <span className="text-sm">{l.descripcion}</span>}
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** "¿Por qué esta puerta?": razón, notas, normas desplegables, remisión y fuente. */
+export function PorQue({ card }: { card: RouteCard }) {
+  const src = card.fuentes.find((f) => f.url);
+  return (
+    <div className="rounded-[1.25rem] bg-white p-5 sm:p-6">
+      <h3 className="text-xl font-medium tracking-tight sm:text-2xl">¿Por qué <span className="serif-em">esta puerta</span>?</h3>
+      <p className="mt-3 text-lg leading-snug">
+        Tu caso es sobre <strong className="font-medium">{card.submateria.toLowerCase()}</strong>. Para este tipo de casos, la ruta indicada es acudir a{" "}
+        <strong className="font-medium">{card.primera_puerta.map((d) => d.nombre.toLowerCase()).join(" o ")}</strong>.
+      </p>
+      {card.notas.length > 0 && (
+        <ul className="mt-3 grid gap-1.5 text-muted">
+          {card.notas.map((n) => (
+            <li key={n} className="flex gap-2"><Icon name="check" className="mt-1 size-4 shrink-0 text-night" />{n}</li>
+          ))}
+        </ul>
+      )}
+      <Normas card={card} className="mt-5" />
+      {(card.remitir_a_persona || card.certeza !== "alta") && (
+        <p className="mt-5 flex gap-2 rounded-xl bg-cream px-4 py-3">
+          <Icon name="person" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} />
+          <span>
+            {card.remitir_a_persona
+              ? <>{card.remitir_a_persona.motivo} Te remitimos a: <strong className="font-medium">{card.remitir_a_persona.a_quien}</strong>.</>
+              : <>No tenemos certeza total de la ruta para tu caso. Confírmalo gratis en la <strong className="font-medium">personería o un consultorio jurídico</strong>.</>}
+          </span>
+        </p>
+      )}
+      <p className="mt-4 text-xs text-muted">
+        {src ? <>Fuente: <a href={src.url!} target="_blank" rel="noreferrer" className="link-line hover:text-night">{src.titulo}</a>. </> : null}
+        Validación: {card.estado_validacion}.
+      </p>
+    </div>
+  );
+}
+
+export function Normas({ card, className = "" }: { card: RouteCard; className?: string }) {
+  if (!card.normas.length) return null;
+  return (
+    <div className={className}>
+      <p className="flex items-center gap-2 text-sm font-medium"><Icon name="scale" className="size-4" strokeWidth={1.8} /> Se basa en</p>
+      <ul className="mt-2 grid gap-2">
+        {card.normas.map((n) => <li key={n}><NormaDesplegable cita={n} /></li>)}
+      </ul>
+    </div>
+  );
+}
+
+/** ¿Dónde queda? — pregunta la ubicación antes de mostrar una sede. */
+export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: RouteCard; ubicacion: Ubicacion; onPickUbicacion: () => void; id?: string }) {
+  const sede = card.sede;
+  const phone = sede?.telefono && /\d/.test(sede.telefono) ? sede.telefono : "";
+  const tel = phone ? dialable(phone) : null;
+  const header = (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <Eyebrow>¿Dónde queda?</Eyebrow>
+      <button onClick={onPickUbicacion} className="text-sm link-line hover:opacity-70">Cerca de {ubicacion?.nombre} · Cambiar</button>
+    </div>
+  );
+  if (!ubicacion) {
+    return (
+      <div id={id} className="scroll-mt-24">
+        <Card tone="cream">
+          <Eyebrow>Antes de decirte dónde queda</Eyebrow>
+          <h2 className="mt-3 text-2xl leading-tight tracking-tight sm:text-3xl">¿En qué <span className="serif-em">municipio</span> te encuentras?</h2>
+          <p className="mt-2 max-w-xl">Así te mostramos la sede más cercana a ti. Puedes elegirlo de la lista o usar tu ubicación; no la guardamos en el servidor.</p>
+          <Button icon="pin" trailing="arrow" onClick={onPickUbicacion} className="mt-5">Ver sedes cerca de mí</Button>
+        </Card>
+      </div>
+    );
+  }
+  if (!sede) {
+    return (
+      <div id={id} className="scroll-mt-24">
+        <Card>
+          {header}
+          <p className="mt-3 max-w-xl">Aún no tenemos la dirección exacta de esta puerta cerca de <strong className="font-medium">{ubicacion.nombre}</strong>. Búscala en el mapa y confírmala antes de ir.</p>
+          <Button icon="search" trailing="arrow" variant="secondary" className="mt-5"
+            href={mapsUrl(`${card.primera_puerta[0]?.nombre ?? ""} ${ubicacion.nombre} Colombia`)}>Buscar en el mapa</Button>
+        </Card>
+      </div>
+    );
+  }
+  return (
+    <div id={id} className="scroll-mt-24">
+      <Card>
+        {header}
+        <p className="mt-3 flex items-start justify-between gap-3 text-lg font-medium leading-snug">
+          {sede.nombre}
+          {sede.distancia_km != null && <Pill tone="primary" className="shrink-0">{sede.distancia_km} km</Pill>}
+        </p>
+        <dl className="mt-3 grid gap-1.5 text-muted">
+          {sede.direccion && <div className="flex gap-2"><dt className="sr-only">Dirección</dt><Icon name="pin" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{sede.direccion}, {sede.municipio}</dd></div>}
+          {sede.horario && <div className="flex gap-2"><dt className="sr-only">Horario</dt><Icon name="clock" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{sede.horario}</dd></div>}
+          {phone && <div className="flex gap-2"><dt className="sr-only">Teléfono</dt><Icon name="phone" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{phone}</dd></div>}
+        </dl>
+        {sede.nota && <p className="mt-3 rounded-xl bg-cream px-3 py-2 text-sm">{sede.nota}</p>}
+        <div className="mt-4 flex flex-wrap gap-2">
+          {sede.direccion && <Button href={mapsUrl(`${sede.direccion}, ${sede.municipio}, Colombia`)} trailing="arrow">Cómo llegar</Button>}
+          {tel && <Button href={`tel:${tel}`} icon="phone" variant="secondary">Llamar</Button>}
+        </div>
+        <p className="mt-4 text-xs text-muted">Dato de: {sede.fuente}. Confírmalo antes de ir.</p>
+      </Card>
+    </div>
+  );
+}
+
+/** Checklist de qué llevar: las casillas quedan guardadas solo en el teléfono. */
+export function Checklist({ card, id }: { card: RouteCard; id?: string }) {
+  const key = `entiapp.checklist.${card.submateria_id}`;
+  const [checked, setChecked] = useState<number[]>(() => {
+    try { return JSON.parse(localStorage.getItem(key) ?? "[]"); } catch { return []; }
+  });
+  useEffect(() => { localStorage.setItem(key, JSON.stringify(checked)); }, [key, checked]);
+  const conc = conciliation(card.conciliacion_previa);
+  if (!card.que_llevar.length) return null;
+  return (
+    <div id={id} className="scroll-mt-24">
+      <Card>
+        <BlockTitle eyebrow="Tu checklist">Qué <span className="serif-em">llevar</span></BlockTitle>
+        <ul className="mt-4">
+          {card.que_llevar.map((item, i) => {
+            const on = checked.includes(i);
+            return (
+              <li key={i} className="border-t border-night/10 first:border-t-0">
+                <label className="flex cursor-pointer items-start gap-3 py-3">
+                  <input type="checkbox" className="mt-0.5 size-6 shrink-0 accent-night" checked={on}
+                    onChange={() => setChecked((s) => (on ? s.filter((x) => x !== i) : [...s, i]))} />
+                  <span className={on ? "text-muted line-through" : ""}>{item}</span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        {(conc || card.si_no_hay_acuerdo) && (
+          <div className="mt-4 grid gap-3 border-t border-night/10 pt-4 text-[0.95rem]">
+            {conc && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Ten en cuenta</span><br />🤝 {conc.label}.</p>}
+            {card.si_no_hay_acuerdo && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Si no te resuelven</span><br />{card.si_no_hay_acuerdo}</p>}
+          </div>
+        )}
+      </Card>
+    </div>
+  );
+}
+
+export function ConciliacionCard({ card }: { card: RouteCard }) {
+  const conc = conciliation(card.conciliacion_previa);
+  if (!conc) return null;
+  return (
+    <Card tone="night">
+      <Eyebrow className="text-white">¿Hay que conciliar antes?</Eyebrow>
+      <p className="mt-3 text-3xl leading-tight tracking-tight">
+        {conc.tone === "warning" ? <span className="serif-em text-lime">{conc.label}</span> : conc.label}
+      </p>
+      {conc.label !== card.conciliacion_previa && <p className="mt-3 text-white/65">{card.conciliacion_previa}</p>}
+    </Card>
+  );
+}
+
+/** Explicación redactada (llega en streaming) con lectura en voz alta. */
+export function Explicacion({ card, text, streaming }: { card: RouteCard; text: string; streaming: boolean }) {
+  const voice = useReadAloud();
+  if (!text && !streaming) return null;
+  return (
+    <Card>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <BlockTitle eyebrow="En palabras sencillas">Te lo <span className="serif-em">explicamos</span></BlockTitle>
+        {voice.supported && (
+          <Button variant="secondary" icon={voice.speaking ? "stop" : "speaker"} onClick={() => (voice.speaking ? voice.cancel() : voice.speak(speechSummary(card)))} className="min-h-11 px-4 text-sm">
+            {voice.speaking ? "Detener" : "Escuchar"}
+          </Button>
+        )}
+      </div>
+      <p className="mt-5 max-w-3xl whitespace-pre-line text-lg leading-relaxed" aria-live="polite">
+        {text}
+        {streaming && <span className="ml-0.5 inline-block h-5 w-2 animate-pulse bg-night align-middle" />}
+      </p>
+    </Card>
+  );
+}
+
+export function FundamentoLegal({ card }: { card: RouteCard }) {
+  if (!card.fuentes.length && !card.notas.length) return null;
+  return (
+    <details className="on-dark group rounded-card bg-night p-6 text-white sm:p-8">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+        <span>
+          <Eyebrow className="text-white">Fuentes</Eyebrow>
+          <span className="mt-2 block text-2xl tracking-tight sm:text-3xl">¿De dónde sale <span className="serif-em text-lime">esta ruta</span>?</span>
+        </span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/30 transition group-open:rotate-45 group-open:bg-lime group-open:text-night">
+          <Icon name="plus" className="size-5" strokeWidth={1.6} />
+        </span>
+      </summary>
+      {card.fuentes.length > 0 && (
+        <ul className="mt-6 flex flex-col gap-1 text-sm">
+          {card.fuentes.map((f) => (
+            <li key={f.ref + f.titulo} className="border-t border-white/15 py-2">
+              {f.url ? <a href={f.url} target="_blank" rel="noreferrer" className="link-line hover:text-lime">{f.titulo}</a> : <span>{f.titulo}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {card.estado_validacion && <p className="mt-4 text-xs text-white/50">Estado de validación: {card.estado_validacion}</p>}
+    </details>
+  );
+}
+
+export function AyudaGratis({ card }: { card: RouteCard }) {
+  return (
+    <>
+      <Card>
+        <BlockTitle eyebrow="Ayuda gratis">Consultorio jurídico, personería o <span className="serif-em">casa de justicia</span></BlockTitle>
+        <p className="mt-2 text-muted">De tu municipio. No tienes que pagar por orientación.</p>
+      </Card>
+      <p className="px-2 pt-2 text-sm leading-snug text-muted">~ {card.aviso}</p>
+    </>
+  );
+}
+
+/** Barra superior de las pantallas 2 y 3: Volver · Reiniciar · Compartir. */
+export function TopBar({ onBack, onRestart, onShare, backLabel = "Volver" }: { onBack: () => void; onRestart: () => void; onShare?: () => void; backLabel?: string }) {
+  return (
+    <div className="sticky top-0 z-20 -mx-3 flex items-center justify-between bg-canvas/85 px-3 py-3 backdrop-blur-md sm:-mx-10 sm:px-10">
+      <button onClick={onBack} className="group flex min-h-11 items-center gap-2 text-sm font-medium">
+        <Icon name="back" className="size-4 transition-transform group-hover:-translate-x-1" strokeWidth={1.8} /> <span className="link-line">{backLabel}</span>
+      </button>
+      <div className="flex items-center gap-2">
+        <button onClick={onRestart} aria-label="Empezar de nuevo" title="Empezar de nuevo" className="grid size-11 place-items-center rounded-full border border-night/20 hover:bg-night hover:text-white">
+          <Icon name="refresh" className="size-5" strokeWidth={1.6} />
+        </button>
+        {onShare && (
+          <button onClick={onShare} aria-label="Compartir mi ruta" title="Compartir mi ruta" className="grid size-11 place-items-center rounded-full border border-night/20 hover:bg-night hover:text-white">
+            <Icon name="share" className="size-5" strokeWidth={1.6} />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

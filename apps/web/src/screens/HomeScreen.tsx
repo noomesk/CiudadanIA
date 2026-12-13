@@ -1,14 +1,10 @@
-import { useCallback, useRef, useState } from "react";
 import taxonomia from "../mocks/taxonomia-guiada.json";
 import { BottomNav } from "../components/BottomNav";
 import { DoorArt } from "../components/DoorArt";
-import { Icon } from "../components/Icon";
 import { ArrowRow, Button, Eyebrow } from "../components/ui";
-import { useDictation } from "../hooks/useSpeech";
-import type { Via } from "../hooks/useOrientation";
-import { DEMO_EXAMPLES } from "../mocks/mockStream";
+import { openChat } from "../lib/router";
 
-type Props = { onSubmit: (text: string, via?: Via) => void; onGuided: (ramaId?: string) => void };
+type Props = { onGuided: (ramaId?: string) => void };
 
 const RAMAS = (taxonomia as { ramas: { id: string; rama: string; que_cubre: string }[] }).ramas;
 
@@ -19,47 +15,35 @@ const STEPS = [
   { t: "Sabes a dónde ir", d: "La sede más cercana, qué llevar y, si no estamos seguros, una persona que te ayude." },
 ];
 
-export function HomeScreen({ onSubmit, onGuided }: Props) {
-  const [text, setText] = useState("");
-  const textAreaRef = useRef<HTMLTextAreaElement>(null);
-  const composerRef = useRef<HTMLElement>(null);
-  const dictated = useRef(false);
-  const onFinal = useCallback((t: string) => {
-    dictated.current = true;
-    setText((prev) => (prev ? `${prev} ${t}` : t));
-  }, []);
-  const mic = useDictation(onFinal);
-  // Modo conversación: habla, hace una pausa y se envía solo; la respuesta se lee en voz alta.
-  const onTalk = useCallback((t: string) => onSubmit(t, "voz_tiempo_real"), [onSubmit]);
-  const talk = useDictation(onTalk, { continuous: false });
-  const canSend = text.trim().length >= 8;
-
-  const goCompose = () => {
-    composerRef.current?.scrollIntoView({ block: "center" });
-    textAreaRef.current?.focus({ preventScroll: true });
-  };
-  const toggleMic = () => {
-    if (mic.listening) return mic.stop();
-    goCompose();
-    mic.start();
-  };
+export function HomeScreen({ onGuided }: Props) {
+  // El relato se cuenta en el asistente (/chat): con voz por defecto; con teclado desde ahí mismo.
+  const hablar = () => openChat({ voz: true });
 
   return (
     <div className="pb-32">
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1440px] flex-col px-5 pb-10 pt-6 sm:px-10">
-        <Eyebrow>Orientación ciudadana gratuita · Colombia</Eyebrow>
+        <Eyebrow>Orientación jurídica gratuita · Colombia</Eyebrow>
 
         <div className="relative flex flex-1 flex-col justify-center py-10 lg:py-0">
           <DoorArt className="pointer-events-none absolute -right-4 top-2 w-36 animate-float sm:w-52 lg:right-[3%] lg:top-1/2 lg:w-[min(24vw,22rem)] lg:-translate-y-1/2" />
-          <h1 className="relative z-10 max-w-[9ch] text-[clamp(3.4rem,10.5vw,9rem)] font-normal leading-[0.92] tracking-[-0.045em] lg:max-w-[70%]">
-            ¿A qué <span className="serif-em">puerta</span> toco?<span className="relative -top-[0.9em] ml-1 text-[0.35em]" aria-hidden="true">*</span>
+          <h1 className="billboard relative z-10 text-[clamp(3.4rem,10.5vw,9rem)] font-normal leading-[0.92] tracking-[-0.045em]">
+            {/* Lectores de pantalla: leen ambos mensajes una sola vez, sin animación. */}
+            <span className="sr-only">¿A qué puerta toco? ¿Tienes un problema? Aquí vas a entender a dónde acudir.</span>
+            <span className="billboard-card" aria-hidden="true">
+              <span className="billboard-face block max-w-[9ch] self-center lg:max-w-[70%]">
+                ¿A qué <span className="serif-em">puerta</span> toco?<span className="relative -top-[0.9em] ml-1 text-[0.35em]">*</span>
+              </span>
+              <span className="billboard-face billboard-back block max-w-[13ch] self-center text-[0.5em] leading-[0.98] lg:max-w-[60%] lg:text-[0.55em]">
+                ¿Tienes un problema? Aquí vas a entender <span className="serif-em whitespace-nowrap">a dónde acudir.</span>
+              </span>
+            </span>
           </h1>
           <p className="relative mt-8 max-w-md text-lg leading-relaxed text-muted sm:text-xl">
             Cuéntanos qué te pasó y te decimos a qué autoridad acudir, qué norma te respalda y qué llevar.
           </p>
           <div className="relative mt-8 flex flex-wrap gap-3">
-            <Button trailing="arrow" onClick={goCompose} className="min-h-14 px-7 text-base">Contar mi caso</Button>
+            <Button icon="mic" trailing="arrow" onClick={hablar} className="min-h-14 px-7 text-base">Contar mi caso</Button>
             <Button variant="secondary" onClick={() => onGuided()} className="min-h-14 px-7 text-base">Elegir mi tema</Button>
           </div>
         </div>
@@ -69,88 +53,22 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
         </p>
       </section>
 
-      {/* ── Contar el caso ───────────────────────────────────── */}
-      <section ref={composerRef} id="contar" className="mx-auto max-w-[1440px] scroll-mt-24 px-3 sm:px-10">
-        <div className="rounded-card bg-surface p-5 sm:p-10 lg:grid lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
+      {/* ── Contar el caso: el relato se cuenta en el chat (/chat) ── */}
+      <section id="contar" className="mx-auto max-w-[1440px] scroll-mt-24 px-3 sm:px-10">
+        <div className="rounded-card bg-surface p-5 sm:p-10 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
             <Eyebrow>Paso 1</Eyebrow>
             <h2 className="mt-3 text-4xl font-normal leading-[1.02] tracking-[-0.03em] sm:text-6xl">
               Cuéntanos <span className="serif-em">qué pasó</span>
             </h2>
             <p className="mt-4 max-w-sm text-muted">Escríbelo o díctalo como se lo contarías a un vecino. Entre más detalles, mejor la ruta.</p>
-            <div className="mt-6 hidden lg:block">
-              <p className="mb-3 text-sm text-muted">Prueba con un ejemplo</p>
-              <Examples onPick={setText} />
-            </div>
           </div>
-
-          <form
-            className="mt-6 flex flex-col gap-3 lg:col-span-7 lg:mt-0"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (canSend) onSubmit(text.trim(), dictated.current ? "nota_voz" : "texto");
-            }}
-          >
-            <label htmlFor="relato" className="sr-only">Tu situación</label>
-            <div className={`relative rounded-[1.5rem] border transition ${mic.listening ? "border-flame" : "border-line focus-within:border-night"}`}>
-              <textarea
-                ref={textAreaRef}
-                id="relato"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                rows={6}
-                maxLength={4000}
-                placeholder="Ej.: el dueño del apartamento no me quiere devolver el depósito…"
-                className="block w-full resize-y rounded-[1.5rem] bg-transparent p-5 pb-16 text-lg outline-none placeholder:text-ash"
-              />
-              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={mic.listening ? mic.stop : mic.start}
-                  disabled={!mic.supported}
-                  aria-pressed={mic.listening}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition disabled:opacity-35 ${
-                    mic.listening ? "bg-flame text-white" : "bg-mist text-night hover:bg-lime"
-                  }`}
-                >
-                  <Icon name={mic.listening ? "stop" : "mic"} className="size-4" strokeWidth={1.8} />
-                  {mic.listening ? "Detener" : "Dictar"}
-                </button>
-                <button
-                  type="button"
-                  onClick={talk.listening ? talk.stop : talk.start}
-                  disabled={!talk.supported || mic.listening}
-                  aria-pressed={talk.listening}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition disabled:opacity-35 ${
-                    talk.listening ? "bg-flame text-white" : "bg-mist text-night hover:bg-lime"
-                  }`}
-                >
-                  <Icon name={talk.listening ? "stop" : "speaker"} className="size-4" strokeWidth={1.8} />
-                  {talk.listening ? "Escuchando…" : "Conversar"}
-                </button>
-                <span className="text-xs tabular-nums text-ash">{text.length}/4000</span>
-              </div>
-            </div>
-            {talk.listening && (
-              <p className="text-sm text-muted" role="status">
-                Cuéntame tu caso. Cuando hagas una pausa lo envío y te respondo en voz alta.{" "}
-                {talk.interim && <span className="serif-em text-base text-night">“{talk.interim}”</span>}
-              </p>
-            )}
-            {mic.listening && (
-              <p className="text-sm text-muted" role="status">
-                Te escucho… {mic.interim ? <span className="serif-em text-base text-night">“{mic.interim}”</span> : "habla con naturalidad."}
-              </p>
-            )}
-            <p className="text-sm text-muted">No incluyas nombres, cédulas ni teléfonos: no los necesitamos.</p>
-            <Button type="submit" trailing="arrow" disabled={!canSend} className="min-h-14 text-base sm:self-start sm:px-9">
-              Buscar mi puerta
+          <div className="mt-6 flex flex-col gap-3 lg:col-span-5 lg:mt-0 lg:items-end">
+            <Button trailing="arrow" onClick={() => openChat()} className="min-h-14 text-base sm:self-start sm:px-9 lg:self-end">
+              Ir al chat
             </Button>
-            <div className="mt-4 lg:hidden">
-              <p className="mb-3 text-sm text-muted">Prueba con un ejemplo</p>
-              <Examples onPick={setText} />
-            </div>
-          </form>
+            <p className="text-sm text-muted">Sin registro. No guardamos tu relato ni tu voz.</p>
+          </div>
         </div>
       </section>
 
@@ -234,34 +152,17 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
         <p className="mt-6 max-w-lg text-lg text-white/85">
           Si tu vida o la de alguien corre peligro, te mostramos primero las líneas de emergencia.
         </p>
-        <Button variant="light" trailing="arrow" onClick={goCompose} className="mt-8 min-h-14 px-8 text-base">Contar mi caso</Button>
+        <Button variant="light" icon="mic" trailing="arrow" onClick={hablar} className="mt-8 min-h-14 px-8 text-base">Contar mi caso</Button>
       </section>
 
       <BottomNav
         tabs={[
-          { key: "caso", label: "Contar mi caso", onClick: goCompose },
+          { key: "caso", label: "Contar mi caso", onClick: () => openChat() },
           { key: "tema", label: "Elegir tema", onClick: () => onGuided() },
         ]}
         active="caso"
-        action={{ icon: mic.listening ? "stop" : "mic", label: mic.listening ? "Detener dictado" : "Hablar ahora", onClick: toggleMic, pressed: mic.listening, disabled: !mic.supported }}
+        action={{ icon: "mic", label: "Hablar con el asistente", onClick: hablar }}
       />
-    </div>
-  );
-}
-
-function Examples({ onPick }: { onPick: (t: string) => void }) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {DEMO_EXAMPLES.map((ex) => (
-        <button
-          key={ex.key}
-          type="button"
-          onClick={() => onPick(ex.relato)}
-          className="min-h-11 rounded-full border border-night/20 px-4 text-sm font-medium transition hover:border-night hover:bg-night hover:text-white"
-        >
-          {ex.label}
-        </button>
-      ))}
     </div>
   );
 }

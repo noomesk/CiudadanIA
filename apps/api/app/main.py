@@ -5,9 +5,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import chat_sse, checks, contract, health, offices, ws
+from app.api import chat_sse, checks, contract, health, monitor, offices, ws
 from app.config import get_settings
-from app.db import directorio, entities
+from app.db import directorio, entities, turnos
 from app.db.local_store import get_store
 from app.db.postgres import get_pool
 from app.observability.clickhouse import ClickHouseSink, get_sink
@@ -30,8 +30,11 @@ async def lifespan(_: FastAPI):
         sink.start()
     # Abre las conexiones (Redis, Postgres, Anthropic, ClickHouse) antes de la primera persona
     warm = asyncio.create_task(checks.run_all(use_cache=False))
+    purge = asyncio.create_task(turnos.purge_every_hour()) if turnos.enabled() else None  # 7 días y se borra
     yield
     warm.cancel()
+    if purge:
+        purge.cancel()
 
 
 def create_app() -> FastAPI:
@@ -52,6 +55,7 @@ def create_app() -> FastAPI:
     app.include_router(chat_sse.router)
     app.include_router(ws.router)
     app.include_router(offices.router)
+    app.include_router(monitor.router)
     contract.install(app)
     return app
 

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENTIAPP · Maqueta básica del flujo</title>
+<style>
+:root{--t:#1d1d1f;--s:#6e6e73;--l:#d2d2d7;--b:#f5f5f7;--a:#0a84ff;--ok:#30d158;--no:#ff453a;--g1:#1c1c1e;--g2:#2c2c2e;--g3:#8e8e93}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:21px;margin:46px 0 10px}h3{font-size:16px;margin:0 0 6px}
+p.lead{color:var(--s);font-size:17px;margin:0 0 20px;max-width:840px}.small{font-size:12.5px;color:var(--s)}
+.box{border:1px solid var(--l);border-radius:14px;padding:16px 18px;background:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.ph{background:#000;color:#fff;border-radius:38px;padding:14px 14px 16px;min-height:640px;position:relative;border:6px solid #1c1c1e;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;font-size:12px;font-weight:600;padding:0 8px 8px}
+.top{display:flex;justify-content:flex-end;gap:14px;padding:4px 6px 0;color:#d1d1d6}
+.top span{min-width:24px;height:24px;display:grid;place-items:center;font-size:12px;border-radius:6px}
+.lbl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--g3);text-align:center;margin:6px 0 0}
+.orb{width:150px;height:150px;border-radius:50%;margin:40px auto 18px;background:radial-gradient(circle at 28% 30%,#fffdf2 0,#e6f4ff 28%,#9fd0ff 48%,#2b8cff 70%,#0a5cff 100%);box-shadow:0 0 60px rgba(10,132,255,.35);animation:resp 3.2s ease-in-out infinite;flex:none}
+.orb.sm{width:84px;height:84px;margin:18px auto 12px}
+.orb.esc{animation:resp 1.1s ease-in-out infinite}
+@keyframes resp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}}
+.cap{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.4;margin:6px 4px}
+.cap.yo{background:rgba(10,132,255,.22);margin-left:28px}
+.cap.nota{background:transparent;color:var(--g3);font-size:12.5px}
+.cap .w{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--g3);display:block;margin-bottom:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 4px}
+.chip{border-radius:999px;padding:8px 14px;font-size:13.5px;background:var(--g2);color:#fff}
+.chip.p{background:var(--a)}
+.urg{background:#3a0d0b;border:1.5px solid var(--no);border-radius:14px;padding:10px 12px;font-size:13px;margin:6px 4px}
+.urg b{color:#ff8a80}.urg .chips{margin:6px 0 0}.urg .chip{background:var(--no)}
+.grow{flex:1}
+.bar{display:flex;justify-content:space-between;padding:10px 8px 0}
+.bar span{width:46px;height:46px;border-radius:50%;background:var(--g2);display:grid;place-items:center;font-size:18px}
+.bar span.on{background:#fff;color:#000}
+.cta{display:block;text-align:center;background:var(--a);color:#fff;border-radius:14px;padding:12px;font-weight:600;font-size:15px;margin:8px 4px}
+.kb{background:var(--g1);border-radius:14px;padding:10px 12px;margin:6px 4px;font-size:14px;min-height:90px;color:#e5e5ea}
+.ck{display:flex;gap:8px;font-size:13px;margin:5px 0}.ck i{font-style:normal;width:16px;height:16px;border:1.5px solid #8e8e93;border-radius:4px;flex:none;margin-top:2px}.ck i.x{background:var(--a);border-color:var(--a)}
+.sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--g3);margin:10px 0 2px}
+.sit{background:#0d1f33;border:1.5px solid #2b6cb0;border-radius:16px;padding:12px;margin:6px 4px}.sit .d{font-size:13px;color:#dbe9ff}.st2{font-size:16.5px;font-weight:700;line-height:1.25;margin:2px 0 4px}
+.pq{font-size:12.5px;color:#c7c7cc;margin-top:6px;line-height:1.4}.pq b{color:#fff}
+.nm{font-size:11.5px;color:#9ecbff;margin-top:6px}
+.sit.big2{padding:14px}.sit.big2 .st2{font-size:19px}.sit.big2 .d{font-size:14px}
+.home{width:120px;height:5px;border-radius:9px;background:#fff;margin:12px auto 0;opacity:.9}
+.hd{font-size:20px;font-weight:700;line-height:1.2;margin:8px 6px 2px}
+.sub{font-size:12.5px;color:var(--g3);margin:0 6px 8px}
+.dc{background:var(--g1);border-radius:16px;padding:12px;margin:6px 4px}
+.dc.big{border:1.5px solid var(--a)}
+.dc .n{font-size:16.5px;font-weight:700;line-height:1.2}
+.dc .n.s{font-size:14.5px}
+.dc .d{font-size:13px;color:#d1d1d6;margin-top:3px}
+.dc .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{font-size:11px;border-radius:999px;padding:2px 8px;background:var(--g2);color:#e5e5ea}
+.pill.ok{background:rgba(48,209,88,.18);color:#7ee2a0}.pill.no{background:rgba(255,69,58,.18);color:#ff9f97}.pill.az{background:rgba(10,132,255,.22);color:#9ecbff}
+.lk{font-size:12.5px;color:#64b5ff;margin-top:8px}
+.st{display:flex;gap:10px;margin:0 4px}.st .c{display:flex;flex-direction:column;align-items:center}
+.st .dot{width:22px;height:22px;border-radius:50%;background:var(--a);font-size:12px;display:grid;place-items:center;font-weight:700;flex:none}
+.st .dot.g{background:var(--g2);color:#d1d1d6}.st .ln{width:2px;flex:1;background:var(--g2);min-height:14px}
+.st .tx{padding-bottom:10px;font-size:13px}.st .tx b{font-size:14px}
+.tabs{display:flex;gap:6px;margin:4px;flex-wrap:wrap}.tabs span{font-size:12px;border-radius:999px;padding:5px 10px;background:var(--g2)}.tabs span.on{background:#fff;color:#000;font-weight:600}
+.per{background:#0c2a17;border:1.5px solid var(--ok);border-radius:16px;padding:12px;margin:6px 4px;font-size:13px}
+.per b{font-size:15px}
+.cap-ej{font-size:13px;color:var(--s);margin:8px 2px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--l);padding:8px;text-align:left;vertical-align:top}th{background:var(--b);font-weight:600}
+code,pre{font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}pre{background:var(--b);border-radius:12px;padding:14px;overflow:auto}
+.flujo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.flujo span{background:var(--b);border:1px solid var(--l);border-radius:10px;padding:6px 10px}.flujo i{color:var(--s);font-style:normal}
+@media(max-width:1000px){.grid3,.grid4{grid-template-columns:1fr 1fr}}@media(max-width:640px){.grid3,.grid4{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+
+<h1>ENTIAPP · Maqueta básica del flujo</h1>
+<p class="lead">Para los programadores, 12-dic-2026. Regla del equipo: <b>complejo para nosotros, sencillo para el ciudadano</b>. Son tres pantallas: un <b>asistente de voz</b> donde la persona cuenta su problema y confirma que la entendimos; <b>su situación</b> explicada en simple, con la norma que la respalda; y <b>sus puertas</b>, cada una con su por qué y su para qué. Ahí vive toda la complejidad. La IA solo entiende el relato; las puertas las deciden las reglas y las tablas.</p>
+
+<div class="flujo"><span>Pantalla 1 · Asistente de voz</span><i>→</i><span>Pantalla 2 · Tu situación</span><i>→</i><span>Pantalla 3 · Tus puertas</span></div>
+
+<h2>1. Pantalla 1 · Asistente de voz</h2>
+<p class="small" style="max-width:860px">Aquí pasa todo lo que antes eran las pantallas 1 y 2: contar el problema, confirmar la situación y, si hace falta, una sola pregunta cerrada. Los subtítulos (CC) van encendidos por defecto: la persona ve lo que dijo y lo que responde el asistente. Seis estados de la misma pantalla:</p>
+<div class="grid3">
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top"><span>ⓘ</span><span style="background:#3a3a3c">CC</span><span>⇪</span><span>☰</span></div>
+  <div class="orb esc"></div>
+  <p class="lbl">Escuchando</p>
+  <div class="cap"><span class="w">Asistente</span>Hola. Cuéntame qué te pasó, con tus palabras. No necesitas saber de leyes.</div>
+  <div class="cap yo"><span class="w">Tú</span>Con mi esposo nos vamos a divorciar, estamos de acuerdo, pero tenemos dos niños pequeños y no sé qué hacer...</div>
+  <div class="grow"></div>
+  <div class="bar"><span title="Reiniciar">↺</span><span title="Escribir">Aa</span><span class="on">🎤</span><span>•••</span><span>✕</span></div><div class="home"></div>
+ </div><p class="cap-ej"><b>1a · Contar.</b> El micrófono está activo al abrir. La transcripción aparece mientras habla.</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top"><span>ⓘ</span><span style="background:#3a3a3c">CC</span><span>⇪</span><span>☰</span></div>
+  <div class="orb sm"></div>
+  <div class="cap"><span class="w">Asistente</span>Entiendo: <b>se quieren divorciar de común acuerdo y tienen hijos menores</b>. ¿Es eso?</div>
+  <div class="chips"><span class="chip p">Sí, es eso</span><span class="chip">No es eso</span></div>
+  <div class="cap nota">Si dice "No es eso": "¿Es alguna de estas?" con 2 o 3 situaciones parecidas (por ejemplo, "Vivimos juntos sin casarnos y nos separamos") y "Lo cuento de nuevo".</div>
+  <div class="grow"></div>
+  <div class="bar"><span title="Reiniciar">↺</span><span title="Escribir">Aa</span><span>🎤</span><span>•••</span><span>✕</span></div><div class="home"></div>
+ </div><p class="cap-ej"><b>1b · Confirmar.</b> Nunca se responde sin este "Sí". Se contesta hablando o tocando.</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top"><span>ⓘ</span><span style="background:#3a3a3c">CC</span><span>⇪</span><span>☰</span></div>
+  <div class="orb sm"></div>
+  <div class="cap"><span class="w">Asistente</span>Una pregunta más: ¿ya están de acuerdo en <b>la cuota, quién cuida a los niños y las visitas</b>?</div>
+  <div class="chips"><span class="chip p">Sí</span><span class="chip">No</span><span class="chip">No sé</span></div>
+  <span class="cta">Ver mis puertas y mi checklist →</span>
+  <div class="cap nota">Sí → divorcio en notaría. No → primero conciliar eso o ir al juez. No sé → la puerta que sirve en los dos casos (consultorio jurídico) y las dos opciones explicadas.</div>
+  <div class="grow"></div>
+  <div class="bar"><span title="Reiniciar">↺</span><span title="Escribir">Aa</span><span>🎤</span><span>•••</span><span>✕</span></div><div class="home"></div>
+ </div><p class="cap-ej"><b>1c · Una sola pregunta.</b> Solo si la situación la necesita. Sale de las reglas de desempate; nunca la inventa la IA.</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top"><span>ⓘ</span><span style="background:#3a3a3c">CC</span><span>⇪</span><span>☰</span></div>
+  <div class="urg"><b>¿Estás en peligro ahora?</b><br>Puedes llamar ya. Esto va primero.<div class="chips"><span class="chip">Llamar 123</span><span class="chip">Mujeres 155</span><span class="chip">Niños 141</span></div></div>
+  <div class="orb sm"></div>
+  <div class="cap yo"><span class="w">Tú</span>Anoche mi pareja me pegó y me dijo que si lo denuncio me va peor.</div>
+  <div class="cap"><span class="w">Asistente</span>Gracias por contarlo. Te muestro a dónde ir para que te protejan. ¿Seguimos?</div>
+  <span class="cta">Ver mis puertas →</span>
+  <div class="grow"></div>
+  <div class="bar"><span title="Reiniciar">↺</span><span title="Escribir">Aa</span><span>🎤</span><span>•••</span><span>✕</span></div><div class="home"></div>
+ </div><p class="cap-ej"><b>1d · Urgencia.</b> Si el relato trae señales de riesgo, el aviso sale arriba antes de cualquier pregunta y no se puede cerrar.</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top"><span>ⓘ</span><span style="background:#3a3a3c">CC</span><span>⇪</span><span>☰</span></div>
+  <div class="orb sm" style="opacity:.6"></div>
+  <div class="cap"><span class="w">Asistente</span>Escríbelo como se lo contarías a alguien. No importa la ortografía.</div>
+  <div class="kb">me corrieron del trabajo y no me pagaron la liquidasion y el jefe me gritaba todos los dias|</div>
+  <span class="cta">Enviar</span>
+  <div class="cap nota">Se abre solo si no hay micrófono o no dan permiso. Con 🎤 se vuelve a la voz.</div>
+  <div class="grow"></div>
+  <div class="bar"><span title="Reiniciar">↺</span><span class="on" title="Escribir">Aa</span><span>🎤</span><span>•••</span><span>✕</span></div><div class="home"></div>
+ </div><p class="cap-ej"><b>1e · Escribir.</b> El botón Aa cambia a teclado. Mismo flujo: confirmar y, si hace falta, una pregunta.</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top"><span>ⓘ</span><span style="background:#3a3a3c">CC</span><span>⇪</span><span>☰</span></div>
+  <div class="orb sm"></div>
+  <div class="cap"><span class="w">Asistente</span>Listo. Ya sé a dónde puedes ir. Te preparé los pasos y una lista de lo que necesitas llevar.</div>
+  <span class="cta">Ver mis puertas y mi checklist →</span>
+  <div class="chips"><span class="chip">↺ Contar otro problema</span></div>
+  <div class="cap nota">"Reiniciar" (↺) borra lo contado y vuelve a empezar, con una confirmación: "¿Empezar de nuevo? Se borra lo que contaste".</div>
+  <div class="grow"></div>
+  <div class="bar"><span title="Reiniciar">↺</span><span title="Escribir">Aa</span><span>🎤</span><span>•••</span><span>✕</span></div><div class="home"></div>
+ </div><p class="cap-ej"><b>1f · Listo.</b> El botón azul lleva a la pantalla 2. Aparece apenas la persona confirma y responde la pregunta, si la hubo.</p></div>
+</div>
+
+<div class="box" style="margin-top:16px"><h3>Los botones del asistente</h3>
+<table>
+<tr><th>Botón</th><th>Qué hace</th></tr>
+<tr><td>↺ Reiniciar</td><td>Empieza de nuevo y borra lo contado, con confirmación. También está en la pantalla 2.</td></tr>
+<tr><td>Aa Escribir</td><td>Cambia a teclado. Se abre solo si no hay micrófono o no dan permiso.</td></tr>
+<tr><td>Ver mis puertas →</td><td>Botón azul que aparece cuando ya se confirmó la situación. Lleva a la pantalla 2 (tu situación) y de ahí a las puertas con el checklist.</td></tr>
+<tr><td>🎤 Micrófono</td><td>Hablar o pausar. Activo al abrir.</td></tr>
+<tr><td>••• Más</td><td>"No sé cómo contarlo" (abre los temas en mosaicos, como respaldo) · Cambiar tamaño de letra.</td></tr>
+<tr><td>✕ Cerrar</td><td>Sale y borra la conversación del teléfono.</td></tr>
+<tr><td>CC Subtítulos</td><td>Encendidos por defecto (accesibilidad y lugares con ruido).</td></tr>
+<tr><td>ⓘ Información</td><td>"No es asesoría legal: te decimos a dónde ir." Fuente de los datos y fecha.</td></tr>
+<tr><td>⇪ Compartir · ☰ Ajustes</td><td>Compartir el resultado (en la pantalla 2). Ajustes: tamaño de letra, velocidad de la voz, leer en voz alta las respuestas.</td></tr>
+</table></div>
+
+<h2>2. Pantalla 2 · Tu situación</h2>
+<p class="small" style="max-width:860px">Antes de las puertas, la persona lee (o escucha) <b>en qué figura jurídica se pueden enmarcar los hechos que contó</b>, sin calificarlos: un título en lenguaje simple, una o dos frases con su derecho o cómo funciona, "Lo que puedes solicitar" y la norma que lo respalda. Abajo, un adelanto de lo que verá y el botón para seguir. "No es mi caso" vuelve al asistente. Los mismos seis casos:</p>
+<div class="grid3">
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  <div class="urg" style="margin-top:4px"><b>Si estás en peligro ahora:</b> 123 · Mujeres 155</div>
+  <div class="orb sm" style="width:56px;height:56px;margin:10px auto 6px"></div>
+  <div class="sit big2"><div class="sec" style="margin-top:0">Tu situación</div><div class="st2">Lo que cuentas se puede enmarcar en violencia intrafamiliar.</div><div class="d">La ley llama así a los actos de violencia entre miembros de una familia o una pareja. Prevé medidas de protección ante la comisaría de familia, y estos casos no se concilian.</div><div class="d" style="margin-top:4px"><b>Lo que puedes solicitar:</b> una medida de protección y, si decides, presentar una denuncia.</div><div class="nm">📖 Ley 294 de 1996 art. 4 · Ley 1257 de 2008 art. 8</div></div>
+  <div class="dc"><div class="d">Te vamos a mostrar: <b>Dos puertas al mismo tiempo</b>, con el por qué, el para qué y qué llevar.</div></div>
+  <span class="cta">Ver mis puertas →</span>
+  <div class="chips" style="justify-content:center"><span class="chip">No es mi caso</span><span class="chip">🔊 Leer en voz alta</span></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>CP01 · violencia de pareja</b></p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  
+  <div class="orb sm" style="width:56px;height:56px;margin:10px auto 6px"></div>
+  <div class="sit big2"><div class="sec" style="margin-top:0">Tu situación</div><div class="st2">Lo que cuentas se relaciona con el pago de incapacidades.</div><div class="d">La ley prevé que el empleador pague la incapacidad y la recobre a la EPS. Después del día 180, el pago lo asume el fondo de pensiones.</div><div class="d" style="margin-top:4px"><b>Lo que puedes solicitar:</b> el pago de las incapacidades a quien corresponde.</div><div class="nm">📖 Ley 1949 de 2019 art. 6</div></div>
+  <div class="dc"><div class="d">Te vamos a mostrar: <b>4 pasos en orden</b>, con el por qué, el para qué y qué llevar.</div></div>
+  <span class="cta">Ver mis puertas →</span>
+  <div class="chips" style="justify-content:center"><span class="chip">No es mi caso</span><span class="chip">🔊 Leer en voz alta</span></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>CP12 · incapacidades</b></p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  
+  <div class="orb sm" style="width:56px;height:56px;margin:10px auto 6px"></div>
+  <div class="sit big2"><div class="sec" style="margin-top:0">Tu situación</div><div class="st2">Lo que cuentas se puede enmarcar en perturbación a la posesión o a una servidumbre.</div><div class="d">El Código de Policía prevé una querella ante la inspección cuando el cambio ocurrió hace menos de 4 meses. Quién es el dueño o dónde va el lindero lo define un juez.</div><div class="d" style="margin-top:4px"><b>Lo que puedes solicitar:</b> que se proteja el uso que venías teniendo mientras se decide.</div><div class="nm">📖 Ley 1801 de 2016 arts. 77 y 80</div></div>
+  <div class="dc"><div class="d">Te vamos a mostrar: <b>1 puerta y 2 opciones</b>, con el por qué, el para qué y qué llevar.</div></div>
+  <span class="cta">Ver mis puertas →</span>
+  <div class="chips" style="justify-content:center"><span class="chip">No es mi caso</span><span class="chip">🔊 Leer en voz alta</span></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>TR11 · cerca de la finca</b></p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  
+  <div class="orb sm" style="width:56px;height:56px;margin:10px auto 6px"></div>
+  <div class="sit big2"><div class="sec" style="margin-top:0">Tu situación</div><div class="st2">Lo que cuentas corresponde a un divorcio de mutuo acuerdo.</div><div class="d">La ley permite tramitarlo en notaría, por medio de abogado. Con hijos menores, el acuerdo incluye cuota, cuidado y visitas, y un defensor de familia lo revisa.</div><div class="d" style="margin-top:4px"><b>Lo que puedes solicitar:</b> el divorcio por escritura pública en la notaría que elijan.</div><div class="nm">📖 Decreto 4436 de 2005 arts. 1 a 3</div></div>
+  <div class="dc"><div class="d">Te vamos a mostrar: <b>3 pasos en orden</b>, con el por qué, el para qué y qué llevar.</div></div>
+  <span class="cta">Ver mis puertas →</span>
+  <div class="chips" style="justify-content:center"><span class="chip">No es mi caso</span><span class="chip">🔊 Leer en voz alta</span></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>FX03 · divorcio con hijos</b></p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  
+  <div class="orb sm" style="width:56px;height:56px;margin:10px auto 6px"></div>
+  <div class="sit big2"><div class="sec" style="margin-top:0">Tu situación</div><div class="st2">Lo que cuentas se relaciona con dos temas distintos.</div><div class="d">Uno, el pago de salarios y prestaciones al terminar un contrato. Otro, lo que la ley define como acoso laboral. Cada uno tiene su propia vía.</div><div class="d" style="margin-top:4px"><b>Lo que puedes solicitar:</b> la revisión de los pagos y una queja por el trato.</div><div class="nm">📖 Código Sustantivo del Trabajo arts. 486 y 488 · Ley 1010 de 2006 art. 9</div></div>
+  <div class="dc"><div class="d">Te vamos a mostrar: <b>2 temas, cada uno con su puerta</b>, con el por qué, el para qué y qué llevar.</div></div>
+  <span class="cta">Ver mis puertas →</span>
+  <div class="chips" style="justify-content:center"><span class="chip">No es mi caso</span><span class="chip">🔊 Leer en voz alta</span></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>Despido con acoso</b></p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  
+  <div class="orb sm" style="width:56px;height:56px;margin:10px auto 6px"></div>
+  <div class="sit big2"><div class="sec" style="margin-top:0">Tu situación</div><div class="st2">Lo que cuentas se puede enmarcar en desplazamiento forzado.</div><div class="d">La ley prevé que la persona declare los hechos ante el Ministerio Público y reciba atención inmediata mientras se decide su inclusión en el registro de víctimas.</div><div class="d" style="margin-top:4px"><b>Lo que puedes solicitar:</b> rendir la declaración y la ayuda humanitaria inmediata.</div><div class="nm">📖 Ley 1448 de 2011 arts. 60, 61 y 63</div></div>
+  <div class="dc"><div class="d">Te vamos a mostrar: <b>Una persona te acompaña y 3 pasos</b>, con el por qué, el para qué y qué llevar.</div></div>
+  <span class="cta">Ver mis puertas →</span>
+  <div class="chips" style="justify-content:center"><span class="chip">No es mi caso</span><span class="chip">🔊 Leer en voz alta</span></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>TR01 · desplazamiento</b></p></div>
+</div>
+
+<h2>3. Pantalla 3 · Tus puertas</h2>
+<p class="small" style="max-width:860px">Aquí está la complejidad. Regla visual: <b>una tarjeta grande y máximo dos pequeñas</b> a la vista; lo demás se abre al tocar. Cada situación trae su <code>tipo_ruta</code> y con eso se elige el dibujo. Ya con su situación explicada, cada puerta dice <b>por qué</b> es esa y <b>para qué</b> sirve, con la norma que lo respalda. Seis casos reales y, al final, el checklist de una puerta:</p>
+<div class="grid3">
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  <div class="urg" style="margin-top:4px"><b>Si estás en peligro ahora:</b> 123 · Mujeres 155</div><div class="hd" style="font-size:17px">Dos puertas al mismo tiempo</div><div class="dc big"><div class="n">1. Comisaría de familia</div><div class="d">Pide una medida de protección.</div><div class="pq"><b>Por qué aquí:</b> la ley le asigna dictar medidas de protección en casos de violencia intrafamiliar.<br><b>Para qué:</b> solicitar una medida de protección, que puede ser provisional.</div><div class=m><span class="pill no">No se concilia</span><span class="pill ok">Gratis</span></div><div class="nm">📖 Ley 294 de 1996 art. 4 · Ley 2126 de 2021 art. 5</div><div class="lk">📍 Ver sedes cerca de mí · ☑ Checklist</div></div><div class="dc big"><div class="n">2. Fiscalía</div><div class="d">Denuncia, si quieres.</div><div class="pq"><b>Por qué aquí:</b> la ley prevé que estos hechos se investiguen de oficio.<br><b>Para qué:</b> presentar la denuncia. La comisaría también le informa el caso.</div><div class=m><span class="pill ok">Gratis</span></div><div class="nm">📖 Ley 1542 de 2012 art. 1</div></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>Paralelo con urgencia</b> · CP01 "Mi pareja me pegó anoche y me amenaza".</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  <div class="hd" style="font-size:17px">Paso a paso</div><div class="st"><div class="c"><div class="dot">1</div><div class=ln></div></div><div class="tx"><b>Tu empleador</b><br>Pídele por escrito que cobre y te pague.<div class="pq" style="margin:3px 0 0"><b>Por qué:</b> él te paga a ti y cobra a la EPS. <b>Para qué:</b> que quede constancia.</div><div class="nm">📖 Decreto 1427 de 2022 <span style="color:#ff9f0a"> · por verificar: no se muestra hasta que Sharon lo confirme</span></div></div></div><div class="st"><div class="c"><div class="dot g">2</div><div class=ln></div></div><div class="tx"><b>EPS o fondo de pensiones</b><br>Petición sobre el pago.<div class="pq" style="margin:3px 0 0"><b>Para qué:</b> saber si ya giraron. Hasta el día 180, EPS; del 181 al 540, fondo.</div><div class="nm">📖 Decreto 1427 de 2022 <span style="color:#ff9f0a"> · por verificar: no se muestra hasta que Sharon lo confirme</span></div></div></div><div class="st"><div class="c"><div class="dot g">3</div></div><div class="tx"><b>Juez laboral</b><br>Si nadie paga.<div class="pq" style="margin:3px 0 0"><b>Para qué:</b> que un juez ordene el pago. Gratis con consultorio jurídico.</div><div class="nm">📖 Código Procesal del Trabajo <span style="color:#ff9f0a"> · por verificar: no se muestra hasta que Sharon lo confirme</span></div></div></div><div class="dc"><div class="d">La Supersalud vigila a la EPS, pero no decide tu pago.</div><div class="nm">📖 Ley 1949 de 2019 art. 6</div></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>Secuencia</b> · CP12 "Llevo tres meses incapacitada y nadie me paga".</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  <div class="dc big"><div class="n">Inspección de policía</div><div class="d">Querella por perturbación.</div><div class="pq"><b>Por qué aquí:</b> el Código de Policía le asigna conocer las querellas por perturbación.<br><b>Para qué:</b> solicitar que se mantenga la situación anterior mientras se decide.</div><div class=m><span class="pill">No tienes que conciliar antes</span><span class="pill ok">Gratis</span></div><div class="nm">📖 Ley 1801 de 2016 arts. 77, 79 y 80</div><div class="lk">📍 Ver sedes cerca de mí · ☑ Checklist</div></div><div class="dc"><div class="n s">También: conciliador en equidad</div><div class="d">Si los dos quieren arreglar hablando. Gratis.</div></div><div class="dc"><div class="n s">Si es sobre quién es el dueño o el lindero</div><div class="d">Juez civil o promiscuo municipal, con conciliación antes.</div></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>Alternativas</b> · TR11 "El vecino de la finca me corrió la cerca". Los 4 meses salen de la pregunta del asistente.</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  <div class="hd" style="font-size:17px">Paso a paso</div><div class="st"><div class="c"><div class="dot">1</div><div class=ln></div></div><div class="tx"><b>Abogado o consultorio jurídico</b><br>Redacta la petición con el acuerdo.<div class="pq" style="margin:3px 0 0"><b>Por qué:</b> en notaría la petición va por medio de abogado. Gratis en un consultorio.</div><div class="nm">📖 Decreto 4436 de 2005 art. 2</div></div></div><div class="st"><div class="c"><div class="dot g">2</div><div class=ln></div></div><div class="tx"><b>Notaría</b><br>Recibe la petición y hace la escritura.<div class="pq" style="margin:3px 0 0"><b>Para qué:</b> que el divorcio quede firme.</div><div class="nm">📖 Decreto 4436 de 2005 arts. 1 y 5</div></div></div><div class="st"><div class="c"><div class="dot g">3</div></div><div class="tx"><b>Defensor de familia</b><br>Revisa el acuerdo en 15 días. Tú no vas.<div class="pq" style="margin:3px 0 0"><b>Para qué:</b> proteger a los niños.</div><div class="nm">📖 Decreto 4436 de 2005 art. 3</div></div></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>Secuencia</b> · FX03 "Nos vamos a divorciar de común acuerdo pero tenemos dos niños".</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  <div class="tabs"><span class="on">1. Liquidación</span><span>2. Acoso de mi jefe</span></div><div class="dc big"><div class="n">Inspección de trabajo</div><div class="d">Pide la conciliación con tu exempleador.</div><div class="pq"><b>Por qué aquí:</b> la ley le asigna vigilar el cumplimiento de las normas laborales.<br><b>Para qué:</b> solicitar una conciliación sobre los pagos. La ley da 3 años para reclamar.</div><div class=m><span class="pill ok">Gratis</span></div><div class="nm">📖 Código Sustantivo del Trabajo arts. 486 y 488</div><div class="lk">📍 Ver sedes cerca de mí · ☑ Checklist</div></div><div class="dc"><div class="n s">Si no hay acuerdo: juez laboral</div><div class="d">Gratis con consultorio jurídico.</div></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>Varios temas</b> · "Me echaron sin pagarme y mi jefe me acosaba". Máximo 3 pestañas; primero lo que tiene plazo.</p></div>
+
+ <div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  <div class="per"><b>Habla con una persona</b><br>Te orientan gratis: Defensoría del Pueblo, personería o consultorio jurídico.</div><div class="st"><div class="c"><div class="dot">1</div><div class=ln></div></div><div class="tx"><b>Personería, Defensoría o Procuraduría</b><br>Cuenta lo que pasó (declaración).<div class="pq" style="margin:3px 0 0"><b>Por qué:</b> cualquiera de las tres recibe la declaración.</div><div class="nm">📖 Ley 1448 de 2011 art. 61</div></div></div><div class="st"><div class="c"><div class="dot g">2</div><div class=ln></div></div><div class="tx"><b>Alcaldía donde llegaste</b><br>Ayuda inmediata: albergue y comida.<div class="pq" style="margin:3px 0 0"><b>Para qué:</b> cubrir lo urgente mientras deciden.</div><div class="nm">📖 Ley 1448 de 2011 art. 63</div></div></div><div class="st"><div class="c"><div class="dot g">3</div></div><div class="tx"><b>Unidad para las Víctimas</b><br>Decide si entras al registro.<div class="pq" style="margin:3px 0 0"><b>Para qué:</b> acceder a la atención y la reparación.</div><div class="nm">📖 Ley 1448 de 2011 art. 155</div></div></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>Persona y secuencia</b> · TR01 "Nos tocó salir de la vereda por las amenazas".</p></div>
+
+<div><div class="ph">
+  <div class="sb"><span>9:41</span><span>▮▮▮ ◠ ▭</span></div>
+  <div class="top" style="justify-content:space-between"><span>‹ Volver</span><span style="display:flex;gap:14px"><span>↺</span><span>⇪</span></span></div>
+  <div class="hd" style="font-size:18px">Tu checklist</div><div class="sub">Divorcio de común acuerdo con hijos menores · Paso 2: Notaría</div>
+  <div class="dc" style="padding:10px 12px">
+   <div class="sec">Lleva</div>
+   <div class="ck"><i class="x"></i>Cédulas de los dos</div>
+   <div class="ck"><i></i>Registro civil de matrimonio</div>
+   <div class="ck"><i></i>Registros civiles de los niños</div>
+   <div class="ck"><i></i>El acuerdo firmado: cuota, cuidado y visitas</div>
+   <div class="ck"><i></i>Poder de los dos al abogado</div>
+   <div class="sec">Ten en cuenta</div>
+   <div class="d">💲 Paga la tarifa notarial de un acto sin cuantía.<br>🧑‍⚖️ Va con abogado; gratis en un consultorio jurídico.<br>⏱ El defensor de familia revisa en 15 días. Si no van a firmar en 2 meses, se entiende que desistieron.<br>🤝 No hace falta conciliar: ya hay acuerdo.</div>
+   <div class="sec">Si no te resuelven</div>
+   <div class="d">Si no se ponen de acuerdo en algo: conciliar eso primero o ir al juez de familia.</div>
+  </div>
+  <div class="chips"><span class="chip p">📍 Sedes cerca de mí</span><span class="chip">⇪ Guardar</span><span class="chip">↺</span></div>
+  <div class="grow"></div><div class="home"></div>
+ </div><p class="cap-ej"><b>El checklist de una puerta</b> · Se abre al tocar "Qué llevar". Las casillas se marcan y quedan guardadas solo en el teléfono.</p></div>
+
+</div>
+
+<div class="box" style="margin-top:16px"><h3>Reglas de la pantalla de puertas</h3>
+<table>
+<tr><th>tipo_ruta</th><th>Cómo se dibuja</th><th>Regla</th></tr>
+<tr><td><b>Antes de todo</b></td><td>Pantalla 2 "Tu situación"</td><td>Dos o tres frases en lenguaje simple: la figura jurídica en que se pueden enmarcar los hechos, qué prevé la ley y "Lo que puedes solicitar". Con la norma que lo respalda. Es una explicación <b>imparcial y conceptual</b>: parte de la figura jurídica y dice que los hechos contados <b>se pueden enmarcar</b> en ella ("Los actos violentos que describes se pueden enmarcar en violencia intrafamiliar"). Nunca califica la existencia de los hechos, su legalidad, su gravedad ni a las personas. "Lo que puedes solicitar", no "lo que vas a lograr".</td></tr>
+<tr><td><b>En cada puerta</b></td><td>"Por qué aquí" y "Para qué"</td><td>Una línea cada uno, más la norma (📖 ley y artículo). Solo se muestran normas leídas en la fuente oficial; las marcadas "por verificar" no salen al ciudadano hasta que Sharon las confirme.</td></tr>
+<tr><td><code>una</code></td><td>Una tarjeta grande</td><td>Si la persona dijo el municipio, la tarjeta ya trae la sede. Si no, aparece el botón "Ver sedes cerca de mí".</td></tr>
+<tr><td><code>alternativas</code></td><td>Una grande y "También puedes"</td><td>Orden: gratis, luego con sede en el municipio, luego la especializada. Máximo 2 alternativas a la vista.</td></tr>
+<tr><td><code>secuencia</code></td><td>Pasos numerados</td><td>Solo el paso 1 se destaca. Los demás se leen como "si no te resuelven". La vigilancia (superintendencias) va aparte, porque no decide el caso.</td></tr>
+<tr><td><code>paralelo</code></td><td>Dos tarjetas grandes</td><td>Máximo 2. Va primero lo que protege. Si hay urgencia, el aviso queda fijo arriba.</td></tr>
+<tr><td><code>varios_temas</code></td><td>Pestañas "Encontramos N cosas"</td><td>Máximo 3. Primero lo urgente o lo que tiene plazo. Cada tema se confirmó aparte en el asistente.</td></tr>
+<tr><td><code>persona</code></td><td>Tarjeta verde "Habla con una persona" arriba</td><td>Si la situación lo marca, si la IA no está segura o si un plazo pudo vencer (nunca se dice "ya no puede"). Debajo, la ruta normal si existe.</td></tr>
+</table>
+<p class="small" style="margin:10px 0 0">Cada puerta trae lo que la persona necesita entender de su caso: <b>qué haces allí</b>, <b>checklist de qué llevar</b>, <b>cuánto cuesta</b> (o "gratis"), <b>si necesitas abogado</b>, <b>plazos</b> y <b>qué hacer si no te resuelven</b>. Arriba de la pantalla siempre están ↺ Reiniciar y ⇪ Compartir. En todas: si hay que conciliar (sí, no o no hace falta), "Qué llevar" plegado, si hace falta abogado, y la fuente con fecha. Compartir manda el resumen de las puertas, nunca el relato.</p></div>
+
+<h2>4. Lo que pasa por dentro</h2>
+<div class="flujo"><span>Voz</span><i>→</i><span>Texto</span><i>→</i><span>Clasificador: situación, señales, municipio</span><i>→</i><span>Confirmar con la persona</span><i>→</i><span>Pregunta de desempate, si la regla la pide</span><i>→</i><span>Motor de reglas</span><i>→</i><span>Tarjetas</span></div>
+<table style="margin-top:12px">
+<tr><th>Paso</th><th>Quién decide</th><th>Detalle</th></tr>
+<tr><td>Urgencia</td><td>Reglas, antes que todo</td><td>Señales de riesgo en el relato (golpes, amenazas, niño en peligro, arma, "ahora mismo") encienden el aviso 123 / 155 / 141. No depende de la IA.</td></tr>
+<tr><td>Clasificar</td><td>IA (<code>prompt_clasificador.md</code>)</td><td>Devuelve hasta 3 situaciones con su confianza, las señales que vio y el municipio si se dijo. No devuelve puertas.</td></tr>
+<tr><td>Confirmar</td><td>La persona</td><td>Se muestra la situación más probable en una frase. Con "No es eso", las otras dos.</td></tr>
+<tr><td>Desempatar</td><td>Reglas de desempate</td><td>Una sola pregunta cerrada, con "No sé" siempre disponible.</td></tr>
+<tr><td>Explicar</td><td>Tabla de explicaciones</td><td>Título, texto, "Lo que puedes solicitar" y norma de la situación (<code>explicaciones_*.csv</code>). Nunca lo redacta la IA en el momento.</td></tr>
+<tr><td>Puertas</td><td>Tabla de situaciones</td><td><code>tipo_ruta</code>, <code>pasos</code> y <code>conciliar</code>. Con municipio, se busca la sede de cada puerta en el directorio; si no hay, la siguiente de la cadena o la personería.</td></tr>
+<tr><td>Remitir</td><td>Reglas</td><td>Confianza baja, situación marcada "persona" o plazo dudoso: tarjeta "Habla con una persona".</td></tr>
+</table>
+
+<h3 style="margin-top:22px">Contrato de datos de una situación</h3>
+<pre>{
+  "id_situacion": "CP12",
+  "frase": "Llevo meses incapacitada y nadie me paga las incapacidades",
+  "explicacion": {
+    "titulo": "Lo que cuentas se relaciona con el pago de incapacidades.",
+    "texto": "La ley prevé que el empleador pague la incapacidad y la recobre a la EPS. Después del día 180, el pago lo asume el fondo de pensiones.",
+    "lo_que_puedes_solicitar": "el pago de las incapacidades a quien corresponde.",
+    "norma": "Ley 1949 de 2019 art. 6", "fuente_id": "SIDN N39536", "verificada": true
+  },
+  "senales": ["incapacidad", "no me pagan", "EPS", "días"],
+  "urgencia": false,
+  "pregunta_desempate": {
+    "texto": "¿Cuántos días suma la incapacidad?",
+    "opciones": {"Hasta 180": "CP12", "Más de 180": "CP12", "No sé": "CP12"}
+  },
+  "tipo_ruta": "secuencia",          // una | alternativas | secuencia | paralelo | varios_temas | persona
+  "pasos": [
+    {"orden": 1, "puerta": "EMP", "que_haces": "Pedir por escrito que cobre a la EPS y te pague", "cuando": "primero",
+     "por_que": "él te paga a ti y cobra a la EPS", "para_que": "que quede constancia", "norma": "Decreto 1427 de 2022", "verificada": false},
+    {"orden": 2, "puerta": "EPS", "que_haces": "Petición sobre el pago (desde el día 181: COLP o fondo)", "cuando": "si el empleador dice que no le han girado"},
+    {"orden": 3, "puerta": "ITR", "que_haces": "Queja", "cuando": "si el empleador recibió el pago y no lo pasa"},
+    {"orden": 4, "puerta": "JLA", "que_haces": "Demanda", "cuando": "si no pagan"}
+  ],
+  "vigilancia": [{"puerta": "SNS", "que_haces": "Queja contra la EPS (no decide el pago)"}],
+  "conciliar": "no",                  // si | no | no_aplica
+  "abogado": "no para los reclamos; gratis con consultorio jurídico para el juez",
+  "que_llevar": ["certificados de incapacidad", "desprendibles de pago"],
+  "remitir_si": ["la incapacidad pasa de 540 días"],
+  "regla_id": ["CP-R.."]
+}</pre>
+
+<h2>5. De dónde salen las reglas</h2>
+<p class="small" style="max-width:860px">Las 77 situaciones complejas (familia, competencias paralelas y territorio) se pasan a una <b>matriz extensa de casos</b>: varios relatos por situación, dichos como habla la gente de distintas regiones, con variantes difíciles (confusos, urgentes, con dos problemas, que parecen de otra situación, con enfoque diferencial, en municipios sin la entidad). Cada caso trae la puerta esperada y la regla que lo decide. De ahí sale la tabla de reglas que se programa y se prueba. Ya está armada: <b>565 casos y 151 reglas</b> en <a href="https://claude.ai/artifact/5Rfz8ynJSYmmTguLKBgDAb">ENTIAPP · Matriz de casos y reglas</a> (archivos <code>casos_entiapp.csv</code> y <code>reglas_entiapp.csv</code> en <code>kit/justicia</code>).</p>
+
+<h2>6. Qué cambiar en la versión que ya existe</h2>
+<table>
+<tr><th>Hoy</th><th>Cambio</th></tr>
+<tr><td>La persona elige primero un tema o entidad</td><td>Abre directo el asistente de voz con el micrófono activo. Los temas quedan en "•••" como respaldo.</td></tr>
+<tr><td>Se pide la ubicación</td><td>Nunca antes de la respuesta. Solo si la persona la dice o toca "Ver sedes cerca de mí".</td></tr>
+<tr><td>"Juzgado o centro de conciliación" en una sola puerta</td><td>Una tarjeta por puerta, dibujada según <code>tipo_ruta</code>.</td></tr>
+<tr><td>"No es obligatorio (opcional)"</td><td>Siempre un sí, un no o "no hace falta" sobre conciliar, resuelto antes con la pregunta de desempate.</td></tr>
+<tr><td>"Qué llevar" sacado de minutas de LegalApp</td><td>Sale de <code>req_documentos_para_llevar</code> de la taxonomía.</td></tr>
+</table>
+<p class="small" style="margin-top:24px">ENTIAPP no da asesoría legal ni califica conductas: dice a qué puerta ir. Equipo CiudadanIA · Hackatón GovTech 2026.</p>
+</div></body></html>

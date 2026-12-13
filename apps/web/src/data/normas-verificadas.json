@@ -1,0 +1,548 @@
+{
+ "Constitución art. 86": {
+  "resumen": "Acción de tutela ante jueces, procedimiento preferente y sumario, subsidiaria salvo perjuicio irremediable.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "4125"
+ },
+ "Código Civil": {
+  "resumen": "Función Pública no tiene el Código Civil.",
+  "vigente": "no confirmado",
+  "cita_corregida": null,
+  "fp_id": null
+ },
+ "Código Civil art. 2341": {
+  "resumen": "Texto leído (Título 34, responsabilidad por delitos y culpas): quien causa daño a otro por culpa debe indemnizar.",
+  "vigente": "no confirmado",
+  "cita_corregida": null,
+  "fp_id": null
+ },
+ "Código Sustantivo del Trabajo": {
+  "resumen": "Función Pública lo registra como Decreto 2663 de 1950 que expide el Código del Trabajo.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "199983"
+ },
+ "Código Sustantivo del Trabajo arts. 239 a 241": {
+  "resumen": "239 = prohibición de despido por embarazo o lactancia sin autorización del Ministerio de Trabajo; presunción dentro del embarazo y 18 semanas posparto; indemnización de 60 días; protección extendida al trabajador cuya pareja embarazada no tiene empleo formal (Ley 2141 de 2021). 240 = permiso del Inspector del Trabajo para despedir. 241 = nulidad del despido durante licencias.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "199983"
+ },
+ "Código de Comercio": {
+  "resumen": "Es el Decreto 410 de 1971.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "41102"
+ },
+ "Decreto 1072 de 2015": {
+  "resumen": "Decreto Único Reglamentario del Sector Trabajo, vigente.",
+  "vigente": "modificada",
+  "cita_corregida": "Decreto 1072 de 2015 (para LAB04: Libro 2, Parte 2, Título 4 riesgos laborales; para SSO05: Libro 2, Parte 2, Título 5, Capítulo 1, arts. 2.2.5.1.1 y ss., juntas de calificación de invalidez)",
+  "fp_id": "72173"
+ },
+ "Decreto 1260 de 1970": {
+  "resumen": "Estatuto del registro del estado civil (incluye corrección).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "8256"
+ },
+ "Decreto 1352 de 2013": {
+  "resumen": "El contenido (organización y funcionamiento de las juntas regionales y nacional de calificación de invalidez) sigue rigiendo, pero desde el Decreto 1072 de 2015.",
+  "vigente": "derogada",
+  "cita_corregida": null,
+  "fp_id": "68355"
+ },
+ "Decreto 1427 de 2022": {
+  "resumen": "Reglamenta las prestaciones económicas del SGSSS: incapacidad de origen común, licencias de maternidad y paternidad (arts. 2.2.3.3.1 condiciones, 2.2.3.3.3 certificado, 2.2.3.4.1 documentos).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "191146"
+ },
+ "Decreto 216 de 2021": {
+  "resumen": "",
+  "vigente": "modificada",
+  "cita_corregida": "Decreto 216 de 2021 (ETPV), con el Decreto 1209 de 2024 (PEP-Tutor)",
+  "fp_id": "159606"
+ },
+ "Decreto 2591 de 1991": {
+  "resumen": "Reglamenta la acción de tutela del art. 86 de la Constitución.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "5304"
+ },
+ "Decreto 4065 de 2011": {
+  "resumen": "Crea la Unidad Nacional de Protección, adscrita al Ministerio del Interior.",
+  "vigente": "modificada",
+  "cita_corregida": "Decreto 4065 de 2011 (creación y objetivo de la UNP); estructura interna: Decreto 19 de 2026",
+  "fp_id": "44545"
+ },
+ "Decreto 589 de 2017": {
+  "resumen": "Es un Decreto Ley: organiza la Unidad de Búsqueda de Personas dadas por Desaparecidas en el contexto y en razón del conflicto armado.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "80614"
+ },
+ "Decreto 999 de 1988": {
+  "resumen": "No está en Función Pública.",
+  "vigente": "no confirmado",
+  "cita_corregida": null,
+  "fp_id": null
+ },
+ "Decreto Ley 902 de 2017": {
+  "resumen": "Reforma Rural Integral: acceso y formalización de tierras, Fondo de Tierras.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "81859"
+ },
+ "Ley 100 de 1993": {
+  "resumen": "Sistema de seguridad social integral (pensiones, salud, riesgos).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "5248"
+ },
+ "Ley 1010 de 2006 arts. 9 y 12": {
+  "resumen": "Medidas preventivas y correctivas (queja ante inspector de trabajo, inspector de policía, personero o Defensoría; conciliación).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "18843"
+ },
+ "Ley 1098 de 2006": {
+  "resumen": "Código de la Infancia y la Adolescencia.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "22106"
+ },
+ "Ley 1098 de 2006 arts. 24 y 111": {
+  "resumen": "Derecho a los alimentos.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "22106"
+ },
+ "Ley 1098 de 2006 arts. 50 a 52 y 96": {
+  "resumen": "Arts. 50 a 52 leídos: restablecimiento de derechos, obligación del Estado y verificación de la garantía de derechos.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "22106"
+ },
+ "Ley 1122 de 2007 art. 41": {
+  "resumen": "Confirmado: la Ley 1949 de 2019 art. 6 reescribió el art. 41 (función jurisdiccional de la Supersalud: cobertura de servicios negados, reembolso de gastos, multiafiliación, libre elección, servicios no incluidos en el PBS).",
+  "vigente": "modificada",
+  "cita_corregida": "Ley 1122 de 2007 art. 41 (modificado por la Ley 1949 de 2019 art. 6)",
+  "fp_id": "22600"
+ },
+ "Ley 1251 de 2008": {
+  "resumen": "Protección de los adultos mayores.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "33964"
+ },
+ "Ley 1257 de 2008": {
+  "resumen": "Vida libre de violencias para las mujeres.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "34054"
+ },
+ "Ley 1266 de 2008": {
+  "resumen": "Hábeas data financiero.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "34488"
+ },
+ "Ley 1273 de 2009": {
+  "resumen": "Delitos informáticos (arts. 269A-269J del Código Penal).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "34492"
+ },
+ "Ley 1328 de 2009": {
+  "resumen": "Régimen de protección al consumidor financiero (SFC y defensor del consumidor financiero).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "36841"
+ },
+ "Ley 1333 de 2009": {
+  "resumen": "Procedimiento sancionatorio ambiental (infracciones, medidas preventivas, sanciones",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "36879"
+ },
+ "Ley 1341 de 2009": {
+  "resumen": "Ley TIC",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "36913"
+ },
+ "Ley 142 de 1994 art. 101": {
+  "resumen": "Art. 101 = régimen de estratificación (deber del alcalde).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "2752"
+ },
+ "Ley 142 de 1994 arts. 137 y 140": {
+  "resumen": "137 = reparaciones por falla en la prestación del servicio; 140 = suspensión por incumplimiento del usuario (falta de pago hasta tres periodos, fraude).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "2752"
+ },
+ "Ley 142 de 1994 arts. 152 a 159": {
+  "resumen": "152 derecho de petición y recurso; 153 oficina de PQR; 154 recursos (reposición y apelación); 155 no exigir pago para tramitar recurso; 156 causales; 157 asesoría de personerías; 158 respuesta en 15 días hábiles (silencio positivo); 159 notificación y apelación ante la Superservicios.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "2752"
+ },
+ "Ley 1437 de 2011 art. 164": {
+  "resumen": "Literal i: la reparación directa caduca en dos (2) años desde el día siguiente a la acción u omisión, o desde que el demandante tuvo o debió tener conocimiento.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "41249"
+ },
+ "Ley 1437 de 2011 arts. 140 y 164": {
+  "resumen": "Art. 140 Reparación directa (daño antijurídico por acción u omisión de agentes del Estado; expresión declarada exequible en C-644 de 2011).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "41249"
+ },
+ "Ley 1438 de 2011": {
+  "resumen": "Reforma del SGSSS (afiliación universal).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "41355"
+ },
+ "Ley 1448 de 2011": {
+  "resumen": "Ley de víctimas y restitución de tierras; su vigencia original de 10 años fue prorrogada por la Ley 2078 de 2021.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "43043"
+ },
+ "Ley 1448 de 2011 título IV": {
+  "resumen": "Confirmado en el texto de SIDN: Título IV 'Reparación de las víctimas'; su Capítulo III es la restitución de tierras (empieza en el art. 72 'Acciones de restitución de los despojados'); el Capítulo IV (vivienda) empieza después.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "43043"
+ },
+ "Ley 1480 de 2011 (arts. 7, 47 y 58)": {
+  "resumen": "7 = garantía legal; 47 = retracto (5 días, ventas a distancia, financiadas, tiempo compartido); 58 = procedimiento verbal sumario",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "44306"
+ },
+ "Ley 1482 de 2011": {
+  "resumen": "Ley antidiscriminación (adiciona el Código Penal).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "44932"
+ },
+ "Ley 1542 de 2012": {
+  "resumen": "Reforma el art. 74 de la Ley 906 de 2004: violencia intrafamiliar e inasistencia alimentaria dejan de ser querellables.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "48239"
+ },
+ "Ley 1561 de 2012": {
+  "resumen": "Proceso verbal especial para titular la posesión de inmuebles urbanos y rurales de pequeña entidad económica y sanear la falsa tradición.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "48379"
+ },
+ "Ley 1562 de 2012": {
+  "resumen": "Sistema General de Riesgos Laborales (define accidente y enfermedad laboral).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "48365"
+ },
+ "Ley 1564 de 2012": {
+  "resumen": "Código General del Proceso, Diario Oficial 48489 del 12-jul-2012; vigente con modificaciones parciales (ninguna derogatoria total).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "48425"
+ },
+ "Ley 1564 de 2012 (CGP)": {
+  "resumen": "El art. 22 num. 1 asigna a los jueces de familia en primera instancia los procesos contenciosos de nulidad, divorcio de matrimonio civil, cesación de efectos civiles del matrimonio religioso y separación de cuerpos y de bienes.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "48425"
+ },
+ "Ley 1564 de 2012 art. 384": {
+  "resumen": "Artículo 384. Restitución de inmueble arrendado.",
+  "vigente": "modificada",
+  "cita_corregida": "Ley 1564 de 2012 art. 384 (inciso 2 del num. 6 derogado por la Ley 2220 de 2022)",
+  "fp_id": "48425"
+ },
+ "Ley 1564 de 2012 arts. 151 a 158": {
+  "resumen": "Capítulo de amparo de pobreza: art. 151 Procedencia, 152 Oportunidad, competencia y requisitos (puede pedirlo el demandado), 153 Trámite, 154 Efectos, 155-157 apoderado y auxiliares, 158 Terminación del amparo.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "48425"
+ },
+ "Ley 1564 de 2012 arts. 17, 18 y 22": {
+  "resumen": "Confirmado: art. 17 num. 2 (jueces civiles municipales, sucesión de mínima cuantía, única instancia), art. 18 num. 4 (civiles municipales, sucesión de menor cuantía) y art. 22 num. 9 (jueces de familia, sucesión de mayor cuantía; nums. 10-13 testamento, indignidad, petición de herencia).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "48425"
+ },
+ "Ley 1564 de 2012 arts. 375 y 406": {
+  "resumen": "Art. 375 Declaración de pertenencia (prescripción adquisitiva; no procede sobre bienes imprescriptibles o de entidades de derecho público).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "48425"
+ },
+ "Ley 1564 de 2012 arts. 419 a 421 (monitorio)": {
+  "resumen": "Confirmado: art. 419 Procedencia, 420 Contenido de la demanda, 421 Trámite.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "48425"
+ },
+ "Ley 1564 de 2012 arts. 531 y siguientes": {
+  "resumen": "El texto original del art. 531 (Procedencia: negociar deudas, convalidar acuerdos privados, liquidar patrimonio) fue sustituido por la Ley 2445 de 2025 (11-feb-2025, DO 53027): ahora Finalidad del régimen de insolvencia de la persona natural, y el Título IV se llama Insolvencia de la persona natural no comerciante y de la pequeña comerciante.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "48425"
+ },
+ "Ley 1581 de 2012": {
+  "resumen": "Protección de datos personales; autoridad SIC.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "49981"
+ },
+ "Ley 1620 de 2013": {
+  "resumen": "Sistema Nacional de Convivencia Escolar.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "52287"
+ },
+ "Ley 1719 de 2014": {
+  "resumen": "Acceso a la justicia de víctimas de violencia sexual.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "57716"
+ },
+ "Ley 1751 de 2015": {
+  "resumen": "Ley estatutaria del derecho fundamental a la salud.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "60733"
+ },
+ "Ley 1755 de 2015": {
+  "resumen": "Regula el derecho de petición y sustituye el Título II del CPACA.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "65334"
+ },
+ "Ley 1774 de 2016": {
+  "resumen": "Modifica el Código Civil, la Ley 84 de 1989, el Código Penal y el de Procedimiento Penal (animales como seres sintientes, delitos contra los animales).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "68135"
+ },
+ "Ley 1801 de 2016": {
+  "resumen": "Código Nacional de Seguridad y Convivencia Ciudadana.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "80538"
+ },
+ "Ley 1801 de 2016 art. 135": {
+  "resumen": "Art. 135 = comportamientos contrarios a la integridad urbanística; literal A num. 4: construir en terrenos aptos sin licencia o con licencia caducada; num. 2: desconocer la licencia.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "80538"
+ },
+ "Ley 1801 de 2016 art. 140": {
+  "resumen": "Art. 140 = comportamientos contrarios al cuidado e integridad del espacio público (ocupación indebida, obras sin autorización en vías y parques, daño al mobiliario urbano).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "80538"
+ },
+ "Ley 1801 de 2016 art. 33": {
+  "resumen": "Art. 33 = comportamientos que afectan la tranquilidad y relaciones respetuosas (ruido en vecindario).",
+  "vigente": "modificada",
+  "cita_corregida": "Ley 1801 de 2016 art. 33 (modificado por la Ley 2450 de 2025 art. 18); mascotas y basuras: arts. 116 a 124",
+  "fp_id": "80538"
+ },
+ "Ley 1801 de 2016 art. 77": {
+  "resumen": "Art. 77 = comportamientos contrarios a la posesión y mera tenencia de inmuebles (no nombra servidumbres).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "80538"
+ },
+ "Ley 1801 de 2016 arts. 116 a 124": {
+  "resumen": "116 = comportamientos que afectan a los animales en general (remite a Ley 1774 de 2016 para maltrato); 117-123 = animales domésticos o mascotas; 124 = comportamientos por tenencia de animales que ponen en riesgo la convivencia.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "80538"
+ },
+ "Ley 1801 de 2016 arts. 77 y 79": {
+  "resumen": "77 = comportamientos contrarios a la posesión y mera tenencia de inmuebles; 79 = ejercicio de las acciones de protección: querella ante el inspector de Policía por procedimiento único.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "80538"
+ },
+ "Ley 1850 de 2017": {
+  "resumen": "No está en Función Pública.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": null
+ },
+ "Ley 1949 de 2019": {
+  "resumen": "Adiciona y modifica artículos de las Leyes 1122 de 2007 y 1438 de 2011; capacidad sancionatoria de la Supersalud.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "90185"
+ },
+ "Ley 1952 de 2019": {
+  "resumen": "Código General Disciplinario; derogó la Ley 734 de 2002.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "90324"
+ },
+ "Ley 1996 de 2019": {
+  "resumen": "Régimen de capacidad legal de personas con discapacidad mayores de edad.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "99712"
+ },
+ "Ley 2126 de 2021": {
+  "resumen": "Regula las comisarías de familia; modifica Leyes 1257 de 2008, 1098 de 2006 y 294 de 1996.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "168066"
+ },
+ "Ley 2157 de 2021": {
+  "resumen": "Modifica y adiciona la Ley Estatutaria 1266 de 2008 (hábeas data financiero: reportes, aviso previo, permanencia).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "173246"
+ },
+ "Ley 2220 de 2022": {
+  "resumen": "Estatuto de conciliación; deroga la Ley 640 de 2001.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "188766"
+ },
+ "Ley 2220 de 2022 art. 69": {
+  "resumen": "Conciliación como requisito de procedibilidad en familia (custodia y visitas, alimentos, unión marital de hecho, entre otros).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "188766"
+ },
+ "Ley 2343 de 2023 art. 3": {
+  "resumen": "El art. 3 modifica el art. 155 de la Ley 1448 (solicitud de registro: declaración ante el Ministerio Público).",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "227890"
+ },
+ "Ley 2450 de 2025": {
+  "resumen": "Ley contra el ruido: objetivos, lineamientos y competencias de entes territoriales, autoridades ambientales y de policía para una política de calidad acústica.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "259638"
+ },
+ "Ley 25 de 1992": {
+  "resumen": "Matrimonios religiosos, divorcio y cesación de efectos civiles.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "30900"
+ },
+ "Ley 294 de 1996": {
+  "resumen": "Violencia intrafamiliar y medidas de protección.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "5387"
+ },
+ "Ley 361 de 1997 art. 26": {
+  "resumen": "Art. 26: ninguna persona con limitación puede ser despedida por razón de su limitación sin autorización de la oficina de Trabajo; indemnización de 180 días.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "343"
+ },
+ "Ley 472 de 1998": {
+  "resumen": "Acciones populares y de grupo.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "188"
+ },
+ "Ley 54 de 1990": {
+  "resumen": "Unión marital de hecho.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "30896"
+ },
+ "Ley 589 de 2000": {
+  "resumen": "Tipifica genocidio, desaparición forzada, desplazamiento forzado y tortura; crea la Comisión Nacional de Búsqueda de Personas Desaparecidas y el Registro Nacional de Desaparecidos.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "14507"
+ },
+ "Ley 65 de 1993": {
+  "resumen": "Código Penitenciario y Carcelario.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "9210"
+ },
+ "Ley 675 de 2001": {
+  "resumen": "Régimen de propiedad horizontal.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": null
+ },
+ "Ley 721 de 2001": {
+  "resumen": "Prueba de ADN en investigación de paternidad.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "9565"
+ },
+ "Ley 75 de 1968": {
+  "resumen": "Filiación e investigación de paternidad; crea el ICBF.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "4828"
+ },
+ "Ley 769 de 2002": {
+  "resumen": "Código Nacional de Tránsito Terrestre.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "5557"
+ },
+ "Ley 820 de 2003": {
+  "resumen": "Régimen de arrendamiento de vivienda urbana.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "8738"
+ },
+ "Ley 906 de 2004": {
+  "resumen": "Código de Procedimiento Penal vigente, con múltiples modificaciones parciales; rige para delitos cometidos desde el 1-ene-2005 (art. 533).",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "14787"
+ },
+ "Ley 906 de 2004 arts. 74 y 522": {
+  "resumen": "Coincide en parte.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "14787"
+ },
+ "Ley 941 de 2005": {
+  "resumen": "Sistema Nacional de Defensoría Pública.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "15617"
+ },
+ "Ley 979 de 2005": {
+  "resumen": "Mecanismos ágiles para declarar la unión marital de hecho.",
+  "vigente": "sí",
+  "cita_corregida": null,
+  "fp_id": "30898"
+ },
+ "Ley 99 de 1993": {
+  "resumen": "Crea el Ministerio de Ambiente y organiza el SINA.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": "297"
+ },
+ "régimen de protección de usuarios de la CRC": {
+  "resumen": "No está en Función Pública.",
+  "vigente": "modificada",
+  "cita_corregida": null,
+  "fp_id": null
+ }
+}
