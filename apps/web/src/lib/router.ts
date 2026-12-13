@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 
 /**
- * Navegación mínima sin librerías: "/" (landing) y "/chat" (asistente).
+ * Navegación mínima sin librerías: "/" (landing), "/chat" (asistente) y "/tablero" (métricas de impacto).
  * Los pasos del chat van en el hash (#situacion, #puertas) para que el botón
  * "atrás" del teléfono regrese al paso anterior.
  */
 export type ChatEntry = { relato?: string; voz?: boolean };
 
-export type Route = { path: "/" | "/chat"; hash: string; state: ChatEntry | null };
+export type Route = { path: "/" | "/chat" | "/tablero"; hash: string; state: ChatEntry | null };
 
 function read(): Route {
-  const path = window.location.pathname.replace(/\/+$/, "") === "/chat" ? "/chat" : "/";
+  const p = window.location.pathname.replace(/\/+$/, "");
+  const path = p === "/chat" ? "/chat" : p === "/tablero" ? "/tablero" : "/";
   return { path, hash: window.location.hash.replace("#", ""), state: (window.history.state as ChatEntry | null) ?? null };
 }
 
