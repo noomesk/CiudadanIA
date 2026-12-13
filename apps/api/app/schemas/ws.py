@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field, TypeAdapter, model_validator
 from app.schemas.models import Photo, RouteCard, Via
 from app.utils.habla import Habla
 
-CONTRACT_VERSION = "1.6.1"
+CONTRACT_VERSION = "1.7.0"
 
 
 # ---------------------------------------------------------------- Cliente -> servidor
@@ -30,6 +30,9 @@ class TextMsg(BaseModel):
     text: str = Field(default="", max_length=4000)
     foto: Photo | None = None
     answers: list[str] = Field(default_factory=list, max_length=3)
+    hechos: list[str] = Field(default_factory=list, max_length=12, description=(
+        "Datos del caso que ya conoce el front, como \"clave=valor\" (p. ej. estado_vinculo=casados, hijos_menores=si). "
+        "Las claves son las de data/entiapp/reglas.json; sin ellos las reglas de familia del motor no se disparan"))
     via: Via = "texto"
 
     @model_validator(mode="after")

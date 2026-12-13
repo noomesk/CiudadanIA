@@ -1,7 +1,7 @@
 """Modelos Pydantic compartidos (entrada, salida y estado del pipeline)."""
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -38,6 +38,9 @@ class ChatRequest(BaseModel):
     lon: float | None = Field(default=None, ge=-82, le=-66)
     session_token: str | None = None
     answers: list[str] = Field(default_factory=list, max_length=3)
+    hechos: list[str] = Field(default_factory=list, max_length=12, description=(
+        "Datos del caso que ya conoce el front, como \"clave=valor\" (p. ej. estado_vinculo=casados, hijos_menores=si). "
+        "Las claves son las de data/entiapp/reglas.json; sin ellos las reglas de familia del motor no se disparan"))
     via: Via = Field(default="texto", description="En voz, la respuesta empieza con una frase inmediata y sigue corta, para escucharse")
 
     @model_validator(mode="after")
@@ -199,6 +202,33 @@ class RouteDecision(BaseModel):
     abogado: str = ""
 
 
+class Explicacion(BaseModel):
+    """Explicación de la situación escrita por el equipo de Derecho (data/entiapp/situaciones.json). Nunca la redacta la IA."""
+    titulo: str
+    texto: str
+    lo_que_puedes_solicitar: str = ""
+    norma: str = Field(default="", description="Solo si la norma está verificada; si no, vacía")
+
+
+class TramiteInfo(BaseModel):
+    """Trámite oficial para lo que no tiene conflicto (data/entiapp/alcance.json)."""
+    entidad: str = Field(description="Código de la entidad, p. ej. SIC o DNDA")
+    nombre: str = Field(description="Nombre de la entidad")
+    tramite: str
+    url: str
+    norma: str = Field(default="", description="Norma que le da la función a la entidad; vacía si no está verificada")
+    norma_fuente: str = ""
+
+
+class AlcanceInfo(BaseModel):
+    """Regla de alcance: ENTIAPP orienta cuando hay un conflicto o un derecho en juego."""
+    en_alcance: bool = False
+    motivo: str = Field(description="tramite_sin_conflicto")
+    mensaje: str = Field(description="Texto para la persona: por qué no hay ruta de puertas")
+    regla: str = ""
+    tramite: TramiteInfo | None = None
+
+
 class RouteCard(BaseModel):
     """Tarjeta final que ve la persona."""
     submateria_id: str
@@ -226,4 +256,14 @@ class RouteCard(BaseModel):
     remitir_a_persona: Referral | None = None
     estado_validacion: str = ""
     conciliacion: ConciliacionInfo | None = Field(default=None, description="Dónde conciliar gratis en su municipio")
+    explicacion: Explicacion | None = Field(default=None, description=(
+        "Qué es la situación, en palabras sencillas (equipo de Derecho, data/entiapp). Solo cuando el motor confirma "
+        "la misma situación que eligió la API"))
+    alcance: AlcanceInfo | None = Field(default=None, description=(
+        "Solo cuando el relato es un trámite sin conflicto (submateria_id FUERA_DE_ALCANCE): no hay ruta de puertas, "
+        "se muestra el mensaje y el enlace oficial del trámite"))
+    ruta_entiapp: dict[str, Any] | None = Field(default=None, description=(
+        "Ruta del motor de ENTIAPP (data/entiapp/motor_entiapp.py) para esta situación, con los datos del caso "
+        "(`hechos_usados`): explicación, tipo de ruta, pasos con por qué, para qué y norma verificada, conciliación, "
+        "remisión, checklist y reglas aplicadas. Esquema en data/entiapp/esquemas. null si el motor no conoce la situación"))
     aviso: str = DISCLAIMER
