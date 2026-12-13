@@ -1,0 +1,11 @@
+# Este archivo existe para que Vercel NO use el .vercelignore de la raíz del repo
+# (ese es de la API y excluye todo apps/web, incluido package-lock.json, y
+# hace fallar "npm ci"). Un .vercelignore dentro del Root Directory tiene prioridad.
+node_modules
+dist
+dev-dist
+.vite
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

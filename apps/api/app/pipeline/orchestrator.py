@@ -323,6 +323,9 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         card.documento = document
         if document.menciona_plazo:
             card.notas.append("El documento menciona un plazo; revíselo con atención.")
+    if not card.emergencia and (avisos := triage.lineas_sin_corte(relato, card.submateria_id)):
+        card.emergencia = avisos  # señales o tema de violencia sin peligro claro: la ruta sigue y se ofrecen las líneas
+        event.update(triage_reasons=avisos.reasons)
     yield RouteCardMsg(card=card, habla=ext.habla if ext.habla in HABLAS else "neutro")
 
     # 7 · Redacción + 8 · verificación por frase, dentro del tiempo que quede

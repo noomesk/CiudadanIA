@@ -33,11 +33,41 @@ def run(relato: str, rules: dict[str, Any] | None = None) -> TriageResult:
     for line in rules["lines"]:
         if contains_any(relato, line["triggers"]):
             reasons.append(line["id"])
-            lines.append(EmergencyLine(numero=line["numero"], descripcion=line["descripcion"],
-                                       tel_url=contacto.tel_url_corto(line["numero"])))
+            lines.append(_linea(line))
             if line.get("enfoque"):
                 enfoques.append(line["enfoque"])
     return TriageResult(triggered=bool(reasons), reasons=reasons, lineas=lines, enfoques=enfoques,
+                        source=rules.get("source", "data/guia_respuesta.md"))
+
+
+def _linea(line: dict[str, Any]) -> EmergencyLine:
+    return EmergencyLine(numero=line["numero"], descripcion=line["descripcion"],
+                         tel_url=contacto.tel_url_corto(line["numero"]))
+
+
+def lineas_sin_corte(relato: str, submateria_id: str, rules: dict[str, Any] | None = None) -> TriageResult | None:
+    """Líneas que se agregan a una tarjeta normal, sin cortar la ruta (triggered=False).
+
+    - `avisos`: señales de agresión que pueden no ser de la familia ("me empujó" en el trabajo).
+    - `por_tema`: temas de violencia (p. ej. FAM03) aunque el relato no traiga una frase de peligro.
+    Así el front pregunta si la persona está en peligro y le deja llamar, y la ruta sigue igual.
+    """
+    rules = rules or load_triage_rules()
+    texto = norm(relato)
+    for phrase in rules.get("ignore_phrases", []):
+        texto = texto.replace(norm(phrase), " ")
+    por_id = {line["id"]: line for line in rules["lines"]}
+    ids = [line["id"] for line in rules["lines"] if contains_any(texto, line.get("avisos", []))]
+    reasons = [f"aviso:{i}" for i in ids]
+    for i in rules.get("por_tema", {}).get(submateria_id, []):
+        if i in por_id and i not in ids:
+            ids.append(i)
+    if rules.get("por_tema", {}).get(submateria_id):
+        reasons.append(f"tema:{submateria_id}")
+    if not ids:
+        return None
+    return TriageResult(triggered=False, reasons=reasons, lineas=[_linea(por_id[i]) for i in ids],
+                        enfoques=[por_id[i]["enfoque"] for i in ids if por_id[i].get("enfoque")],
                         source=rules.get("source", "data/guia_respuesta.md"))
 
 

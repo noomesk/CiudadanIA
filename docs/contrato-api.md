@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.6.0
+# Contrato de la API · versión 1.6.1
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -204,7 +204,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 `200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
 
 ```
-data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.6.0"}
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.6.1"}
 
 data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
 
@@ -695,9 +695,9 @@ function AccionesSede({ sede }: { sede: Office }) {
 
 | Campo | Qué es |
 |---|---|
-| `triggered` | `true` si hay riesgo |
+| `triggered` | `true`: peligro claro; la tarjeta es `EMERGENCIA` y solo trae las líneas y las puertas de protección. `false` (desde 1.6.1): tema de violencia o señales de agresión sin peligro claro; la tarjeta trae su ruta normal **y** las líneas (§12.1 B) |
 | `lineas` | `[{numero, descripcion, tel_url}]`: muéstrelas primero, con botón de llamar (`tel_url`, p. ej. `tel:155`) |
-| `reasons`, `enfoques` | Motivos y enfoques (p. ej. `violencia_mujer`, `MUJ`). Para lógica interna, no para mostrar |
+| `reasons`, `enfoques` | Motivos y enfoques (p. ej. `violencia_mujer`, `aviso:violencia_mujer`, `tema:FAM03`, `MUJ`). Para lógica interna, no para mostrar |
 | `source` | De dónde salen las líneas |
 
 ### 7.7 `Source`, `Referral` y `PhotoReading`
@@ -825,7 +825,7 @@ Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
 Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
 
 ```
-0,6 s  session      {"session_token":"kvJO…","version":"1.6.0"}
+0,6 s  session      {"session_token":"kvJO…","version":"1.6.1"}
 0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
        status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
 2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
@@ -953,10 +953,84 @@ Revisión del 13-dic-2026 de `apps/web/src/api/protocol.ts` y los clientes de `m
 | Voz | Aviso junto al micrófono sobre quién transcribe la voz y opción de escribir siempre visible (§10) |
 | Lectura en voz alta | `useReadAloud` (`hooks/useSpeech.ts`) solo usa `speechSynthesis`: pedir primero el audio a `POST /v1/voz` y usar el del navegador si no llega en 15 s o responde 422/429/503 (§4.8, código listo para copiar) |
 | `route_card` | Falta `habla`: guardarla junto a la tarjeta y pasarla a `speak(texto, habla)` (§4.8) |
+| Fotos | `onFoto` no envía la foto ("Por ahora no leo fotos"); la API sí la lee. Ver §12.1 A |
+| Aviso de peligro | Mostrar "¿Estás en peligro ahora?" con `lineas` también cuando `triggered` es `false`, sin cortar la ruta. Ver §12.1 B |
+| Conversación por voz | Reabrir el micrófono al terminar de hablar y leer la respuesta de la API. Ver §12.1 C |
 | `protocol.ts` | Dice versión 1.4.0; el contrato va en 1.6.0 (`npm run gen:api` trae `habla`, `VozRequest` y `VozEstado`) |
 | Campos solo del front | `tipo_ruta` y `explicacion` de `RouteCard` no los envía la API: el front debe deducirlos o dejarlos opcionales |
 
 La forma más rápida: `VITE_API_URL=https://ciudadania-api.vercel.app npm run gen:api` y usar los tipos de `src/api/schema.d.ts` en lugar del espejo manual.
+
+### 12.1 Ajustes pedidos el 13-dic-2026: fotos, aviso de peligro y conversación por voz
+
+Revisión de la app publicada (enti-app.vercel.app) contra la API en producción. La API ya hace las tres cosas; falta conectarlas en el front.
+
+#### A. Fotos de documentos (`chat/AsistenteScreen.tsx`, `hooks/useOrientation.ts`)
+
+Hoy `onFoto` muestra la foto y responde "Por ahora no leo fotos": la foto nunca se envía. La API sí la lee (probado en producción: una notificación de un juzgado sale como "Me llegó una demanda", con `card.documento` y la nota del plazo).
+
+1. Comprimir en el navegador y mandar el base64 **sin** el prefijo `data:…;base64,` (límite 1,5 MB, §4.4):
+
+```ts
+import type { Foto } from "../api/protocol";
+
+export async function prepararFoto(file: File): Promise<Foto> {
+  const bmp = await createImageBitmap(file);               // respeta la orientación de la cámara
+  const escala = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * escala);
+  c.height = Math.round(bmp.height * escala);
+  c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close();
+  for (const calidad of [0.8, 0.6, 0.45]) {
+    const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, "image/jpeg", calidad));
+    if (blob && blob.size <= 1_400_000) {
+      const dataUrl = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(r.result as string); r.readAsDataURL(blob); });
+      return { mime: "image/jpeg", base64: dataUrl.slice(dataUrl.indexOf(",") + 1) };
+    }
+  }
+  throw new Error("La foto pesa mucho");
+}
+```
+
+2. En `useOrientation`, aceptar `opts.foto` y mandarlo en el cuerpo: `{ text: relato, foto: opts.foto ?? null, answers, via, session_token, ...loc }`.
+3. En `onFoto`: `const foto = await prepararFoto(file)` y enviar de una vez `run(relatoRef.current || "Me llegó este documento. ¿Qué hago?", [], { via: takeVia(), foto })`. Mientras llega, el `status` `leyendo_foto` dice "Estoy mirando el documento…". No guarde el base64 después de enviarlo.
+4. Mostrar `card.documento` en la situación: `tipo_documento`, `entidad_emisora`, `asunto_general` y, si `menciona_plazo`, un aviso de que el documento trae un plazo.
+5. Errores (solo si se mandó la foto **sin** texto): `bad_photo`, `photo_too_big` y `photo_unreadable` traen `message` listo para mostrar (§8.2). Con texto, si la foto falla, el turno sigue solo con el texto.
+6. **Cambiar el texto de privacidad** de la hoja de la foto: hoy dice "La foto se queda en tu celular: no la enviamos ni la guardamos", y ya no es cierto. Texto sugerido: "La foto se lee para orientarte y se descarta: no la guardamos. Tápale o recórtale nombres y números de documento si puedes."
+
+#### B. Aviso "¿Estás en peligro ahora?" y llamar (`chat/ruta.tsx`, `chat/AsistenteScreen.tsx`)
+
+Desde 1.6.1, `card.emergencia` llega de dos formas (§7.6):
+
+| `emergencia` | Cuándo | Qué hace el front |
+|---|---|---|
+| `triggered: true`, `submateria_id: "EMERGENCIA"` | Peligro claro ("me quiere matar", "me tiene encerrada", "le pega a mi mamá"…) | Lo de hoy: líneas arriba y grandes, sin "¿Es eso?" |
+| `triggered: false` y `lineas` | Tema de violencia (violencia en la familia, violencia sexual, amenazas, niños en riesgo) o señales como "me empujó", aunque no haya peligro claro | **La ruta normal** (con "¿Es eso?" y sus puertas) **y además** el aviso `UrgenciaBanner` ("¿Estás en peligro ahora? Puedes llamar ya", con los botones `tel_url`) arriba de la conversación y de la situación |
+
+- Separe las dos cosas: `const hayLineas = Boolean(card.emergencia?.lineas.length)` muestra el aviso; `const esEmergencia = card.submateria_id === "EMERGENCIA"` decide el flujo de emergencia. Hoy `isEmergencia` usa `lineas`, así que con 1.6.1 un caso de violencia en la familia saltaría la confirmación y la ruta.
+- En voz, diga primero: "Si estás en peligro ahora, llama a la línea 155 o al 123." (los números de `lineas`).
+
+#### C. Conversación por voz fluida (`chat/AsistenteScreen.tsx`, `hooks/useSpeech.ts`)
+
+Hoy: lee con la voz del navegador, lee solo frases fijas ("Entiendo: tu caso es sobre…") y, después de hablar, la persona tiene que tocar el micrófono otra vez.
+
+1. **Voz:** `useReadAloud` con `POST /v1/voz` y respaldo `speechSynthesis` (§4.8, código listo).
+2. **Leer la respuesta de la API:** con `via: "voz_tiempo_real"`, los `token` traen 2 a 4 frases cortas para escuchar (§6.7). Cuando llegue `done`, lea `state.text` después de la frase del asistente.
+3. **Turnos sin tocar nada:** si la conversación empezó por voz (`autoSpeak`), al terminar de hablar se vuelve a abrir el micrófono cuando la app espera una respuesta:
+
+```ts
+const hablaba = useRef(false);
+useEffect(() => {
+  const termino = hablaba.current && !voice.speaking;
+  hablaba.current = voice.speaking;
+  if (termino && autoSpeak && !mic.listening && ["contar", "pregunta", "confirmar", "no-es"].includes(phase)) mic.start();
+}, [voice.speaking]); // eslint-disable-line react-hooks/exhaustive-deps
+```
+
+4. **Que el turno termine al callar:** en `useDictation`, `rec.continuous = false` (el navegador cierra el turno tras un silencio corto), o deje `continuous` y llame `stop()` tras ~1,5 s sin resultados nuevos.
+5. **Interrumpir:** si la persona toca el micrófono mientras la app habla, `voice.cancel()` antes de `mic.start()`. No abra el micrófono mientras suena el audio (se escucharía a sí misma).
+6. Si dos turnos seguidos llegan vacíos, deje de reabrir el micrófono y muestre "Toca el micrófono para seguir".
 
 ## 13. Rendimiento medido
 
@@ -985,6 +1059,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.6.1 | Sin campos nuevos. Triage: más frases de peligro claro (amenazas de muerte, "me quiere matar", encierro, violación, golpes a la mamá); y `emergencia` con `triggered: false` en tarjetas normales de violencia en la familia, violencia sexual, amenazas y niños en riesgo, o con señales como "me empujó", para ofrecer las líneas sin cambiar la ruta (§7.6, §12.1 B) |
 | 1.6.0 | Voz colombiana por región: `route_card` trae `habla`; `POST /v1/voz` acepta `habla` y elige la voz de esa región (si no hay, la colombiana neutra); `GET /v1/voz/estado` trae `regiones`. Solo se agregan campos opcionales |
 | 1.5.0 | Lectura en voz alta: `GET /v1/voz/estado` y `POST /v1/voz` (§4.8). Opcional: sin el PC de la voz, responde 503 y la app sigue igual |
 | 1.4.0 (teléfonos) | Sin campos nuevos: `telefono` de la sede y de los centros de conciliación sale siempre con los números en el formato vigente (antes, el texto de la fuente con indicativos viejos), igual en los datos del repo y en Postgres. Las líneas nacionales sin indicativo ya no toman el del departamento |
