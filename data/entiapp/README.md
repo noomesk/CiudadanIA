@@ -14,6 +14,7 @@ Datos de diseño y prueba. No es asesoría legal: la app explica la vía, nunca 
 | `entidades.json` | Cada puerta con `naturaleza`, `funciones`, `atribuciones` (vocabulario cerrado: decide, protege, concilia, investiga, recibe_denuncia, sanciona, vigila, orienta, acompaña, registra, presta_servicio, responde_reclamo, repara), `no_hace`, `temas` (situaciones donde la ley le da competencia), `palabras_clave`, `norma` comprobada y `fuente`; `transversal` en las que actúan en cualquier tema | 68 |
 | `competencia.json` | Índice situación → entidades competentes (temas de la ficha + puertas que la situación ya usa) | 149 |
 | `alcance.json` | Regla de alcance: qué no entra (trámites sin conflicto ni derecho en juego), señales y mensaje | 4 trámites |
+| `hechos_api.json` | Señales con que la API saca del relato los datos del caso ("clave=valor") y puentes FAM → FX para las reglas de familia | 14 señales, 3 puentes |
 | `casos_fuera_de_alcance.jsonl` | Casos de prueba de la regla de alcance | 9 |
 | `entidades_trabajo/resultado_*.json` | Fichas investigadas en fuente oficial, de donde sale lo anterior | 67 |
 | `enfoques.json` | Enfoques diferenciales (MUJ, NNA, MAY, DIS, ETN, MIG, LGB, VCA) con su línea | 8 |
@@ -48,7 +49,7 @@ ENTIAPP solo atiende situaciones con un **conflicto** (con una persona, una empr
 
 - `m.alcance(relato)` devuelve `{"en_alcance": false, "mensaje", "tramite": {entidad, tramite, url, norma}}` cuando el relato es un trámite sin conflicto. Si el relato trae una señal de conflicto ("sin permiso", "me negaron", "me copiaron"), queda en alcance.
 - `m.decidir(...)` revisa el alcance primero: si queda fuera, responde `fuera_de_alcance: true`, sin pasos, con el mensaje y el enlace oficial del trámite.
-- En la API: llamar a `alcance()` antes de clasificar, para no forzar el relato a la submateria más parecida (era el error de "registrar la marca" que caía en Negocio propio).
+- En la API ya está conectado (`apps/api/app/pipeline/entiapp.py`, contrato 1.7.0): la regla de alcance corre después del triage y antes de clasificar, así "registrar la marca" ya no cae en Negocio propio; responde `FUERA_DE_ALCANCE` con el enlace oficial del trámite.
 - Lo que sí tiene conflicto va a su situación: "otra tienda usa mi marca sin permiso" va a **COM07 (uso de tu marca, invento u obra sin permiso)**, con la SIC o Derecho de Autor como juez (CGP art. 24 num. 3).
 
 ## Usar el motor
@@ -95,7 +96,7 @@ Orden de decisión: situación → variante (por la respuesta; sin respuesta, la
 
 "Caso completo" exige acertar a la vez situación, tipo de ruta, puerta 1, conciliación, remisión y urgencia. Las fallas reales están en `por_revisar.csv` (158 casos; las coincidencias por competencia ya no entran y los descartes por competencia van marcados); la mayoría de las complejas son puertas de acompañamiento (PER, DEF, CJU) y reglas que dependen de un hecho que la app aún no pregunta. El modo "relato" mide qué tan bien se disparan las señales: ahí el clasificador de la API debe ayudar.
 
-**Datos del caso (`hechos`).** Las reglas que dependen de un dato (estado del vínculo, hijos menores, plazo vencido, años de convivencia) solo se disparan si ese dato se conoce. La API los pasa en `hechos` como `"clave=valor"`, por ejemplo `{"estado_vinculo=casados", "hijos_menores=si", "anos_convivencia=3"}`; acepta comparaciones como `>=2`. Antes cualquier "sí" disparaba la regla: eso hacía saltar reglas de familia que no tocaban y era la principal falla del modo relato en complejas (48,0 % → 58,4 %).
+**Datos del caso (`hechos`).** Las reglas que dependen de un dato (estado del vínculo, hijos menores, plazo vencido, años de convivencia) solo se disparan si ese dato se conoce. La API los pasa en `hechos` como `"clave=valor"`, por ejemplo `{"estado_vinculo=casados", "hijos_menores=si", "anos_convivencia=3"}`; acepta comparaciones como `>=2`. Antes cualquier "sí" disparaba la regla: eso hacía saltar reglas de familia que no tocaban y era la principal falla del modo relato en complejas (48,0 % → 58,4 %). En la API ya se pasan: salen del campo `hechos` de la petición, de `answers` con forma `clave=valor` y del relato cuando lo dice con palabras claras (`hechos_api.json`); la tarjeta trae `ruta_entiapp` con `hechos_usados`.
 
 ## Convenciones que se decidieron aquí
 

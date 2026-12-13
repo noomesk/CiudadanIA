@@ -1,0 +1,26 @@
+{
+  "descripcion": "Datos del caso (hechos) que la API puede pasar al motor como \"clave=valor\". Las claves son las que usan las condiciones respuesta_pregunta de reglas.json. Solo se infiere un hecho cuando el relato lo dice con palabras claras; si el relato da dos valores para la misma clave, la clave queda sin dato. Lo que mande el front en `hechos` gana sobre lo inferido.",
+  "decidido_por": "Kevin Rojas, 13-dic-2026",
+  "puentes": {
+    "_nota": "Las reglas de familia con datos del caso viven en el bloque FX (situaciones complejas). La API clasifica en FAM04, FAM05 o FAM06; el puente prueba la situación FX de entrada y solo se usa si alguna regla con datos del caso se dispara. Si ninguna se dispara, la ruta es la de la situación FAM.",
+    "FAM04": "FX02",
+    "FAM05": "FX15",
+    "FAM06": "FX20"
+  },
+  "senales": [
+    {"hecho": "estado_vinculo=casados", "senales": ["mi esposo", "mi esposa", "mi marido", "nos casamos", "estamos casados", "somos casados", "casada con", "casado con", "mi matrimonio", "me case"]},
+    {"hecho": "estado_vinculo=union_libre", "senales": ["union libre", "union marital", "compañero permanente", "compañera permanente", "vivimos juntos", "viviamos juntos", "convivimos", "conviviamos"]},
+    {"hecho": "quiere=terminar", "senales": ["divorciarme", "divorciarnos", "quiero el divorcio", "pedir el divorcio", "darme el divorcio", "terminar el matrimonio"]},
+    {"hecho": "acuerdo_en_todo=si", "senales": ["de mutuo acuerdo", "estamos de acuerdo en todo", "los dos estamos de acuerdo", "ambos estamos de acuerdo"]},
+    {"hecho": "acuerdo_en_todo=no", "senales": ["no quiere divorciarse", "no quiere firmar", "no quiere darme el divorcio", "no estamos de acuerdo", "no esta de acuerdo"]},
+    {"hecho": "hijos_menores=si", "senales": ["hijos menores", "hijo menor", "hija menor", "nuestros niños", "nuestro bebe", "hijos pequeños", "hijo pequeño", "hija pequeña"]},
+    {"hecho": "hijos_menores=no", "senales": ["no tenemos hijos", "sin hijos", "hijos mayores de edad", "hijos ya son mayores"]},
+    {"hecho": "el_otro_vive=exterior", "senales": ["vive en el exterior", "se fue del pais", "vive en otro pais", "vive afuera del pais"]},
+    {"hecho": "paradero_del_otro=desconocido", "senales": ["no se donde esta", "no se donde vive", "no se nada de el", "no se nada de ella", "no se su paradero"]},
+    {"hecho": "matrimonio=religioso", "senales": ["por la iglesia", "matrimonio catolico", "matrimonio religioso", "por lo catolico"]},
+    {"hecho": "matrimonio=civil", "senales": ["por lo civil", "matrimonio civil", "nos casamos en notaria", "nos casamos en la notaria"]},
+    {"hecho": "violencia=si", "senales": ["me pega", "me golpea", "me maltrata", "me amenaza", "nos pega", "les pega"], "excepto": ["no me pega", "nunca me ha pegado", "no hay violencia", "sin violencia"]},
+    {"hecho": "violencia=no", "senales": ["no hay violencia", "sin violencia", "nunca me ha pegado"]},
+    {"hecho": "separados=si", "senales": ["ya nos separamos", "estamos separados", "nos separamos hace", "nos dejamos hace"]}
+  ]
+}
