@@ -203,6 +203,13 @@ export interface components {
              * @default
              */
             text?: string;
+            /**
+             * Via
+             * @description En voz, la respuesta empieza con una frase inmediata y sigue corta, para escucharse
+             * @default texto
+             * @enum {string}
+             */
+            via?: "texto" | "nota_voz" | "voz_tiempo_real";
         };
         /** Check */
         Check: {
@@ -612,7 +619,7 @@ export interface components {
             /**
              * Version
              * @description Versión del contrato de la API
-             * @default 1.0.0
+             * @default 1.1.0
              */
             version: string;
         };
@@ -690,6 +697,12 @@ export interface components {
              * @enum {string}
              */
             type: "text";
+            /**
+             * Via
+             * @default texto
+             * @enum {string}
+             */
+            via?: "texto" | "nota_voz" | "voz_tiempo_real";
         };
         /**
          * TokenMsg

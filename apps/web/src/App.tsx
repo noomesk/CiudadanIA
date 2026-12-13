@@ -4,7 +4,7 @@ import { Header } from "./components/Header";
 import { Icon } from "./components/Icon";
 import { LocationSheet } from "./components/LocationSheet";
 import { Button, Card } from "./components/ui";
-import { useOrientation } from "./hooks/useOrientation";
+import { useOrientation, type Via } from "./hooks/useOrientation";
 import { useOnline, usePrefs } from "./hooks/usePrefs";
 import { ClarifyScreen } from "./screens/ClarifyScreen";
 import { GuidedScreen } from "./screens/GuidedScreen";
@@ -36,9 +36,9 @@ export default function App() {
     setGuided(false);
   };
 
-  const submit = (text: string) => {
+  const submit = (text: string, via?: Via) => {
     setGuided(false);
-    void run(text);
+    void run(text, [], via);
   };
 
   let content;

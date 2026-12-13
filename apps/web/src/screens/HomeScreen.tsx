@@ -5,9 +5,10 @@ import { DoorArt } from "../components/DoorArt";
 import { Icon } from "../components/Icon";
 import { ArrowRow, Button, Eyebrow } from "../components/ui";
 import { useDictation } from "../hooks/useSpeech";
+import type { Via } from "../hooks/useOrientation";
 import { DEMO_EXAMPLES } from "../mocks/mockStream";
 
-type Props = { onSubmit: (text: string) => void; onGuided: (ramaId?: string) => void };
+type Props = { onSubmit: (text: string, via?: Via) => void; onGuided: (ramaId?: string) => void };
 
 const RAMAS = (taxonomia as { ramas: { id: string; rama: string; que_cubre: string }[] }).ramas;
 
@@ -22,8 +23,15 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
   const [text, setText] = useState("");
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const composerRef = useRef<HTMLElement>(null);
-  const onFinal = useCallback((t: string) => setText((prev) => (prev ? `${prev} ${t}` : t)), []);
+  const dictated = useRef(false);
+  const onFinal = useCallback((t: string) => {
+    dictated.current = true;
+    setText((prev) => (prev ? `${prev} ${t}` : t));
+  }, []);
   const mic = useDictation(onFinal);
+  // Modo conversación: habla, hace una pausa y se envía solo; la respuesta se lee en voz alta.
+  const onTalk = useCallback((t: string) => onSubmit(t, "voz_tiempo_real"), [onSubmit]);
+  const talk = useDictation(onTalk, { continuous: false });
   const canSend = text.trim().length >= 8;
 
   const goCompose = () => {
@@ -80,7 +88,7 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
             className="mt-6 flex flex-col gap-3 lg:col-span-7 lg:mt-0"
             onSubmit={(e) => {
               e.preventDefault();
-              if (canSend) onSubmit(text.trim());
+              if (canSend) onSubmit(text.trim(), dictated.current ? "nota_voz" : "texto");
             }}
           >
             <label htmlFor="relato" className="sr-only">Tu situación</label>
@@ -108,9 +116,27 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
                   <Icon name={mic.listening ? "stop" : "mic"} className="size-4" strokeWidth={1.8} />
                   {mic.listening ? "Detener" : "Dictar"}
                 </button>
+                <button
+                  type="button"
+                  onClick={talk.listening ? talk.stop : talk.start}
+                  disabled={!talk.supported || mic.listening}
+                  aria-pressed={talk.listening}
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition disabled:opacity-35 ${
+                    talk.listening ? "bg-flame text-white" : "bg-mist text-night hover:bg-lime"
+                  }`}
+                >
+                  <Icon name={talk.listening ? "stop" : "speaker"} className="size-4" strokeWidth={1.8} />
+                  {talk.listening ? "Escuchando…" : "Conversar"}
+                </button>
                 <span className="text-xs tabular-nums text-ash">{text.length}/4000</span>
               </div>
             </div>
+            {talk.listening && (
+              <p className="text-sm text-muted" role="status">
+                Cuéntame tu caso. Cuando hagas una pausa lo envío y te respondo en voz alta.{" "}
+                {talk.interim && <span className="serif-em text-base text-night">“{talk.interim}”</span>}
+              </p>
+            )}
             {mic.listening && (
               <p className="text-sm text-muted" role="status">
                 Te escucho… {mic.interim ? <span className="serif-em text-base text-night">“{mic.interim}”</span> : "habla con naturalidad."}

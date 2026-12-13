@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.0.0
+# Contrato de la API · versión 1.1.0
 
 Lo que el front puede esperar del backend (`apps/api`) por HTTP, SSE y WebSocket.
 
@@ -58,6 +58,14 @@ Un mensaje que no cumple el contrato responde `error` con `bad_message` y la con
 4. **`route_card` llega como mucho una vez por turno y antes de cualquier `token`.** Los `token` se concatenan en orden: son la explicación en lenguaje sencillo.
 5. **Emergencia:** si hay riesgo para la vida, llega una `route_card` con `submateria_id: "EMERGENCIA"` y `emergencia.lineas`, un solo `token` con un texto fijo (no lo escribe la IA) y luego `done`.
 6. **`error`** trae un `message` que se puede mostrar tal cual. Si `fallback` es `guided_mode`, ofrezca el modo guiado.
+7. **Voz (`via`: `nota_voz` o `voz_tiempo_real`, o sesión WS con `mode: "voice"`):** el primer `token` sale junto con la `route_card` y es una frase sin IA con la primera puerta y la sede. Después llegan 2 a 4 frases cortas para escuchar, que terminan en "En la pantalla tiene todo el detalle." La tarjeta trae todo lo demás. El front lee en voz alta el `status` `recibido` y luego cada frase de los `token` apenas termina; si la persona vuelve a hablar, deja de leer. El audio nunca sale del navegador (spec 07 R5.4).
+
+## Cambios
+
+| Versión | Qué cambió |
+|---|---|
+| 1.1.0 | `via` en `POST /v1/chat/stream` y en el mensaje WS `text`; regla 7 (voz); `GET /v1/servicios` |
+| 1.0.0 | Primera versión |
 
 ## La tarjeta (`RouteCard`)
 

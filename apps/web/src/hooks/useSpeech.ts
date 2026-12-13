@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** Dictado con Web Speech API (gratis, es-CO). Chrome Android lo soporta. */
-export function useDictation(onFinal: (text: string) => void) {
+/** `continuous: false` termina sola tras una pausa corta: sirve para hablar y enviar sin tocar nada. */
+export function useDictation(onFinal: (text: string) => void, { continuous = true } = {}) {
   const Ctor = typeof window !== "undefined" ? window.SpeechRecognition ?? window.webkitSpeechRecognition : undefined;
   const supported = Boolean(Ctor);
   const [listening, setListening] = useState(false);
@@ -16,7 +17,7 @@ export function useDictation(onFinal: (text: string) => void) {
     const rec = new Ctor();
     rec.lang = "es-CO";
     rec.interimResults = true;
-    rec.continuous = true;
+    rec.continuous = continuous;
     finalRef.current = "";
     setInterim("");
     rec.onresult = (ev) => {
@@ -37,7 +38,7 @@ export function useDictation(onFinal: (text: string) => void) {
     recRef.current = rec;
     rec.start();
     setListening(true);
-  }, [Ctor, onFinal]);
+  }, [Ctor, onFinal, continuous]);
 
   useEffect(() => () => recRef.current?.stop(), []);
   return { supported, listening, interim, start, stop };
@@ -71,4 +72,45 @@ export function useReadAloud() {
 
   useEffect(() => () => { if (supported) window.speechSynthesis.cancel(); }, [supported]);
   return { supported, speaking, speak, cancel };
+}
+
+/**
+ * Cola de lectura en voz alta para el modo voz (spec 07 R5-R6): lee frase a frase a medida que llega
+ * el texto, sin cortar la anterior. `cancel` la vacía (por ejemplo, si la persona vuelve a hablar).
+ */
+export function createSpeakQueue() {
+  const supported = typeof window !== "undefined" && "speechSynthesis" in window;
+  let pending = "";
+
+  const say = (text: string) => {
+    const clean = text.replace(/\s+/g, " ").trim();
+    if (!supported || !clean) return;
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "es-CO";
+    u.rate = 1;
+    const voice = window.speechSynthesis.getVoices().find((v) => v.lang.startsWith("es"));
+    if (voice) u.voice = voice;
+    window.speechSynthesis.speak(u); // se encola detrás de lo que esté sonando
+  };
+
+  return {
+    supported,
+    say,
+    /** Suma texto que llega en trozos y lee cada frase completa apenas termina. */
+    push(chunk: string) {
+      pending += chunk;
+      const parts = pending.split(/(?<=[.!?¿¡:])\s+|\n+/);
+      pending = parts.pop() ?? "";
+      parts.forEach(say);
+    },
+    /** Lee lo que quedó sin punto final. */
+    flush() {
+      say(pending);
+      pending = "";
+    },
+    cancel() {
+      pending = "";
+      if (supported) window.speechSynthesis.cancel();
+    },
+  };
 }

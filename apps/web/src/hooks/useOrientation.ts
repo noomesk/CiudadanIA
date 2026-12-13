@@ -1,7 +1,11 @@
 import { useCallback, useRef, useState } from "react";
 import { orient } from "../api/client";
-import type { RouteCard, ServerEvent, StatusEvent } from "../api/protocol";
+import type { ChatStreamRequest, RouteCard, ServerEvent, StatusEvent } from "../api/protocol";
+import { createSpeakQueue } from "./useSpeech";
 import type { Ubicacion } from "./usePrefs";
+
+/** Cómo llegó el mensaje: en voz, la respuesta se lee en voz alta frase a frase. */
+export type Via = NonNullable<ChatStreamRequest["via"]>;
 
 export type Phase = "idle" | "thinking" | "clarifying" | "result" | "error";
 
@@ -26,10 +30,14 @@ export function useOrientation(ubicacion: Ubicacion) {
   const abortRef = useRef<AbortController | null>(null);
   // La sesión anónima se reutiliza entre turnos (por ejemplo, al responder una pregunta).
   const sessionRef = useRef<string | undefined>(undefined);
+  const voiceRef = useRef(createSpeakQueue());
 
   const run = useCallback(
-    async (relato: string, answers: string[] = []) => {
+    async (relato: string, answers: string[] = [], via: Via = "texto") => {
       abortRef.current?.abort();
+      const voice = voiceRef.current;
+      voice.cancel();
+      const speaking = via !== "texto" && voice.supported;
       const ctrl = new AbortController();
       abortRef.current = ctrl;
       setState({ ...INITIAL, phase: "thinking", relato, streaming: true });
@@ -40,6 +48,14 @@ export function useOrientation(ubicacion: Ubicacion) {
         : {};
 
       const onEvent = (ev: ServerEvent) => {
+        if (speaking) {
+          // Aviso inmediato al recibir y respuesta frase a frase; los demás avisos solo se muestran.
+          if (ev.type === "status" && ev.stage === "recibido") voice.say(ev.text);
+          else if (ev.type === "clarifying_question") ev.questions.forEach(voice.say);
+          else if (ev.type === "token") voice.push(ev.text);
+          else if (ev.type === "error") voice.say(ev.message);
+          else if (ev.type === "done") voice.flush();
+        }
         setState((s) => {
           switch (ev.type) {
             case "session":
@@ -64,7 +80,7 @@ export function useOrientation(ubicacion: Ubicacion) {
       };
 
       try {
-        await orient({ text: relato, answers, session_token: sessionRef.current, ...loc }, onEvent, ctrl.signal);
+        await orient({ text: relato, answers, via, session_token: sessionRef.current, ...loc }, onEvent, ctrl.signal);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setState((s) => ({
@@ -78,6 +94,7 @@ export function useOrientation(ubicacion: Ubicacion) {
 
   const reset = useCallback(() => {
     abortRef.current?.abort();
+    voiceRef.current.cancel();
     setState(INITIAL);
   }, []);
 
