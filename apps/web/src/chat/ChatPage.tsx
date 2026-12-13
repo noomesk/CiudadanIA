@@ -1,3 +1,4 @@
+import type { Via } from "../api/protocol";
 import { useEffect, useRef, useState } from "react";
 import { LocationSheet } from "../components/LocationSheet";
 import { useOrientation } from "../hooks/useOrientation";
@@ -45,9 +46,9 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ubicacion, run]);
 
-  const trackedRun = (relato: string, answers: string[] = []) => {
+  const trackedRun = (relato: string, answers: string[] = [], opts: { via?: Via } = {}) => {
     answersRef.current = answers;
-    return run(relato, answers);
+    return run(relato, answers, opts);
   };
   const close = () => { reset(); navigate("/"); };
   const restart = () => { reset(); setChatKey((k) => k + 1); navigate("/chat", null, true); };

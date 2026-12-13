@@ -40,6 +40,14 @@ export function conciliation(raw: string): { label: string; short: string; tone:
   return { label: raw, short: raw, tone: "neutral" };
 }
 
+/** Detalle de la conciliación: la explicación del backend (requisito_previo) o la frase de la regla; nunca el código. */
+const CONC_CODES = ["requisito", "opcional", "depende", "no aplica", "no se concilia"];
+export function concDetail(card: RouteCard): string {
+  if (card.requisito_previo?.trim()) return card.requisito_previo.trim();
+  const raw = card.conciliacion_previa.trim();
+  return CONC_CODES.includes(raw.toLowerCase()) ? "" : raw;
+}
+
 export const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 /** Primer número marcable del texto del directorio (ignora "No tiene" y listas de extensiones). */
@@ -250,10 +258,12 @@ export function Checklist({ card, id }: { card: RouteCard; id?: string }) {
             );
           })}
         </ul>
-        {(conc || card.si_no_hay_acuerdo) && (
+        {(conc || card.si_no_hay_acuerdo || card.abogado || card.plazo) && (
           <div className="mt-4 grid gap-3 border-t border-night/10 pt-4 text-[0.95rem]">
             {conc && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Ten en cuenta</span><br />🤝 {conc.label}.</p>}
             {card.si_no_hay_acuerdo && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Si no te resuelven</span><br />{card.si_no_hay_acuerdo}</p>}
+            {card.abogado && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">¿Necesitas abogado?</span><br />{card.abogado.charAt(0).toUpperCase() + card.abogado.slice(1)}</p>}
+            {card.plazo && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Plazos</span><br />{card.plazo}</p>}
           </div>
         )}
       </Card>
@@ -270,7 +280,7 @@ export function ConciliacionCard({ card }: { card: RouteCard }) {
       <p className="mt-3 text-3xl leading-tight tracking-tight">
         {conc.tone === "warning" ? <span className="serif-em text-lime">{conc.label}</span> : conc.label}
       </p>
-      {conc.label !== card.conciliacion_previa && <p className="mt-3 text-white/65">{card.conciliacion_previa}</p>}
+      {concDetail(card) && <p className="mt-3 text-white/65">{concDetail(card)}</p>}
     </Card>
   );
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import taxonomia from "../mocks/taxonomia-guiada.json";
-import type { RouteCard } from "../api/protocol";
+import type { RouteCard, Via } from "../api/protocol";
 import { Icon, type IconName } from "../components/Icon";
 import type { OrbState } from "../components/Orb";
 import { PulseOrb } from "../components/PulseOrb";
@@ -35,7 +35,7 @@ function parecidas(card: RouteCard): Sub[] {
 
 type Props = {
   state: OrientationState;
-  run: (relato: string, answers?: string[]) => Promise<void>;
+  run: (relato: string, answers?: string[], opts?: { via?: Via }) => Promise<void>;
   reset: () => void;
   initialRelato?: string;
   startWithVoice?: boolean;
@@ -64,6 +64,9 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   const [autoSpeak, setAutoSpeak] = useState(false);
   const [thinkStep, setThinkStep] = useState(0);
   const relatoRef = useRef("");
+  // Cómo llegó el último mensaje: si fue dictado, el backend responde más corto, para escucharse.
+  const viaRef = useRef<Via>("texto");
+  const takeVia = () => { const v = viaRef.current; viaRef.current = "texto"; return v; };
   const idRef = useRef(1);
   const lastPhase = useRef<OrientationState["phase"]>("idle");
   const listRef = useRef<HTMLDivElement>(null);
@@ -86,14 +89,14 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
     say("tu", t);
     setChips([]);
     setPhase("pensando");
-    void run(t);
+    void run(t, [], { via: takeVia() });
   }, [run, say]);
 
   const answer = useCallback((opt: string) => {
     say("tu", opt);
     setChips([]);
     setPhase("pensando");
-    void run(relatoRef.current, [opt]);
+    void run(relatoRef.current, [opt], { via: takeVia() });
   }, [run, say]);
 
   const confirmYes = useCallback(() => {
@@ -176,6 +179,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   const onVoice = useRef<(t: string, fromVoice?: boolean) => void>(() => {});
   onVoice.current = (t: string, fromVoice = true) => {
     if (fromVoice) setAutoSpeak(true); // si la persona habla, el asistente le responde en voz alta
+    viaRef.current = fromVoice ? "voz_tiempo_real" : "texto";
     const n = norm(t);
     if (phase === "contar" || phase === "error") return send(t);
     if (phase === "pregunta") {
@@ -275,7 +279,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         <div className={`transition-all duration-500 ${msgs.length > 1 ? "pt-4" : "pt-10 sm:pt-16"}`}>
           <PulseOrb state={orbState} size={msgs.length > 1 ? "sm" : "lg"} />
           <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.2em] text-white/60">
-            {mic.listening ? "Escuchando" : phase === "pensando" ? THINKING[thinkStep] : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono o escribe abajo"}
+            {mic.listening ? "Escuchando" : phase === "pensando" ? (state.status || THINKING[thinkStep]) : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono o escribe abajo"}
           </p>
         </div>
 
