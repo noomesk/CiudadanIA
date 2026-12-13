@@ -220,7 +220,10 @@ def resolver(reg, opciones):
 for b in base:
     op = []
     if b["id"] in asignado:
-        o = asignado[b["id"]][0]; op.append((o["_lat"], o["_lon"], o.get("_prec", "sede_oficial"), o.get("fuente", o["_archivo"]), o.get("url_fuente", "")))
+        o = asignado[b["id"]][0]
+        for k in ("direccion", "telefono", "horario"):  # el dato oficial completa lo que LegalApp no trae
+            if not (b.get(k) or "").strip() and (o.get(k) or "").strip(): b[k] = o[k].strip()
+        op.append((o["_lat"], o["_lon"], o.get("_prec", "sede_oficial"), o.get("fuente", o["_archivo"]), o.get("url_fuente", "")))
     if b["id"] in geo:
         la, lo, p, fu, u = geo[b["id"]]; op.append((la, lo, p, fu, u))
     if b["legalapp_es_centroide"] == "no":
@@ -232,7 +235,7 @@ for o in nuevos:
     b = dict(id="OF-" + (o.get("fuente_id") or str(len(filas))), fuente_registro=o.get("fuente", o["_archivo"]), codigo_entidad=o["codigo_entidad"],
              capa=CAPA_EXTRA.get(o["codigo_entidad"]) or next((x["capa"] for x in base if x["codigo_entidad"] == o["codigo_entidad"]), "Otras"), tipo_institucion=o.get("tipo", ""),
              nombre=o.get("nombre", ""), departamento=o.get("departamento", ""), municipio=o.get("municipio", ""), codigo_dane=o["codigo_dane"], localidad="",
-             direccion=o.get("direccion", ""), telefono="", correo="", web="", horario="", lat_legalapp="", lon_legalapp="", legalapp_es_centroide="sin dato")
+             direccion=o.get("direccion", ""), telefono=(o.get("telefono") or "").strip(), correo="", web="", horario=(o.get("horario") or "").strip(), lat_legalapp="", lon_legalapp="", legalapp_es_centroide="sin dato")
     la, lo, prec, fu, url, met = resolver(b, [(o["_lat"], o["_lon"], o.get("_prec", "sede_oficial"), o.get("fuente", o["_archivo"]), o.get("url_fuente", ""))])
     filas.append((b, la, lo, prec, fu, url, met))
 

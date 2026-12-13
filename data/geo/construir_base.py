@@ -92,6 +92,60 @@ if os.path.exists(f_snr):
         if x["codigo_entidad"] == "ORIP": ORIP_SNR[norm(x["municipio"])].add(x["codigo_dane"])
 ORIP_ALIAS = {"PATIA EL BORDO": "19532", "SAN ANDRES ISLA": "88001", "MOMPOS": "13468", "PUERTO INIRIDA": "94001", "AGUA DE DIOS": "25001",
               "SALAZAR DE LAS PALMAS": "54660", "SANTA ROSA DE VITERBO": "15693", "SANTA ROSA D": "15693", "SAN ANDRES I": "88001"}
+# --- Sedes cuyo nombre dice en qué municipio están ("Estación de Policía de Caldono", "Registraduría municipal de Gamarra",
+# "Defensoría de familia del centro zonal Yopal") pero que LegalApp registra en otro municipio.
+MUN_DANE = collections.defaultdict(set)   # nombre normalizado del municipio -> códigos DANE
+DEP_DE = {}
+for (d_, m_), cc in dane_nombre.items():
+    MUN_DANE[norm(m_)].add(cc); DEP_DE[cc] = norm(d_)
+    for alias in re.findall(r"^(?:SAN |SANTA |PUERTO |VILLA |EL |LA |LOS |LAS )?\S+(?: DE \S+)?", norm(m_))[:0]: pass
+for corto, largo in {"CALI": "SANTIAGO DE CALI", "CARTAGENA": "CARTAGENA DE INDIAS", "CUCUTA": "SAN JOSE DE CUCUTA", "BUGA": "GUADALAJARA DE BUGA",
+                     "MOMPOS": "SANTA CRUZ DE MOMPOX", "MOMPOX": "SANTA CRUZ DE MOMPOX", "TOLU": "SANTIAGO DE TOLU", "TUMACO": "SAN ANDRES DE TUMACO",
+                     "LEYVA": "VILLA DE LEYVA", "UBATE": "VILLA DE SAN DIEGO DE UBATE", "MARIQUITA": "SAN SEBASTIAN DE MARIQUITA"}.items():
+    if largo in MUN_DANE: MUN_DANE[corto] |= MUN_DANE[largo]
+CP_NOM = collections.defaultdict(set)   # centros poblados por municipio: "Subestación de Policía de Montebello" en Cali es un corregimiento de Cali
+f_cp = os.path.join(AQUI, "fuentes", "divipola_centros_poblados.csv")
+if os.path.exists(f_cp):
+    for x in csv.DictReader(open(f_cp, encoding="utf-8")):
+        cdm = next((x[k] for k in ("codigo_dane", "codigo_municipio", "cod_mpio") if x.get(k)), "")
+        nom = next((x[k] for k in ("centro_poblado", "nombre_centro_poblado", "nombre") if x.get(k)), "")
+        if cdm and nom: CP_NOM[cdm[:5]].add(norm(nom))
+PROVINCIAS = r"GARCIA ROVIRA|MAGDALENA MEDIO|BAJO CAUCA|ALTO SAN JORGE|SABANA CENTRO|SABANA OCCIDENTE|ALTO MAGDALENA"
+DEPTOS = {v for v in DEP_DE.values()}
+RX_MUN_B = re.compile(r"\b(" + "|".join(sorted((re.escape(m) for m in MUN_DANE if len(m) >= 4), key=len, reverse=True)) + r")\b")
+CZ_ICBF = {}
+f_icbf = os.path.join(AQUI, "fuentes", "nacional_icbf.csv")
+if os.path.exists(f_icbf):
+    for x in csv.DictReader(open(f_icbf, encoding="utf-8")):
+        CZ_ICBF.setdefault(norm(re.sub(r"^CZ\s+", "", x["nombre"], flags=re.I)), set()).add(x["codigo_dane"])
+NOMBRA_SEDE = {"POL", "REG", "UV", "PRO", "PER", "ALC", "COM", "INS", "DEF", "TTO", "MED", "CJ", "JCM", "JPE", "JFA", "JLA", "JAD", "JPA", "JPC", "NOT", "ORIP", "INPEC", "COLP", "SSM"}
+def dane_por_nombre(c, nombre, dep, cd):
+    """Si el nombre nombra un solo municipio distinto del registrado, devuelve su DANE: el del mismo departamento,
+    el del departamento escrito tras el guion, o el único del país con ese nombre. Si hay duda, deja el registrado."""
+    if cd == "11001": return cd  # Bogotá: los nombres de localidades (San Cristóbal, Kennedy, Suba) coinciden con municipios
+    n = norm(nombre); propio = {norm(m) for (d, m), cc in dane_nombre.items() if cc == cd}
+    if c == "ICBF":
+        m = re.search(r"CENTRO ZONAL (.+)$", n)
+        if m:
+            cz = CZ_ICBF.get(m.group(1).strip()) or CZ_ICBF.get(re.sub(r"^DE ", "", m.group(1).strip()))
+            if cz and len(cz) == 1: return next(iter(cz))
+            n = m.group(1)
+        else: return cd
+    elif c not in NOMBRA_SEDE: return cd
+    partes = n.split(" - "); n = norm(nombre.split(" - ")[0]); dep_g = norm(nombre.split(" - ")[1]) if len(nombre.split(" - ")) > 1 else ""
+    if c == "ICBF": n = m.group(1)
+    n = re.sub(PROVINCIAS, " ", n); n = re.sub(r"\bBARRIO \S+( \S+)?", " ", n)
+    if any(re.search(r"\b" + re.escape(cp) + r"\b", n) for cp in CP_NOM.get(cd, ()) if len(cp) >= 4 and cp not in propio): return cd
+    hall = [h for h in RX_MUN_B.findall(n) if h not in DEPTOS or h in propio]
+    if not hall or any(h in propio or any(h in p_ or p_ in h for p_ in propio) for h in hall): return cd
+    otros = {h for h in hall}
+    if len(otros) != 1: return cd
+    cods = MUN_DANE[otros.pop()]
+    for d_ in (norm(dep), dep_g):
+        en = {cc for cc in cods if DEP_DE[cc] == d_ or (d_ and d_ in DEP_DE[cc])}
+        if len(en) == 1: return next(iter(en))
+    if c == "INS" or (c == "POL" and re.search(r"SUBESTACI|PUESTO|\bCAI\b", n)): return cd  # suelen estar en corregimientos: solo dentro del departamento
+    return next(iter(cods)) if len(cods) == 1 else cd
 def dane_del_nombre(c, nombre, dep, cd):
     """Notarías y oficinas de registro: LegalApp las pone a menudo en otro municipio del departamento,
     pero el nombre dice cuál es ("Notaría Única de Teorama - Norte de Santander"). Si el nombre nombra
@@ -126,7 +180,9 @@ for x in la:
     cd_forzado, mn = corregir_municipio(cd_forzado or cod_dane(x["departamento"], x["municipio"]), x["nombre"], x["telefono"], lat, lon)
     if mn: x["municipio"] = mn; x["departamento"] = {"63001": "QUINDÍO", "76111": "VALLE DEL CAUCA"}[cd_forzado]
     antes = cd_forzado or cod_dane(x["departamento"], x["municipio"]); nuevo = dane_del_nombre(c, x["nombre"], x["departamento"], antes)
-    if nuevo and nuevo != antes: cd_forzado = nuevo; x["municipio"] = next(mm for (dd, mm), cc in dane_nombre.items() if cc == nuevo); n_nombre += 1
+    if not nuevo or nuevo == antes: nuevo = dane_por_nombre(c, x["nombre"], x["departamento"], antes)
+    if nuevo and nuevo != antes:
+        cd_forzado = nuevo; x["departamento"], x["municipio"] = next(k for k, cc in dane_nombre.items() if cc == nuevo); n_nombre += 1
     filas.append(dict(id=f"LA{x['id']}", fuente_registro="LegalApp (MinJusticia)", codigo_entidad=c, capa=capa, tipo_institucion=x["tipo_institucion"].strip(),
         nombre=x["nombre"].strip(), departamento=x["departamento"].strip(), municipio=x["municipio"].strip(), codigo_dane=cd_forzado or cod_dane(x["departamento"], x["municipio"]),
         localidad=x["localidad"].strip(), direccion=x["direccion"].strip(), telefono=x["telefono"].strip(), correo=x["correo"].strip(), web=(x["web"] or x["portal_web"]).strip(),
