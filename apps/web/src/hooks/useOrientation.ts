@@ -24,11 +24,13 @@ export function useOrientation(ubicacion: Ubicacion) {
   const abortRef = useRef<AbortController | null>(null);
 
   const run = useCallback(
-    async (relato: string, answers: string[] = []) => {
+    /** `silent`: vuelve a pedir la ruta (p. ej. al cambiar la ubicación) sin salir de la pantalla de resultado. */
+    async (relato: string, answers: string[] = [], opts: { silent?: boolean } = {}) => {
       abortRef.current?.abort();
       const ctrl = new AbortController();
       abortRef.current = ctrl;
-      setState({ ...INITIAL, phase: "thinking", relato, streaming: true });
+      const silent = opts.silent === true;
+      setState((s) => (silent ? { ...s, text: "", streaming: true } : { ...INITIAL, phase: "thinking", relato, streaming: true }));
 
       const loc =
         ubicacion?.kind === "gps" ? { lat: ubicacion.lat, lon: ubicacion.lon }
@@ -39,13 +41,13 @@ export function useOrientation(ubicacion: Ubicacion) {
         setState((s) => {
           switch (ev.type) {
             case "clarifying_question":
-              return { ...s, phase: "clarifying", questions: ev.questions };
+              return silent ? s : { ...s, phase: "clarifying", questions: ev.questions };
             case "route_card":
               return { ...s, phase: "result", card: ev.card };
             case "token":
               return { ...s, text: s.text + ev.text };
             case "error":
-              return { ...s, phase: "error", error: { message: ev.message, guided: ev.fallback === "guided_mode" } };
+              return silent ? { ...s, streaming: false } : { ...s, phase: "error", error: { message: ev.message, guided: ev.fallback === "guided_mode" } };
             case "done":
               return { ...s, streaming: false };
             default:
@@ -58,6 +60,7 @@ export function useOrientation(ubicacion: Ubicacion) {
         await orient({ text: relato, answers, ...loc }, onEvent, ctrl.signal);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
+        if (silent) return setState((s) => ({ ...s, streaming: false }));
         setState((s) => ({
           ...s, phase: "error", streaming: false,
           error: { message: "No pudimos conectarnos. Revisa tu conexión o usa el modo guiado.", guided: true },

@@ -1,0 +1,77 @@
+import taxonomia from "../mocks/taxonomia-guiada.json";
+import type { RouteCard } from "../api/protocol";
+import { Orb } from "../components/Orb";
+import { Button, Card, Eyebrow, Pill } from "../components/ui";
+import { useReadAloud } from "../hooks/useSpeech";
+import { CERTEZA, Normas, TopBar, UrgenciaBanner, shareRoute, tipoRuta, type TipoRuta } from "./ruta";
+
+type Rama = { id: string; rama: string; que_cubre: string };
+const RAMAS = (taxonomia as { ramas: Rama[] }).ramas;
+
+const PREVIEW: Record<TipoRuta, (c: RouteCard) => string> = {
+  una: () => "Tu puerta",
+  alternativas: () => "Tu puerta y otra opción",
+  secuencia: (c) => `${1 + (c.si_no_hay_acuerdo ? 2 : 1)} pasos en orden`,
+  paralelo: () => "Dos puertas al mismo tiempo",
+  persona: () => "Una persona te acompaña y tu ruta",
+};
+
+type Props = { card: RouteCard; onNext: () => void; onNotMine: () => void; onBack: () => void; onRestart: () => void };
+
+/**
+ * Pantalla 2 · Tu situación. Explicación imparcial: dice en qué figura se puede
+ * enmarcar lo que contó, sin calificar los hechos. Solo usa datos verificados.
+ */
+export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart }: Props) {
+  const voice = useReadAloud();
+  const tipo = tipoRuta(card);
+  const rama = RAMAS.find((r) => r.id === card.submateria_id.slice(0, 3)) ?? RAMAS.find((r) => r.rama === card.rama);
+  const exp = card.explicacion;
+  const cert = CERTEZA[card.certeza];
+  const titulo = exp?.titulo ?? `Lo que cuentas se relaciona con ${card.submateria.toLowerCase()}.`;
+  const texto = exp?.texto ?? (rama ? `Hace parte de los temas de ${rama.rama.toLowerCase()}: ${rama.que_cubre.charAt(0).toLowerCase()}${rama.que_cubre.slice(1)}` : "");
+  const leer = [titulo, texto, exp?.lo_que_puedes_solicitar ? `Lo que puedes solicitar: ${exp.lo_que_puedes_solicitar}` : ""].filter(Boolean).join(" ");
+
+  return (
+    <div className="mx-auto flex max-w-[900px] flex-col gap-3 px-3 pb-16 sm:gap-4 sm:px-10">
+      <TopBar onBack={onBack} onRestart={onRestart} onShare={() => void shareRoute(card)} backLabel="Volver al asistente" />
+      <UrgenciaBanner card={card} compact />
+      <Orb size="xs" />
+
+      <Card tone="night" className="sm:!p-10">
+        <div className="flex flex-wrap items-center gap-2">
+          <Eyebrow className="text-white">Tu situación</Eyebrow>
+          <Pill tone={cert.tone} className="ml-auto">{cert.label}</Pill>
+        </div>
+        <h1 className="mt-4 text-[clamp(1.9rem,5vw,3.4rem)] font-normal leading-[1.02] tracking-[-0.035em]">
+          {exp ? titulo : <>Lo que cuentas se relaciona con <span className="serif-em text-lime">{card.submateria.toLowerCase()}</span>.</>}
+        </h1>
+        {texto && <p className="mt-4 max-w-2xl text-lg text-white/75">{texto}</p>}
+        {exp?.lo_que_puedes_solicitar && (
+          <p className="mt-4 max-w-2xl text-lg"><span className="font-medium text-lime">Lo que puedes solicitar:</span> {exp.lo_que_puedes_solicitar}</p>
+        )}
+      </Card>
+
+      {card.normas.length > 0 && (
+        <Card>
+          <Normas card={card} />
+        </Card>
+      )}
+
+      <Card tone="lime">
+        <p className="text-lg">Te vamos a mostrar: <strong className="font-medium">{PREVIEW[tipo](card)}</strong>, con el por qué, la norma y qué llevar.</p>
+        <Button trailing="arrow" onClick={onNext} className="mt-5 min-h-14 w-full text-base sm:w-auto sm:px-9">Ver mis puertas</Button>
+      </Card>
+
+      <div className="flex flex-wrap justify-center gap-2 pt-2">
+        <Button variant="secondary" onClick={onNotMine} className="min-h-11 text-sm">No es mi caso</Button>
+        {voice.supported && (
+          <Button variant="secondary" icon={voice.speaking ? "stop" : "speaker"} onClick={() => (voice.speaking ? voice.cancel() : voice.speak(leer))} className="min-h-11 text-sm">
+            {voice.speaking ? "Detener" : "Leer en voz alta"}
+          </Button>
+        )}
+      </div>
+      <p className="px-2 pt-2 text-center text-sm text-muted">EntiApp no da asesoría legal ni califica conductas: te dice a qué puerta ir.</p>
+    </div>
+  );
+}
