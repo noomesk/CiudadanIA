@@ -8,6 +8,8 @@ import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import type { Ubicacion } from "../hooks/usePrefs";
 import { useReadAloud } from "../hooks/useSpeech";
 import { useLlamar } from "./llamar";
+import municipios from "../mocks/municipios.json";
+import { parseTelefono } from "../lib/telefono";
 
 export type TipoRuta = "una" | "alternativas" | "secuencia" | "paralelo" | "persona";
 
@@ -51,15 +53,6 @@ export function concDetail(card: RouteCard): string {
 
 export const mapsUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
-/** Primer número marcable del texto del directorio (ignora "No tiene" y listas de extensiones). */
-function dialable(t: string): string | null {
-  for (const token of t.split(/[\s,;/]+|\by\b/)) {
-    if ((token.match(/-/g) ?? []).length > 1) continue;
-    const d = token.replace(/[^\d+]/g, "");
-    if (d.replace("+", "").length >= 7 && d.replace("+", "").length <= 12) return d;
-  }
-  return null;
-}
 
 const normTxt = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
 
@@ -115,7 +108,7 @@ export function UrgenciaBanner({ card, compact }: { card: RouteCard; compact?: b
       </p>
       <div className={`mt-3 flex flex-wrap gap-2 ${compact ? "" : "sm:mt-5"}`}>
         {lineas.map((l) => (
-          <a key={l.numero} href={`tel:${l.numero}`} onClick={onCall(l.numero, l.descripcion)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-night transition hover:bg-lime">
+          <a key={l.numero} href={`tel:${parseTelefono(l.numero)?.tel ?? l.numero}`} onClick={onCall(parseTelefono(l.numero) ?? l.numero, l.descripcion)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-night transition hover:bg-lime">
             <Icon name="phone" className="size-4" strokeWidth={1.8} />
             <span className="font-semibold">{l.numero}</span>
             {!compact && <span className="text-sm">{l.descripcion}</span>}
@@ -175,11 +168,21 @@ export function Normas({ card, className = "" }: { card: RouteCard; className?: 
   );
 }
 
+/**
+ * Código DANE del municipio de la sede, para el indicativo de los teléfonos de 7 dígitos: el que eligió
+ * la persona o, con GPS, el municipio de la sede si su nombre es único en el país.
+ */
+function daneDeSede(municipio: string, ubicacion: Ubicacion): string | null {
+  if (ubicacion?.kind === "municipio") return ubicacion.codigo_dane;
+  const n = normTxt(municipio);
+  const hits = (municipios as { c: string; m: string }[]).filter((x) => normTxt(x.m) === n);
+  return hits.length === 1 ? hits[0].c : null;
+}
+
 /** ¿Dónde queda? — pregunta la ubicación antes de mostrar una sede. */
 export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: RouteCard; ubicacion: Ubicacion; onPickUbicacion: () => void; id?: string }) {
   const sede = card.sede;
-  const phone = sede?.telefono && /\d/.test(sede.telefono) ? sede.telefono : "";
-  const tel = phone ? dialable(phone) : null;
+  const tel = sede ? parseTelefono(sede.telefono, daneDeSede(sede.municipio, ubicacion)) : null;
   const { onCall, dialog } = useLlamar();
   const header = (
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -222,12 +225,12 @@ export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: Route
         <dl className="mt-3 grid gap-1.5 text-muted">
           {sede.direccion && <div className="flex gap-2"><dt className="sr-only">Dirección</dt><Icon name="pin" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{sede.direccion}, {sede.municipio}</dd></div>}
           {sede.horario && <div className="flex gap-2"><dt className="sr-only">Horario</dt><Icon name="clock" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{sede.horario}</dd></div>}
-          {phone && <div className="flex gap-2"><dt className="sr-only">Teléfono</dt><Icon name="phone" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{phone}</dd></div>}
+          {tel && <div className="flex gap-2"><dt className="sr-only">Teléfono</dt><Icon name="phone" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} /><dd>{tel.display}{tel.ext && ` · ext. ${tel.ext}`}</dd></div>}
         </dl>
         {sede.nota && <p className="mt-3 rounded-xl bg-cream px-3 py-2 text-sm">{sede.nota}</p>}
         <div className="mt-4 flex flex-wrap gap-2">
           {sede.direccion && <Button href={mapsUrl(`${sede.direccion}, ${sede.municipio}, Colombia`)} trailing="arrow">Cómo llegar</Button>}
-          {tel && <Button href={`tel:${tel}`} onClick={onCall(tel, sede.nombre)} icon="phone" variant="secondary">Llamar</Button>}
+          {tel && <Button href={`tel:${tel.tel}`} onClick={onCall(tel, sede.nombre)} icon="phone" variant="secondary">Llamar</Button>}
         </div>
         <p className="mt-4 text-xs text-muted">Dato de: {sede.fuente}. Confírmalo antes de ir.</p>
         {dialog}
