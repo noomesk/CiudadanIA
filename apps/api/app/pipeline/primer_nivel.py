@@ -101,7 +101,8 @@ podrian alguien hablar saber sobre gratis gratuito gratuita ser poder hacer uno 
 _PREGUNTAR = _set("""que es son como cual cuales para sirve sirven funciona funcionan cuando donde presento presentar pongo
 poner hago hacer interpongo interponer meto meter radico radicar escribo escribir redacto redactar se puede puedo debo
 necesito requisitos pasos explicame explica explicar significa quiere decir cuanto demora tarda vale cuesta gratis abogado
-con sin una un el la de del ante me mi y o por favor quiero saber informacion sobre acerca tengo derecho""")
+con sin una un el la de del ante me mi y o por favor quiero saber informacion sobre acerca tengo derecho
+usar uso utilizar utilizo aplica aplicar sirva debe deben puede pueden lo le en""")
 # Temas ajenos: solo cuando el mensaje es corto y no trae a nadie que afecte a la persona.
 _AJENO = re.compile(r"\b(cuentame un chiste|un chiste|chistes|el clima|que clima|como esta el clima|va a llover|esta lloviendo|"
                     r"pronostico del tiempo|horoscopo|receta de|quien gano el partido|partido de futbol|resultado del partido|"
