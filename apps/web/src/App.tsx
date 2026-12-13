@@ -8,6 +8,7 @@ import { navigate, openChat, useRoute } from "./lib/router";
 import { demoRelato } from "./mocks/mockStream";
 import { GuidedScreen } from "./screens/GuidedScreen";
 import { HomeScreen } from "./screens/HomeScreen";
+import { TableroScreen } from "./screens/TableroScreen";
 
 export default function App() {
   const prefs = usePrefs();
@@ -58,20 +59,23 @@ export default function App() {
       )}
 
       <main id="main">
-        {temas ? (
+        {route.path === "/tablero" ? (
+          <TableroScreen />
+        ) : temas ? (
           <GuidedScreen key={temas.rama ?? "todos"} onPick={(relato) => openChat({ relato })} onBack={() => navigate("/")} initialRama={temas.rama} />
         ) : (
           <HomeScreen onGuided={(rama) => navigate(rama ? `/#temas-${rama}` : "/#temas")} />
         )}
       </main>
 
-      {!temas && (
+      {!temas && route.path !== "/tablero" && (
         <footer className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 pb-32 pt-4 text-sm text-muted sm:flex-row sm:items-end sm:justify-between sm:px-10">
           <p className="max-w-sm leading-snug">
             ~ EntiApp, orientación ciudadana para saber a qué puerta tocar. Orienta: no es asesoría legal ni reemplaza a un abogado.
           </p>
           <p className="max-w-sm leading-snug sm:text-right">
             Datos: LegalApp (MinJusticia), directorio de puertas y taxonomía del equipo de Derecho.
+            {" "}<a href="/tablero" onClick={(e) => { e.preventDefault(); navigate("/tablero"); }} className="link-line hover:opacity-70">Tablero de impacto</a>
           </p>
         </footer>
       )}
