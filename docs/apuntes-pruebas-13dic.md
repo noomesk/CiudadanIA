@@ -156,6 +156,14 @@ Informes en `investigacion/pruebas_13dic/ronda2/`: `E_codigo_nuevo.md` (commits 
 
   El acierto del motor no cambia (91,7 % / 81,2 %) y pasan 393 pruebas.
 
+### Observaciones del equipo de Derecho (13-dic, mediodía)
+
+| Observación | Qué pasaba | Qué se cambió |
+|---|---|---|
+| Verificar si el asunto laboral es conciliable (derechos mínimos, ciertos e indiscutibles) | Ningún dato laboral lo decía; LAB01 solo hablaba de "conciliación voluntaria ante el inspector" | Nota en LAB01, LAB03, LAB04 y LAB05 (taxonomía, `nota`): solo se negocia lo que está en discusión; CST arts. 13, 14 y 15, verificados en Croma (Función Pública 199983). La IA la usa en el texto y en las preguntas de seguimiento |
+| Desarrollar las puertas con competencia paralela, no solo nombrarlas | El texto de la IA no tenía sección para `otras_puertas`, y la pantalla solo muestra el nombre | `compose.md` y la plantilla explican hasta 3 otras puertas con su `que_atiende` y su norma (de la matriz), como opciones simultáneas. **Falta en el front:** mostrar `que_atiende` debajo del nombre en `OtrasPuertas` (R11) |
+| Si la persona ya agotó la conciliación, desplegar la puerta siguiente y la remisión | El detector solo reconocía frases exactas: "ya agoté la conciliación", "no hubo arreglo", "tengo la constancia de no acuerdo, ¿y ahora?" o "no fue a la citación" no cambiaban la ruta (0 de 11 frases) | `etapa.py` reconoce 11 de 12 (falta "ya concilié" a secas, que no dice si hubo acuerdo); la puerta siguiente pasa a primera, con acta o constancia en "qué llevar". El texto lo dice primero |
+
 ### Para los desarrolladores (código del equipo; detalle en `E_codigo_nuevo.md` y `F_app_en_vivo.md`)
 
 | # | Qué falla | Dónde | Arreglo |
@@ -170,4 +178,5 @@ Informes en `investigacion/pruebas_13dic/ronda2/`: `E_codigo_nuevo.md` (commits 
 | R8 | Al recargar se pierden la conversación y la ruta | front | Guardar el hilo en `sessionStorage` |
 | R9 | Se ve el texto interno "no_verificado"; la sentencia T-409/26 se repite en cada bloque del chat | front | Ocultar estados internos; mostrar cada fuente una vez |
 | R10 | Pantalla de "asesoría gratuita": "Te vamos a mostrar: Una persona te acompaña y tu ruta" | `chat/SituacionScreen.tsx` | Con `rama` = ASESORIA, decir "Aquí te orientan gratis" |
+| R11 | Las otras puertas solo muestran el nombre | `chat/PuertasScreen.tsx` (`OtrasPuertas`, `SmallDoor`) | Mostrar `d.que_atiende` (y `d.norma`) debajo del nombre; en las píldoras de "Ver otras opciones", un texto al tocar |
 
