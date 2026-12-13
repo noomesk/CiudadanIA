@@ -40,7 +40,7 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
     <div className="pb-32">
       {/* ── Hero ─────────────────────────────────────────────── */}
       <section className="relative mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1440px] flex-col px-5 pb-10 pt-6 sm:px-10">
-        <Eyebrow>Orientación ciudadana gratuita · Colombia</Eyebrow>
+        <Eyebrow>Orientación jurídica ciudadana gratuita · Colombia</Eyebrow>
 
         <div className="relative flex flex-1 flex-col justify-center py-10 lg:py-0">
           <DoorArt className="pointer-events-none absolute -right-4 top-2 w-36 animate-float sm:w-52 lg:right-[3%] lg:top-1/2 lg:w-[min(24vw,22rem)] lg:-translate-y-1/2" />
