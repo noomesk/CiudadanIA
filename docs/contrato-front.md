@@ -119,6 +119,17 @@ Campos opcionales que el front acepta y la API no manda: `tipo_ruta` y `explicac
 front usa lo de arriba. Con datos de ejemplo (sin `telefonos`), el front normaliza el teléfono con
 `src/lib/telefono.ts` (plan de la CRC).
 
+## Preguntas de seguimiento (continuar la conversación)
+
+Con la ruta ya mostrada, la persona puede seguir preguntando, por voz o por texto, desde el chat, desde "Tu situación" y desde "Tus puertas" (botón **Pregúntame** junto al título y botón **Volver al chat**). Todo queda en la misma conversación del asistente, que se mantiene en memoria al cambiar de pantalla.
+
+- **Hoy (sin endpoint):** `src/chat/seguimiento.ts` responde en el navegador solo con los campos de la tarjeta (`que_llevar`, `sede`, `conciliacion_previa`/`requisito_previo`/`conciliacion`, `plazo`, `abogado`, `en_linea`, `otras_puertas`, `si_no_hay_acuerdo`, `normas`, `primera_puerta[].que_atiende`/`rol`). Si el dato no está, lo dice; si la pregunta no encaja, ofrece "Es otro problema: buscar ruta", que manda un turno nuevo a `/v1/chat/stream`. No se usa IA ni se inventa contenido.
+- **Cuando exista el endpoint:** `src/api/seguimiento.ts` lo llama si `VITE_SEGUIMIENTO_API=true` (y la API real está activa). Propuesta, pendiente del contrato del backend:
+  - `POST /v1/chat/seguimiento` con `{ pregunta, submateria_id, session_token?, via? }`
+  - Respuesta `{ texto, seccion? }`, donde `seccion` es `sede`, `checklist`, `conciliacion`, `puertas` o `explicacion` (para llevar a esa parte de la pantalla).
+  - No se envía el relato ni la tarjeta. Si responde con error o tarda más de 12 s, el front responde con la tarjeta.
+- Las respuestas se leen en voz alta cuando la persona preguntó por voz (`via: "voz_tiempo_real"`).
+
 ## Privacidad (§10)
 
 - No se guarda el relato, la voz ni la foto. El token de sesión vive solo en memoria.

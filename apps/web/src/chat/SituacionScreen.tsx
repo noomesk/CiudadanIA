@@ -3,6 +3,7 @@ import type { RouteCard } from "../api/protocol";
 import { Orb } from "../components/Orb";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import { useReadAloud } from "../hooks/useSpeech";
+import { PreguntaRuta, type Preguntar } from "./PreguntaRuta";
 import { CERTEZA, Normas, TopBar, UrgenciaBanner, shareRoute, tipoRuta, type TipoRuta } from "./ruta";
 
 type Rama = { id: string; rama: string; que_cubre: string };
@@ -16,13 +17,16 @@ const PREVIEW: Record<TipoRuta, (c: RouteCard) => string> = {
   persona: () => "Una persona te acompaña y tu ruta",
 };
 
-type Props = { card: RouteCard; onNext: () => void; onNotMine: () => void; onBack: () => void; onRestart: () => void };
+type Props = {
+  card: RouteCard; onNext: () => void; onNotMine: () => void; onBack: () => void; onRestart: () => void;
+  onAsk: Preguntar; onChat: () => void; onSeccion: () => void;
+};
 
 /**
  * Pantalla 2 · Tu situación. Explicación imparcial: dice en qué figura se puede
  * enmarcar lo que contó, sin calificar los hechos. Solo usa datos verificados.
  */
-export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart }: Props) {
+export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, onAsk, onChat, onSeccion }: Props) {
   const voice = useReadAloud();
   const tipo = tipoRuta(card);
   const rama = RAMAS.find((r) => r.id === card.submateria_id.slice(0, 3)) ?? RAMAS.find((r) => r.rama === card.rama);
@@ -48,6 +52,7 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart }: 
       <TopBar onBack={onBack} onRestart={onRestart} onShare={() => void shareRoute(card)} backLabel="Volver al asistente" />
       <UrgenciaBanner card={card} compact />
       <Orb size="xs" />
+      <PreguntaRuta onAsk={onAsk} onChat={onChat} onSeccion={onSeccion} className="justify-center" />
 
       <Card tone="night" className="sm:!p-10">
         <div className="flex flex-wrap items-center gap-2">

@@ -3,6 +3,8 @@ import type { Canal, Puerta, RouteCard } from "../api/protocol";
 import { Icon } from "../components/Icon";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import type { Ubicacion } from "../hooks/usePrefs";
+import { PreguntaRuta, type Preguntar } from "./PreguntaRuta";
+import type { Seccion } from "./seguimiento";
 import {
   AyudaGratis, Checklist, ConciliacionCard, Explicacion, FundamentoLegal, PorQue, SedeCard, TopBar,
   UrgenciaBanner, conciliation, shareRoute, tipoRuta, type TipoRuta,
@@ -12,6 +14,7 @@ type Props = {
   card: RouteCard; text: string; streaming: boolean;
   ubicacion: Ubicacion; onPickUbicacion: () => void;
   onBack: () => void; onRestart: () => void;
+  onAsk: Preguntar; onChat: () => void; onSeccion: (s: Seccion) => void;
 };
 
 const TITULO: Record<TipoRuta, ReactNode> = {
@@ -144,7 +147,7 @@ function Step({ n, title, hint, last, active }: { n: number; title: string; hint
 }
 
 /** Pantalla 3 · Tus puertas: se dibuja según el tipo de ruta. */
-export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacion, onBack, onRestart }: Props) {
+export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacion, onBack, onRestart, onAsk, onChat, onSeccion }: Props) {
   const tipo = tipoRuta(card);
 
   return (
@@ -152,9 +155,12 @@ export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacio
       <TopBar onBack={onBack} onRestart={onRestart} onShare={() => void shareRoute(card)} backLabel="Tu situación" />
       <UrgenciaBanner card={card} />
 
-      <header className="px-2 pb-2 pt-4 animate-fade-up">
+      <header id="puertas" className="scroll-mt-20 px-2 pb-2 pt-4 animate-fade-up">
         <Eyebrow>Tus puertas · {card.submateria}</Eyebrow>
-        <h1 className="mt-3 text-[clamp(2.4rem,6vw,4.6rem)] font-normal leading-[0.98] tracking-[-0.04em]">{TITULO[tipo]}</h1>
+        <div className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+          <h1 className="text-[clamp(2.4rem,6vw,4.6rem)] font-normal leading-[0.98] tracking-[-0.04em]">{TITULO[tipo]}</h1>
+          <PreguntaRuta onAsk={onAsk} onChat={onChat} onSeccion={onSeccion} className="pb-1" />
+        </div>
       </header>
 
       {tipo === "persona" && (
@@ -209,11 +215,11 @@ export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacio
       )}
 
       <div className="grid items-start gap-3 sm:gap-4 lg:grid-cols-2">
-        <ConciliacionCard card={card} />
+        <div id="conciliacion" className="scroll-mt-20 empty:hidden"><ConciliacionCard card={card} /></div>
         <Checklist card={card} id="checklist" />
       </div>
       <SedeCard card={card} ubicacion={ubicacion} onPickUbicacion={onPickUbicacion} id="sede" />
-      <Explicacion card={card} text={text} streaming={streaming} />
+      <div id="explicacion" className="scroll-mt-20"><Explicacion card={card} text={text} streaming={streaming} /></div>
       <FundamentoLegal card={card} />
       <AyudaGratis card={card} />
     </div>

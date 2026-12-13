@@ -94,5 +94,8 @@ export function useOrientation(ubicacion: Ubicacion) {
     setState(INITIAL);
   }, []);
 
-  return { state, run, reset };
+  /** Token de la sesión actual (para las preguntas de seguimiento al backend). */
+  const sessionToken = useCallback(() => sessionRef.current, []);
+
+  return { state, run, reset, sessionToken };
 }

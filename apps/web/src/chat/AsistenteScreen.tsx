@@ -6,6 +6,9 @@ import type { OrbState } from "../components/Orb";
 import { PulseOrb } from "../components/PulseOrb";
 import { useDictation, useReadAloud } from "../hooks/useSpeech";
 import type { OrientationState } from "../hooks/useOrientation";
+import { preguntarSeguimiento } from "../api/seguimiento";
+import type { Preguntar } from "./PreguntaRuta";
+import { SUGERENCIAS, type Respuesta } from "./seguimiento";
 import { DEMO_EXAMPLES } from "../mocks/mockStream";
 import { UrgenciaBanner, isEmergencia } from "./ruta";
 
@@ -44,9 +47,18 @@ type Props = {
   onTemas: () => void;
   a11y: boolean;
   onToggleA11y: () => void;
+  /** Hasta dónde llegó la persona en esta ruta (para el botón de volver). */
+  visto?: "situacion" | "puertas" | null;
+  /** El chat está a la vista (no en "Tu situación" ni en "Tus puertas"). */
+  activo?: boolean;
+  /** Tarjeta con la sede que corresponde a la ubicación, para responder preguntas de seguimiento. */
+  followCard?: RouteCard | null;
+  sessionToken?: () => string | null;
+  /** Deja que las otras pantallas pregunten aquí y la conversación siga siendo una sola. */
+  registerAsk?: (fn: Preguntar | null) => void;
 };
 
-export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoice, onListo, onClose, onTemas, a11y, onToggleA11y }: Props) {
+export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoice, onListo, onClose, onTemas, a11y, onToggleA11y, visto, activo = true, followCard, sessionToken, registerAsk }: Props) {
   const greeting: Msg = { id: 0, who: "asistente", node: "Hola. Cuéntame qué te pasó, con tus palabras. No necesitas saber de leyes.", speak: "Hola. Cuéntame qué te pasó, con tus palabras. No necesitas saber de leyes." };
   const [msgs, setMsgs] = useState<Msg[]>([greeting]);
   const [phase, setPhase] = useState<Phase>("contar");
@@ -76,9 +88,10 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   const autoSpeakRef = useRef(autoSpeak);
   autoSpeakRef.current = autoSpeak;
   const speakOut = voice.speak;
-  const say = useCallback((who: Msg["who"], node: ReactNode, speak?: string) => {
+  /** `mute`: la respuesta la lee otra pantalla (la persona preguntó desde "Tus puertas"). */
+  const say = useCallback((who: Msg["who"], node: ReactNode, speak?: string, mute = false) => {
     setMsgs((m) => [...m, { id: idRef.current++, who, node, speak }]);
-    if (who === "asistente" && speak && autoSpeakRef.current) speakOut(speak);
+    if (who === "asistente" && speak && autoSpeakRef.current && !mute) speakOut(speak);
   }, [speakOut]);
 
   // ---- Enviar el relato y responder a lo que devuelve la orientación ----
@@ -172,9 +185,52 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
     }
   }, [state.phase, state.card, state.questions, state.error, answer, onTemas, run, say]);
 
+  // ---- Seguimiento: con la ruta lista, la persona sigue preguntando sobre ella ----
+  const [buscando, setBuscando] = useState(false);
+  const otroProblema = { label: "↺ Contar otro problema", onClick: () => { setMsgs([greeting]); startAgain("Cuéntame el otro problema."); } };
+  const chipsListo = () => [
+    ...SUGERENCIAS.map((s) => ({ label: s, onClick: () => void askFollow.current(s, "texto", true) })),
+    otroProblema,
+  ];
+  const askFollow = useRef<(t: string, via: Via, enChat: boolean) => Promise<Respuesta>>(async () => ({ texto: "" }));
+  askFollow.current = async (t, via, enChat) => {
+    const card = followCard ?? state.card;
+    say("tu", t);
+    if (!card) {
+      const r = { texto: "Primero cuéntame qué te pasó y te busco la ruta.", sinRespuesta: true };
+      say("asistente", r.texto, r.texto, !enChat);
+      return r;
+    }
+    setChips([]);
+    setBuscando(true);
+    const r = await preguntarSeguimiento({ pregunta: t, contexto: { card, explicacion: state.text }, sessionToken: sessionToken?.(), via });
+    setBuscando(false);
+    say("asistente", r.texto, r.texto, !enChat);
+    setChips(r.sinRespuesta
+      ? [{ label: "Es otro problema: buscar ruta", primary: true, onClick: () => send(t) }, ...chipsListo()]
+      : chipsListo());
+    return r;
+  };
+  useEffect(() => {
+    registerAsk?.((p, via) => askFollow.current(p, via, false));
+    return () => registerAsk?.(null);
+  }, [registerAsk]);
+
+  // Al volver de "Tu situación" o "Tus puertas", el asistente retoma la conversación.
+  const wasActive = useRef(activo);
+  useEffect(() => {
+    if (activo && !wasActive.current && phase === "listo" && visto) {
+      const t = "Aquí sigo con tu caso. ¿Qué parte quieres que te explique?";
+      say("asistente", t, t);
+      setChips(chipsListo());
+    }
+    wasActive.current = activo;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activo]);
+
   useEffect(() => {
     if (phase === "confirmar") setChips([{ label: "Sí, es eso", primary: true, onClick: confirmYes }, { label: "No es eso", onClick: confirmNo }]);
-    if (phase === "listo") setChips([{ label: "↺ Contar otro problema", onClick: () => { setMsgs([greeting]); startAgain("Cuéntame el otro problema."); } }]);
+    if (phase === "listo") setChips(chipsListo());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
@@ -206,6 +262,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
       if (hit) return hit.onClick();
       return send(t);
     }
+    if (phase === "listo") void askFollow.current(t, viaRef.current, true);
   };
   const onFinal = useCallback((t: string) => onVoice.current(t), []);
   const mic = useDictation(onFinal);
@@ -226,7 +283,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   }, [msgs, chips, mic.interim, phase]);
 
   
-  const orbState: OrbState = mic.listening ? "listening" : phase === "pensando" ? "thinking" : voice.speaking ? "speaking" : "idle";
+  const orbState: OrbState = mic.listening ? "listening" : phase === "pensando" || buscando ? "thinking" : voice.speaking ? "speaking" : "idle";
   const card = state.card;
   const toggleMic = () => {
     if (mic.listening) return mic.stop();
@@ -290,7 +347,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         <div className={`transition-all duration-500 ${msgs.length > 1 ? "pt-4" : "pt-10 sm:pt-16"}`}>
           <PulseOrb state={orbState} size={msgs.length > 1 ? "sm" : "lg"} />
           <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.2em] text-white/60">
-            {mic.listening ? "Escuchando" : phase === "pensando" ? (state.status || THINKING[thinkStep]) : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono o escribe abajo"}
+            {mic.listening ? "Escuchando" : buscando ? "Buscando en tu ruta" : phase === "pensando" ? (state.status || THINKING[thinkStep]) : voice.speaking ? "Hablando" : mode === "texto" ? "Escríbelo como se lo contarías a alguien" : "Toca el micrófono o escribe abajo"}
           </p>
         </div>
 
@@ -303,7 +360,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
 
         {phase === "listo" && card && (
           <button onClick={onListo} className="group mt-3 flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-medium text-night transition hover:bg-lime sm:self-center">
-            {isEmergencia(card) ? "Ver mis opciones" : "Ver mi situación y qué puedo hacer"}
+            {visto === "puertas" ? "Volver a mis opciones" : visto === "situacion" ? "Volver a mi situación" : isEmergencia(card) ? "Ver mis opciones" : "Ver mi situación y qué puedo hacer"}
             <Icon name="arrow" className="size-5 transition-transform group-hover:translate-x-1" strokeWidth={1.8} />
           </button>
         )}
@@ -339,7 +396,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
             <label htmlFor="chat-input" className="sr-only">Escribe tu mensaje</label>
             <textarea id="chat-input" ref={inputRef} value={draft} onChange={(e) => setDraft(e.target.value)} onFocus={() => setMode("texto")} rows={2} maxLength={4000}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submitDraft(); } }}
-              placeholder={phase === "contar" ? "Escribe aquí qué te pasó…" : "Escribe tu respuesta"}
+              placeholder={phase === "contar" ? "Escribe aquí qué te pasó…" : phase === "listo" ? "Pregúntame lo que no te quede claro de tu ruta" : "Escribe tu respuesta"}
               className="chat-scroll max-h-40 min-h-12 flex-1 resize-none bg-transparent px-3 py-2 text-white outline-none placeholder:text-white/40" />
             <button type="submit" disabled={!draft.trim()} className="grid size-12 shrink-0 place-items-center rounded-full bg-lime text-night disabled:opacity-35" aria-label="Enviar">
               <Icon name="arrow" className="size-5" strokeWidth={1.8} />
