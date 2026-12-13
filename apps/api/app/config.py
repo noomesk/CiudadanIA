@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     clickhouse_url: str = ""
     clickhouse_user: str = ""
     clickhouse_password: str = ""
+    # Curaduría automática (spec 06): revisión con Sonnet después de responder
+    curaduria: bool = True
+    curaduria_muestreo: float = 0.3   # parte de las respuestas `coincidencia` que se revisan (las demás, todas)
     # Tablero /monitor (HTTP Basic). Sin contraseña, /monitor responde 404.
     monitor_user: str = "monitor"
     monitor_password: str = ""

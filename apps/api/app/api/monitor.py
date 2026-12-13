@@ -31,7 +31,7 @@ CROMA_DAILY_LIMIT = 100  # por endpoint y por día
 PAGE = Path(__file__).with_name("monitor.html")
 
 # Turnos de personas (el enriquecimiento va aparte). {h:UInt32} es un parámetro de ClickHouse, no texto pegado.
-_TURNS = "ts >= now() - INTERVAL {h:UInt32} HOUR AND mode != 'enriquecimiento'"
+_TURNS = "ts >= now() - INTERVAL {h:UInt32} HOUR AND mode NOT IN ('enriquecimiento', 'curaduria')"
 QUERIES: dict[str, str] = {
     "resumen": f"""
         SELECT count() AS turnos, countIf(error_code != '') AS errores, uniqExact(session_hash) AS sesiones,
@@ -63,6 +63,10 @@ QUERIES: dict[str, str] = {
                f"GROUP BY error_code ORDER BY n DESC",
     "por_hora": f"SELECT toStartOfHour(ts) AS hora, count() AS turnos, round(sum(cost_usd), 4) AS costo_usd "
                 f"FROM ciudadania_events WHERE {_TURNS} GROUP BY hora ORDER BY hora",
+    "curaduria": """
+        SELECT resultado, count() AS n, round(sum(cost_usd), 4) AS costo_usd, quantile(0.5)(latency_ms['total']) AS p50_ms
+        FROM ciudadania_events WHERE ts >= now() - INTERVAL {h:UInt32} HOUR AND mode = 'curaduria'
+        GROUP BY resultado ORDER BY n DESC""",
     "enriquecimiento": """
         SELECT resultado, count() AS n, round(sum(cost_usd), 4) AS costo_usd, quantile(0.5)(latency_ms['total']) AS p50_ms
         FROM ciudadania_events WHERE ts >= now() - INTERVAL {h:UInt32} HOUR AND mode = 'enriquecimiento'
@@ -97,7 +101,7 @@ async def _clickhouse(name: str, sql: str, hours: int) -> list[dict[str, Any]] |
 
 def _postgres() -> dict[str, Any]:
     if not turnos.enabled():
-        return {"turnos": None, "enriquecimientos": None}
+        return {"turnos": None, "enriquecimientos": None, "curaduria": None}
     from app.db.postgres import get_pool
 
     try:
@@ -106,12 +110,25 @@ def _postgres() -> dict[str, Any]:
             enr = conn.execute("select resultado, count(*) as n from enriquecimientos "
                                "where creado > now() - interval '7 days' group by resultado order by n desc").fetchall()
             casos = conn.execute("select count(*) as n from casos_verificados where id like 'caso:%'").fetchone()
+            hallazgos = conn.execute(
+                "select tipo, severidad, accion, count(*) as n from curaduria_hallazgos "
+                "where creado > now() - interval '7 days' group by tipo, severidad, accion "
+                "order by array_position(array['alta','media','baja'], severidad), n desc").fetchall()
+            ultimos = conn.execute(
+                "select creado, submateria_id, tipo_respuesta, origen, tipo, severidad, detalle, accion "
+                "from curaduria_hallazgos order by creado desc limit 20").fetchall()
+            retirados = conn.execute(
+                "select id, version, datos->>'tema' as tema, consultado from casos_verificados "
+                "where estado = 'retirado' order by consultado desc limit 20").fetchall()
     except (psycopg.Error, PoolTimeout) as exc:
         log.warning("Monitor: Postgres sin respuesta: %s", type(exc).__name__)
-        return {"turnos": None, "enriquecimientos": None}
-    for t in recent:
-        t["creado"] = t["creado"].isoformat()
-    return {"turnos": recent, "enriquecimientos": {"ultimos_7_dias": enr, "casos_nuevos_en_la_base": casos["n"]}}
+        return {"turnos": None, "enriquecimientos": None, "curaduria": None}
+    for row in [*recent, *ultimos]:
+        row["creado"] = row["creado"].isoformat()
+    for row in retirados:
+        row["consultado"] = row["consultado"].isoformat()
+    return {"turnos": recent, "enriquecimientos": {"ultimos_7_dias": enr, "casos_nuevos_en_la_base": casos["n"]},
+            "curaduria": {"por_tipo_7_dias": hallazgos, "ultimos": ultimos, "retirados": retirados}}
 
 
 @router.get("/monitor/datos", dependencies=[Depends(require_monitor)])

@@ -17,6 +17,7 @@ from app.db.local_store import LocalStore, get_store
 from app.llm.schemas import ExtractionLLM
 from app.observability import meter, usage
 from app.schemas.caso import AutoridadPropuesta, CasoPropuesta
+from app.schemas.curaduria import InformeCuraduria
 from app.schemas.models import Extraction, Photo, PhotoReading, RouteCard
 from app.utils.habla import checked_trato, detect as detect_habla
 from app.utils.text import roots
@@ -39,6 +40,8 @@ class LLMClient(Protocol):
                        habla: str = "") -> AsyncIterator[str]: ...
 
     async def structure_case(self, consulta: dict, evidencia: dict) -> CasoPropuesta: ...
+
+    async def review_turn(self, turno: dict) -> InformeCuraduria: ...
 
 
 def case_user_text(consulta: dict, evidencia: dict) -> str:
@@ -155,6 +158,30 @@ class AnthropicLLM:
             raise LLMError(f"caso sin resultado (stop_reason={resp.stop_reason})")
         return resp.parsed_output
 
+    async def review_turn(self, turno: dict) -> InformeCuraduria:
+        """Curaduría (spec 06): Sonnet revisa un turno ya respondido, con el texto redactado."""
+        a = self._anthropic
+        content = "\n".join(f"<{k}>\n{v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)}\n</{k}>"
+                            for k, v in turno.items())
+        try:
+            resp = await self.client.messages.parse(
+                model=self.model_smart,
+                max_tokens=2000,
+                output_config={"effort": "low"},
+                system=[{"type": "text", "text": (PROMPTS / "curaduria.md").read_text(encoding="utf-8"),
+                         "cache_control": {"type": "ephemeral"}}],
+                messages=[{"role": "user", "content": content}],
+                output_format=InformeCuraduria,
+            )
+        except (a.APIConnectionError, a.RateLimitError, a.APIStatusError) as exc:
+            usage.fallback("anthropic")
+            raise LLMError(type(exc).__name__) from exc
+        usage.ok("anthropic")
+        meter.tokens(self.model_smart, resp.usage)
+        if resp.stop_reason == "refusal" or resp.parsed_output is None:
+            raise LLMError(f"revisión sin resultado (stop_reason={resp.stop_reason})")
+        return resp.parsed_output
+
     async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
                              said: str = "", habla: str = "") -> AsyncIterator[str]:
         a = self._anthropic
@@ -215,6 +242,10 @@ class MockLLM:
 
     async def read_photo(self, photo: Photo) -> PhotoReading:
         return PhotoReading(tipo_documento="documento", asunto_general="un asunto por aclarar")
+
+    async def review_turn(self, turno: dict) -> InformeCuraduria:
+        """Sin modelo no hay opinión: solo cuenta la revisión por código."""
+        return InformeCuraduria()
 
     async def structure_case(self, consulta: dict, evidencia: dict) -> CasoPropuesta:
         """Sin modelo: la primera entidad oficial y la primera norma vigente, tal cual."""
