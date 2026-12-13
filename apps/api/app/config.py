@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     clickhouse_url: str = ""
     clickhouse_user: str = ""
     clickhouse_password: str = ""
+    # true: la API no arranca si algún servicio quedó en su alternativa local (ver GET /v1/servicios)
+    require_cloud: bool = False
 
     # Voz
     stt_provider: Literal["mock", "example_real"] = "mock"

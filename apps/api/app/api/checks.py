@@ -16,6 +16,7 @@ from pydantic import BaseModel
 from app.config import get_settings
 from app.integrations import croma, jev
 from app.integrations.redis_store import get_redis
+from app.observability import usage
 
 Status = Literal["ok", "error", "off"]
 
@@ -136,3 +137,63 @@ async def run_all(use_cache: bool = True) -> DeepHealth:
 
 async def _off() -> Check:
     return Check(status="off", detail="sin configurar: se usa la alternativa local")
+
+
+# ---------------------------------------------------------------- Estado público de los servicios
+Fuente = Literal["nube", "local", "apagado"]
+RECENT_S = 300  # un respaldo en los últimos 5 minutos marca el servicio como degradado
+_started = time.time()
+
+
+class Servicio(BaseModel):
+    fuente: Fuente           # de dónde sale la información según la configuración
+    estado: Status           # si responde ahora (prueba real, guardada 60 s)
+    ms: int | None = None
+    usos: int = 0            # veces que respondió desde que arrancó la API
+    respaldos: int = 0       # veces que no respondió y se usó la alternativa local
+    ultimo_respaldo_hace_s: int | None = None
+
+
+class Servicios(BaseModel):
+    status: Literal["ok", "degradado"]
+    todos_en_nube: bool
+    activo_hace_s: int
+    servicios: dict[str, Servicio]
+
+
+def sources() -> dict[str, Fuente]:
+    """Fuente configurada de cada servicio. Solo lee la configuración: no llama a nada."""
+    s = get_settings()
+    return {
+        "postgres": "nube" if s.db_backend == "postgres" and s.database_url else "local",
+        "voyage": "nube" if s.embeddings_provider == "voyage" and s.voyage_api_key else "local",
+        "redis": "nube" if s.redis_url else "local",
+        "anthropic": "nube" if s.effective_llm_provider == "anthropic" else "local",
+        "jev": "nube" if s.typesafe_api_key else "apagado",
+        "croma": "nube" if s.croma_api_key else "apagado",
+        "clickhouse": ("nube" if s.observability_backend == "clickhouse" and s.clickhouse_url
+                       else "local" if s.observability_backend == "jsonl" else "apagado"),
+    }
+
+
+def not_in_cloud() -> list[str]:
+    return [name for name, src in sources().items() if src != "nube"]
+
+
+async def servicios() -> Servicios:
+    """Solo estados y números: nunca URLs, hosts, llaves, modelos ni textos de error."""
+    live = (await run_all()).checks
+    counts = usage.snapshot()
+    now = time.time()
+    out: dict[str, Servicio] = {}
+    for name, src in sources().items():
+        c, chk = counts[name], live.get(name) or Check(status="off")
+        out[name] = Servicio(
+            fuente=src, estado=chk.status, ms=chk.ms, usos=c.ok, respaldos=c.respaldo,
+            ultimo_respaldo_hace_s=None if c.ultimo_respaldo is None else int(now - c.ultimo_respaldo))
+    todos = all(v.fuente == "nube" for v in out.values())
+    sano = todos and all(
+        v.estado == "ok" and (v.ultimo_respaldo_hace_s is None or v.ultimo_respaldo_hace_s > RECENT_S)
+        for v in out.values())
+    return Servicios(status="ok" if sano else "degradado", todos_en_nube=todos,
+                     activo_hace_s=int(now - _started), servicios=out)

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Response
 
-from app.api.checks import DeepHealth, run_all
+from app.api.checks import DeepHealth, Servicios, run_all, servicios
 
 from app.config import get_settings
 from app.integrations.redis_store import get_redis
@@ -34,6 +34,17 @@ def health() -> dict:
 async def health_deep(response: Response) -> DeepHealth:
     """Llama de verdad a cada servicio externo (resultado guardado 60 s). 503 si alguno falla."""
     report = await run_all()
+    if report.status != "ok":
+        response.status_code = 503
+    return report
+
+
+@router.get("/v1/servicios", response_model=Servicios, responses={503: {"model": Servicios}})
+async def services(response: Response) -> Servicios:
+    """Estado de cada servicio: de dónde sale la información (nube, local o apagado), si responde ahora y
+    cuántas veces se usó el servicio o su alternativa local desde que arrancó la API. 503 si alguno no
+    está en la nube, no responde o usó la alternativa local en los últimos 5 minutos."""
+    report = await servicios()
     if report.status != "ok":
         response.status_code = 503
     return report

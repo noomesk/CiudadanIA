@@ -17,6 +17,7 @@ from psycopg_pool import PoolTimeout
 from app.config import get_settings
 from app.db import postgres
 from app.integrations.croma import Procedure, is_official
+from app.observability import usage
 from app.rag.embeddings import VoyageEmbeddings
 from app.schemas.models import Door, Extraction, RouteDecision
 
@@ -52,10 +53,13 @@ async def find(ext: Extraction) -> list[Procedure]:
     if not enabled() or not ext.hechos:
         return []
     try:
-        return await asyncio.to_thread(_find, " ".join([ext.busqueda, *ext.hechos]))
+        found = await asyncio.to_thread(_find, " ".join([ext.busqueda, *ext.hechos]))
     except _ERRORS as exc:
         log.warning("Entradas verificadas no disponibles: %s", type(exc).__name__)
+        usage.fallback("postgres")
         return []
+    usage.ok("postgres")
+    return found
 
 
 async def _save_quietly(p: Procedure) -> None:
