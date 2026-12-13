@@ -1,4 +1,4 @@
-"""Base de entidades a georreferenciar (CiudadanIA, 12-dic-2026).
+"""Base de entidades a georreferenciar (ENTIAPP, equipo CiudadanIA, 12-dic-2026).
 Une LegalApp (MinJusticia) y sedes_por_localidad, asigna el código de entidad de la
 taxonomía y el código DANE, y marca si la coordenada de LegalApp es un centroide municipal."""
 import csv, collections, os, unicodedata, re

@@ -1,6 +1,6 @@
 # Mapa de puertas: sedes georreferenciadas
 
-Puntos de atención de las entidades que recomienda la herramienta (reto 2 de Justicia, MinJusticia, "¿A qué puerta toco?"). Cada sede trae coordenadas, cómo se obtuvieron y un enlace que la abre en Google Maps.
+Puntos de atención de las entidades que recomienda ENTIAPP, la herramienta del equipo CiudadanIA (reto 2 de Justicia, MinJusticia, "¿A qué puerta toco?"). Cada sede trae coordenadas, cómo se obtuvieron y un enlace que la abre en Google Maps.
 
 Corte: 12 de diciembre de 2026.
 
@@ -123,7 +123,7 @@ La columna `precision` toma uno de estos valores, de mejor a peor:
 
 Para regenerar todo: `python3 -I construir_base.py && python3 -I consolidar.py && python3 -I validar.py`. Las fuentes que se descargan o se calculan aparte tienen su propio script en `scripts/`: `osm_puntos_entidades.py`, `registraduria_descargar.py`, `registraduria_geocodificar.py`, `rama_descargar.py`, `medicina_descargar.py` y `medicina_normalizar.py`, `policia_descargar.py` y `policia_normalizar.py`, y `directorio_geocodificar.py`, que ubica cualquier directorio sin coordenadas (por ejemplo `python3 -I scripts/directorio_geocodificar.py fuentes/rama_despachos.csv fuentes/nacional_rama.csv`).
 
-El nombre del proyecto que aparece en las capas está en la constante `PROYECTO` de `consolidar.py`.
+El nombre del producto (ENTIAPP) que aparece en las capas está en la constante `PROYECTO` de `consolidar.py`.
 
 ## Alertas
 

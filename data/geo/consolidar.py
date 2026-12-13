@@ -1,4 +1,4 @@
-"""Consolida la matriz de puntos georreferenciados de CiudadanIA (12-dic-2026). El nombre del proyecto vive solo en PROYECTO.
+"""Consolida la matriz de puntos georreferenciados de ENTIAPP (equipo CiudadanIA, 12-dic-2026). El nombre del producto vive solo en PROYECTO.
 
 Entradas (todas opcionales salvo la base):
   base_entidades.csv                      sedes a ubicar (LegalApp + sedes por localidad)
@@ -12,7 +12,7 @@ Salidas en salida/: matriz_puntos_<n>.csv (<= 12.000 filas c/u), geojson/<capa>.
 import csv, glob, json, math, os, re, unicodedata, collections
 from xml.sax.saxutils import escape
 
-PROYECTO = "CiudadanIA"  # nombre del proyecto: cambiar solo aquí
+PROYECTO = "ENTIAPP"  # nombre del producto (el equipo es CiudadanIA): cambiar solo aquí
 AQUI = os.path.dirname(os.path.abspath(__file__))
 F = os.path.join(AQUI, "fuentes"); S = os.path.join(AQUI, "salida")
 NOMBRE_ENT = {"COM": "Comisaría de familia", "ICBF": "ICBF / Defensoría de familia", "INS": "Inspección de policía", "PER": "Personería",
