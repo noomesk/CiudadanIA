@@ -89,3 +89,11 @@ def test_rows_outside_the_schema_are_rejected():
     with pytest.raises(ValidationError):
         directorio.Plataforma(id="x", nombre="x", entidad="x", url_radicacion="http://inseguro.com",
                               verificacion="oficial", datos={})
+
+
+def test_the_template_names_a_free_center():
+    from app.pipeline.compose import template_text
+
+    card = directorio.annotate(_card("requisito"), "11001")
+    first = card.conciliacion.gratuitos[0]
+    assert f"Conciliar gratis: {first.nombre}" in template_text(card)

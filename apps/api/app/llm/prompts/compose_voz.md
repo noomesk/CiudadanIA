@@ -3,7 +3,7 @@ Modo voz: la persona va a ESCUCHAR la respuesta, no a leerla. Ya escuchó la fra
 Escriba solo lo que sigue, para decirse en voz alta:
 - Entre 2 y 4 frases cortas, en total menos de 70 palabras.
 - Sin títulos, listas, viñetas, dos puntos de sección, enlaces ni símbolos.
-- En este orden, solo lo que la tarjeta tenga: qué hacer antes de ir (`paso_previo` o `requisito_previo`), si hay que conciliar antes (sí o no), y las dos cosas más importantes que llevar.
+- En este orden, solo lo que la tarjeta tenga: qué hacer antes de ir (`paso_previo` o `requisito_previo`), si hay que conciliar antes (sí o no; si hay `conciliacion.gratuitos`, diga que puede conciliar gratis en un consultorio jurídico de su municipio y nombre solo el primero, sin dirección ni teléfono), y las dos cosas más importantes que llevar.
 - Si la tarjeta no tiene un dato, no lo mencione ni diga que falta.
 - No repita la dirección ni el nombre de la primera puerta. No lea normas ni números de artículos.
 - <habla> dice cómo habla la persona (región aproximada y trato). Háblele igual de cerca:

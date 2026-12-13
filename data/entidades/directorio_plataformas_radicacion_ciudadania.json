@@ -1,0 +1,763 @@
+{
+  "meta": {
+    "proyecto": "CiudadanIA",
+    "proposito": "Directorio de plataformas a las que el bot puede redirigir al usuario para radicar acciones, demandas, quejas o peticiones. Es orientación, no radicación por el usuario (anillo 3 sigue apagado).",
+    "generado": "2026-12-12",
+    "niveles_verificacion": {
+      "oficial": "Confirmado en página oficial de la entidad o de la Rama Judicial",
+      "secundaria": "Confirmado solo en prensa, guías de terceros o documentos antiguos; revisar antes de usar",
+      "no_verificado": "No se encontró URL de radicación; solo datos de contacto o ruta general"
+    },
+    "advertencia": "Las URL cambian. Cada registro trae fecha de verificación y nivel de riesgo. Se recomienda un chequeo periódico antes de mostrarlas al usuario. Las reglas de enrutamiento (campo usar_cuando) son borrador y requieren validación jurídica.",
+    "actualizado": "2026-12-13",
+    "cambios": [
+      {
+        "fecha": "2026-12-13",
+        "autora": "Sharon Marroquín",
+        "cambios": [
+          "Eliminada url_seguimiento de la Corte Constitucional (sigobius).",
+          "Eliminada la entrada de la ventanilla de la Corte Suprema para tutelas de la Sala Penal (su única URL fue retirada).",
+          "Supersalud PQRD y función jurisdiccional: URL corregida a https://www.supersalud.gov.co/es-co/atencion-ciudadano/pqrd",
+          "Superfinanciera demanda: agregada url_seguimiento para consultar el estado de la demanda.",
+          "SIUGJ aclarado como canal solo de la especialidad laboral; agregadas demanda_en_linea_bogota y radicacion_demandas_otras_ciudades.",
+          "Superservicios: URL corregida a https://ventanilla.superservicios.gov.co/",
+          "Fiscalía: URL reemplazada por la aplicación ArcGIS de la Fiscalía; entrada renombrada fiscalia_recepcion_denuncias.",
+          "MinTrabajo: se prioriza la Ventanilla Única de Trámites para radicar.",
+          "Conciliación: reemplazada por directorios oficiales (SICAAC, Minjusticia, datos abiertos)."
+        ]
+      },
+      {
+        "fecha": "2026-12-13",
+        "autora": "Sharon Marroquín",
+        "cambios": [
+          "Supersalud función jurisdiccional: url_radicacion = formulario superargo.supersalud.gov.co (verificado).",
+          "Fiscalía: ADenunciar descartado; la entrada ahora dirige a denuncia presencial con el mapa de la Fiscalía.",
+          "SIUGJ: se reconoce que nueve distritos lo usan para todas las especialidades; lista pendiente.",
+          "Re-prueba de URLs: Superservicios sigue con error; mapa de la Fiscalía no carga contenido; SICAAC bloqueado."
+        ]
+      }
+    ]
+  },
+  "plataformas": [
+    {
+      "id": "tutela_en_linea",
+      "nombre": "Tutela en línea (y hábeas corpus)",
+      "entidad": "Consejo Superior de la Judicatura / Rama Judicial",
+      "categoria": "rama_judicial",
+      "tipo_tramite": [
+        "accion_de_tutela",
+        "habeas_corpus"
+      ],
+      "materias": [
+        "salud",
+        "laboral",
+        "derechos_fundamentales"
+      ],
+      "url_radicacion": "https://procesojudicial.ramajudicial.gov.co/TutelaEnLinea",
+      "url_informativa": "https://www.ramajudicial.gov.co/web/ventanilla/servicios/-/asset_publisher/kzguQDYxYEvs/content/id/144991791",
+      "contacto": {
+        "correo": "soportetutelaenlinea@deaj.ramajudicial.gov.co",
+        "telefono": "+57 601 565 8500"
+      },
+      "costo": "gratis",
+      "horario": "Radicación 24/7; atención de soporte lunes a viernes 8:00-13:00 y 14:00-17:00",
+      "requiere_registro": false,
+      "requiere_abogado": false,
+      "datos_que_pide": [
+        "departamento y ciudad donde se radica",
+        "departamento y ciudad donde ocurrieron los hechos",
+        "datos del accionante o apoderado",
+        "datos del accionado",
+        "derecho vulnerado",
+        "si hay medida provisional",
+        "anexos"
+      ],
+      "restricciones_archivos": {
+        "formatos": [
+          "pdf",
+          "docx",
+          "doc",
+          "xlsx"
+        ],
+        "tamano_max_por_archivo_mb": 50
+      },
+      "usar_cuando": "El usuario necesita una tutela y el accionado no es una alta corte con canal propio.",
+      "verificacion": "oficial",
+      "riesgo_url": "bajo",
+      "verificado_en": "2026-12-12",
+      "fuentes": [
+        "https://www.ramajudicial.gov.co/web/ventanilla/servicios/-/asset_publisher/kzguQDYxYEvs/content/id/144991791"
+      ]
+    },
+    {
+      "id": "ventanilla_servicios_rama",
+      "nombre": "Ventanilla de Servicios de la Rama Judicial (portafolio)",
+      "entidad": "Rama Judicial",
+      "categoria": "rama_judicial",
+      "tipo_tramite": [
+        "consulta_de_procesos",
+        "recepcion_de_demanda_en_linea_por_seccional",
+        "servicios_por_corporacion"
+      ],
+      "materias": [
+        "todas"
+      ],
+      "url_radicacion": "https://www.ramajudicial.gov.co/web/ventanilla",
+      "contacto": {
+        "telefono": "+57 601 565 8500",
+        "correo": "info@cendoj.ramajudicial.gov.co"
+      },
+      "notas": "Portafolio general de servicios de la Rama. Incluye 'Recepción de demanda en línea - Seccional Bogotá' (ver demanda_en_linea_bogota). Sirve de respaldo cuando una ciudad no usa el canal habitual.",
+      "verificacion": "oficial",
+      "riesgo_url": "bajo",
+      "verificado_en": "2026-12-12",
+      "fuentes": [
+        "https://www.ramajudicial.gov.co/web/ventanilla"
+      ]
+    },
+    {
+      "id": "siugj_ventanilla_judicial_electronica",
+      "nombre": "SIUGJ - Ventanilla Judicial Electrónica (radicación de demandas y memoriales en la especialidad LABORAL)",
+      "entidad": "Rama Judicial / UTDI",
+      "categoria": "rama_judicial",
+      "tipo_tramite": [
+        "demanda_laboral",
+        "memorial",
+        "queja_disciplinaria_anonima"
+      ],
+      "materias": [
+        "laboral",
+        "civil (solo distritos habilitados)",
+        "familia (solo distritos habilitados)"
+      ],
+      "url_radicacion": "https://siugj.ramajudicial.gov.co/principalPortal/index.php",
+      "url_informativa": "https://www.ramajudicial.gov.co/web/utdi/ventanilla-judicial-electr%C3%B3nica",
+      "costo": "gratis",
+      "horario": "Radicación 24/7; respuesta a peticiones lunes a viernes 8:00-17:00",
+      "requiere_registro": true,
+      "requiere_abogado": "no_verificado; depende del tipo de proceso y cuantía",
+      "cobertura": "Laboral: canal en más de 650 despachos laborales con cobertura nacional. Otras especialidades: según una fuente periodística, nueve distritos judiciales lo tienen habilitado para todas las especialidades; no pude obtener la lista de esos distritos. Ejemplo documentado: Pereira (radicación de demandas parcialmente en línea).",
+      "usar_cuando": "Demandas laborales en todo el país. Civil, familia y otras: solo si el distrito de la persona es uno de los habilitados (lista pendiente). El bot debe preguntar ciudad y especialidad; si es laboral, SIUGJ; si no es laboral y la ciudad no está confirmada en la lista, remitir a demanda_en_linea_bogota (Bogotá) o radicacion_demandas_otras_ciudades.",
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "No se conoce la lista de distritos habilitados para especialidades distintas a laboral.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://www.ramajudicial.gov.co/web/utdi/ventanilla-judicial-electr%C3%B3nica",
+        "https://www.las2orillas.co/asi-funciona-el-sistema-que-ya-ha-digitalizado-mas-de-178-mil-demandas-laborales-en-colombia/"
+      ],
+      "pendiente": "Conseguir la lista oficial de los nueve distritos habilitados para todas las especialidades. Intenté la página de la UTDI y la del Consejo Seccional de Risaralda y no cargaron."
+    },
+    {
+      "id": "demanda_en_linea_bogota",
+      "nombre": "Demanda en línea - Seccional Bogotá (civil, familia, administrativo y otras no laborales)",
+      "entidad": "Rama Judicial / Consejo Superior de la Judicatura",
+      "categoria": "rama_judicial",
+      "tipo_tramite": [
+        "demanda",
+        "radicacion_para_reparto"
+      ],
+      "materias": [
+        "civil",
+        "familia",
+        "contencioso_administrativo"
+      ],
+      "url_radicacion": "https://procesojudicial.ramajudicial.gov.co/demandaenlinea",
+      "url_informativa": "https://www.ramajudicial.gov.co/web/ventanilla/servicios/-/asset_publisher/kzguQDYxYEvs/content/id/150468654",
+      "url_seguimiento": "https://www.ramajudicial.gov.co/web/ventanilla/pruebas2/-/asset_publisher/Ly0FWslNwWIa/content/id/156962401",
+      "contacto": {
+        "correo": "soportedemandaenlinea@deaj.ramajudicial.gov.co",
+        "telefono": "+57 601 565 8500",
+        "correo_reparto_civil_laboral_familia_bogota": "cseradmcvifml@cendoj.ramajudicial.gov.co"
+      },
+      "costo": "gratis",
+      "horario": "Radicación 24/7; atención telefónica lunes a viernes 8:00-13:00 y 14:00-17:00",
+      "datos_que_pide": [
+        "aceptar términos y condiciones",
+        "departamento y ciudad",
+        "especialidad y clase de proceso",
+        "datos de las partes (tipo de persona, documento, nombres, correo para notificaciones)",
+        "mínimo un archivo adjunto"
+      ],
+      "restricciones_archivos": {
+        "minimo_archivos": 1,
+        "tamano_max_mb": 75
+      },
+      "especialidades": [
+        "Administrativo",
+        "Civil Circuito Mayor Cuantía",
+        "Civil Municipal Menor Cuantía",
+        "Civil Municipal de Pequeñas Causas y Competencia Múltiple-Mínima Cuantía",
+        "Consejo de Estado",
+        "Familia",
+        "Laboral Circuito (la ficha la lista, pero para laboral el canal es SIUGJ)",
+        "Pequeñas Causas Laborales (idem)",
+        "Tribunal Administrativo de Cundinamarca, Secciones Primera a Cuarta"
+      ],
+      "clases_de_proceso": [
+        "Ordinario de única instancia",
+        "Verbales (sin documento)",
+        "Ejecutivos",
+        "Pago por consignación (Oficina de Depósitos Judiciales)",
+        "Residual (otros procesos)"
+      ],
+      "alcance_territorial": "La ficha oficial lo presenta como servicio de la Seccional Bogotá. El formulario pide departamento y ciudad, pero no asumir cobertura nacional.",
+      "notas": "Después de radicar, la oficina de reparto verifica la documentación, registra el caso y envía el acta de reparto por correo junto con el proceso al despacho. Para consultar a qué despacho correspondió, ver url_seguimiento.",
+      "usar_cuando": "Demandas civiles, de familia y otras no laborales que se radiquen en Bogotá. Para laboral usar SIUGJ.",
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "Cobertura territorial descrita solo para Bogotá; el formulario menciona otras ciudades sin aclararlo.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://www.ramajudicial.gov.co/web/ventanilla/servicios/-/asset_publisher/kzguQDYxYEvs/content/id/150468654",
+        "https://www.ramajudicial.gov.co/web/ventanilla/pruebas2/-/asset_publisher/Ly0FWslNwWIa/content/id/156962401"
+      ]
+    },
+    {
+      "id": "radicacion_demandas_otras_ciudades",
+      "nombre": "Radicación de demandas no laborales fuera de Bogotá (canal de cada seccional)",
+      "entidad": "Rama Judicial - oficinas judiciales y de reparto de cada seccional",
+      "categoria": "rama_judicial",
+      "tipo_tramite": [
+        "demanda"
+      ],
+      "materias": [
+        "civil",
+        "familia",
+        "otras_no_laborales"
+      ],
+      "url_informativa": "https://www.ramajudicial.gov.co/web/ventanilla/servicios",
+      "directorios": {
+        "Directorio de correos institucionales": "https://www.ramajudicial.gov.co/directorio-cuentas-de-correo-electronico",
+        "Cuentas de correo para notificaciones judiciales": "https://www.ramajudicial.gov.co/web/informacion/cuentas-de-correo-para-notificaciones"
+      },
+      "ejemplos_por_ciudad": {
+        "Pereira": "Servicio 'Radicación de demandas - Pereira' en https://siugj.ramajudicial.gov.co/principalPortal/ventanilla.php (parcialmente en línea; la ficha no indica especialidades)",
+        "Manizales (Caldas)": "Circulares de 2020 a 2024 mencionan una ventanilla virtual de la Oficina Judicial (enlace antiguo: verificar vigencia)",
+        "Cali": "La oficina de apoyo de ejecución civil municipal no publica instrucciones de radicación en su página (solo enlaces por año)"
+      },
+      "notas": "No existe una plataforma nacional única para demandas fuera de la especialidad laboral. El bot debe preguntar la ciudad: si es Bogotá, remitir a demanda_en_linea_bogota; si es otra, decir que no tiene el canal verificado de esa seccional y remitir a los directorios de correos de la Rama. Contencioso administrativo: SAMAI. Tener en cuenta que algunos distritos (nueve, sin lista confirmada) radican todas las especialidades por SIUGJ.",
+      "usar_cuando": "Demanda civil, de familia u otra no laboral fuera de Bogotá.",
+      "verificacion": "secundaria",
+      "riesgo_url": "alto",
+      "motivo_riesgo": "Cada seccional define su canal y no hay una lista nacional verificada.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://www.ramajudicial.gov.co/web/ventanilla/servicios/-/asset_publisher/kzguQDYxYEvs/content/id/165941782",
+        "https://www.ramajudicial.gov.co/web/oficina-de-apoyo-juzgados-civiles-municipales-de-ejecucion-de-cali-/radicacion-en-linea"
+      ]
+    },
+    {
+      "id": "samai_ventanilla_virtual",
+      "nombre": "SAMAI - Ventanilla de Atención Virtual (Consejo de Estado)",
+      "entidad": "Consejo de Estado",
+      "categoria": "rama_judicial",
+      "tipo_tramite": [
+        "demanda_contencioso_administrativa",
+        "memorial",
+        "acceso_a_expediente",
+        "solicitud_de_copias",
+        "citas",
+        "tutela_y_habeas_corpus_ante_consejo_de_estado"
+      ],
+      "materias": [
+        "contencioso_administrativo"
+      ],
+      "url_radicacion": "https://ventanillavirtual.consejodeestado.gov.co/",
+      "url_seguimiento": "https://ventanillavirtual.consejodeestado.gov.co/MiSolicitud.aspx",
+      "costo": "gratis",
+      "usar_cuando": "Demandas y memoriales ante la jurisdiccion contencioso administrativa (SAMAI es de uso obligatorio por el Acuerdo PCSJA23-12068 de 2023).",
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "En los documentos revisados la ventanilla aparece en varias direcciones distintas a lo largo del tiempo, y algunos tribunales tuvieron canales transitorios para demandas.",
+      "verificado_en": "2026-12-12",
+      "fuentes": [
+        "https://www.cancilleria.gov.co/sites/default/files/FOTOS2025/004SoporteRemisionTutela.pdf",
+        "https://ramajudicial.gov.co/documents/2229783/141985228/COMUNICADO%2BPARA%2BUSUARIOS%2BPAGINA%2BWEB.pdf/f939b643-cd90-b7d9-bcfc-750616b4d978"
+      ]
+    },
+    {
+      "id": "corte_constitucional_sede_electronica",
+      "nombre": "Corte Constitucional - sede electrónica (demanda de inconstitucionalidad)",
+      "entidad": "Corte Constitucional",
+      "categoria": "rama_judicial",
+      "tipo_tramite": [
+        "demanda_de_inconstitucionalidad",
+        "solicitudes_judiciales"
+      ],
+      "url_radicacion": "https://www.corteconstitucional.gov.co/sedeelectronica/",
+      "url_secundaria": "https://www.corteconstitucional.gov.co/pqrs/SolJuris.php?Soli=Jurisdiccionales",
+      "contacto": {
+        "telefono": "PBX +57 601 350 6200 ext 3204"
+      },
+      "costo": "gratis",
+      "verificacion": "oficial",
+      "riesgo_url": "bajo",
+      "verificado_en": "2026-12-12",
+      "fuentes": [
+        "https://www.ramajudicial.gov.co/web/ventanilla/pruebas2/-/asset_publisher/Ly0FWslNwWIa/content/id/175425568"
+      ]
+    },
+    {
+      "id": "supersalud_pqrd",
+      "nombre": "Supersalud - PQRD (peticiones, quejas, reclamos y denuncias)",
+      "entidad": "Superintendencia Nacional de Salud",
+      "categoria": "administrativa",
+      "tipo_tramite": [
+        "queja_contra_eps",
+        "peticion",
+        "denuncia"
+      ],
+      "materias": [
+        "salud"
+      ],
+      "url_radicacion": "https://www.supersalud.gov.co/es-co/atencion-ciudadano/pqrd",
+      "contacto": {
+        "telefono_gratuito": "01 8000 513 700",
+        "telefono_bogota": "+57 601 483 7000"
+      },
+      "usar_cuando": "Queja administrativa contra EPS o IPS. Es un trámite distinto de la demanda jurisdiccional.",
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "El portal tuvo mantenimiento del 9 al 12 de octubre de 2026. La página PQRD carga y su menú incluye 'Canales de atención', 'Servicios de la Función Jurisdiccional y de Conciliación' y 'Trámites'; el formulario de peticiones y reclamos se llega desde 'Canales de atención'. El texto de la página indica última actualización en 2021.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://www.supersalud.gov.co/es-co/atencion-ciudadano/pqrd",
+        "https://caracoltv.brightspotcdn.com/50/6b/cfa17e8641c88e1c68d42f370e11/comunicado-ventana-de-mantenimiento-octubre.pdf"
+      ],
+      "aportada_por": "Sharon Marroquín, 2026-12-13"
+    },
+    {
+      "id": "supersalud_funcion_jurisdiccional",
+      "nombre": "Supersalud - demanda por función jurisdiccional y de conciliación",
+      "entidad": "Superintendencia Nacional de Salud (Delegada para la Función Jurisdiccional y de Conciliación)",
+      "categoria": "jurisdiccional_administrativa",
+      "tipo_tramite": [
+        "demanda_jurisdiccional_salud",
+        "cargar_documentos_a_proceso_jurisdiccional_existente"
+      ],
+      "materias": [
+        "salud"
+      ],
+      "url_radicacion": "https://superargo.supersalud.gov.co/2/formularioWeb/jurisdiccional.php",
+      "competencias_conocidas": [
+        "cobertura de servicios o tecnologias incluidos en el plan de beneficios cuando la negativa ponga en riesgo la vida o la salud",
+        "reembolso de gastos en salud",
+        "multiafiliacion o libre eleccion",
+        "prestaciones economicas"
+      ],
+      "documentos_tipicos_reembolso": [
+        "historia clinica",
+        "formula medica",
+        "facturas o comprobantes de pago",
+        "solicitud a la EPS y su respuesta",
+        "documento de identidad"
+      ],
+      "usar_cuando": "Demanda ante Supersalud en función jurisdiccional (afiliado contra su EPS, o IPS/EPS por glosas y recobros). Para cargar documentos a un proceso ya abierto se pide el número con formato J-XXXX-XXXX.",
+      "pendiente_validar": "Concepto Supersalud 0273801 de 2023 parece tratar si se puede demandar ante Supersalud y tutelar a la vez (no leído completo): https://normograma.supersalud.gov.co/compilacion/docs/concepto_supersalud_0273801_2023.htm",
+      "verificacion": "oficial",
+      "riesgo_url": "bajo",
+      "motivo_riesgo": "Formulario verificado; el subdominio es de Supersalud.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://superargo.supersalud.gov.co/2/formularioWeb/jurisdiccional.php",
+        "https://www.supersalud.gov.co/es-co/atencion-ciudadano/pqrd",
+        "https://www.lafm.com.co/actualidad/reembolso-medicamentos-eps-tramite-394201",
+        "https://normograma.supersalud.gov.co/compilacion/docs/concepto_supersalud_0231271_2024.htm"
+      ],
+      "url_informativa": "https://www.supersalud.gov.co/es-co/atencion-ciudadano/pqrd",
+      "notas": "Formulario confirmado por Sharon y verificado el 2026-12-13. Descarga de formatos guía disponible en el formulario.",
+      "aportada_por": "Sharon Marroquín, 2026-12-13",
+      "url_secundaria": "https://www.supersalud.gov.co/es-co/atencion-ciudadano/pqrd",
+      "pretensiones": [
+        "cobertura de servicios del PBS",
+        "reconocimiento económico de gastos",
+        "multiafiliación",
+        "libre elección y movilidad",
+        "glosas o recobros no PBS",
+        "prestaciones no incluidas en el PBS"
+      ],
+      "datos_que_pide": [
+        "apoderado o agente oficioso (opcional)",
+        "datos del demandante",
+        "tipo de pretensión",
+        "descripción (máx. 5.000 caracteres)",
+        "archivo de la demanda en Word o PDF (máx. 20 MB)",
+        "soportes: cédula, historia clínica o prescripción, constancia de negación, facturas si hay cobro, poder si hay apoderado, formato de urgencia vital si aplica"
+      ]
+    },
+    {
+      "id": "mintrabajo_pqrsd",
+      "nombre": "MinTrabajo - PQRSD en línea",
+      "entidad": "Ministerio del Trabajo",
+      "categoria": "administrativa",
+      "tipo_tramite": [
+        "peticion",
+        "queja",
+        "reclamo",
+        "denuncia"
+      ],
+      "materias": [
+        "laboral"
+      ],
+      "url_radicacion": "https://tramites.mintrabajo.gov.co/tys-web/ciudadano/#/seleccion_modulos",
+      "url_seguimiento": "http://pqrsd.mintrabajo.gov.co/SedeElectronicaWeb/cofs/CU0010-SinLoggear.xhtml",
+      "url_informativa": "https://www.mintrabajo.gov.co/atencion-al-ciudadano/peticiones-quejas-reclamos-y-denuncias",
+      "contacto": {
+        "telefono_gratuito": "01 8000 112 518"
+      },
+      "horario": "Radicación 24/7",
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "Sharon confirmó los enlaces el 2026-12-13 y pidió priorizar la Ventanilla Única de Trámites para radicar. El enlace PQRSD queda como secundario.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://www.mintrabajo.gov.co/atencion-al-ciudadano/peticiones-quejas-reclamos-y-denuncias",
+        "https://dev.bogota.gov.co/servicios/guia-de-tramites-y-servicios/orientacion-sobre-uso-de-ventanilla-unica-de-tramites-y-servicios"
+      ],
+      "url_secundaria": "https://pqrsd.mintrabajo.gov.co/SedeElectronicaWeb/seg/CU004-2.xhtml"
+    },
+    {
+      "id": "mintrabajo_ventanilla_unica",
+      "nombre": "MinTrabajo - Ventanilla Única de Trámites y Servicios",
+      "entidad": "Ministerio del Trabajo",
+      "categoria": "administrativa",
+      "tipo_tramite": [
+        "tramites_en_linea_varios"
+      ],
+      "materias": [
+        "laboral"
+      ],
+      "url_radicacion": "https://tramites.mintrabajo.gov.co/tys-web/ciudadano/#/seleccion_modulos",
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "Enlace confirmado por Sharon el 2026-12-13.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://dev.bogota.gov.co/servicios/guia-de-tramites-y-servicios/inscripcion-de-las-organizaciones-sindicales-en-el-registro-sindical"
+      ],
+      "notas": "Enlace prioritario para radicar en MinTrabajo (indicación de Sharon, 2026-12-13)."
+    },
+    {
+      "id": "mintrabajo_querella_y_conciliacion",
+      "nombre": "MinTrabajo - querella laboral, agendamiento con inspector y conciliación",
+      "entidad": "Ministerio del Trabajo (Inspección del Trabajo)",
+      "categoria": "administrativa",
+      "tipo_tramite": [
+        "querella_administrativa_laboral",
+        "cita_con_inspector_de_trabajo",
+        "conciliacion_laboral"
+      ],
+      "materias": [
+        "laboral"
+      ],
+      "url_informativa": "https://www.mintrabajo.gov.co/atencion-al-ciudadano/centro-de-orientacion-y-atencion-laboral",
+      "notas": "Radicación: usar la Ventanilla Única de Trámites (prioridad indicada por Sharon, 2026-12-13); no se confirmó qué módulo corresponde a querella. El centro de orientación ofrece agendamiento de cita con inspector para atención y conciliación laboral. Una guía de terceros afirma que la querella se radica en línea (https://colombiatramita.co/justicia-derechos/querella-mintrabajo/).",
+      "verificacion": "secundaria",
+      "riesgo_url": "medio",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://www.mintrabajo.gov.co/atencion-al-ciudadano/centro-de-orientacion-y-atencion-laboral",
+        "https://colombiatramita.co/justicia-derechos/querella-mintrabajo/"
+      ],
+      "url_radicacion": "https://tramites.mintrabajo.gov.co/tys-web/ciudadano/#/seleccion_modulos"
+    },
+    {
+      "id": "fiscalia_recepcion_denuncias",
+      "nombre": "Fiscalía - ubicación de sedes para denuncia presencial (mapa de la Fiscalía)",
+      "entidad": "Fiscalía General de la Nación",
+      "categoria": "penal",
+      "tipo_tramite": [
+        "denuncia_penal_presencial",
+        "ubicacion_de_sedes"
+      ],
+      "contacto": {
+        "linea_celular": "122",
+        "linea_gratuita": "01 8000 919 748",
+        "bogota": "601 570 2000"
+      },
+      "usar_cuando": "Denuncia penal. Por decisión de Sharon (2026-12-13), ADenunciar no sirve: el bot dirige a la denuncia presencial y entrega el mapa para ubicar dónde recibir la denuncia. No hay radicación en línea en este directorio.",
+      "verificacion": "secundaria",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "Mapa aportado por Sharon; no pude ver su contenido.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://bogota.gov.co/mi-ciudad/seguridad/denuncias-ciudadana-para-combatir-el-delito",
+        "https://www.policia.gov.co/sistema-nacional-denuncia-virtual-adenunciar"
+      ],
+      "notas": "Línea 122. Mi verificación automática no pudo cargar el mapa (solo mostró un aviso de navegador), por lo que no confirmé qué capas ofrece. El bot debe decir que es un mapa para ubicar la sede y no prometer que se denuncia por ahí.",
+      "aportada_por": "Sharon Marroquín, 2026-12-13",
+      "url_informativa": "https://fiscaliagn.maps.arcgis.com/apps/webappviewer/index.html?id=5a01fb2c742f4e3395985fd96b0eff84"
+    },
+    {
+      "id": "sic_proteccion_consumidor",
+      "nombre": "SIC - demanda de protección al consumidor (Sitio para las Partes)",
+      "entidad": "Superintendencia de Industria y Comercio",
+      "categoria": "jurisdiccional_administrativa",
+      "tipo_tramite": [
+        "demanda_proteccion_consumidor"
+      ],
+      "materias": [
+        "consumo"
+      ],
+      "url_informativa": "https://www.sic.gov.co/tema/asuntos-jurisdiccionales/proteccion-al-consumidor",
+      "url_instructivo": "https://sedeelectronica.sic.gov.co/sites/default/files/2025-05/Instructivo_consumidor_agosto2024.pdf",
+      "requiere_registro": true,
+      "notas": "Se radica en la plataforma 'Sitio para las Partes' con usuario y contraseña. Probable anillo 2.",
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "verificado_en": "2026-12-12",
+      "fuentes": [
+        "https://sedeelectronica.sic.gov.co/sites/default/files/2025-05/Instructivo_consumidor_agosto2024.pdf"
+      ]
+    },
+    {
+      "id": "superfinanciera_demanda",
+      "nombre": "Superfinanciera - demanda de protección al consumidor financiero",
+      "entidad": "Superintendencia Financiera de Colombia (Delegatura para Funciones Jurisdiccionales)",
+      "categoria": "jurisdiccional_administrativa",
+      "tipo_tramite": [
+        "demanda_consumidor_financiero"
+      ],
+      "materias": [
+        "financiero"
+      ],
+      "url_informativa": "https://www.superfinanciera.gov.co/publicaciones/10104080/consumidor-financierofunciones-jurisdiccionales-abc-para-poner-una-demandaque-debe-hacerque-debe-hacer-problemas-contractuales-con-entidades-vigiladas-10104080/",
+      "ruta_en_sitio": "Formulario 'Presenta tu demanda' dentro del ABC para poner una demanda",
+      "prerrequisito": "Haber hecho el reclamo directamente ante la entidad vigilada.",
+      "costo": "gratis",
+      "requiere_abogado": "depende de la cuantía",
+      "contacto": {
+        "centro_contacto_bogota": "+57 601 307 8042",
+        "linea_gratuita": "01 8000 120 100"
+      },
+      "notas": "Audiencias pueden ser virtuales; el consumidor puede demandar ante el juez o ante la Delegatura.",
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://www.superfinanciera.gov.co/preguntas-frecuentes/23/23-accion-jurisdiccional-de-proteccion-al-consumidor-financiero/",
+        "https://www.superfinanciera.gov.co/formulesuqueja/faces/consulta/jurisdiccional.xhtml"
+      ],
+      "url_seguimiento": "https://www.superfinanciera.gov.co/formulesuqueja/faces/consulta/jurisdiccional.xhtml",
+      "seguimiento_pide": [
+        "identificación del demandante (obligatoria)",
+        "número de radicación (obligatorio)",
+        "número de referencia de la demanda (opcional)",
+        "captcha"
+      ],
+      "usar_cuando": "Demanda de un consumidor financiero contra una entidad vigilada, tras reclamar a la entidad. Para consultar el estado de una demanda ya radicada, usar url_seguimiento.",
+      "aportada_por": "Sharon Marroquín, 2026-12-13 (url_seguimiento)"
+    },
+    {
+      "id": "superfinanciera_queja",
+      "nombre": "Superfinanciera - queja contra entidad vigilada / Defensor del Consumidor Financiero",
+      "entidad": "Superintendencia Financiera de Colombia",
+      "categoria": "administrativa",
+      "tipo_tramite": [
+        "queja_entidad_vigilada"
+      ],
+      "materias": [
+        "financiero"
+      ],
+      "url_informativa": "https://www.superfinanciera.gov.co/20650",
+      "notas": "La queja se puede presentar primero ante el Defensor del Consumidor Financiero de la entidad; la SFC maneja la réplica.",
+      "contacto": {
+        "centro_contacto_bogota": "+57 601 307 8042",
+        "linea_gratuita": "01 8000 120 100"
+      },
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "verificado_en": "2026-12-12",
+      "fuentes": [
+        "https://www.superfinanciera.gov.co/publicaciones/20650"
+      ]
+    },
+    {
+      "id": "superservicios_recurso_queja",
+      "nombre": "Superservicios - recurso de queja y apelación (servicios públicos domiciliarios)",
+      "entidad": "Superintendencia de Servicios Públicos Domiciliarios",
+      "categoria": "administrativa",
+      "tipo_tramite": [
+        "recurso_de_queja",
+        "recurso_de_apelacion"
+      ],
+      "materias": [
+        "servicios_publicos"
+      ],
+      "url_informativa": "https://www.superservicios.gov.co",
+      "contacto": {
+        "telefono_gratuito": "01 800 910 305"
+      },
+      "reglas": "Primero se reclama ante la empresa; si rechaza la apelación procede el recurso de queja ante la Superservicios dentro de los 5 días siguientes.",
+      "verificacion": "secundaria",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "Re-probada el 2026-12-13: la página sigue mostrando 'An unhandled error has occurred'; su título es 'Ventanilla Única'. No se sabe qué trámites permite. Confirmar manualmente.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://www.superservicios.gov.co/sites/default/files/inline-files/ABC-para-presentar-reclamaciones-de-servicios-publicos-2026.pdf"
+      ],
+      "url_radicacion": "https://ventanilla.superservicios.gov.co/",
+      "aportada_por": "Sharon Marroquín, 2026-12-13"
+    },
+    {
+      "id": "procuraduria_pqrsdf",
+      "nombre": "Procuraduría General de la Nación - PQRSDF y quejas disciplinarias",
+      "entidad": "Procuraduría General de la Nación",
+      "categoria": "control_disciplinario",
+      "tipo_tramite": [
+        "queja_disciplinaria",
+        "peticion",
+        "denuncia"
+      ],
+      "url_radicacion": "https://www.procuraduria.gov.co/PQRSDF/Pages/default.aspx",
+      "contacto": {
+        "linea_gratuita": "01 8000 940 808",
+        "linea_142": "142"
+      },
+      "notas": "Hay sede electrónica con formulario para registrar solicitudes y puntos presenciales regionales.",
+      "verificacion": "secundaria",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "La URL salió de un documento de otra entidad (Banco de la República); confirmar en el sitio oficial.",
+      "verificado_en": "2026-12-12",
+      "fuentes": [
+        "https://banrep.gov.co/es/print/pdf/node/41935",
+        "https://apps.procuraduria.gov.co/portal/media/file/protocolos_de_atencion_al_ciudadano/html/canal_atencion.html"
+      ]
+    },
+    {
+      "id": "defensoria_del_pueblo",
+      "nombre": "Defensoría del Pueblo - queja, solicitud u orientación",
+      "entidad": "Defensoría del Pueblo (Colombia)",
+      "categoria": "control_derechos",
+      "tipo_tramite": [
+        "queja",
+        "peticion",
+        "orientacion"
+      ],
+      "url_radicacion": "https://defensoria.gov.co/orientacion-al-ciudadano",
+      "ruta_en_sitio": "Botón 'RADIQUE AQUÍ SU PETICIÓN' del sitio, o app Defensoría del Pueblo Colombia",
+      "contacto": {
+        "linea_gratuita": "01 8000 914 814",
+        "pbx": "60 1 314 4000"
+      },
+      "verificacion": "oficial",
+      "riesgo_url": "bajo",
+      "verificado_en": "2026-12-12",
+      "fuentes": [
+        "https://defensoria.gov.co/orientacion-al-ciudadano"
+      ]
+    },
+    {
+      "id": "comisarias_familia_bogota",
+      "nombre": "Comisarías de Familia de Bogotá - 'Una Llamada de Vida'",
+      "entidad": "Secretaría Distrital de Integración Social (Bogotá)",
+      "categoria": "administrativa_local",
+      "tipo_tramite": [
+        "medida_de_proteccion_violencia_intrafamiliar"
+      ],
+      "materias": [
+        "familia",
+        "violencia_intrafamiliar"
+      ],
+      "contacto": {
+        "linea": "(601) 380 8400"
+      },
+      "horario": "Reportado como 24/7 desde mayo de 2025 y en nota de diciembre de 2026",
+      "alcance_territorial": "Solo Bogotá. No hay plataforma nacional única de comisarías: el bot debe pedir el municipio.",
+      "verificacion": "oficial",
+      "riesgo_url": "bajo",
+      "verificado_en": "2026-12-12",
+      "fuentes": [
+        "https://bogota.gov.co/mi-ciudad/integracion-social/2026-12/violencia-intrafamiliar-en-bogota-conoce-donde-buscar-ayuda"
+      ]
+    },
+    {
+      "id": "conciliacion_extrajudicial",
+      "nombre": "Conciliación extrajudicial en derecho - directorios oficiales de entidades facultadas",
+      "entidad": "Ministerio de Justicia y del Derecho (SICAAC)",
+      "categoria": "mecanismos_alternativos",
+      "tipo_tramite": [
+        "solicitud_de_conciliacion",
+        "directorio_de_centros"
+      ],
+      "materias": [
+        "civil",
+        "familia",
+        "laboral",
+        "comercial",
+        "varias"
+      ],
+      "url_informativa": "https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliacion-en-Derecho.aspx",
+      "directorios": {
+        "Directorio de centros de conciliación (SICAAC)": "https://www.sicaac.gov.co/Reportes/Directorios/Centros",
+        "Página del directorio en Minjusticia": "https://www.minjusticia.gov.co/programas-co/MASC/Paginas/directorio-de-centros.aspx",
+        "Datos abiertos: centros de conciliación, arbitraje, amigable composición e insolvencia": "https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k",
+        "Datos abiertos: funcionarios habilitados para conciliar": "https://www.datos.gov.co/en/Justicia-y-Derecho/Directorio-de-funcionarios-habilitados-para-concil/egce-jd6s"
+      },
+      "quienes_concilian": [
+        "Centros de conciliación privados (pueden cobrar; tarifa según cuantía en salarios mínimos)",
+        "Centros de conciliación de consultorios jurídicos de facultades de derecho (gratuitos)",
+        "Centros de conciliación de entidades públicas (gratuitos)",
+        "Funcionarios habilitados para registrar casos en SICAAC, por ejemplo comisarios de familia, fiscales, inspectores de trabajo y jueces civiles municipales",
+        "Personeros municipales y notarios (no necesitan ser abogados titulados)"
+      ],
+      "camaras_de_comercio": "Las cámaras de comercio operan centros de conciliación privados (por ejemplo el Centro de Arbitraje y Conciliación de la Cámara de Comercio de Bogotá y el de la Cámara de Comercio de Barranquilla). La página de Minjusticia no las nombra: confirmar que aparecen en el directorio SICAAC.",
+      "cobertura_directorio": "El dataset de datos abiertos trae 1035 centros en 28 departamentos y 92 municipios (actualizado el 2026-11-06). Minjusticia habla de 388 centros: la diferencia puede deberse a que el dataset lista además sedes y consultorios; no la verifiqué.",
+      "requisito_procedibilidad": "Según Minjusticia, la constancia de inasistencia o de imposibilidad de acuerdo agota el requisito de procedibilidad para demandar.",
+      "notas": "No existe una única plataforma nacional donde el ciudadano radique la solicitud: se solicita ante el centro o funcionario elegido. SICAAC es el sistema de los centros y conciliadores y su directorio es la base para ubicarlos. Consultado con Croma el 2026-12-13: el directorio SICAAC y el dataset abierto cargan y están descritos en dataset_centros y sicaac_directorio_filtros. El dataset sirve para cargar el directorio como tabla filtrable por municipio en el RAG. En asuntos contencioso-administrativos la conciliación prejudicial se surte ante la Procuraduría; no la verifiqué aquí. Conciliación laboral: ver mintrabajo_querella_y_conciliacion.",
+      "usar_cuando": "Preguntar municipio y materia antes de remitir; remitir al directorio SICAAC y mencionar opciones gratuitas (consultorio jurídico, entidad pública) cuando la persona tenga recursos limitados.",
+      "verificacion": "oficial",
+      "riesgo_url": "medio",
+      "motivo_riesgo": "Dataset leído con Croma el 2026-12-13; los centros cambian trimestralmente.",
+      "verificado_en": "2026-12-13",
+      "fuentes": [
+        "https://www.minjusticia.gov.co/programas-co/MASC/Paginas/Conciliacion-en-Derecho.aspx",
+        "https://www.minjusticia.gov.co/programas-co/MASC/Paginas/directorio-de-centros.aspx",
+        "https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k",
+        "https://www.ccb.org.co/empresarial/circulo-de-afiliados/que-es/portafolio-de-beneficios/centro-de-arbitraje-y-conciliacion-cac",
+        "https://www.sicaac.gov.co/Reportes/Directorios/Centros"
+      ],
+      "dataset_centros": {
+        "nombre": "Directorio de Centros de Conciliación, Arbitraje, Amigable Composición e Insolvencia",
+        "api_json": "https://www.datos.gov.co/resource/7p9a-zd9k.json?$limit=2000",
+        "pagina": "https://www.datos.gov.co/Justicia-y-Derecho/Directorio-de-Centros-de-Conciliaci-n-Arbitraje-Am/7p9a-zd9k",
+        "filas": 1035,
+        "actualizado": "2026-11-06",
+        "frecuencia": "trimestral",
+        "licencia": "CC BY-SA 4.0",
+        "fuente": "Ministerio de Justicia y del Derecho (SICAAC)",
+        "columnas": [
+          "clase_centro",
+          "nombre",
+          "ciudad",
+          "departamento",
+          "correo_centro",
+          "direcci_n_centro",
+          "tel_fono_centro"
+        ],
+        "clases_de_centro": {
+          "PERSONA JURÍDICA SIN ÁNIMO LUCRO": 640,
+          "CONSULTORIOS JURÍDICOS DE FACULTADES DE DERECHO": 271,
+          "ENTIDADES PÚBLICAS": 114,
+          "ENTIDADES DE NOTARIA": 10
+        },
+        "advertencia_api": "Sin $limit la API devuelve solo 1.000 filas de 1.035: usar $limit=2000. Los nombres de ciudad vienen en mayúsculas y con tilde (BOGOTÁ, D.C.); normalizar al filtrar. El correo puede venir como \"Sin registro\".",
+        "no_trae": "No trae mecanismos ni materias de cada centro, ni tarifas, ni indica cuáles son cámaras de comercio (solo por el nombre)."
+      },
+      "sicaac_directorio_filtros": "El directorio web de SICAAC (Reportes/Directorios/Centros) filtra por municipio, entidad avalada, tipo, organización y estado; tiene pestañas de centros, entidades habilitadas, conciliadores, funcionarios, árbitros, amigables componedores y jornadas gratuitas de conciliación. Los estados incluyen Normal, Multado, Amonestado, Revocado y Suspendido."
+    }
+  ],
+  "no_cubierto": [
+    "Colpensiones, UGPP y administradoras de riesgos laborales",
+    "Superintendencia de Subsidio Familiar",
+    "Superintendencia de Sociedades",
+    "Personerías municipales",
+    "Notarías"
+  ],
+  "pendientes_verificacion_manual": [
+    "superservicios_recurso_queja: abrir https://ventanilla.superservicios.gov.co/ y confirmar trámites",
+    "fiscalia_recepcion_denuncias: abrir el mapa y confirmar que sirve para ubicar sedes",
+    "siugj_ventanilla_judicial_electronica: lista de los nueve distritos"
+  ]
+}
