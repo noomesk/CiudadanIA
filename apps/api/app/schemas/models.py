@@ -72,6 +72,10 @@ class Office(BaseModel):
     distancia_km: float | None = None
     fuente: str
     nota: str = ""
+    correo: str = ""
+    lat: float | None = None
+    lon: float | None = None
+    mapa_url: str = ""
 
 
 class Referral(BaseModel):

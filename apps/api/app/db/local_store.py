@@ -4,6 +4,7 @@ Es el backend por defecto (DB_BACKEND=local). No modifica nada en data/.
 """
 from __future__ import annotations
 
+import csv
 import json
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -26,7 +27,7 @@ def _float(v: str | None) -> float | None:
 
 
 def _in_colombia(lat: float | None, lon: float | None) -> bool:
-    """Descarta coordenadas fuera de Colombia (hay errores en los datos de LegalApp)."""
+    """Descarta coordenadas fuera de Colombia."""
     return lat is not None and lon is not None and -5 <= lat <= 14 and -82 <= lon <= -66
 
 
@@ -39,7 +40,7 @@ class LocalStore:
     entidades: dict[str, dict[str, Any]] = field(default_factory=dict)
     directorio: dict[str, dict[str, Any]] = field(default_factory=dict)
     sedes_localidad: list[dict[str, Any]] = field(default_factory=list)
-    instituciones: list[dict[str, Any]] = field(default_factory=list)
+    sedes: dict[str, list[dict[str, Any]]] = field(default_factory=dict)  # código de puerta -> sedes
     legalapp_rutas: list[dict[str, Any]] = field(default_factory=list)
 
     @classmethod
@@ -53,15 +54,15 @@ class LocalStore:
         s.directorio = {x["codigo_dane"]: x for x in _load(j / "directorio_puertas.json")}
         s.sedes_localidad = _load(j / "sedes_por_localidad.json")
         s.legalapp_rutas = _load(j / "legalapp_rutas.json")
-        for part in sorted(j.glob("legalapp_instituciones_*.json")):
-            d = _load(part)
-            cols = d["columnas"]
-            for row in d["filas"]:
-                rec = dict(zip(cols, row))
-                lat, lon = _float(rec.get("latitud")), _float(rec.get("longitud"))
-                ok = _in_colombia(lat, lon)
-                rec["lat"], rec["lon"] = (lat, lon) if ok else (None, None)
-                s.instituciones.append(rec)
+        # Matriz de sedes georreferenciadas (data/geo/README.md): ya trae el código de la taxonomía.
+        for part in sorted((data_dir / "geo" / "salida").glob("matriz_puntos_*.csv")):
+            with part.open(encoding="utf-8-sig", newline="") as fh:
+                for rec in csv.DictReader(fh):
+                    lat, lon = _float(rec["lat"]), _float(rec["lon"])
+                    rec["lat"], rec["lon"] = (lat, lon) if _in_colombia(lat, lon) else (None, None)
+                    s.sedes.setdefault(rec["codigo_entidad"], []).append(rec)
+        if not s.sedes:
+            raise FileNotFoundError(f"Sin matriz de sedes en {data_dir / 'geo' / 'salida'}")
         return s
 
     def door_name(self, code: str) -> str:

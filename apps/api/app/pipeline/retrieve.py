@@ -4,7 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from app.db.local_store import LocalStore
-from app.rag.retriever import Doc, Retriever, split_items
+from app.rag.retriever import Doc, Retriever
 from app.schemas.models import Extraction, Source
 
 
@@ -33,8 +33,7 @@ def run(retriever: Retriever, store: LocalStore, ext: Extraction, relato: str, k
     out.docs = retriever.search(query, categoria=categoria, k=k)
     for d in out.docs:
         out.sources.append(Source(titulo=f"LegalApp · {d.title}", ref=d.ref, url=d.url or None))
-    for d in out.docs:  # "qué llevar" del documento más relevante que tenga requisitos
-        if d.requisitos:
-            out.que_llevar = split_items(d.requisitos)
-            break
+    # "Qué llevar": requisitos validados por Derecho para esta submateria, no los de la ruta parecida de LegalApp.
+    # Máximo 4 (data/guia_respuesta.md).
+    out.que_llevar = [x.strip() for x in sub.get("req_documentos_para_llevar", "").split(";") if x.strip()][:4]
     return out

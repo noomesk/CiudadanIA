@@ -68,6 +68,18 @@ def test_retrieve_returns_legalapp_sources(store):
     assert any("legalapp_rutas.json" in r for r in refs)
 
 
+def test_que_llevar_comes_from_validated_requirements(store):
+    ext = make_ext("CIV01")
+    found = retrieve.run(LexicalRetriever(store), store, ext, "el arrendador no me devuelve el depósito")
+    assert found.que_llevar[0] == "contrato de arrendamiento firmado"
+    assert len(found.que_llevar) <= 4
+
+
+def test_every_submateria_has_que_llevar(store):
+    for sid in store.submaterias:
+        assert retrieve.run(LexicalRetriever(store), store, make_ext(sid), "x", k=0).que_llevar, sid
+
+
 def test_split_items_numbered():
     assert split_items("1. Cédula 2. Contrato 3. Recibos") == ["Cédula", "Contrato", "Recibos"]
 
@@ -91,7 +103,30 @@ def test_locate_by_municipio(store):
     dec = route.run(store, make_ext("POL01"), "ruido")
     office = locate.run(store, dec, "05001", None, None)  # Medellín
     assert office is not None and office.municipio
-    assert "directorio_puertas" in office.fuente or "legalapp_instituciones" in office.fuente
+    assert office.tipo == "INS"
+    assert "directorio_puertas" in office.fuente or "matriz_puntos" in office.fuente
+
+
+@pytest.mark.parametrize("lugar", [("11001", None, None), (None, 4.65, -74.06)])
+def test_locate_matches_first_door(store, lugar):
+    """En la restitución la puerta es el juzgado civil: la sede no puede ser la inspección de policía."""
+    dec = route.run(store, make_ext("CIV01"), "el inquilino no me paga el arriendo y no se va")
+    office = locate.run(store, dec, *lugar)
+    assert office.tipo == dec.primera_puerta[0].codigo == "JCM"
+    assert "CIRCUITO" not in office.nombre.upper()
+
+
+def test_locate_says_when_office_is_from_another_door(store):
+    """Lejos de la única Supersalud se ofrece otra puerta cercana, y la nota lo aclara."""
+    dec = route.run(store, make_ext("SSO01"), "la EPS no me da las pastillas").model_copy(
+        update={"remitir_a_persona": None})
+    office = locate.run(store, dec, None, 6.25, -75.57)  # Medellín
+    assert office.tipo in {d.codigo for d in dec.otras_puertas} and office.distancia_km <= locate.MAX_KM
+    assert office.nota.startswith("Esta sede es de otra puerta")
+
+
+def test_supersalud_is_not_supernotariado(store):
+    assert all("NOTARIADO" not in o.nombre.upper() for o in locate.nearest(store, "SNS", 4.65, -74.06, limit=10))
 
 
 def test_locate_none_without_location(store):

@@ -1,8 +1,8 @@
 """Paso 6 · Sede más cercana.
 
-- Con lat/lon: distancia haversine en memoria sobre las sedes de LegalApp con coordenadas
-  (en Supabase se usa la función `nearest_offices` de PostGIS).
-- Sin ubicación: datos del municipio en data/json/directorio_puertas.json (codigo_dane).
+- Con lat/lon: distancia haversine en memoria sobre la matriz data/geo/salida/matriz_puntos_*.csv.
+- Sin ubicación: datos del municipio en data/json/directorio_puertas.json (codigo_dane) y, si faltan, la matriz.
+La sede es de la primera puerta. Si no hay una cerca, se ofrece la de otra puerta y la nota lo dice.
 Nunca se inventa una dirección: si no hay dato, se devuelve None.
 """
 from __future__ import annotations
@@ -11,38 +11,11 @@ import math
 
 from app.db.local_store import LocalStore
 from app.schemas.models import Office, RouteDecision
-from app.utils.text import norm
 
-# Código de puerta (taxonomía) -> tipo_institucion en legalapp_instituciones.
-# Es un mapeo de nombres de datos, no contenido jurídico. CEQ se omite: sin datos de contacto.
-OFFICE_TYPES: dict[str, list[str]] = {
-    "COM": ["COMISARÍA DE FAMILIA"],
-    "ICBF": ["DEFENSORÍA DE FAMILIA", "INSTITUTO COLOMBIANO DE BIENESTAR FAMILIAR ICBF"],
-    "INS": ["INSPECCIÓN DE POLICÍA"],
-    "PER": ["PERSONERÍA MUNICIPAL"],
-    "CJ": ["CASA DE JUSTICIA", "CENTRO DE CONVIVENCIA CIUDADANA"],
-    "CC": ["CENTRO DE CONCILIACIÓN"],
-    "CJU": ["CONSULTORIO JURÍDICO"],
-    "NOT": ["NOTARÍA"],
-    "JFA": ["JUZGADO DE FAMILIA", "JUZGADO PROMISCUO MUNICIPAL"],
-    "JCM": ["JUZGADO CIVIL", "JUZGADO PROMISCUO MUNICIPAL", "JUZGADO DE PEQUEÑAS CAUSAS"],
-    "JLA": ["JUZGADO LABORAL"],
-    "ITR": ["INSPECCIÓN DE TRABAJO"],
-    "FIS": ["FISCALÍA GENERAL DE LA NACIÓN.DENUNCIAS-"],
-    "DEF": ["DEFENSORÍA DEL PUEBLO"],
-    "PRO": ["PROCURADURÍA GENERAL DE LA NACIÓN"],
-    "ALC": ["ALCALDÍA MUNICIPAL"],
-    "TTO": ["SECRETARIA DE TRANSITO MUNICIPAL O DISTRITAL", "OFICINA DE TRÁNSITO"],
-    "SSM": ["SECRETARIA DE SALUD"],
-    "SED": ["SECRETARIA DE EDUCACION"],
-    "REG": ["REGISTRADURIA NACIONAL DEL ESTADO CIVIL"],
-    "UV": ["UNIDAD ADMINISTRATIVA ESPECIAL PARA LA ATENCIÓN Y "],
-    "URT": ["UNIDAD DE RESTITUCIÓN DE TIERRAS"],
-    "ANT": ["AGENCIA NACIONAL DE TIERRAS"],
-    "MIG": ["MIGRACIÓN COLOMBIA"],
-    "CAR": ["CORPORACIÓN AUTONÓMA REGIONAL"],
-    "SSP": ["SUPERINTENDENCIA DE SERVICIOS PÚBLICOS"],
-}
+MAX_KM = 50.0  # más lejos que esto se prefiere otra puerta cercana
+# Coordenadas que solo indican el pueblo, no la sede (data/geo/README.md).
+APPROX = {"cabecera_municipal", "centro_poblado", "centroide_municipio"}
+APPROX_PENALTY_KM = 5.0  # un punto aproximado no le gana a una sede ubicada de verdad
 
 # Código -> prefijo de columnas en directorio_puertas.json (fuente preferida por la guía).
 DIRECTORY_PREFIX = {"COM": "comisaria", "INS": "inspeccion", "PER": "personeria", "ALC": "alcaldia"}
@@ -59,72 +32,95 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2 * r * math.asin(math.sqrt(a))
 
 
-def _office_from_inst(rec: dict, code: str, dist: float | None = None) -> Office:
+def _usable(rec: dict, code: str) -> bool:
+    name = rec["nombre"].upper()
+    if "otro municipio" in rec["alerta"]:  # sede registrada en un municipio dudoso
+        return False
+    if code == "JCM" and "CIRCUITO" in name:  # la puerta es el juzgado municipal
+        return False
+    if code == "SNS" and "NOTARIADO" in name:  # error de la matriz: Supernotariado no es Supersalud
+        return False
+    return True
+
+
+def _join(*notes: str) -> str:
+    return " ".join(n.strip() for n in notes if n and n.strip())
+
+
+def _office_from_rec(rec: dict, code: str, dist: float | None = None) -> Office:
+    approx = rec["precision"] in APPROX
     return Office(
-        nombre=rec.get("nombre", ""), tipo=code, direccion=rec.get("direccion", ""),
-        telefono=rec.get("telefono", ""), horario=rec.get("horario", ""), municipio=rec.get("municipio", ""),
+        nombre=rec["nombre"], tipo=code, direccion=rec["direccion"], telefono=rec["telefono"],
+        horario=rec["horario"], municipio=rec["municipio"], correo=rec["correo"],
         distancia_km=round(dist, 1) if dist is not None else None,
-        fuente=f"data/json/legalapp_instituciones (id {rec.get('id')}, modificado {rec.get('modificado', '')})",
+        lat=None if approx else rec["lat"], lon=None if approx else rec["lon"],
+        mapa_url=rec["google_maps_busqueda"] if approx else rec["google_maps"],
+        fuente=f"data/geo/salida/matriz_puntos (id {rec['id']}, {rec['fuente_registro']})",
+        nota="La distancia es aproximada: confirme la dirección antes de ir." if approx and dist is not None else "",
     )
 
 
-def nearest(store: LocalStore, codes: list[str], lat: float, lon: float) -> Office | None:
-    for code in codes:
-        types = set(OFFICE_TYPES.get(code, []))
-        if not types:
+def nearest(store: LocalStore, code: str, lat: float, lon: float, limit: int = 1,
+            max_km: float | None = None) -> list[Office]:
+    cands = []
+    for rec in store.sedes.get(code, []):
+        if rec["lat"] is None or not _usable(rec, code):
             continue
-        best, best_d = None, float("inf")
-        for rec in store.instituciones:
-            if rec["lat"] is None or rec.get("tipo_institucion") not in types:
-                continue
-            d = haversine_km(lat, lon, rec["lat"], rec["lon"])
-            if d < best_d:
-                best, best_d = rec, d
-        if best is not None:
-            return _office_from_inst(best, code, best_d)
-    return None
+        d = haversine_km(lat, lon, rec["lat"], rec["lon"])
+        if max_km is None or d <= max_km:
+            cands.append((d + (APPROX_PENALTY_KM if rec["precision"] in APPROX else 0), d, rec))
+    cands.sort(key=lambda x: x[0])
+    return [_office_from_rec(rec, code, d) for _, d, rec in cands[:limit]]
 
 
-def from_directory(store: LocalStore, codes: list[str], codigo_dane: str) -> Office | None:
+def from_directory(store: LocalStore, code: str, codigo_dane: str) -> Office | None:
     row = store.directorio.get(codigo_dane)
     if not row:
         return None
-    for code in codes:
-        if code == "JFA" and row.get("puerta_familia_juzgado"):
-            return Office(nombre=row["puerta_familia_juzgado"], tipo=code, municipio=row["municipio"],
-                          fuente="data/json/directorio_puertas.json (puerta_familia_juzgado)",
-                          nota=row.get("puerta_familia_nota", "") + (f" Correo: {row['puerta_familia_correo']}"
-                                                                     if row.get("puerta_familia_correo") else ""))
-        prefix = DIRECTORY_PREFIX.get(code)
-        if prefix:
-            name = row.get(f"{prefix}_nombre") or row.get(f"{prefix}_principal") or ""
-            addr = row.get(f"{prefix}_direccion", "")
-            if name or addr:
-                note = DIRECTORY_NOTES.get(code, "")
-                if code == "PER" and row.get("personeria_validacion"):
-                    note = "Confirma el correo en la página de la alcaldía."  # data/guia_respuesta.md
-                return Office(nombre=name, tipo=code, direccion=addr, telefono=row.get(f"{prefix}_telefono", ""),
-                              horario=row.get(f"{prefix}_horario", ""), municipio=row["municipio"],
-                              fuente=f"data/json/directorio_puertas.json ({row.get(f'{prefix}_fuente', prefix)})",
-                              nota=note)
-        types = set(OFFICE_TYPES.get(code, []))
-        if types:
-            muni = norm(row["municipio"])
-            for rec in store.instituciones:
-                if rec.get("tipo_institucion") in types and norm(rec.get("municipio")) == muni:
-                    return _office_from_inst(rec, code)
-    return None
+    if code == "JFA" and row.get("puerta_familia_juzgado"):
+        return Office(nombre=row["puerta_familia_juzgado"], tipo=code, municipio=row["municipio"],
+                      fuente="data/json/directorio_puertas.json (puerta_familia_juzgado)",
+                      correo=row.get("puerta_familia_correo", ""), nota=row.get("puerta_familia_nota", ""))
+    local = [r for r in store.sedes.get(code, []) if r["codigo_dane"] == codigo_dane and _usable(r, code)]
+    many = (f"Hay {len(local)} sedes en su municipio: comparta su ubicación para ver la más cercana."
+            if len(local) > 1 else "")
+    prefix = DIRECTORY_PREFIX.get(code)
+    if prefix:
+        name = row.get(f"{prefix}_nombre") or row.get(f"{prefix}_principal") or ""
+        addr = row.get(f"{prefix}_direccion", "")
+        if name or addr:
+            note = DIRECTORY_NOTES.get(code, "")
+            if code == "PER" and row.get("personeria_validacion"):
+                note = "Confirma el correo en la página de la alcaldía."  # data/guia_respuesta.md
+            return Office(nombre=name, tipo=code, direccion=addr, telefono=row.get(f"{prefix}_telefono", ""),
+                          horario=row.get(f"{prefix}_horario", ""), municipio=row["municipio"],
+                          fuente=f"data/json/directorio_puertas.json ({row.get(f'{prefix}_fuente', prefix)})",
+                          nota=_join(note, many))
+    if not local:
+        return None
+    office = _office_from_rec(local[0], code)
+    return office.model_copy(update={"nota": _join(office.nota, many)})
 
 
 def run(store: LocalStore, decision: RouteDecision, codigo_dane: str | None,
         lat: float | None, lon: float | None) -> Office | None:
-    codes = [d.codigo for d in decision.primera_puerta + decision.otras_puertas]
-    if decision.remitir_a_persona:
-        codes = ["PER", "CJU", *codes]
+    first = [d.codigo for d in decision.primera_puerta]
+    others = [d.codigo for d in decision.otras_puertas]
+    if decision.remitir_a_persona:  # se le recomienda hablar con una persona: esa sede va primero
+        first = ["PER", "CJU", *first]
+
+    def other_door(office: Office) -> Office:
+        note = f"Esta sede es de otra puerta que también puede orientarle: {store.door_name(office.tipo)}."
+        return office.model_copy(update={"nota": _join(note, office.nota)})
+
     if lat is not None and lon is not None:
-        office = nearest(store, codes, lat, lon)
-        if office:
-            return office
+        for codes, max_km, wrap in ((first, MAX_KM, None), (others, MAX_KM, other_door), (first, None, None)):
+            for code in codes:
+                if found := nearest(store, code, lat, lon, max_km=max_km):
+                    return wrap(found[0]) if wrap else found[0]
     if codigo_dane:
-        return from_directory(store, codes, codigo_dane)
+        for codes, wrap in ((first, None), (others, other_door)):
+            for code in codes:
+                if office := from_directory(store, code, codigo_dane):
+                    return wrap(office) if wrap else office
     return None

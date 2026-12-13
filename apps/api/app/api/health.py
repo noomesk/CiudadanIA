@@ -18,6 +18,6 @@ def health() -> dict:
         "db_backend": s.db_backend,
         "taxonomy_version": store.taxonomy.get("version"),
         "submaterias": len(store.submaterias),
-        "offices": len(store.instituciones),
+        "offices": sum(map(len, store.sedes.values())),
         "rules_version": default_rules().version,
     }

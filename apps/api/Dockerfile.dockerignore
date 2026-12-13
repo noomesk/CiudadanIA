@@ -1,0 +1,13 @@
+# Solo entra a la imagen lo que la API usa. Nada de apps/web, .env ni .git.
+*
+!apps/api/pyproject.toml
+!apps/api/uv.lock
+!apps/api/app
+!data/json
+!data/geo/salida/matriz_puntos_*.csv
+!data/guia_respuesta.md
+!data/prompt_clasificador.md
+**/__pycache__
+**/*.py[cod]
+**/.env*
+apps/api/app/**/tests

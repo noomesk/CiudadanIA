@@ -28,7 +28,7 @@ def template_text(card: RouteCard) -> str:
     if card.sede:
         s = card.sede
         parts = [s.nombre, s.direccion, f"tel. {s.telefono}" if s.telefono else "", s.horario]
-        lines.append("Sede: " + ", ".join(p for p in parts if p) + ".")
+        lines.append("Sede: " + ", ".join(p for p in parts if p) + "." + (f" {s.nota}" if s.nota else ""))
     if card.conciliacion_previa:
         lines.append(f"¿Hay que conciliar antes?: {card.conciliacion_previa}.")
     if card.que_llevar:
