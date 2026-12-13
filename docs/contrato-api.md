@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.2.0
+# Contrato de la API · versión 1.3.0
 
 Lo que el front puede esperar del backend (`apps/api`) por HTTP, SSE y WebSocket.
 
@@ -64,6 +64,7 @@ Un mensaje que no cumple el contrato responde `error` con `bad_message` y la con
 
 | Versión | Qué cambió |
 |---|---|
+| 1.3.0 | Cada puerta trae `en_linea`: canales oficiales para radicar o informarse (`tipo` radicar o informacion, costo, si pide abogado, fecha de verificación). La tarjeta trae `conciliacion` cuando la submateria se concilia (requisito, opcional o depende): hasta 3 centros gratuitos del municipio, cuántos hay, una nota y el enlace al directorio SICAAC; es `null` si no aplica. Sugerencia para el front: mostrar `conciliacion` junto al paso previo y los canales como botones en cada puerta |
 | 1.2.0 | Cada puerta (`Door`) trae `rol`, `que_atiende` y `norma` según la matriz de materias por entidades (vacíos si la matriz no la cubre). En voz, la primera frase y la respuesta usan el trato de la persona (usted, tú o sumercé) |
 | 1.1.0 | `via` en `POST /v1/chat/stream` y en el mensaje WS `text`; regla 7 (voz); `GET /v1/servicios` |
 | 1.0.0 | Primera versión |

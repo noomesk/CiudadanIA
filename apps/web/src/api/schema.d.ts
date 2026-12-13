@@ -185,6 +185,64 @@ export interface components {
              */
             type: "audio_end";
         };
+        /**
+         * Canal
+         * @description Plataforma oficial en línea de una puerta (data/entidades, solo verificación oficial).
+         */
+        Canal: {
+            /**
+             * Costo
+             * @default
+             */
+            costo: string;
+            /** Nombre */
+            nombre: string;
+            /**
+             * Requiere Abogado
+             * @default
+             */
+            requiere_abogado: string;
+            /**
+             * Tipo
+             * @description radicar: se puede radicar ahí; informacion: solo orienta
+             * @enum {string}
+             */
+            tipo: "radicar" | "informacion";
+            /** Url */
+            url: string;
+            /**
+             * Verificado En
+             * @default
+             */
+            verificado_en: string;
+        };
+        /** CentroConciliacion */
+        CentroConciliacion: {
+            /**
+             * Correo
+             * @default
+             */
+            correo: string;
+            /**
+             * Direccion
+             * @default
+             */
+            direccion: string;
+            /** Gratuito */
+            gratuito: boolean;
+            /** Nombre */
+            nombre: string;
+            /**
+             * Telefono
+             * @default
+             */
+            telefono: string;
+            /**
+             * Tipo
+             * @description Consultorio jurídico (gratis), Entidad pública (gratis), Centro privado (puede cobrar)…
+             */
+            tipo: string;
+        };
         /** ChatRequest */
         ChatRequest: {
             /** Answers */
@@ -241,6 +299,44 @@ export interface components {
             type: "clarifying_question";
         };
         ClientMessage: components["schemas"]["StartSession"] | components["schemas"]["TextMsg"] | components["schemas"]["AudioChunk"] | components["schemas"]["AudioEnd"] | components["schemas"]["LocationMsg"] | components["schemas"]["DeleteSession"];
+        /**
+         * ConciliacionInfo
+         * @description Dónde conciliar en el municipio de la persona (directorio SICAAC).
+         */
+        ConciliacionInfo: {
+            /** Directorio Url */
+            directorio_url: string;
+            /**
+             * Gratuitos
+             * @description Hasta 3, gratuitos primero
+             */
+            gratuitos: components["schemas"]["CentroConciliacion"][];
+            /**
+             * Gratuitos En Municipio
+             * @default 0
+             */
+            gratuitos_en_municipio: number;
+            /**
+             * Municipio
+             * @default
+             */
+            municipio: string;
+            /**
+             * Nota
+             * @default
+             */
+            nota: string;
+            /**
+             * Requisito
+             * @description El valor de conciliacion_previa: requisito, opcional o depende
+             */
+            requisito: string;
+            /**
+             * Total En Municipio
+             * @default 0
+             */
+            total_en_municipio: number;
+        };
         /** DeepHealth */
         DeepHealth: {
             /** Checks */
@@ -284,6 +380,11 @@ export interface components {
         Door: {
             /** Codigo */
             codigo: string;
+            /**
+             * En Linea
+             * @description Canales oficiales en línea de esta entidad
+             */
+            en_linea: components["schemas"]["Canal"][];
             /** Nombre */
             nombre: string;
             /**
@@ -489,6 +590,11 @@ export interface components {
              */
             certeza: "alta" | "media" | "baja";
             /**
+             * @description Dónde conciliar gratis en su municipio
+             * @default null
+             */
+            conciliacion: components["schemas"]["ConciliacionInfo"] | null;
+            /**
              * Conciliacion Previa
              * @default
              */
@@ -637,7 +743,7 @@ export interface components {
             /**
              * Version
              * @description Versión del contrato de la API
-             * @default 1.2.0
+             * @default 1.3.0
              */
             version: string;
         };
