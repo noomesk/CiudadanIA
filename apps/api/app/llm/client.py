@@ -66,6 +66,7 @@ class AnthropicLLM:
         self.client = anthropic.AsyncAnthropic(timeout=s.llm_timeout_s, max_retries=1, **kwargs)
         self.model_fast = s.model_fast
         self.model_smart = s.model_smart
+        self.compose_effort = s.compose_effort
         self.data_dir = s.data_dir
 
     async def extract(self, relato: str, answers: list[str]) -> Extraction:
@@ -117,6 +118,7 @@ class AnthropicLLM:
                 max_tokens=4000,
                 system=[{"type": "text", "text": compose_system_prompt(), "cache_control": {"type": "ephemeral"}}],
                 messages=[{"role": "user", "content": content}],
+                output_config={"effort": self.compose_effort},
             ) as stream:
                 async for text in stream.text_stream:
                     yield text

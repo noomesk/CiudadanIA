@@ -124,7 +124,7 @@ uv run pytest
 
 > **Ojo con los créditos.** Con `LLM_PROVIDER=auto`, si tu sistema tiene definida `ANTHROPIC_API_KEY`, la API llama a Claude de verdad y gasta créditos. Para probar gratis, pon `LLM_PROVIDER=mock` en `apps/api/.env`.
 
-Modelos configurables en `.env`: `MODEL_FAST=claude-haiku-5-5` (extracción) y `MODEL_SMART=claude-opus-5-5` (redacción).
+Modelos configurables en `.env`: `MODEL_FAST=claude-haiku-5-5` (extracción) y `MODEL_SMART=claude-sonnet-5-5` (redacción, con `COMPOSE_EFFORT=low`).
 
 ### Web
 

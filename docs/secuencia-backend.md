@@ -56,7 +56,8 @@ sequenceDiagram
         A->>A: Reglas de Derecho (YAML): puerta, requisito previo, norma
         alt Falta un dato que cambia la puerta
             A-->>W: clarifying_question (máx. 3)
-            W->>A: text con answers
+            A-->>W: done (el turno termina, sin tarjeta)
+            W->>A: nuevo turno: el mismo relato con answers
         end
         A->>A: Sede más cercana (directorio y matriz de puntos)
         A-->>W: route_card (puertas y normas salen de los datos, nunca del modelo)

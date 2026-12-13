@@ -286,8 +286,15 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     has_loc = inp.lat is not None or bool(inp.codigo_dane)
     questions = [] if inp.answers or ev.case else clarify.run(ext, decision, s.clarify_confidence_threshold, has_loc)
     t = mark("clarify", t)
-    if questions:
+    if questions:  # se pregunta antes de responder: el turno termina y la respuesta llega con `answers`
         yield ClarifyingQuestion(questions=questions)
+        event.update(submateria_id=decision.submateria_id, rama=decision.rama, certeza=decision.certeza,
+                     primary_doors=[d.codigo for d in decision.primera_puerta], clarify_count=len(questions),
+                     rules_applied=decision.reglas_aplicadas)
+        lat["total"] = int((time.perf_counter() - t0) * 1000)
+        verify_log.log_event({**event, "latency_ms": lat})
+        yield DoneMsg()
+        return
 
     # 6 · Sede
     office = locate.run(deps.store, decision, inp.codigo_dane, inp.lat, inp.lon)
