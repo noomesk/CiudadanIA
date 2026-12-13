@@ -1,4 +1,4 @@
-# Brief: georreferenciación de entidades (CiudadanIA, reto MinJusticia "¿A qué puerta toco?")
+# Brief: georreferenciación de entidades (EntiApp, reto MinJusticia "¿A qué puerta toco?")
 
 Objetivo: cada entidad que la herramienta recomienda (comisaría, inspección, personería, casa de justicia, centro de conciliación, consultorio jurídico, ICBF, juzgados, Fiscalía, Medicina Legal, Defensoría, Procuraduría, Registraduría, notarías, Unidad para las Víctimas, MinTrabajo, Policía, alcaldía, etc.) debe tener un punto REAL (latitud y longitud de la sede, no el centro del municipio) para mostrarlo en Google Maps.
 

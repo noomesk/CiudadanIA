@@ -1,6 +1,6 @@
 # Cobertura de rutas y rutas propuestas · 12-dic-2026
 
-Equipo CiudadanIA · reto MinJusticia "¿A qué puerta toco?"
+Equipo EntiApp · reto MinJusticia "¿A qué puerta toco?"
 Archivo de rutas nuevas: `kit/justicia/rutas_propuestas.csv` (R22 a R31). `rutas.csv` no se tocó.
 
 ## 1. Cifras clave del DANE para el pitch
