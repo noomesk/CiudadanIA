@@ -48,7 +48,7 @@ class ExplicarRequest(BaseModel):
                                    description="Preguntas y respuestas anteriores de esta pantalla, las más recientes")
     via: Via = Field(default="texto", description="`voz_tiempo_real` o `nota_voz` si la respuesta se va a escuchar")
     habla: Habla | None = Field(default=None, description="La `habla` del último `route_card`")
-    trato: Literal["usted", "tu", "sumerce"] = "usted"
+    trato: Literal["usted", "tu", "sumerce"] = "tu"
     session_token: str | None = Field(default=None, max_length=200)
 
     @field_validator("pregunta")
@@ -88,7 +88,9 @@ def _clave_fuentes(card: RouteCard, pregunta: str, voz: bool) -> str:
 
 def _con_fuentes(card: RouteCard, fuentes: list[FuenteOficial]) -> RouteCard:
     """La tarjeta más las normas oficiales que se encontraron: así la verificación también las acepta."""
-    return card.model_copy(update={"normas": card.normas + [f.titulo for f in fuentes if f.tipo == "norma"]})
+    # Las sentencias encontradas van a `notas` solo para que la verificación las acepte (la tarjeta no se devuelve).
+    return card.model_copy(update={"normas": card.normas + [f.titulo for f in fuentes if f.tipo == "norma"],
+                                   "notas": card.notas + [f.titulo for f in fuentes if f.tipo != "norma"]})
 
 
 # "Ley 1122 de 2007 art. 41", "(Código General del Proceso), artículo 384": el artículo sobra después del nombre de la norma.
@@ -110,6 +112,27 @@ def _verificada(texto: str, card: RouteCard) -> str:
     return " ".join(f for f in _FRASE.split(_limpia(texto)) if f and verify_log.verify_sentence(f, card))
 
 
+_CALIFICAR = re.compile(
+    r"\b(es|seria|sera|fue|esta|eso es|esto es|no es)\s+(algo\s+)?(un\s+|una\s+)?"
+    r"(legal|ilegal|delito|crimen|estafa|permitido|prohibido|justo|injusto|correcto|normal)\b"
+    r"|\b(es|son|seria) (legal|ilegal)(es)?\b|\b(comet\w*|cometi\w*)\s+(un\s+)?delito\b|\bdelito\b"
+    r"|\b(voy|vamos|va|van) a (ganar|perder)\b|\b(tengo|tiene|tenemos|quien tiene) (la )?razon\b"
+    r"|\b(es|soy) culpable\b|\bde quien es la culpa\b|\bpuede(n)? (meterlo|meterla|meterme) (preso|a la carcel)\b"
+    r"|\b(lo|la|me) pueden (demandar|denunciar) y ganar\b|\bque probabilidad\b|\bcuanto me van a dar\b")
+
+
+def pide_calificar(pregunta: str) -> bool:
+    return bool(_CALIFICAR.search(norm(pregunta)))
+
+
+def respuesta_sin_calificar(card: RouteCard) -> str:
+    puerta = " o ".join(p.nombre for p in card.primera_puerta[:2])
+    donde = f" Tu primera puerta es {puerta}: allí revisan tu caso." if puerta else ""
+    return ("No puedo decirte si algo está permitido o no, ni cómo va a terminar: eso lo decide la autoridad que revisa "
+            f"tu caso.{donde} Si quieres que una persona lo mire contigo, un consultorio jurídico o la Defensoría del "
+            "Pueblo te orientan gratis.")
+
+
 @router.post("/explicar", response_model=ExplicarResponse,
              responses={429: {"description": "Demasiadas preguntas seguidas"},
                         503: {"description": "La IA no respondió; el front muestra `detail`"}})
@@ -124,6 +147,10 @@ async def explicar(req: ExplicarRequest, request: Request):
         lineas = " o ".join(f"la línea {l.numero}" for l in tri.lineas)
         return ExplicarResponse(respuesta=f"Lo que me cuentas es importante. Si estás en peligro ahora, llama ya a {lineas}.",
                                 nuevo_caso=True, emergencia=tri)
+
+    # Calificar o predecir ("¿eso es legal?", "¿es delito?", "¿voy a ganar?"): respuesta fija, sin IA.
+    if pide_calificar(req.pregunta):
+        return ExplicarResponse(respuesta=respuesta_sin_calificar(req.card), nuevo_caso=False, seccion="puertas")
 
     # Avance del caso: la ruta cambia de puerta; no es una pregunta para el modelo.
     paso = avance.detectar(req.pregunta)
