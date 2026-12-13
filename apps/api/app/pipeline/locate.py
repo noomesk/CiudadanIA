@@ -58,6 +58,7 @@ def _office_from_rec(rec: dict, code: str, dist: float | None = None) -> Office:
         mapa_url=rec["google_maps_busqueda"] if approx else rec["google_maps"],
         fuente=f"data/geo/salida/matriz_puntos (id {rec['id']}, {rec['fuente_registro']})",
         nota="La distancia es aproximada: confirme la dirección antes de ir." if approx and dist is not None else "",
+        id=rec["id"],
     )
     return contacto.completar(office, rec.get("codigo_dane"), rec["precision"])
 

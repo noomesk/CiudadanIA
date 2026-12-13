@@ -181,6 +181,8 @@ class Office(BaseModel):
     correo_url: str = Field(default="", description="mailto: del primer correo válido; vacío si no hay")
     como_llegar: ComoLlegar | None = Field(default=None, description="Rutas en carro, transporte público, a pie, bicicleta y Waze; null si no hay ni coordenadas ni dirección")
     vcard: str = Field(default="", description="Tarjeta de contacto vCard 3.0 para 'Agregar a contactos' (descargar como .vcf)")
+    id: str = Field(default="", description="Desde 1.12.0: id de la sede en la matriz de sedes (p. ej. LA4680); vacío si "
+                    "viene del directorio municipal. El front lo manda en POST /v1/metricas/eventos al tocar la sede")
 
 
 class Referral(BaseModel):
