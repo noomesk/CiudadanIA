@@ -5944,8 +5944,22 @@
   "n_casos": 7,
   "condicion": {
    "senal_alguna": [
-    "murió",
-    "falleció"
+    "mi companero murio",
+    "mi companera murio",
+    "murio mi companero",
+    "murio mi companera",
+    "mi companero fallecio",
+    "mi companera fallecio",
+    "fallecio mi companero",
+    "fallecio mi companera",
+    "mi pareja murio",
+    "murio mi pareja",
+    "murio el companero",
+    "murio la companera",
+    "ella murio",
+    "el murio",
+    "quede viuda",
+    "quede viudo"
    ],
    "respuesta_pregunta": {
     "estado_vinculo": "union_libre"
@@ -5969,8 +5983,22 @@
   },
   "condicion_original": {
    "senal_alguna": [
-    "murió",
-    "falleció"
+    "mi companero murio",
+    "mi companera murio",
+    "murio mi companero",
+    "murio mi companera",
+    "mi companero fallecio",
+    "mi companera fallecio",
+    "fallecio mi companero",
+    "fallecio mi companera",
+    "mi pareja murio",
+    "murio mi pareja",
+    "murio el companero",
+    "murio la companera",
+    "ella murio",
+    "el murio",
+    "quede viuda",
+    "quede viudo"
    ],
    "respuesta_pregunta": {
     "estado_vinculo": "union_libre"
@@ -6005,8 +6033,22 @@
   "n_casos": 2,
   "condicion": {
    "senal_alguna": [
-    "murió",
-    "falleció"
+    "mi esposo murio",
+    "mi esposa murio",
+    "mi marido murio",
+    "murio mi esposo",
+    "murio mi esposa",
+    "murio mi marido",
+    "mi esposo fallecio",
+    "mi esposa fallecio",
+    "fallecio mi esposo",
+    "fallecio mi esposa",
+    "mi esposa se murio",
+    "mi esposo se murio",
+    "quede viuda",
+    "quede viudo",
+    "soy viuda",
+    "soy viudo"
    ],
    "respuesta_pregunta": {
     "estado_vinculo": "casados"
@@ -6038,8 +6080,22 @@
   },
   "condicion_original": {
    "senal_alguna": [
-    "murió",
-    "falleció"
+    "mi esposo murio",
+    "mi esposa murio",
+    "mi marido murio",
+    "murio mi esposo",
+    "murio mi esposa",
+    "murio mi marido",
+    "mi esposo fallecio",
+    "mi esposa fallecio",
+    "fallecio mi esposo",
+    "fallecio mi esposa",
+    "mi esposa se murio",
+    "mi esposo se murio",
+    "quede viuda",
+    "quede viudo",
+    "soy viuda",
+    "soy viudo"
    ],
    "respuesta_pregunta": {
     "estado_vinculo": "casados"

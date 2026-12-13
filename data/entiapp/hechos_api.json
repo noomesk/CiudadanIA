@@ -30,7 +30,23 @@
         "mi esposa y yo",
         "esposo",
         "esposa",
-        "marido"
+        "marido",
+        "anos casada",
+        "anos casado",
+        "estoy casada",
+        "estoy casado"
+      ],
+      "excepto": [
+        "esposa del",
+        "esposo de mi",
+        "marido de mi",
+        "el marido de",
+        "la esposa de",
+        "le pega el marido",
+        "su esposo",
+        "su esposa",
+        "su marido",
+        "la dejo el marido"
       ]
     },
     {
@@ -43,7 +59,15 @@
         "vivimos juntos",
         "viviamos juntos",
         "convivimos",
-        "conviviamos"
+        "conviviamos",
+        "convivi"
+      ],
+      "excepto": [
+        "juntos con ella",
+        "juntos con el",
+        "no somos pareja",
+        "ex esposo",
+        "exesposo"
       ]
     },
     {
@@ -59,7 +83,9 @@
         "divorcio",
         "divorsio",
         "divorciar",
-        "separarme legalmente"
+        "separarme legalmente",
+        "divorsiarme",
+        "divorsiar"
       ],
       "excepto": [
         "no quiero divorcio",
@@ -70,7 +96,9 @@
         "ya nos divorciamos",
         "ya estamos divorciados",
         "despues del divorcio",
-        "cuenta como divorciados"
+        "cuenta como divorciados",
+        "divorcio de mis papas",
+        "divorcio de mis padres"
       ]
     },
     {
@@ -80,6 +108,11 @@
         "estamos de acuerdo en todo",
         "los dos estamos de acuerdo",
         "ambos estamos de acuerdo"
+      ],
+      "excepto": [
+        "no nos ponemos de acuerdo",
+        "pero no en",
+        "el carro es mio"
       ]
     },
     {
@@ -96,7 +129,9 @@
         "no kiere divorcio",
         "no quiere separarse",
         "no me quiere dar el divorcio",
-        "no quiere ni hablar"
+        "no quiere ni hablar",
+        "no nos ponemos de acuerdo",
+        "no nos hemos puesto de acuerdo"
       ]
     },
     {
@@ -128,7 +163,6 @@
         "se fue del pais",
         "vive en otro pais",
         "vive afuera del pais",
-        "vive afuera",
         "vive en espana",
         "esta en espana",
         "se fue para espana",
@@ -318,6 +352,12 @@
         "no se donde anda",
         "no lo encuentro",
         "no la encuentro"
+      ],
+      "excepto": [
+        "pero se que vive",
+        "pero se donde vive",
+        "y se que vive",
+        "desaparecio con"
       ]
     },
     {
@@ -352,7 +392,16 @@
         "no me pega",
         "nunca me ha pegado",
         "no hay violencia",
-        "sin violencia"
+        "sin violencia",
+        "no me maltrata",
+        "no me golpea",
+        "nunca me pego",
+        "me pega el sol",
+        "me pega en el alma",
+        "arriendo me pega",
+        "me pega la",
+        "jefe me maltrata",
+        "vida me golpea"
       ]
     },
     {
@@ -419,7 +468,22 @@
         "los dos estamos de acuerdo"
       ],
       "excepto": [
-        "no por las buenas"
+        "no por las buenas",
+        "intente por las buenas",
+        "trate por las buenas",
+        "por las buenas pero",
+        "no nos ponemos de acuerdo",
+        "pero no en",
+        "el carro es mio"
+      ]
+    },
+    {
+      "hecho": "quiere=declarar",
+      "senales": [
+        "declarar la union",
+        "declarar la union marital",
+        "declaracion de union marital",
+        "declarar union marital"
       ]
     }
   ],
