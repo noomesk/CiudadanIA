@@ -101,7 +101,7 @@ export function ChatPage({ hash, entry, ubicacion, setUbicacion, a11y, onToggleA
 
       {step === "situacion" && card && (
         <SituacionScreen card={card} onNext={() => navigate("/chat#puertas")} onNotMine={notMine}
-          onBack={toChat} onRestart={restart} onAsk={ask} onChat={toChat} onSeccion={() => navigate("/chat#puertas")} />
+          onBack={toChat} onRestart={restart} onAsk={ask} onChat={toChat} onVerOpciones={() => navigate("/chat#puertas")} />
       )}
 
       {step === "puertas" && card && (

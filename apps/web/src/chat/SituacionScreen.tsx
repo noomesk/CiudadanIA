@@ -19,14 +19,14 @@ const PREVIEW: Record<TipoRuta, (c: RouteCard) => string> = {
 
 type Props = {
   card: RouteCard; onNext: () => void; onNotMine: () => void; onBack: () => void; onRestart: () => void;
-  onAsk: Preguntar; onChat: () => void; onSeccion: () => void;
+  onAsk: Preguntar; onChat: () => void; onVerOpciones: () => void;
 };
 
 /**
  * Pantalla 2 · Tu situación. Explicación imparcial: dice en qué figura se puede
  * enmarcar lo que contó, sin calificar los hechos. Solo usa datos verificados.
  */
-export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, onAsk, onChat, onSeccion }: Props) {
+export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, onAsk, onChat, onVerOpciones }: Props) {
   const voice = useReadAloud();
   const tipo = tipoRuta(card);
   const rama = RAMAS.find((r) => r.id === card.submateria_id.slice(0, 3)) ?? RAMAS.find((r) => r.rama === card.rama);
@@ -52,7 +52,7 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart, on
       <TopBar onBack={onBack} onRestart={onRestart} onShare={() => void shareRoute(card)} backLabel="Volver al asistente" />
       <UrgenciaBanner card={card} compact />
       <Orb size="xs" />
-      <PreguntaRuta onAsk={onAsk} onChat={onChat} onSeccion={onSeccion} className="justify-center" />
+      <PreguntaRuta onAsk={onAsk} onChat={onChat} onVerOpciones={onVerOpciones} className="justify-center" />
 
       <Card tone="night" className="sm:!p-10">
         <div className="flex flex-wrap items-center gap-2">

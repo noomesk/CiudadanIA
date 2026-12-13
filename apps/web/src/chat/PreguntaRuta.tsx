@@ -12,6 +12,8 @@ type Props = {
   onChat: () => void;
   /** Llevar a la parte de la pantalla relacionada con la respuesta. */
   onSeccion?: (s: Seccion) => void;
+  /** En "Tu situación": botón para ver el detalle en "Tus puertas" (sin salir solo de la pantalla). */
+  onVerOpciones?: () => void;
   className?: string;
 };
 
@@ -21,7 +23,7 @@ type Turno = { pregunta: string; respuesta?: Respuesta };
  * Seguir preguntando sobre la ruta sin salir de la pantalla: micrófono (o texto), respuesta en
  * voz alta y botón para volver al chat. Todo queda también en la conversación del asistente.
  */
-export function PreguntaRuta({ onAsk, onChat, onSeccion, className = "" }: Props) {
+export function PreguntaRuta({ onAsk, onChat, onSeccion, onVerOpciones, className = "" }: Props) {
   const [abierto, setAbierto] = useState(false);
   const [turno, setTurno] = useState<Turno | null>(null);
   const [draft, setDraft] = useState("");
@@ -113,6 +115,11 @@ export function PreguntaRuta({ onAsk, onChat, onSeccion, className = "" }: Props
                 <button onClick={() => (voice.speaking ? voice.cancel() : voice.speak(turno.respuesta!.texto))}
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 px-3.5 text-sm transition hover:bg-white hover:text-night">
                   <Icon name={voice.speaking ? "stop" : "speaker"} className="size-4" strokeWidth={1.8} /> {voice.speaking ? "Detener" : "Escuchar"}
+                </button>
+              )}
+              {onVerOpciones && turno.respuesta.seccion && (
+                <button onClick={() => { cerrar(); onVerOpciones(); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 px-3.5 text-sm transition hover:bg-white hover:text-night">
+                  Verlo en mis opciones
                 </button>
               )}
               <button onClick={() => { cerrar(); onChat(); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-3.5 text-sm text-night transition hover:bg-lime">

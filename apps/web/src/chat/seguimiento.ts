@@ -33,8 +33,9 @@ export type Contexto = {
 export const SUGERENCIAS = ["¿Qué tengo que llevar?", "¿Dónde queda?", "¿Hay que conciliar antes?", "Explícame el primer paso"];
 
 const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const lista = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`);
-const puertas = (card: RouteCard) => lista(card.primera_puerta.map((d) => d.nombre).filter(Boolean));
+const lista = (xs: string[], y = "y") => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${y} ${xs[xs.length - 1]}`);
+/** Las primeras puertas son alternativas: "A, B o C". */
+const puertas = (card: RouteCard) => lista(card.primera_puerta.map((d) => d.nombre).filter(Boolean), "o");
 const minus = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const punto = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
 
