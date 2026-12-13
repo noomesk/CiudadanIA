@@ -3,6 +3,7 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
+from app.db import entities
 from app.api import checks
 from app.config import get_settings
 from app.db import postgres
@@ -36,6 +37,8 @@ def _all_cloud(monkeypatch):
                  "anthropic_api_key": "sk-clave", "typesafe_api_key": "clave", "croma_api_key": "clave",
                  "observability_backend": "clickhouse", "clickhouse_url": "https://h"}.items():
         monkeypatch.setattr(s, k, v)
+    # La base de esta prueba no existe: la matriz se toma del JSON sin intentar conectarse.
+    monkeypatch.setattr(entities, "_uses_db", lambda: False)
 
 
 def _all_live_ok(monkeypatch):

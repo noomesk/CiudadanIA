@@ -79,6 +79,9 @@ class Extraction(BaseModel):
 class Door(BaseModel):
     codigo: str
     nombre: str
+    rol: str = Field(default="", description="Rol en esta materia según la matriz: Primera puerta, Aplica o Solo orienta")
+    que_atiende: str = Field(default="", description="Qué atiende en esta materia (matriz de materias por entidades)")
+    norma: str = Field(default="", description="Norma que le da esa función (matriz)")
 
 
 class Source(BaseModel):
