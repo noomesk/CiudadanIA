@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { reportar } from "../api/metricas";
 import type { Canal, Puerta, RouteCard } from "../api/protocol";
 import { Icon } from "../components/Icon";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
@@ -153,6 +154,9 @@ export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacio
   const tipo = tipoRuta(card);
   // En voz, al llegar se dice la respuesta corta de la API (contrato §6.7); si no llegó, el resumen de la tarjeta.
   const intro = !streaming && text.trim() ? text.trim() : speechSummary(card);
+  const dane = ubicacion?.kind === "municipio" ? ubicacion.codigo_dane : undefined;
+  // Métricas: una vez por apertura de "Tus puertas" (no en cada render ni al cambiar de municipio).
+  useEffect(() => { reportar({ tipo: "abrir_puertas", codigo_dane: dane }); }, []);
 
   return (
     <div className="mx-auto flex max-w-[1100px] flex-col gap-3 px-3 pb-3 sm:gap-4 sm:px-10">

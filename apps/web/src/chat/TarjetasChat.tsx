@@ -6,6 +6,7 @@ import type { RouteCard, SeccionRuta } from "../api/protocol";
 import { Icon, type IconName } from "../components/Icon";
 import { fromApi, parseTelefono } from "../lib/telefono";
 import { useLlamar } from "./llamar";
+import { desdeSede, reportar } from "../api/metricas";
 import { concDetail, conciliation, isEmergencia, mapsUrl, useChecklist } from "./ruta";
 
 type Acceso = { seccion: SeccionRuta; label: string; icon: IconName };
@@ -28,7 +29,7 @@ export function AccesosRuta({ card, onAbrir }: { card: RouteCard; onAbrir: (s: S
   return (
     <div className="mt-3 flex flex-wrap justify-center gap-2" role="group" aria-label="Ver partes de tu ruta">
       {xs.map((a) => (
-        <button key={a.seccion} type="button" onClick={() => onAbrir(a.seccion)}
+        <button key={a.seccion} type="button" onClick={() => { if (a.seccion === "sede" && card.sede) reportar({ tipo: "clic_sede", ...desdeSede(card) }); onAbrir(a.seccion); }}
           className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm transition hover:bg-white hover:text-night">
           <Icon name={a.icon} className="size-4" strokeWidth={1.7} /> {a.label}
         </button>
@@ -115,9 +116,9 @@ function Sede({ card, onUbicacion }: { card: RouteCard; onUbicacion: () => void 
       {s.direccion && <Linea icon="pin">{s.direccion}, {s.municipio}{s.distancia_km != null ? ` · ${s.distancia_km} km` : ""}</Linea>}
       {s.horario && <Linea icon="clock">{s.horario}</Linea>}
       <div className="mt-2.5 flex flex-wrap gap-2">
-        {llegar && <a href={llegar} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-full bg-night px-4 text-sm text-white hover:bg-night-3">Cómo llegar</a>}
+        {llegar && <a href={llegar} onClick={() => reportar({ tipo: "como_llegar", ...desdeSede(card) })} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-full bg-night px-4 text-sm text-white hover:bg-night-3">Cómo llegar</a>}
         {tel && (
-          <a href={tel.href ?? `tel:${tel.tel}`} onClick={onCall(tel, s.nombre)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-night/30 px-4 text-sm hover:bg-night hover:text-white">
+          <a href={tel.href ?? `tel:${tel.tel}`} onClick={(e) => { reportar({ tipo: "llamar_sede", ...desdeSede(card) }); onCall(tel, s.nombre)(e); }} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-night/30 px-4 text-sm hover:bg-night hover:text-white">
             <Icon name="phone" className="size-4" strokeWidth={1.8} /> Llamar
           </a>
         )}
