@@ -15,6 +15,7 @@ from typing import Protocol
 from app.config import get_settings
 from app.db.local_store import LocalStore, get_store
 from app.llm.schemas import ExtractionLLM
+from app.observability import usage
 from app.schemas.models import Extraction, Photo, PhotoReading, RouteCard
 from app.utils.text import roots
 
@@ -84,7 +85,9 @@ class AnthropicLLM:
                 output_format=ExtractionLLM,
             )
         except (a.APIConnectionError, a.RateLimitError, a.APIStatusError) as exc:
+            usage.fallback("anthropic")
             raise LLMError(str(exc)) from exc
+        usage.ok("anthropic")
         if resp.stop_reason == "refusal" or resp.parsed_output is None:
             raise LLMError(f"extracción sin resultado (stop_reason={resp.stop_reason})")
         return resp.parsed_output.to_extraction()
@@ -103,7 +106,9 @@ class AnthropicLLM:
                 output_format=PhotoReading,
             )
         except (a.APIConnectionError, a.RateLimitError, a.APIStatusError) as exc:
+            usage.fallback("anthropic")
             raise LLMError(type(exc).__name__) from exc
+        usage.ok("anthropic")
         if resp.stop_reason == "refusal" or resp.parsed_output is None:
             raise LLMError(f"foto sin lectura (stop_reason={resp.stop_reason})")
         return resp.parsed_output
@@ -123,9 +128,11 @@ class AnthropicLLM:
                 async for text in stream.text_stream:
                     yield text
                 final = await stream.get_final_message()
+                usage.ok("anthropic")
                 if final.stop_reason == "refusal":
                     raise LLMError("redacción rechazada")
         except (a.APIConnectionError, a.RateLimitError, a.APIStatusError) as exc:
+            usage.fallback("anthropic")
             raise LLMError(str(exc)) from exc
 
 

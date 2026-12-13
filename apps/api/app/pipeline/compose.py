@@ -9,6 +9,7 @@ import time
 from collections.abc import AsyncIterator
 
 from app.llm.client import LLMClient, LLMError
+from app.observability import usage
 from app.schemas.models import RouteCard
 
 
@@ -57,7 +58,9 @@ async def run(llm: LLMClient, card: RouteCard, relato: str, budget_s: float = 55
             yield chunk
     except StopAsyncIteration:
         return
-    except (LLMError, TimeoutError):
+    except (LLMError, TimeoutError) as exc:
+        if isinstance(exc, TimeoutError) and getattr(llm, "name", "") == "anthropic":
+            usage.fallback("anthropic")
         yield CUT_TEXT if emitted else template_text(card)
     finally:
         await stream.aclose()

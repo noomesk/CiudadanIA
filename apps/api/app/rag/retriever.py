@@ -20,6 +20,7 @@ from psycopg_pool import PoolTimeout
 from app.config import get_settings
 from app.db import postgres
 from app.db.local_store import LocalStore, get_store
+from app.observability import usage
 from app.rag.embeddings import VoyageEmbeddings
 from app.utils.text import norm, roots
 
@@ -91,10 +92,14 @@ class PostgresRetriever:
     def _vector(self, query: str, submateria_id: str) -> str | None:
         if self.emb and time.monotonic() >= self._voyage_paused_until:
             try:
-                return postgres.vector_literal(self.emb.embed([query], "query", timeout=2)[0])
+                vec = postgres.vector_literal(self.emb.embed([query], "query", timeout=2)[0])
+                usage.ok("voyage")
+                return vec
             except (httpx.HTTPError, KeyError, ValueError) as exc:
                 self._voyage_paused_until = time.monotonic() + 20  # límite por minuto o caída
                 log.warning("Voyage no disponible: %s", type(exc).__name__)
+        if self.emb:
+            usage.fallback("voyage")
         return postgres.submateria_embedding(submateria_id) if submateria_id else None
 
     def search(self, query: str, categoria: str | None = None, k: int = 3, submateria_id: str = "") -> list[Doc]:
@@ -103,7 +108,9 @@ class PostgresRetriever:
             rows = postgres.search_documents(self._vector(query, submateria_id), words, k)
         except (psycopg.Error, PoolTimeout) as exc:
             log.warning("Postgres no disponible, se usa la búsqueda local: %s", type(exc).__name__)
+            usage.fallback("postgres")
             return self.fallback.search(query, categoria, k)
+        usage.ok("postgres")
         return [Doc(id=r["id"], title=r["titulo"], url=r["url"], normas=r["normas"], requisitos=r["requisitos"],
                     categoria=r["categoria"], score=r["puntaje"], ref=r["ref"],
                     autoridad=r["autoridad"]) for r in rows]

@@ -85,10 +85,15 @@ class ClickHouseSink:
 
     @staticmethod
     def _safe(fn) -> None:
+        from app.observability import usage
+
         try:
             fn()
         except httpx.HTTPError as exc:  # la observabilidad nunca tumba la respuesta
             log.warning("ClickHouse no disponible: %s", type(exc).__name__)
+            usage.fallback("clickhouse")
+            return
+        usage.ok("clickhouse")
 
 
 @lru_cache

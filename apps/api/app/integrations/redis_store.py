@@ -20,6 +20,7 @@ from redis.backoff import NoBackoff
 from redis.exceptions import RedisError
 
 from app.config import get_settings
+from app.observability import usage
 
 log = logging.getLogger(__name__)
 PAUSE_S = 30
@@ -37,13 +38,17 @@ class RedisStore:
     async def call(self, fn: Callable[[aioredis.Redis], Awaitable[Any]]) -> Any:
         """Ejecuta `fn(cliente)`. Devuelve None si Redis no responde."""
         if time.monotonic() < self._down_until:
+            usage.fallback("redis")
             return None
         try:
-            return await fn(self.client)
+            result = await fn(self.client)
         except (RedisError, OSError, TimeoutError) as exc:
             self._down_until = time.monotonic() + PAUSE_S
             log.warning("Redis no disponible, se usa memoria: %s", type(exc).__name__)
+            usage.fallback("redis")
             return None
+        usage.ok("redis")
+        return result
 
     async def get_json(self, key: str) -> Any:
         raw = await self.call(lambda r: r.get(key))

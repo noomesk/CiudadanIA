@@ -13,6 +13,7 @@ import httpx
 
 from app.config import get_settings
 from app.integrations.redis_store import digest, get_redis
+from app.observability import usage
 
 log = logging.getLogger(__name__)
 TTL_S = 3600
@@ -39,7 +40,9 @@ async def ask(state: dict[str, Any], questions: dict[str, dict[str, Any]]) -> di
             answers = {k: float(v["noul"]) for k, v in r.json()["answers"].items()}
     except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
         log.warning("Jev no disponible: %s", type(exc).__name__)
+        usage.fallback("jev")
         return None
+    usage.ok("jev")
     if cache:
         await cache.set_json(key, answers, TTL_S)
     return answers

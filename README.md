@@ -49,12 +49,14 @@ Sigue un flujo de 8 pasos (`apps/api/app/pipeline/`):
 | Método | Ruta | Para qué |
 |---|---|---|
 | GET | `/health` | Estado de la API y de los datos cargados |
+| GET | `/health/deep` | Llama de verdad a cada servicio externo (guardado 60 s); 503 si alguno falla |
+| GET | `/v1/servicios` | Estado de cada servicio: `fuente` (nube, local o apagado), si responde, latencia y cuántas veces se usó el servicio o su respaldo local. 503 si alguno no está en la nube, no responde o usó el respaldo en los últimos 5 minutos. Sin URLs, llaves ni textos de error |
 | GET | `/docs` | Documentación OpenAPI |
 | POST | `/v1/chat/stream` | Respuesta en streaming (Server-Sent Events) |
 | WS | `/v1/ws` | Texto y voz en tiempo real |
 | GET | `/v1/offices` | Sedes cercanas por coordenadas o por municipio |
 
-Orden de los eventos que recibe el cliente: `session` → `clarifying_question` (opcional) → `route_card` → `token`… → `done`. Si la IA falla, llega `error` con `fallback: "guided_mode"`.
+Orden de los eventos que recibe el cliente: `session` → `status`… → `route_card` → `token`… → `done`. Si falta un dato, el turno es `session` → `clarifying_question` → `done`, y la respuesta llega en otro turno con `answers`. Si la IA falla, llega `error` con `fallback: "guided_mode"`.
 
 ### Hallazgo en los datos (para revisar con Derecho)
 

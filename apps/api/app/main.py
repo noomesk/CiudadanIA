@@ -19,6 +19,8 @@ async def lifespan(_: FastAPI):
     get_store()       # carga data/ una sola vez (~2 s)
     default_rules()   # valida los YAML al arrancar
     s = get_settings()
+    if s.require_cloud and (local := checks.not_in_cloud()):
+        raise RuntimeError(f"REQUIRE_CLOUD=true pero estos servicios no están en la nube: {', '.join(local)}")
     if s.db_backend == "postgres" and s.database_url:
         get_pool()    # abre la conexión antes de la primera consulta
     if isinstance(sink := get_sink(), ClickHouseSink):

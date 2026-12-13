@@ -19,6 +19,7 @@ from app.config import get_settings
 from app.db.local_store import LocalStore, get_store
 from app.llm.client import LLMClient, LLMError, get_llm
 from app.observability.anonymize import hash_session
+from app.observability import usage
 from app.integrations import croma
 from app.integrations.croma import Procedure
 from app.pipeline import (
@@ -255,7 +256,9 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     # 2 · Extracción (LLM rápido)
     try:
         ext = await asyncio.wait_for(extract.run(deps.llm, relato, inp.answers), s.extract_timeout_s)
-    except (LLMError, TimeoutError):
+    except (LLMError, TimeoutError) as exc:
+        if isinstance(exc, TimeoutError) and getattr(deps.llm, "name", "") == "anthropic":
+            usage.fallback("anthropic")
         yield ErrorMsg(code="llm_unavailable", message=LLM_FAILURE_MESSAGE, fallback="guided_mode")
         lat["total"] = int((time.perf_counter() - t0) * 1000)
         verify_log.log_event({**event, "error_code": "llm_unavailable", "latency_ms": lat})

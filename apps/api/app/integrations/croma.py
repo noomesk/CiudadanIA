@@ -12,6 +12,7 @@ import httpx
 from pydantic import BaseModel
 
 from app.config import get_settings
+from app.observability import usage
 from app.integrations.redis_store import digest, get_redis
 
 log = logging.getLogger(__name__)
@@ -58,7 +59,9 @@ async def search_procedures(query: str, limit: int = 6) -> list[Procedure]:
         ]
     except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
         log.warning("Croma no disponible: %s", type(exc).__name__)
+        usage.fallback("croma")
         return []
+    usage.ok("croma")
     if cache:
         await cache.set_json(key, [p.model_dump() for p in found], TTL_S)
     return found
