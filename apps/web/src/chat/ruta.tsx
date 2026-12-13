@@ -7,6 +7,7 @@ import { NormaDesplegable } from "../components/NormaDesplegable";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import type { Ubicacion } from "../hooks/usePrefs";
 import { useReadAloud } from "../hooks/useSpeech";
+import { useLlamar } from "./llamar";
 
 export type TipoRuta = "una" | "alternativas" | "secuencia" | "paralelo" | "persona";
 
@@ -105,6 +106,7 @@ export function BlockTitle({ eyebrow, children }: { eyebrow: string; children: R
 /** Aviso de urgencia: va arriba de todo y no se puede cerrar. */
 export function UrgenciaBanner({ card, compact }: { card: RouteCard; compact?: boolean }) {
   const lineas = card.emergencia?.lineas ?? [];
+  const { onCall, dialog } = useLlamar();
   if (!lineas.length) return null;
   return (
     <section role="alert" className={`on-dark rounded-[1.5rem] bg-flame text-white ${compact ? "p-4" : "p-6 sm:p-8"}`}>
@@ -113,13 +115,14 @@ export function UrgenciaBanner({ card, compact }: { card: RouteCard; compact?: b
       </p>
       <div className={`mt-3 flex flex-wrap gap-2 ${compact ? "" : "sm:mt-5"}`}>
         {lineas.map((l) => (
-          <a key={l.numero} href={`tel:${l.numero}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-night transition hover:bg-lime">
+          <a key={l.numero} href={`tel:${l.numero}`} onClick={onCall(l.numero, l.descripcion)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-4 text-night transition hover:bg-lime">
             <Icon name="phone" className="size-4" strokeWidth={1.8} />
             <span className="font-semibold">{l.numero}</span>
             {!compact && <span className="text-sm">{l.descripcion}</span>}
           </a>
         ))}
       </div>
+      {dialog}
     </section>
   );
 }
@@ -177,6 +180,7 @@ export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: Route
   const sede = card.sede;
   const phone = sede?.telefono && /\d/.test(sede.telefono) ? sede.telefono : "";
   const tel = phone ? dialable(phone) : null;
+  const { onCall, dialog } = useLlamar();
   const header = (
     <div className="flex flex-wrap items-center justify-between gap-2">
       <Eyebrow>¿Dónde queda?</Eyebrow>
@@ -223,9 +227,10 @@ export function SedeCard({ card, ubicacion, onPickUbicacion, id }: { card: Route
         {sede.nota && <p className="mt-3 rounded-xl bg-cream px-3 py-2 text-sm">{sede.nota}</p>}
         <div className="mt-4 flex flex-wrap gap-2">
           {sede.direccion && <Button href={mapsUrl(`${sede.direccion}, ${sede.municipio}, Colombia`)} trailing="arrow">Cómo llegar</Button>}
-          {tel && <Button href={`tel:${tel}`} icon="phone" variant="secondary">Llamar</Button>}
+          {tel && <Button href={`tel:${tel}`} onClick={onCall(tel, sede.nombre)} icon="phone" variant="secondary">Llamar</Button>}
         </div>
         <p className="mt-4 text-xs text-muted">Dato de: {sede.fuente}. Confírmalo antes de ir.</p>
+        {dialog}
       </Card>
     </div>
   );
