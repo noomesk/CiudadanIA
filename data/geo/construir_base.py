@@ -73,6 +73,16 @@ def cod_dane_sin_municipio(dep, nombre, tel):
         if t.startswith("577"): return "68101", "BOLÍVAR"
         if t.startswith("575"): return "13001", "CARTAGENA DE INDIAS"
     return "", ""
+def corregir_municipio(cd, nombre, tel, lat, lon):
+    """Errores de municipio de LegalApp que se corrigen con señal clara:
+    - Armenia (Quindío) aparece como Armenia (Antioquia): se decide por la coordenada de LegalApp, el indicativo 576 o el nombre.
+    - Las sedes "de Buga" aparecen en Bugalagrande."""
+    n, t = norm(nombre), re.sub(r"\D", "", tel or "")
+    if cd == "05059" and ((lat is not None and 4.3 < lat < 4.8 and -75.9 < lon < -75.5) or t.startswith("576") or "QUINDIO" in n):
+        return "63001", "ARMENIA"
+    if cd == "76113" and re.search(r"\bDE (GUADALAJARA DE )?BUGA\b", n):
+        return "76111", "GUADALAJARA DE BUGA"
+    return cd, None
 filas = []
 la = list(csv.DictReader(open(os.path.join(RAIZ, "legalapp_instituciones.csv"), encoding="utf-8")))
 pc = collections.Counter((x["latitud"], x["longitud"]) for x in la if x["latitud"])
@@ -87,6 +97,8 @@ for x in la:
     try: lat, lon = float(x["latitud"]), float(x["longitud"])
     except ValueError: lat = lon = None
     centroide = bool(lat is not None and pc[(x["latitud"], x["longitud"])] >= 3)
+    cd_forzado, mn = corregir_municipio(cd_forzado or cod_dane(x["departamento"], x["municipio"]), x["nombre"], x["telefono"], lat, lon)
+    if mn: x["municipio"] = mn; x["departamento"] = {"63001": "QUINDÍO", "76111": "VALLE DEL CAUCA"}[cd_forzado]
     filas.append(dict(id=f"LA{x['id']}", fuente_registro="LegalApp (MinJusticia)", codigo_entidad=c, capa=capa, tipo_institucion=x["tipo_institucion"].strip(),
         nombre=x["nombre"].strip(), departamento=x["departamento"].strip(), municipio=x["municipio"].strip(), codigo_dane=cd_forzado or cod_dane(x["departamento"], x["municipio"]),
         localidad=x["localidad"].strip(), direccion=x["direccion"].strip(), telefono=x["telefono"].strip(), correo=x["correo"].strip(), web=(x["web"] or x["portal_web"]).strip(),
