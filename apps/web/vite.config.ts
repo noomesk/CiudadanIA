@@ -11,14 +11,14 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon.svg"],
       manifest: {
-        name: "CiudadanIA – ¿A qué puerta toco?",
-        short_name: "CiudadanIA",
+        name: "EntiApp – ¿A qué puerta toco?",
+        short_name: "EntiApp",
         description: "Cuenta tu problema y te decimos a qué autoridad acudir.",
         lang: "es-CO",
         start_url: "/",
         display: "standalone",
-        background_color: "#080809",
-        theme_color: "#080809",
+        background_color: "#ececec",
+        theme_color: "#ececec",
         icons: [
           { src: "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
           { src: "icon-maskable.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },

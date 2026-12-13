@@ -29,18 +29,18 @@ export function LocationSheet({ onClose, onPick }: { onClose: () => void; onPick
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center bg-ink/50" role="dialog" aria-modal="true" aria-label="Elegir municipio" onClick={onClose}>
-      <div className="flex max-h-[85vh] w-full max-w-xl flex-col rounded-t-[1.75rem] bg-surface p-5 animate-fade-up" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-40 flex items-end justify-center sm:items-center bg-night/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Elegir municipio" onClick={onClose}>
+      <div className="flex max-h-[85vh] w-full max-w-xl flex-col rounded-t-[2rem] bg-surface p-6 sm:mb-6 sm:rounded-[2rem] animate-fade-up" onClick={(e) => e.stopPropagation()}>
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-line" />
         <div className="mb-1 flex items-center justify-between">
-          <h2 className="text-xl font-bold">¿En qué municipio vives?</h2>
+          <h2 className="text-3xl tracking-tight">¿En qué municipio vives?</h2>
           <button onClick={onClose} className="grid size-10 place-items-center rounded-full hover:bg-canvas" aria-label="Cerrar">
             <Icon name="close" />
           </button>
         </div>
         <p className="mb-4 text-muted">Así te mostramos la sede más cercana. No guardamos tu ubicación en el servidor.</p>
 
-        <button onClick={useGps} className="mb-3 flex min-h-14 items-center gap-3 rounded-2xl bg-primary-soft px-4 font-semibold text-primary">
+        <button onClick={useGps} className="mb-3 flex min-h-14 items-center gap-3 rounded-full bg-lime px-5 font-medium text-night hover:bg-lime-strong">
           <Icon name="target" />
           {gpsState === "loading" ? "Buscando tu ubicación…" : "Usar mi ubicación actual"}
         </button>
@@ -53,7 +53,7 @@ export function LocationSheet({ onClose, onPick }: { onClose: () => void; onPick
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Escribe tu municipio"
-            className="min-h-14 w-full rounded-2xl border-2 border-line bg-canvas pl-12 pr-4 outline-none focus:border-primary"
+            className="min-h-14 w-full rounded-full border border-line bg-mist pl-12 pr-4 outline-none focus:border-night"
           />
         </label>
 
