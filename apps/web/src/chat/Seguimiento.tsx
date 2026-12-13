@@ -198,14 +198,15 @@ export function Seguimiento({ card, onUbicacion, hilo, donde, habla, modoVoz, on
               )}
             </div>
           )}
-          <form className="flex items-center gap-2 p-2" onSubmit={(e) => { e.preventDefault(); enviar(); }}>
+          <form className="flex items-center gap-1.5 p-2 sm:gap-2" onSubmit={(e) => { e.preventDefault(); enviar(); }}>
             <button type="button" onClick={irAlChat} aria-label="Volver al chat" title="Volver al chat"
-              className="inline-flex min-h-12 shrink-0 items-center gap-1 rounded-full bg-white/10 px-3 text-sm font-medium hover:bg-white/20">
-              <Icon name="back" className="size-4" strokeWidth={1.8} /> Chat
+              className="inline-flex min-h-11 min-w-11 shrink-0 sm:min-h-12 sm:min-w-12 items-center justify-center gap-1 rounded-full bg-white/10 px-3 text-sm font-medium hover:bg-white/20">
+              {/* En celular solo la flecha: así el campo deja leer "¿Dudas? Pregúntame" completo. */}
+              <Icon name="back" className="size-4" strokeWidth={1.8} /> <span className="hidden sm:inline">Chat</span>
             </button>
             {mic.supported && (
               <button type="button" onClick={toggleMic} aria-pressed={mic.listening} aria-label={mic.listening ? "Dejar de escuchar" : "Preguntar hablando"}
-                className={`relative grid size-12 shrink-0 place-items-center rounded-full transition ${mic.listening ? "bg-flame text-white" : "bg-lime text-night hover:bg-lime-strong"}`}>
+                className={`relative grid size-11 shrink-0 place-items-center rounded-full transition sm:size-12 ${mic.listening ? "bg-flame text-white" : "bg-lime text-night hover:bg-lime-strong"}`}>
                 {mic.listening && <span className="absolute inset-0 rounded-full bg-flame animate-pulse-ring" aria-hidden="true" />}
                 <Icon name={mic.listening ? "stop" : "mic"} className="relative size-6" strokeWidth={1.8} />
               </button>
@@ -213,15 +214,15 @@ export function Seguimiento({ card, onUbicacion, hilo, donde, habla, modoVoz, on
             <label htmlFor="seguimiento-input" className="sr-only">Escribe tu pregunta</label>
             <input id="seguimiento-input" value={draft} onChange={(e) => setDraft(e.target.value)} onFocus={() => setAbierto(true)} maxLength={500}
               placeholder={estado || "¿Dudas? Pregúntame"} autoComplete="off"
-              className="min-h-12 min-w-0 flex-1 rounded-full bg-white/10 px-4 text-white outline-none placeholder:text-white/60 focus:ring-2 focus:ring-lime" />
+              className="min-h-11 min-w-0 flex-1 rounded-full bg-white/10 pl-3 pr-2 sm:min-h-12 sm:pr-4 text-[0.95rem] text-white sm:px-4 sm:text-base outline-none placeholder:text-white/60 focus:ring-2 focus:ring-lime" />
             {ocupado && !draft.trim() ? (
               <button type="button" onClick={detener} aria-label="Detener" title="Detener"
-                className="grid size-12 shrink-0 place-items-center rounded-full bg-flame text-white">
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-flame text-white sm:size-12">
                 <Icon name="stop" className="size-5" strokeWidth={2} />
               </button>
             ) : (
               <button type="submit" disabled={!draft.trim() || hilo.pensando} aria-label="Enviar pregunta"
-                className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-night disabled:opacity-35">
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-night disabled:opacity-35 sm:size-12">
                 <Icon name="arrow" className="size-5" strokeWidth={1.8} />
               </button>
             )}
