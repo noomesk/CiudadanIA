@@ -30,15 +30,17 @@ def detect(text: str) -> tuple[str, str]:
     habla = next((h for h, rx in _MARKERS if re.search(rx, low)), "neutro")
     if re.search(r"\bsumerc[eé]\b|\bsu merced\b", low):
         trato = "sumerce"
-    elif re.search(r"\b(t[uú]|te|ti|contigo|puedes|sabes|dime|ayúdame|ayudame)\b", low) and not re.search(r"\busted\b", low):
-        trato = "tu"
-    else:
+    elif re.search(r"\b(usted|ustedes)\b", low):
         trato = "usted"
+    else:
+        trato = "tu"  # la pantalla tutea: mezclar "usted" en el texto y "tú" en los botones se siente raro
     return habla, trato
 
 
 def checked_trato(trato: str, relato: str) -> str:
     """"Sumercé" solo si la persona lo dijo: dicho a quien no lo usa suena impostado."""
     if trato == "sumerce" and not re.search(r"\bsumerc[eé]\b|\bsu merced\b", relato.lower()):
-        return "usted"
-    return trato if trato in ("usted", "tu", "sumerce") else "usted"
+        return "usted" if re.search(r"\busted\b", relato.lower()) else "tu"
+    if trato == "usted" and not re.search(r"\b(usted|ustedes)\b", relato.lower()):
+        return "tu"
+    return trato if trato in ("usted", "tu", "sumerce") else "tu"
