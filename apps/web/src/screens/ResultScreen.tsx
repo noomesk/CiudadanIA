@@ -4,8 +4,23 @@ import { BottomNav } from "../components/BottomNav";
 import { Icon } from "../components/Icon";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import { useReadAloud } from "../hooks/useSpeech";
+import type { Ubicacion } from "../hooks/usePrefs";
 
-type Props = { card: RouteCard; text: string; streaming: boolean; relato: string; onRestart: () => void; onEdit: () => void };
+type Props = {
+  card: RouteCard; text: string; streaming: boolean; relato: string; onRestart: () => void; onEdit: () => void;
+  ubicacion: Ubicacion; onPickUbicacion: () => void;
+};
+
+const normTxt = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+
+/** Solo mostramos una sede si corresponde a donde la persona dijo estar: nunca suponemos su ciudad. */
+function sedeFor(card: RouteCard, ubicacion: Ubicacion): RouteCard["sede"] {
+  const sede = card.sede;
+  if (!sede || !ubicacion) return null;
+  if (ubicacion.kind === "gps") return sede.distancia_km != null ? sede : null;
+  const a = normTxt(sede.municipio), b = normTxt(ubicacion.nombre);
+  return a && b && (a.includes(b) || b.includes(a)) ? sede : null;
+}
 
 const CERTEZA = {
   alta: { label: "Certeza alta", tone: "success" as const },
@@ -57,7 +72,8 @@ function BlockTitle({ eyebrow, children }: { eyebrow: string; children: ReactNod
   );
 }
 
-export function ResultScreen({ card, text, streaming, relato, onRestart, onEdit }: Props) {
+export function ResultScreen({ card: rawCard, text, streaming, relato, onRestart, onEdit, ubicacion, onPickUbicacion }: Props) {
+  const card: RouteCard = { ...rawCard, sede: sedeFor(rawCard, ubicacion) };
   const voice = useReadAloud();
   const [checked, setChecked] = useState<Set<number>>(new Set());
   const cert = CERTEZA[card.certeza];
@@ -185,7 +201,10 @@ export function ResultScreen({ card, text, streaming, relato, onRestart, onEdit 
       {/* Sede más cercana (separada del fundamento) */}
         {card.sede ? (
           <Card>
-            <Eyebrow>¿Dónde queda?</Eyebrow>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Eyebrow>¿Dónde queda?</Eyebrow>
+              <button onClick={onPickUbicacion} className="text-sm link-line hover:opacity-70">Cerca de {ubicacion?.nombre} · Cambiar</button>
+            </div>
             <div className="mt-3">
             <p className="flex items-start justify-between gap-3 text-lg font-medium leading-snug">
               {card.sede.nombre}
@@ -213,7 +232,24 @@ export function ResultScreen({ card, text, streaming, relato, onRestart, onEdit 
             </div>
           </Card>
         ) : (
-          <Card><Eyebrow>¿Dónde queda?</Eyebrow><p className="mt-3">Dinos tu municipio arriba para mostrarte la sede más cercana.</p></Card>
+          !ubicacion ? (
+            <Card tone="cream">
+              <Eyebrow>Antes de decirte dónde queda</Eyebrow>
+              <h2 className="mt-3 text-2xl leading-tight tracking-tight sm:text-3xl">¿En qué <span className="serif-em">municipio</span> te encuentras?</h2>
+              <p className="mt-2 max-w-xl">Así te mostramos la sede más cercana a ti. Puedes elegirlo de la lista o usar tu ubicación; no la guardamos en el servidor.</p>
+              <Button icon="pin" trailing="arrow" onClick={onPickUbicacion} className="mt-5">Elegir mi ubicación</Button>
+            </Card>
+          ) : (
+            <Card>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Eyebrow>¿Dónde queda?</Eyebrow>
+                <button onClick={onPickUbicacion} className="text-sm link-line hover:opacity-70">Cerca de {ubicacion.nombre} · Cambiar</button>
+              </div>
+              <p className="mt-3 max-w-xl">Aún no tenemos la dirección exacta de esta puerta cerca de <strong className="font-medium">{ubicacion.nombre}</strong>. Búscala en el mapa y confírmala antes de ir.</p>
+              <Button icon="search" trailing="arrow" variant="secondary" className="mt-5"
+                href={mapsUrl(`${card.primera_puerta[0]?.nombre ?? ""} ${ubicacion.nombre} Colombia`)}>Buscar en el mapa</Button>
+            </Card>
+          )
         )}
 
       <div className="grid items-start gap-3 sm:gap-4 lg:grid-cols-2">

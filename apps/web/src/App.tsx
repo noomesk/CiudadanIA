@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { USE_MOCK } from "./api/protocol";
 import { Header } from "./components/Header";
 import { Icon } from "./components/Icon";
@@ -19,6 +19,17 @@ export default function App() {
   const { state, run, reset } = useOrientation(prefs.ubicacion);
   const [guided, setGuided] = useState<false | { rama?: string }>(false);
   const [sheet, setSheet] = useState(false);
+  const answersRef = useRef<string[]>([]);
+
+  // Si la persona elige o cambia su ubicación ya viendo el resultado, se pide de nuevo la ruta
+  // con esa ubicación (y las mismas respuestas) para mostrar la sede que le corresponde.
+  const lastUbicacion = useRef(prefs.ubicacion);
+  useEffect(() => {
+    if (lastUbicacion.current === prefs.ubicacion) return;
+    lastUbicacion.current = prefs.ubicacion;
+    if (state.phase === "result" && prefs.ubicacion) void run(state.relato, answersRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefs.ubicacion, run]);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -38,6 +49,7 @@ export default function App() {
 
   const submit = (text: string) => {
     setGuided(false);
+    answersRef.current = [];
     void run(text);
   };
 
@@ -47,12 +59,12 @@ export default function App() {
   else if (state.phase === "clarifying")
     content = (
       <ClarifyScreen relato={state.relato} questions={state.questions}
-        onAnswer={(answers) => void run(state.relato, answers)} onPickUbicacion={() => setSheet(true)} />
+        onAnswer={(answers) => { answersRef.current = answers; void run(state.relato, answers); }} onPickUbicacion={() => setSheet(true)} />
     );
   else if (state.phase === "result" && state.card)
     content = (
       <ResultScreen card={state.card} text={state.text} streaming={state.streaming} relato={state.relato}
-        onRestart={goHome} onEdit={goHome} />
+        onRestart={goHome} onEdit={goHome} ubicacion={prefs.ubicacion} onPickUbicacion={() => setSheet(true)} />
     );
   else if (state.phase === "error")
     content = (
