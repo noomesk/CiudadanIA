@@ -49,6 +49,10 @@ export type RouteCard = {
   remitir_a_persona: { motivo: string; a_quien: string } | null;
   estado_validacion: string;
   aviso: string;
+  /** Opcional (maqueta del equipo): cómo se dibujan las puertas. Si no viene, el front lo deduce. */
+  tipo_ruta?: "una" | "alternativas" | "secuencia" | "paralelo" | "persona";
+  /** Opcional: explicación de la tabla `explicaciones_*.csv` (equipo de Derecho). Nunca la redacta la IA. */
+  explicacion?: { titulo: string; texto: string; lo_que_puedes_solicitar?: string; norma?: string } | null;
 };
 
 // ---------- Servidor → cliente ----------

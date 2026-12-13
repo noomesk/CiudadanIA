@@ -3,6 +3,7 @@ import taxonomia from "../mocks/taxonomia-guiada.json";
 import { BottomNav } from "../components/BottomNav";
 import { Icon } from "../components/Icon";
 import { ArrowRow, Eyebrow } from "../components/ui";
+import { openChat } from "../lib/router";
 
 type Sub = { id: string; nombre: string; ejemplos: string };
 type Rama = { id: string; rama: string; que_cubre: string; submaterias: Sub[] };
@@ -54,7 +55,7 @@ export function GuidedScreen({ onPick, onBack, initialRama }: Props) {
 
       <BottomNav
         tabs={[
-          { key: "caso", label: "Contar mi caso", onClick: onBack },
+          { key: "caso", label: "Contar mi caso", onClick: () => openChat() },
           { key: "tema", label: "Elegir tema", onClick: () => setRama(null) },
         ]}
         active="tema"
