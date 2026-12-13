@@ -11,21 +11,21 @@ const INDICATIVO_POR_DEPTO: Record<string, string> = {
   "11": "601", "25": "601", // Bogotá D.C. y Cundinamarca
   "19": "602", "52": "602", "76": "602", // Cauca, Nariño, Valle del Cauca
   "05": "604", "23": "604", "27": "604", // Antioquia, Córdoba, Chocó
-  "08": "605", "13": "605", "20": "605", "44": "605", "47": "605", "70": "605", "88": "605", // Caribe y San Andrés
+  "08": "605", "13": "605", "20": "605", "44": "605", "47": "605", "70": "605", // Caribe
   "17": "606", "63": "606", "66": "606", // Caldas, Quindío, Risaralda
   "54": "607", "68": "607", "81": "607", // Norte de Santander, Santander, Arauca
   "15": "608", "18": "608", "41": "608", "50": "608", "73": "608", "85": "608", "86": "608",
-  "91": "608", "94": "608", "95": "608", "97": "608", "99": "608", // Boyacá, Huila, Meta, Tolima, Orinoquía y Amazonía
+  "88": "608", "91": "608", "94": "608", "95": "608", "97": "608", "99": "608", // Boyacá, Huila, Meta, Tolima, Orinoquía, Amazonía y San Andrés (antes indicativo 8)
 };
 
 export const REGION_POR_INDICATIVO: Record<string, string> = {
   "601": "Bogotá y Cundinamarca",
   "602": "Valle del Cauca, Cauca y Nariño",
   "604": "Antioquia, Córdoba y Chocó",
-  "605": "Costa Caribe y San Andrés",
+  "605": "Costa Caribe",
   "606": "Eje Cafetero",
   "607": "Santanderes y Arauca",
-  "608": "Boyacá, Huila, Meta, Tolima, Orinoquía y Amazonía",
+  "608": "Boyacá, Huila, Meta, Tolima, Orinoquía, Amazonía y San Andrés",
 };
 
 export type Telefono = {

@@ -119,7 +119,7 @@
           },
           "telefono": {
             "default": "",
-            "description": "Texto original de la fuente",
+            "description": "Teléfonos en el formato vigente (fijos 60X + 7 dígitos, celulares 3XX, 01 8000), separados por coma; lo que no se pudo convertir con seguridad queda como viene en la fuente",
             "title": "Telefono",
             "type": "string"
           },
@@ -810,6 +810,7 @@
           },
           "telefono": {
             "default": "",
+            "description": "Teléfonos en el formato vigente (fijos 60X + 7 dígitos, celulares 3XX, 01 8000), separados por coma; lo que no se pudo convertir con seguridad queda como viene en la fuente",
             "title": "Telefono",
             "type": "string"
           },

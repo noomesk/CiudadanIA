@@ -9,6 +9,7 @@ import re
 
 from app.observability.anonymize import safe_event
 from app.observability import meter
+from app.pipeline import contacto
 from app.observability.clickhouse import get_sink
 from app.schemas.models import RouteCard
 from app.utils.text import norm
@@ -64,7 +65,8 @@ def verify_sentence(sentence: str, card: RouteCard) -> bool:
     norms, phones = allowed_refs(card)
     if not _norm_keys(sentence) <= norms:
         return False
-    return all(d in phones or len(d) < 7 for d in _digits(sentence))
+    # Un número de la tarjeta escrito en el formato viejo ("(571)5941000") también vale: se compara ya convertido.
+    return all(d in phones or len(d) < 7 or contacto.digitos_vigentes(d) in phones for d in _digits(sentence))
 
 
 def log_event(event: dict) -> None:
