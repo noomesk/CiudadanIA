@@ -18,16 +18,18 @@ Etapa = Literal["acuerdo_incumplido", "sin_acuerdo"]
 # Ya hubo un acuerdo o una decisión que fijó la obligación…
 # (frases de algo que ya pasó: "acuerdo" o "centro de conciliación" sueltos no bastan: "no estoy de acuerdo").
 HUBO_ACUERDO = ["concilie", "conciliamos", "conciliaron", "hicimos un acuerdo", "firmamos un acuerdo", "hubo un acuerdo",
-                "llegamos a un acuerdo", "hicimos la conciliacion", "en la conciliacion quedamos", "quedamos en", "acordamos",
-                "lo acordado", "el acuerdo", "acta de conciliacion", "el acta", "me fijaron", "le fijaron", "fijaron la cuota",
-                "fijo la cuota", "cuota fijada", "ya hay una cuota", "la sentencia", "el juez fijo", "en la audiencia"]
+                "llegamos a un acuerdo", "hicimos la conciliacion", "en la conciliacion quedamos", "en la conciliacion acordamos",
+                "lo acordado en la conciliacion", "acta de conciliacion", "el acta", "me fijaron", "le fijaron", "fijaron la cuota",
+                "fijo la cuota", "cuota fijada", "ya hay una cuota", "el juez fijo", "el juez ordeno", "en la audiencia quedamos"]
+# "quedamos en que me pagaba" o "lo acordado" sueltos son tratos de palabra: el caso sigue en la primera puerta.
 # …y no se cumple.
 INCUMPLE = ["no cumple", "no cumplio", "no ha cumplido", "incumpl", "no paga", "no pago", "no ha pagado", "dejo de pagar",
             "sigue sin pagar", "no ha vuelto a pagar", "no le da", "no me da", "no respeta", "no lo respeta", "no lo cumple"]
 # Fue a conciliar y no hubo acuerdo.
 SIN_ACUERDO = ["no hubo acuerdo", "no llegamos a un acuerdo", "no llegamos a ningun acuerdo", "no logramos un acuerdo",
                "no quiso conciliar", "no quiso llegar a un acuerdo", "no asistio a la audiencia", "no asistio a la conciliacion",
-               "no fue a la audiencia", "no fue a la conciliacion", "no se presento", "no llego a la audiencia",
+               "no fue a la audiencia", "no fue a la conciliacion", "no se presento a la audiencia",
+               "no se presento a la conciliacion", "no se presento a la citacion", "no llego a la audiencia",
                "constancia de no acuerdo", "fracaso la conciliacion", "no se pudo conciliar", "no hubo conciliacion"]
 
 DICHO: dict[str, str] = {
@@ -36,9 +38,14 @@ DICHO: dict[str, str] = {
 }
 
 
+_PREGUNTA = ("que ", "como ", "cual ", "donde ", "cuando ", "por que ", "quien ", "puedo ", "debo ", "tengo que ")
+
+
 def detectar(texto: str) -> Etapa | None:
     t = norm(texto)
-    if any(f in t for f in SIN_ACUERDO):
+    if t.strip(" ¿").startswith(_PREGUNTA) or ("?" in texto and len(t) < 120 and "concili" not in t):
+        return None  # "¿qué dice la sentencia si no pago?" es una pregunta, no el avance del caso
+    if any(f in t for f in SIN_ACUERDO) or ("no se presento" in t and any(w in t for w in ("audiencia", "conciliacion", "citaron", "citacion"))):
         return "sin_acuerdo"
     if any(f in t for f in HUBO_ACUERDO) and any(f in t for f in INCUMPLE):
         return "acuerdo_incumplido"
@@ -69,6 +76,7 @@ def aplicar(store: LocalStore, d: RouteDecision, etapa: Etapa | None) -> RouteDe
     upd.primera_puerta = siguientes
     upd.otras_puertas = previas
     upd.paso_previo = None
+    upd.requisito_previo = ""  # ya no aplica "antes de demandar debes conciliar": se contradiría con la etapa
     upd.etapa = etapa
     if etapa == "acuerdo_incumplido":
         upd.conciliacion_previa = "No hace falta volver a conciliar: ya hay un acuerdo y no se está cumpliendo"

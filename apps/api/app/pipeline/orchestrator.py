@@ -118,6 +118,8 @@ async def gather_evidence(deps: Deps, ext: Extraction, relato: str) -> Evidence:
             ev.case = next((p for p in sorted(ev.procedures, key=lambda p: p.caso is None) if refine.verified(p)), None)
         if ev.case is None:
             ev.tipo = "mas_cercano"
+    if ext.submateria_id == "ASESORIA":
+        ev.tipo = "coincidencia"  # pidió ayuda gratuita y eso es lo que se le muestra: no es "lo más parecido a su caso"
     return ev
 
 
@@ -203,7 +205,9 @@ async def run_safe(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterato
 SALUDO_Q = "Cuéntame qué pasó: ¿con quién tienes el problema y qué te está afectando?"
 _RELLENO = set("""hola holi buenas buenos buen dia dias tardes noches saludos hey ey que tal como estas esta va
 gracias ok okay listo si no bueno prueba probando test hello hi alo aló ayuda ayudame necesito quiero una un pregunta
-consulta tengo me por favor porfa porfavor y a de la el""".split())
+consulta tengo me por favor porfa porfavor y a de la el ola holaa holaaa holaaaa buenass buenaas quiubo quibo qhubo q
+mas pues usted sumerce doctor doctora senor senora senorita asesoria abogado preguntica preguntita colaborar colaboran
+pueden puede ayudas ayudar ayudarme urgente problema duda""".split())
 
 
 def _sin_relato(relato: str) -> bool:
@@ -211,7 +215,7 @@ def _sin_relato(relato: str) -> bool:
     import unicodedata
     t = "".join(c for c in unicodedata.normalize("NFD", relato.lower()) if unicodedata.category(c) != "Mn")
     palabras = re.findall(r"[a-zñ]+", t)
-    return len(palabras) <= 6 and all(w in _RELLENO for w in palabras)
+    return len(palabras) <= 8 and all(w in _RELLENO for w in palabras)
 
 
 async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[BaseModel]:

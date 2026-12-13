@@ -23,8 +23,20 @@ FORBIDDEN_RE = re.compile(
     r"|\b(le|te) (conviene|recomiendo) (demandar|denunciar|aceptar|no aceptar|firmar|no firmar|ir a juicio)\b"
     r"|\bva a (ganar|perder)\b|\bno tiene caso\b|\btiene derecho a que\b"
     # el plazo de la persona no se calcula ni se afirma; el plazo general de la entidad sí se puede decir
-    r"|(^|\busted |\ble )(tiene|quedan?) (hasta |solo )?\d+ (dias|meses)( habiles| calendario)?\b")
+    r"|(^|\busted |\ble )(tiene|quedan?) (hasta |solo )?\d+ (dias|meses)( habiles| calendario)?\b"
+    # Palabras vetadas del producto: tampoco dentro de una negativa ("no puedo decirte si vas a ganar").
+    r"|\b(delitos?|ilegal(es|mente)?|estafas?|estafad[oa]s?|culpables?|culpa)\b"
+    r"|\b(vas|va|van) a (ganar|perder)\b|\b(tienes|tiene|tienen) (toda )?la razon\b|\b(te|le|les) deben\b"
+    r"|\blo (mas )?seguro es\b|\bes seguro que\b|\b(seguro|seguramente) (vas|va) a\b"
+    # calificar lo que pasó ("eso no es legal", "sí es legal", "está permitido")
+    r"|\b(es|seria|fue|no es|si es|esta) (algo )?(legal|permitido|prohibido|justo|injusto)\b")
+SENTENCIA_RE = re.compile(r"\b(t|c|su|sl|stc|stl)[\s-]?(\d{2,4})\s*(?:de|/|del)\s*(\d{2,4})\b", re.I)
 SHORT_LINE_RE = re.compile(r"\b(?:linea|línea)\s+(\d{3})\b", re.I)
+
+
+def _sentencias(text: str) -> set[tuple[str, str]]:
+    """("t", "409") para "T-409 de 2026", "T-409/26" o "sentencia T 409 de 2026"."""
+    return {(m.group(1).lower(), m.group(2).lstrip("0")) for m in SENTENCIA_RE.finditer(text)}
 
 
 def _norm_keys(text: str) -> set[tuple[str, str, str]]:
@@ -62,6 +74,8 @@ def allowed_refs(card: RouteCard) -> tuple[set[tuple[str, str, str]], set[str]]:
 def verify_sentence(sentence: str, card: RouteCard) -> bool:
     if FORBIDDEN_RE.search(norm(sentence)):
         return False
+    if not _sentencias(sentence) <= _sentencias(card.model_dump_json()):
+        return False  # una sentencia que no viene de la tarjeta (jurisprudencia o fuentes) puede ser inventada
     norms, phones = allowed_refs(card)
     if not _norm_keys(sentence) <= norms:
         return False
