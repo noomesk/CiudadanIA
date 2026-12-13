@@ -1,0 +1,3812 @@
+[
+ {
+  "id": "FAM01",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Cuota de alimentos",
+  "frase_ciudadana": "El papá de mi hijo no me da la cuota",
+  "senales": [
+   "no me da la cuota",
+   "no pasa plata para el niño",
+   "no responde por los hijos",
+   "quiero que le suban la cuota",
+   "fijar la cuota",
+   "no le da nada a la niña",
+   "dejó de pagar lo que acordamos"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "hay golpes, amenazas o humillaciones en la familia"
+   },
+   {
+    "id": "FAM02",
+    "si": "lo principal es con quién vive el niño o las visitas"
+   },
+   {
+    "id": "FAM07",
+    "si": "el papá no ha reconocido al niño"
+   }
+  ],
+  "pregunta": "¿Ya hay una cuota fijada en un acta de conciliación o en una sentencia?"
+ },
+ {
+  "id": "FAM02",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Custodia y visitas",
+  "frase_ciudadana": "No me dejan ver a mi hijo",
+  "senales": [
+   "no me dejan ver a mis hijos",
+   "quién se queda con los niños",
+   "horario de visitas",
+   "se llevó al niño",
+   "quiero la custodia",
+   "no me devuelve a la niña"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "hay golpes o amenazas entre la pareja o hacia el niño"
+   },
+   {
+    "id": "FAM08",
+    "si": "el niño está en riesgo o abandonado"
+   },
+   {
+    "id": "FAM01",
+    "si": "lo que falta es la plata para el niño"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "FAM03",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Violencia en la familia",
+  "frase_ciudadana": "Mi pareja me pega y me amenaza",
+  "senales": [
+   "me pega",
+   "me amenaza",
+   "me humilla",
+   "me grita y no me deja salir",
+   "un familiar me maltrata",
+   "me empuja",
+   "me rompe las cosas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN02",
+    "si": "quien agrede no es de la familia ni del hogar"
+   },
+   {
+    "id": "PEN03",
+    "si": "hay violencia sexual"
+   },
+   {
+    "id": "FAM08",
+    "si": "el niño está en riesgo por fuera del hogar"
+   }
+  ],
+  "pregunta": "¿Estás en peligro en este momento?"
+ },
+ {
+  "id": "FAM04",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Separación y divorcio",
+  "frase_ciudadana": "Mi esposo y yo nos queremos divorciar",
+  "senales": [
+   "nos queremos divorciar",
+   "quiero el divorcio",
+   "nos vamos a separar",
+   "repartir lo del matrimonio",
+   "él no quiere firmar el divorcio",
+   "separación de bienes"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM05",
+    "si": "no se casaron: vivían en unión libre"
+   },
+   {
+    "id": "FAM03",
+    "si": "hay golpes o amenazas"
+   },
+   {
+    "id": "FAM01",
+    "si": "lo urgente es la cuota de los hijos"
+   }
+  ],
+  "pregunta": "¿Los dos están de acuerdo en divorciarse y en cómo quedan hijos y bienes?"
+ },
+ {
+  "id": "FAM05",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Unión marital de hecho",
+  "frase_ciudadana": "Vivimos juntos años y nos separamos",
+  "senales": [
+   "vivimos en unión libre",
+   "nos separamos y no quiere repartir",
+   "quiero que reconozcan la unión",
+   "repartir lo que compramos",
+   "compañero permanente",
+   "no nos casamos"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM04",
+    "si": "hubo matrimonio civil o religioso"
+   },
+   {
+    "id": "FAM06",
+    "si": "la pareja murió y hay que repartir la herencia"
+   },
+   {
+    "id": "FAM03",
+    "si": "hay golpes o amenazas"
+   }
+  ],
+  "pregunta": "¿Los dos están de acuerdo en declarar o terminar la unión y repartir los bienes?"
+ },
+ {
+  "id": "FAM06",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Herencias y sucesiones",
+  "frase_ciudadana": "Murió mi papá y hay que repartir la casa",
+  "senales": [
+   "murió y hay que repartir",
+   "la herencia",
+   "hacer la sucesión",
+   "los hermanos no se ponen de acuerdo",
+   "dejó una casa",
+   "no hay testamento"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM05",
+    "si": "se trata de reconocer una unión libre con la persona que murió"
+   },
+   {
+    "id": "SSO03",
+    "si": "lo que se reclama es una pensión"
+   },
+   {
+    "id": "CIV06",
+    "si": "el problema es quién es dueño de un inmueble sin herencia de por medio"
+   }
+  ],
+  "pregunta": "¿Todos los herederos están de acuerdo en cómo repartir?"
+ },
+ {
+  "id": "FAM07",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Paternidad y filiación",
+  "frase_ciudadana": "El papá no quiere reconocer al niño",
+  "senales": [
+   "no quiere reconocer al niño",
+   "prueba de ADN",
+   "no es mi hijo",
+   "no lo quiere registrar",
+   "dice que no es el papá",
+   "quiero saber quién es el papá"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM01",
+    "si": "el papá ya reconoció al niño y lo que falta es la cuota"
+   },
+   {
+    "id": "ADM03",
+    "si": "el problema es solo el registro civil"
+   },
+   {
+    "id": "FAM02",
+    "si": "lo que se discute es con quién vive el niño"
+   }
+  ],
+  "pregunta": "¿Quieres que se reconozca a un hijo o discutir una paternidad ya registrada?"
+ },
+ {
+  "id": "FAM08",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Niños en riesgo",
+  "frase_ciudadana": "A un niño del barrio lo tienen abandonado",
+  "senales": [
+   "un niño está abandonado",
+   "le pegan a un niño",
+   "un niño trabaja en la calle",
+   "lo dejan solo todo el día",
+   "no va al colegio",
+   "anda con gente peligrosa"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "el maltrato ocurre dentro de tu propio hogar y quieres una medida de protección"
+   },
+   {
+    "id": "FAM02",
+    "si": "lo que se discute es con quién vive el niño"
+   },
+   {
+    "id": "PEN03",
+    "si": "hay violencia sexual contra el niño"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "FAM09",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Persona mayor en abandono o maltrato",
+  "frase_ciudadana": "Mi mamá mayor está abandonada por sus hijos",
+  "senales": [
+   "está abandonado",
+   "los hijos no responden por el abuelo",
+   "a mi mamá mayor la maltratan",
+   "le quitan la pensión",
+   "no le dan para la comida",
+   "lo tienen encerrado"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO03",
+    "si": "lo que se reclama es la pensión ante el fondo"
+   },
+   {
+    "id": "FAM10",
+    "si": "se necesita apoyo para firmar o hacer trámites"
+   },
+   {
+    "id": "FAM03",
+    "si": "la persona mayor es la pareja de quien agrede"
+   }
+  ],
+  "pregunta": "¿Lo que pasa es maltrato, o falta de apoyo económico de la familia?"
+ },
+ {
+  "id": "FAM10",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Apoyos para persona con discapacidad",
+  "frase_ciudadana": "Mi hijo con discapacidad necesita ayuda para firmar",
+  "senales": [
+   "necesita ayuda para firmar",
+   "interdicción",
+   "cumplió 18 y tiene discapacidad",
+   "en el banco no lo dejan solo",
+   "quiero ser su apoyo",
+   "no puede hacer los trámites solo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM09",
+    "si": "hay maltrato o abandono de una persona mayor"
+   },
+   {
+    "id": "SSO01",
+    "si": "lo que se niega es un servicio de salud"
+   },
+   {
+    "id": "CON01",
+    "si": "hay un trato distinto por la discapacidad"
+   }
+  ],
+  "pregunta": "¿La persona puede expresar lo que quiere, de alguna forma?"
+ },
+ {
+  "id": "VIC01",
+  "tipo": "normal",
+  "rama": "VIC",
+  "nombre": "Registro como víctima",
+  "frase_ciudadana": "Me desplazaron y no sé cómo registrarme",
+  "senales": [
+   "me desplazaron",
+   "nunca declaré",
+   "registrarme como víctima",
+   "me tocó salir de la vereda",
+   "los armados",
+   "registro único de víctimas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC02",
+    "si": "ya está en el registro y reclama la ayuda o la reparación"
+   },
+   {
+    "id": "VIC04",
+    "si": "hay amenazas actuales"
+   },
+   {
+    "id": "AGR01",
+    "si": "lo que se busca es recuperar la tierra"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "VIC02",
+  "tipo": "normal",
+  "rama": "VIC",
+  "nombre": "Ayuda, reparación e indemnización",
+  "frase_ciudadana": "Estoy en el registro y no me han pagado",
+  "senales": [
+   "estoy en el RUV",
+   "no me han pagado la indemnización",
+   "ayuda humanitaria",
+   "la Unidad no me responde",
+   "reparación",
+   "inscrito como víctima"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC01",
+    "si": "todavía no ha declarado ni está en el registro"
+   },
+   {
+    "id": "ADM01",
+    "si": "la entidad que no responde no es la Unidad para las Víctimas"
+   },
+   {
+    "id": "AGR01",
+    "si": "lo que se busca es la tierra"
+   }
+  ],
+  "pregunta": "¿Ya estás incluido en el Registro Único de Víctimas?"
+ },
+ {
+  "id": "VIC03",
+  "tipo": "normal",
+  "rama": "VIC",
+  "nombre": "Desaparición",
+  "frase_ciudadana": "Mi familiar está desaparecido",
+  "senales": [
+   "está desaparecido",
+   "no volvió",
+   "se lo llevaron",
+   "no sabemos nada de él",
+   "búsqueda urgente",
+   "no contesta desde hace días"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC01",
+    "si": "lo que se busca es el registro como víctima"
+   },
+   {
+    "id": "PEN06",
+    "si": "la persona fue capturada por la autoridad"
+   },
+   {
+    "id": "FAM08",
+    "si": "es un niño que se fue de la casa y está en riesgo"
+   }
+  ],
+  "pregunta": "¿La desaparición tiene relación con el conflicto armado?"
+ },
+ {
+  "id": "VIC04",
+  "tipo": "normal",
+  "rama": "VIC",
+  "nombre": "Amenazas a líderes",
+  "frase_ciudadana": "Soy líder social y me amenazaron",
+  "senales": [
+   "soy líder social",
+   "me amenazaron",
+   "me llegó un panfleto",
+   "presidente de la junta",
+   "defensora de derechos humanos",
+   "me van a matar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN02",
+    "si": "la amenaza no tiene relación con un rol de liderazgo"
+   },
+   {
+    "id": "VIC01",
+    "si": "lo que busca es declarar un hecho ya ocurrido"
+   },
+   {
+    "id": "FAM03",
+    "si": "quien amenaza es de la familia"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "AGR01",
+  "tipo": "normal",
+  "rama": "AGR",
+  "nombre": "Despojo y restitución",
+  "frase_ciudadana": "Me quitaron la tierra por el conflicto",
+  "senales": [
+   "me quitaron la tierra",
+   "me tocó dejar la finca",
+   "los armados se quedaron con el predio",
+   "me hicieron vender a las malas",
+   "restitución de tierras",
+   "tierra abandonada por la violencia"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "AGR02",
+    "si": "no hubo conflicto armado y lo que falta son papeles"
+   },
+   {
+    "id": "VIC01",
+    "si": "lo que busca es el registro como víctima"
+   },
+   {
+    "id": "AGR03",
+    "si": "el problema es un camino o un lindero con el vecino"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "AGR02",
+  "tipo": "normal",
+  "rama": "AGR",
+  "nombre": "Títulos y baldíos",
+  "frase_ciudadana": "No tengo papeles de mi finca",
+  "senales": [
+   "no tengo papeles de la finca",
+   "quiero que me adjudiquen el baldío",
+   "titular el predio",
+   "nunca tuvo escritura",
+   "formalizar la tierra",
+   "trabajo la tierra hace años"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "AGR01",
+    "si": "la tierra se perdió por el conflicto armado"
+   },
+   {
+    "id": "CIV06",
+    "si": "el lote es urbano"
+   },
+   {
+    "id": "AGR03",
+    "si": "el problema es un camino, el agua o un lindero"
+   }
+  ],
+  "pregunta": "¿Tu predio está en una zona donde la ANT adelanta formalización?"
+ },
+ {
+  "id": "AGR03",
+  "tipo": "normal",
+  "rama": "AGR",
+  "nombre": "Linderos y servidumbres rurales",
+  "frase_ciudadana": "El vecino de la finca me cerró el camino",
+  "senales": [
+   "me cerró el camino",
+   "me tapó el agua",
+   "corrió la cerca",
+   "servidumbre de paso",
+   "el lindero de la finca",
+   "no me deja pasar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL02",
+    "si": "el predio es urbano"
+   },
+   {
+    "id": "POL04",
+    "si": "es una construcción del vecino en la ciudad"
+   },
+   {
+    "id": "AGR01",
+    "si": "el vecino se quedó con la tierra por el conflicto"
+   }
+  ],
+  "pregunta": "¿Quieres que se proteja ya el paso o el agua, o que un juez defina la servidumbre?"
+ },
+ {
+  "id": "PNT01",
+  "tipo": "normal",
+  "rama": "PNT",
+  "nombre": "Derechos de la persona presa",
+  "frase_ciudadana": "Mi familiar en la cárcel no recibe atención",
+  "senales": [
+   "está preso",
+   "en la cárcel no lo atienden",
+   "libertad condicional",
+   "redención de pena",
+   "no lo llevan al médico",
+   "el patio está lleno"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN06",
+    "si": "la persona acaba de ser capturada o está siendo investigada"
+   },
+   {
+    "id": "SSO01",
+    "si": "la persona no está presa y le niegan salud"
+   },
+   {
+    "id": "ADM05",
+    "si": "la queja es contra un funcionario por su conducta"
+   }
+  ],
+  "pregunta": "¿Lo que pides tiene que ver con la pena o la libertad, o con el trato en la cárcel?"
+ },
+ {
+  "id": "LAB01",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Despido, liquidación y sueldo",
+  "frase_ciudadana": "Me echaron y no me pagaron la liquidación",
+  "senales": [
+   "me echaron y no me pagaron",
+   "no me han dado la liquidación",
+   "no me pagan el sueldo",
+   "no me pagaron la prima",
+   "no me pagaron las vacaciones",
+   "renuncié y no me liquidan",
+   "me sacaron del trabajo sin pagarme"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB05",
+    "si": "la despidieron estando embarazada, enferma, con discapacidad o con fuero sindical"
+   },
+   {
+    "id": "LAB02",
+    "si": "lo central es maltrato, humillación o presión para que renuncie"
+   },
+   {
+    "id": "SSO04",
+    "si": "lo que no le pagan son incapacidades"
+   }
+  ],
+  "pregunta": "¿Han pasado ya más de 3 años desde que debían pagarte?"
+ },
+ {
+  "id": "LAB02",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Acoso laboral",
+  "frase_ciudadana": "Mi jefe me humilla y me presiona para que renuncie",
+  "senales": [
+   "mi jefe me humilla",
+   "me gritan delante de todos",
+   "me cargan de trabajo para que renuncie",
+   "me hacen la vida imposible en el trabajo",
+   "me ridiculizan en la oficina",
+   "me amenazan con echarme",
+   "me aíslan en el trabajo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN03",
+    "si": "hay contacto sexual o agresión física"
+   },
+   {
+    "id": "CON01",
+    "si": "el trato se da por su color, origen, orientación o discapacidad"
+   },
+   {
+    "id": "LAB01",
+    "si": "lo que reclama es el pago tras el despido"
+   }
+  ],
+  "pregunta": "¿Trabajas para una entidad pública (eres servidor público)?"
+ },
+ {
+  "id": "LAB03",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Contrato y afiliación del trabajador",
+  "frase_ciudadana": "Trabajo sin contrato y no me afilian a salud ni pensión",
+  "senales": [
+   "trabajo sin contrato",
+   "no me afilian a salud",
+   "no me pagan pensión",
+   "no me pagan horas extra",
+   "me tienen sin seguridad social",
+   "trabajo los domingos y no me los pagan",
+   "me pagan menos del mínimo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB01",
+    "si": "ya terminó el trabajo y lo que reclama es la liquidación"
+   },
+   {
+    "id": "SSO02",
+    "si": "no tiene EPS pero no trabaja con un empleador"
+   },
+   {
+    "id": "LAB04",
+    "si": "tuvo un accidente en el trabajo sin ARL"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "LAB04",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Accidente o enfermedad de trabajo",
+  "frase_ciudadana": "Me accidenté trabajando y la ARL no me responde",
+  "senales": [
+   "me accidenté trabajando",
+   "la ARL no me responde",
+   "me enfermé por el trabajo",
+   "me caí en la obra",
+   "la ARL dice que no es laboral",
+   "no estoy de acuerdo con la calificación de origen"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO05",
+    "si": "lo único que discute es el porcentaje de pérdida de capacidad, no el accidente"
+   },
+   {
+    "id": "SSO04",
+    "si": "solo le falta el pago de la incapacidad"
+   },
+   {
+    "id": "PEN07",
+    "si": "fue un accidente de tránsito fuera del trabajo con heridos"
+   }
+  ],
+  "pregunta": "¿Ya te calificaron el origen o el porcentaje y no estás de acuerdo?"
+ },
+ {
+  "id": "LAB05",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Estabilidad reforzada",
+  "frase_ciudadana": "Me echaron estando embarazada",
+  "senales": [
+   "me echaron embarazada",
+   "me echaron por estar enferma",
+   "me despidieron estando incapacitado",
+   "me echaron por estar en el sindicato",
+   "me sacaron cuando iba a pensionarme",
+   "me echaron por mi discapacidad"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB01",
+    "si": "no había embarazo, enfermedad, discapacidad ni fuero y solo reclama la liquidación"
+   },
+   {
+    "id": "LAB02",
+    "si": "sigue trabajando y lo que hay es maltrato"
+   }
+  ],
+  "pregunta": "¿Quedaste sin atención en salud o sin ingresos para lo básico?"
+ },
+ {
+  "id": "SSO01",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Servicios de salud negados o demorados",
+  "frase_ciudadana": "La EPS no me autoriza un medicamento",
+  "senales": [
+   "la EPS no me autoriza",
+   "no me dan la cita",
+   "no hay agenda",
+   "me niegan la cirugía",
+   "no me entregan el medicamento",
+   "la EPS no autoriza el traslado",
+   "no me dan las terapias"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO02",
+    "si": "no tiene EPS o lo desafiliaron"
+   },
+   {
+    "id": "SSO06",
+    "si": "lo que hubo fue un error en la atención y quiere reclamar"
+   },
+   {
+    "id": "SSO04",
+    "si": "lo que no le pagan es una incapacidad"
+   }
+  ],
+  "pregunta": "¿Hay riesgo para la vida o la salud si esperas?"
+ },
+ {
+  "id": "SSO02",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Afiliación y Sisbén",
+  "frase_ciudadana": "Me desafiliaron de la EPS y no sé qué hacer",
+  "senales": [
+   "no tengo EPS",
+   "me desafiliaron",
+   "me sacaron del Sisbén",
+   "el puntaje del Sisbén está mal",
+   "me aparece en otra EPS",
+   "no me quieren afiliar",
+   "me bajaron de grupo en el Sisbén"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO01",
+    "si": "sí tiene EPS pero le niegan un servicio"
+   },
+   {
+    "id": "LAB03",
+    "si": "el empleador no lo afilia"
+   }
+  ],
+  "pregunta": "¿Tu problema es el puntaje o la encuesta del Sisbén?"
+ },
+ {
+  "id": "SSO03",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Pensión",
+  "frase_ciudadana": "Me negaron la pensión y Colpensiones no responde",
+  "senales": [
+   "me negaron la pensión",
+   "Colpensiones no responde",
+   "pensión de sobreviviente",
+   "me faltan semanas",
+   "el fondo no me contesta",
+   "no me reconocen la pensión de mi esposo",
+   "quiero pensionarme y no sé cómo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO05",
+    "si": "lo que discute es el porcentaje de invalidez"
+   },
+   {
+    "id": "LAB03",
+    "si": "el problema es que el empleador no cotizó y sigue trabajando ahí"
+   }
+  ],
+  "pregunta": "¿Tu pensión es con Colpensiones o con un fondo privado?"
+ },
+ {
+  "id": "SSO04",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Incapacidades",
+  "frase_ciudadana": "No me pagan las incapacidades",
+  "senales": [
+   "no me pagan la incapacidad",
+   "la EPS no reconoce la incapacidad",
+   "el patrón no me paga los días incapacitado",
+   "me descontaron los días de incapacidad",
+   "la incapacidad no me la quieren pagar",
+   "soy independiente y no me pagan la incapacidad"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB04",
+    "si": "la incapacidad viene de un accidente de trabajo y la ARL no responde"
+   },
+   {
+    "id": "LAB05",
+    "si": "lo echaron estando incapacitado"
+   }
+  ],
+  "pregunta": "¿Trabajas con un empleador o eres independiente?"
+ },
+ {
+  "id": "SSO05",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Calificación de invalidez",
+  "frase_ciudadana": "No estoy de acuerdo con mi porcentaje de pérdida de capacidad",
+  "senales": [
+   "no estoy de acuerdo con el porcentaje",
+   "me calificaron muy bajo",
+   "la junta de calificación",
+   "pérdida de capacidad laboral",
+   "el dictamen de invalidez",
+   "quiero apelar la calificación"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB04",
+    "si": "todavía no hay calificación y reclama las prestaciones del accidente"
+   },
+   {
+    "id": "SSO03",
+    "si": "ya tiene el dictamen y lo que reclama es la pensión de invalidez"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "SSO06",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Daño en la atención en salud",
+  "frase_ciudadana": "Operaron mal a mi papá y quiero reclamar",
+  "senales": [
+   "operaron mal",
+   "un error médico",
+   "le dejaron algo adentro",
+   "por mala atención se murió",
+   "quedó peor después de la cirugía",
+   "quiero demandar al hospital",
+   "negligencia en la clínica"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO01",
+    "si": "lo que necesita es que le presten un servicio negado ahora"
+   },
+   {
+    "id": "SSO05",
+    "si": "discute un porcentaje de pérdida de capacidad"
+   }
+  ],
+  "pregunta": "¿La atención fue en un hospital público o en una clínica privada?"
+ },
+ {
+  "id": "SPD01",
+  "tipo": "normal",
+  "rama": "SPD",
+  "nombre": "Factura alta",
+  "frase_ciudadana": "Me llegó la factura del agua muy cara",
+  "senales": [
+   "la factura llegó muy cara",
+   "me cobraron de más en la luz",
+   "el recibo del agua vino altísimo",
+   "me cobran una revisión que no hicieron",
+   "el gas llegó carísimo",
+   "me facturaron un consumo que no es"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SPD02",
+    "si": "ya le cortaron el servicio o falla seguido"
+   },
+   {
+    "id": "COM03",
+    "si": "es del celular, internet o televisión"
+   },
+   {
+    "id": "SPD03",
+    "si": "lo que reclama es el estrato"
+   }
+  ],
+  "pregunta": "¿La factura que reclamas tiene más de 5 meses?"
+ },
+ {
+  "id": "SPD02",
+  "tipo": "normal",
+  "rama": "SPD",
+  "nombre": "Corte o mala calidad",
+  "frase_ciudadana": "Me cortaron el agua y no me la reconectan",
+  "senales": [
+   "me cortaron el agua",
+   "me cortaron la luz",
+   "la luz se va a cada rato",
+   "el agua llega sucia",
+   "no me reconectan el servicio",
+   "me suspendieron el gas",
+   "se me dañaron los aparatos por un bajón de luz"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SPD01",
+    "si": "lo único que discute es el valor de la factura"
+   },
+   {
+    "id": "COM03",
+    "si": "es internet, celular o televisión"
+   },
+   {
+    "id": "CON03",
+    "si": "la falla afecta a todo el barrio y es un problema colectivo"
+   }
+  ],
+  "pregunta": "¿El corte pone en riesgo la vida o la salud de alguien en la casa?"
+ },
+ {
+  "id": "SPD03",
+  "tipo": "normal",
+  "rama": "SPD",
+  "nombre": "Estrato y conexión",
+  "frase_ciudadana": "Me subieron el estrato y no estoy de acuerdo",
+  "senales": [
+   "me subieron el estrato",
+   "el estrato está mal",
+   "no me quieren conectar el servicio",
+   "no me ponen el contador",
+   "la casa nueva no tiene luz y no la conectan",
+   "me cambiaron de estrato sin avisar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SPD01",
+    "si": "discute el valor cobrado y no el estrato"
+   },
+   {
+    "id": "SPD02",
+    "si": "ya tenía el servicio y se lo cortaron"
+   }
+  ],
+  "pregunta": "¿Tu reclamo es por el estrato?"
+ },
+ {
+  "id": "CON01",
+  "tipo": "normal",
+  "rama": "CON",
+  "nombre": "Discriminación",
+  "frase_ciudadana": "Me discriminaron por mi color de piel",
+  "senales": [
+   "no me dejaron entrar por ser venezolano",
+   "me discriminaron por mi color",
+   "por ser gay no me atendieron",
+   "me trataron mal por mi discapacidad",
+   "me negaron el servicio por ser indígena",
+   "me sacaron del local por ser trans"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB02",
+    "si": "pasa en el trabajo y es hostigamiento continuado"
+   },
+   {
+    "id": "PEN04",
+    "si": "son insultos o publicaciones que dañan su honra"
+   },
+   {
+    "id": "PEN02",
+    "si": "hubo golpes"
+   }
+  ],
+  "pregunta": "¿La situación sigue pasando y necesitas que se detenga ya?"
+ },
+ {
+  "id": "CON02",
+  "tipo": "normal",
+  "rama": "CON",
+  "nombre": "Derecho fundamental en riesgo",
+  "frase_ciudadana": "Nadie me responde y necesito que protejan mi derecho ya",
+  "senales": [
+   "me están vulnerando un derecho",
+   "es urgente y nadie responde",
+   "necesito poner una tutela",
+   "no me contestan el derecho de petición",
+   "quiero que retiren una publicación",
+   "me van a dejar sin lo básico"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO01",
+    "si": "es un servicio de salud negado por la EPS"
+   },
+   {
+    "id": "CON03",
+    "si": "afecta a todo el barrio y no a una persona"
+   },
+   {
+    "id": "CON01",
+    "si": "el trato se da por su color, origen u orientación"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "CON03",
+  "tipo": "normal",
+  "rama": "CON",
+  "nombre": "Derechos colectivos del barrio",
+  "frase_ciudadana": "Están contaminando el barrio y nadie hace nada",
+  "senales": [
+   "están contaminando el barrio",
+   "el parque está abandonado",
+   "el caño huele horrible",
+   "riesgo para todos",
+   "botan basura en la quebrada",
+   "el puente peatonal se va a caer",
+   "la fábrica echa humo a todo el barrio"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "es ruido de un vecino puntual"
+   },
+   {
+    "id": "CON02",
+    "si": "el daño es solo a una persona"
+   },
+   {
+    "id": "SPD02",
+    "si": "es una falla del servicio en su casa"
+   }
+  ],
+  "pregunta": "¿Hay un peligro inminente de un daño que no se pueda reparar?"
+ },
+ {
+  "id": "CIV01",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Arriendo",
+  "frase_ciudadana": "El dueño no me devuelve el depósito del arriendo",
+  "senales": [
+   "no me devuelve el depósito",
+   "el inquilino no me paga",
+   "me quieren sacar de la casa arrendada",
+   "me subió el arriendo",
+   "no paga el arriendo y no se va",
+   "el dueño me cambió el candado",
+   "contrato de arrendamiento"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "quien te saca de la casa es tu pareja o un familiar"
+   },
+   {
+    "id": "LAB01",
+    "si": "te sacaron del trabajo y no de la vivienda"
+   },
+   {
+    "id": "CIV08",
+    "si": "ya te notificaron una demanda del juzgado"
+   }
+  ],
+  "pregunta": "¿Qué buscas con el arriendo?"
+ },
+ {
+  "id": "CIV02",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Me deben plata",
+  "frase_ciudadana": "Le presté plata a alguien y no me la quiere devolver",
+  "senales": [
+   "me deben plata",
+   "no me quiere pagar",
+   "le presté plata",
+   "trabajo hecho y no pagado",
+   "me firmó una letra",
+   "pagaré",
+   "no me devuelve el préstamo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM01",
+    "si": "la plata es la cuota de los hijos"
+   },
+   {
+    "id": "LAB01",
+    "si": "lo que no te pagan es un sueldo o una liquidación"
+   },
+   {
+    "id": "CIV03",
+    "si": "eres tú quien ya no puede pagar sus deudas"
+   }
+  ],
+  "pregunta": "¿Qué tienes para probar la deuda?"
+ },
+ {
+  "id": "CIV03",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "No puedo pagar mis deudas",
+  "frase_ciudadana": "Debo en varios bancos y ya no puedo pagarle a nadie",
+  "senales": [
+   "ya no puedo pagar",
+   "debo en varios bancos",
+   "me llaman a cobrar todo el día",
+   "tarjetas atrasadas",
+   "quiero organizar mis deudas",
+   "insolvencia",
+   "estoy ahogado en deudas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV08",
+    "si": "ya te llegó una demanda por una deuda"
+   },
+   {
+    "id": "COM02",
+    "si": "es un cobro puntual del banco que no reconoces"
+   },
+   {
+    "id": "COM04",
+    "si": "lo que te preocupa es un reporte en centrales de riesgo"
+   }
+  ],
+  "pregunta": "¿Tienes un negocio inscrito como comerciante?"
+ },
+ {
+  "id": "CIV04",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Contratos y servicios entre particulares",
+  "frase_ciudadana": "El maestro de obra me dejó el trabajo mal hecho",
+  "senales": [
+   "no cumplió lo pactado",
+   "el maestro de obra",
+   "obra mal hecha",
+   "le compré a un particular",
+   "le pagué y no hizo el trabajo",
+   "quedamos en algo y no cumplió"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM01",
+    "si": "quien te vendió o te prestó el servicio es un comerciante o empresa"
+   },
+   {
+    "id": "CIV02",
+    "si": "solo reclamas una suma de dinero prestada"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "CIV05",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Daños causados por otro",
+  "frase_ciudadana": "Me chocaron la moto y el otro no quiere pagar",
+  "senales": [
+   "me chocaron",
+   "solo fueron daños",
+   "el vecino me dañó la pared",
+   "humedad del vecino",
+   "me rompió",
+   "no quiere pagar el arreglo",
+   "me rayó el carro"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN07",
+    "si": "en el choque hubo personas heridas"
+   },
+   {
+    "id": "POL04",
+    "si": "el daño viene de una construcción del vecino en curso"
+   },
+   {
+    "id": "POL01",
+    "si": "el problema es ruido o mascotas"
+   }
+  ],
+  "pregunta": "¿El daño fue en un choque de tránsito?"
+ },
+ {
+  "id": "CIV06",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Propiedad de un inmueble urbano",
+  "frase_ciudadana": "Vivo hace años en la casa y no tengo escrituras",
+  "senales": [
+   "no tengo escritura",
+   "quiero la casa por prescripción",
+   "vivo hace muchos años en la casa",
+   "dividir la casa entre hermanos",
+   "la casa está a nombre de otro",
+   "quiero que me reconozcan como dueño"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "AGR02",
+    "si": "el predio es rural"
+   },
+   {
+    "id": "POL02",
+    "si": "alguien está invadiendo o perturbando tu posesión"
+   },
+   {
+    "id": "FAM06",
+    "si": "la casa era de alguien que murió y no se ha hecho la sucesión"
+   }
+  ],
+  "pregunta": "¿Qué buscas con el inmueble?"
+ },
+ {
+  "id": "CIV07",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Propiedad horizontal",
+  "frase_ciudadana": "La administración del conjunto me puso una multa injusta",
+  "senales": [
+   "la administración del conjunto",
+   "el consejo no rinde cuentas",
+   "me pusieron una multa en el conjunto",
+   "acta de la asamblea",
+   "cuota de administración",
+   "el administrador del edificio"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "el problema es ruido o mascotas"
+   },
+   {
+    "id": "CIV05",
+    "si": "un vecino te causó un daño, como una humedad"
+   },
+   {
+    "id": "POL04",
+    "si": "un vecino está construyendo y te afecta"
+   }
+  ],
+  "pregunta": "¿Quieres cuestionar una decisión o acta de la asamblea?"
+ },
+ {
+  "id": "CIV08",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Me llegó una demanda",
+  "frase_ciudadana": "Me llegó una notificación de un juzgado por una deuda",
+  "senales": [
+   "me llegó una demanda",
+   "notificación de un juzgado",
+   "me están demandando",
+   "auto admisorio",
+   "mandamiento de pago",
+   "tengo pocos días para contestar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV03",
+    "si": "aún no te demandan y ya no puedes pagar tus deudas"
+   },
+   {
+    "id": "PEN06",
+    "si": "lo que te llegó es de la Fiscalía o un juzgado penal"
+   },
+   {
+    "id": "FAM04",
+    "si": "es una demanda de divorcio o de familia"
+   }
+  ],
+  "pregunta": "¿La demanda es por no pagar el arriendo?"
+ },
+ {
+  "id": "COM01",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Garantía y compras",
+  "frase_ciudadana": "Compré algo que salió malo y no me responden la garantía",
+  "senales": [
+   "compré algo que salió malo",
+   "no me responden la garantía",
+   "compra por internet",
+   "me arrepentí de la compra",
+   "el almacén dice que es mal uso",
+   "el taller me lo dejó peor"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV04",
+    "si": "le compraste a una persona que no es comerciante"
+   },
+   {
+    "id": "COM05",
+    "si": "te cobraron una compra que no hiciste"
+   },
+   {
+    "id": "SPD01",
+    "si": "es la factura del agua, la luz o el gas"
+   }
+  ],
+  "pregunta": "¿Ya le reclamaste al vendedor y no te resolvió en 15 días hábiles?"
+ },
+ {
+  "id": "COM02",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Bancos, créditos y seguros",
+  "frase_ciudadana": "El banco me cobró algo que yo no autoricé",
+  "senales": [
+   "el banco me cobró de más",
+   "cuota de manejo",
+   "me cobraron un seguro que no firmé",
+   "la aseguradora no quiere pagar",
+   "problema con el crédito",
+   "intereses muy altos",
+   "el banco no me responde"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM05",
+    "si": "hay movimientos o compras que tú no hiciste"
+   },
+   {
+    "id": "CIV03",
+    "si": "ya no puedes pagar varias deudas"
+   },
+   {
+    "id": "COM04",
+    "si": "lo que te afecta es un reporte en centrales de riesgo"
+   }
+  ],
+  "pregunta": "¿Ya presentaste el reclamo directo a la entidad?"
+ },
+ {
+  "id": "COM03",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Celular, internet y televisión",
+  "frase_ciudadana": "La empresa de celular me cobra algo que no pedí",
+  "senales": [
+   "la empresa de celular",
+   "me cobran un plan que cancelé",
+   "me cortaron el internet",
+   "me cambiaron el plan",
+   "el operador no me responde",
+   "la televisión por cable"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SPD02",
+    "si": "lo cortado es agua, luz o gas"
+   },
+   {
+    "id": "COM04",
+    "si": "solo te preocupa un reporte en centrales de riesgo"
+   },
+   {
+    "id": "COM05",
+    "si": "alguien sacó una línea a tu nombre o usó tu cuenta"
+   }
+  ],
+  "pregunta": "¿Ya presentaste la queja (PQR) al operador?"
+ },
+ {
+  "id": "COM04",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Datos personales y centrales de riesgo",
+  "frase_ciudadana": "Me reportaron en Datacrédito sin avisarme",
+  "senales": [
+   "me reportaron en datacrédito",
+   "centrales de riesgo",
+   "usan mis datos sin permiso",
+   "no me avisaron antes del reporte",
+   "ya pagué y sigo reportado",
+   "me llaman de empresas que no conozco"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN05",
+    "si": "alguien se hizo pasar por ti para sacar créditos"
+   },
+   {
+    "id": "COM02",
+    "si": "lo que reclamas es un cobro del banco, no el reporte"
+   },
+   {
+    "id": "COM03",
+    "si": "el reporte viene de un plan de celular que ya cancelaste"
+   }
+  ],
+  "pregunta": "¿Ya reclamaste por escrito a quien te reportó o a la central de riesgo?"
+ },
+ {
+  "id": "COM05",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Fraude en cuenta o tarjeta",
+  "frase_ciudadana": "Me sacaron plata de la cuenta por internet",
+  "senales": [
+   "me sacaron plata de la cuenta",
+   "una compra que no hice",
+   "me hackearon la cuenta",
+   "transferencia que no hice",
+   "me llamaron del supuesto banco",
+   "di un código y me vaciaron la cuenta"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN01",
+    "si": "te quitaron la plata en persona"
+   },
+   {
+    "id": "COM02",
+    "si": "es un cobro del banco que no autorizaste, no un movimiento de terceros"
+   },
+   {
+    "id": "PEN05",
+    "si": "te suplantaron para abrir productos a tu nombre"
+   }
+  ],
+  "pregunta": "¿Hiciste tú la transferencia porque alguien te engañó?"
+ },
+ {
+  "id": "COM06",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Negocio propio",
+  "frase_ciudadana": "Un cliente no me paga una factura de mi negocio",
+  "senales": [
+   "problema con mi socio",
+   "cheque sin fondos",
+   "un cliente no me paga la factura",
+   "mi negocio",
+   "un proveedor no me cumplió",
+   "pagaré de un cliente"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV03",
+    "si": "tu negocio es pequeño y ya no puedes pagar tus deudas"
+   },
+   {
+    "id": "CIV02",
+    "si": "la deuda no viene de tu negocio"
+   },
+   {
+    "id": "LAB01",
+    "si": "eres trabajador y no socio"
+   }
+  ],
+  "pregunta": "¿Lo que quieres es cobrar un cheque, una factura o un pagaré?"
+ },
+ {
+  "id": "AMB01",
+  "tipo": "normal",
+  "rama": "AMB",
+  "nombre": "Daño ambiental",
+  "frase_ciudadana": "Están contaminando el río de la vereda",
+  "senales": [
+   "están talando",
+   "contaminan el río",
+   "quemas cerca de la casa",
+   "minería en el río",
+   "botan escombros al humedal",
+   "olores de la fábrica",
+   "rellenando el humedal"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "es ruido de un vecino"
+   },
+   {
+    "id": "CON03",
+    "si": "es un problema del barrio que no es ambiental, como andenes o parques"
+   },
+   {
+    "id": "POL05",
+    "si": "el problema son animales de un vecino"
+   }
+  ],
+  "pregunta": "¿Ya pusiste la queja ante la autoridad ambiental y no actuó?"
+ },
+ {
+  "id": "PEN01",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Robo y engaño para sacar plata",
+  "frase_ciudadana": "Me robaron el celular y no sé qué hacer",
+  "senales": [
+   "me robaron",
+   "me atracaron",
+   "me raparon el celular",
+   "me tumbaron la plata",
+   "me cosquillaron la billetera",
+   "pagué y nunca llegó",
+   "me engañaron para que consignara"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM05",
+    "si": "la plata salió de una cuenta o tarjeta bancaria sin autorización"
+   },
+   {
+    "id": "PEN02",
+    "si": "además hubo golpes, heridas o amenazas contra la persona"
+   },
+   {
+    "id": "CIV04",
+    "si": "es una compra entre particulares que salió mal, sin engaño desde el inicio"
+   }
+  ],
+  "pregunta": "¿Usaron violencia o amenazas para quitarte las cosas?"
+ },
+ {
+  "id": "PEN02",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Amenazas y lesiones",
+  "frase_ciudadana": "Un man me amenazó y me pegó en la calle",
+  "senales": [
+   "me amenazaron",
+   "me pegaron en la calle",
+   "me cascaron",
+   "me dijo que me iba a matar",
+   "me rompieron la cara",
+   "me mandan mensajes amenazantes",
+   "me chuzaron"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "quien agrede o amenaza es la pareja, expareja o alguien de la familia"
+   },
+   {
+    "id": "POL06",
+    "si": "es una pelea en la cuadra sin heridas ni amenazas concretas"
+   },
+   {
+    "id": "PEN03",
+    "si": "hay contacto o violencia de tipo sexual"
+   }
+  ],
+  "pregunta": "¿Lo que pasó fue sobre todo una amenaza, o hubo golpes con lesiones?"
+ },
+ {
+  "id": "PEN03",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Violencia sexual",
+  "frase_ciudadana": "Me obligaron a algo sexual y no sé a dónde ir",
+  "senales": [
+   "me tocaron sin permiso",
+   "me obligaron a tener relaciones",
+   "me violaron",
+   "le hicieron algo sexual a mi hija",
+   "un señor le muestra cosas sexuales al niño",
+   "me drogaron y no recuerdo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "hay violencia en la familia sin contenido sexual"
+   },
+   {
+    "id": "ADM08",
+    "si": "es matoneo escolar sin contenido sexual"
+   },
+   {
+    "id": "PEN02",
+    "si": "hubo golpes o amenazas sin contenido sexual"
+   }
+  ],
+  "pregunta": "¿La persona afectada es menor de 18 años?"
+ },
+ {
+  "id": "PEN04",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Injuria y calumnia",
+  "frase_ciudadana": "Están diciendo mentiras de mí en el barrio y en redes",
+  "senales": [
+   "me están difamando",
+   "dicen mentiras de mí",
+   "me sacaron en Facebook diciendo que soy ladrón",
+   "me están quemando en redes",
+   "me echaron el agua sucia",
+   "regaron un chisme sobre mí"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CON02",
+    "si": "lo único que se busca es que retiren la publicación de internet"
+   },
+   {
+    "id": "PEN02",
+    "si": "además de lo que dicen, hay amenazas"
+   },
+   {
+    "id": "PEN05",
+    "si": "crearon un perfil falso con tu nombre o fotos"
+   }
+  ],
+  "pregunta": "¿Lo que más buscas es que retiren o corrijan una publicación?"
+ },
+ {
+  "id": "PEN05",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Acceso a cuentas y suplantación",
+  "frase_ciudadana": "Me hackearon el WhatsApp y piden plata en mi nombre",
+  "senales": [
+   "me hackearon la cuenta",
+   "me robaron el Facebook",
+   "abrieron un crédito a mi nombre",
+   "me suplantan en redes",
+   "me reportaron por una deuda que no es mía",
+   "se metieron a mi correo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM05",
+    "si": "sacaron plata de tu cuenta o tarjeta bancaria"
+   },
+   {
+    "id": "PEN04",
+    "si": "lo que hay es gente diciendo mentiras de ti"
+   },
+   {
+    "id": "PEN01",
+    "si": "te engañaron para que pagaras por algo que no existía"
+   }
+  ],
+  "pregunta": "¿Usaron tu identidad para sacar créditos o pedir plata?"
+ },
+ {
+  "id": "PEN06",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Me investigan o me capturaron",
+  "frase_ciudadana": "Capturaron a mi hijo y no tenemos abogado",
+  "senales": [
+   "capturaron a mi hijo",
+   "me citó la Fiscalía",
+   "me llegó una citación como indiciado",
+   "me van a imputar",
+   "tengo audiencia y no tengo abogado",
+   "se llevaron a mi esposo detenido"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN01",
+    "si": "la persona es quien sufrió el hurto y quiere denunciar"
+   },
+   {
+    "id": "CON02",
+    "si": "la persona ya está presa y reclama por sus condiciones de reclusión"
+   },
+   {
+    "id": "ADM05",
+    "si": "quiere quejarse del trato de un policía en la captura"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "PEN07",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Choque con heridos",
+  "frase_ciudadana": "Me atropelló una moto y quedé herido",
+  "senales": [
+   "me atropellaron",
+   "choque con heridos",
+   "me tumbó una moto",
+   "me estrellaron y quedé en el hospital",
+   "el carro se voló el semáforo y me pegó",
+   "murió mi papá en un accidente"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV05",
+    "si": "en el choque solo hubo daños a los vehículos, sin heridos"
+   },
+   {
+    "id": "LAB04",
+    "si": "el accidente ocurrió trabajando"
+   },
+   {
+    "id": "ADM02",
+    "si": "lo que llegó es un comparendo por el accidente"
+   }
+  ],
+  "pregunta": "¿Alguna persona murió por el accidente?"
+ },
+ {
+  "id": "POL01",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Ruido, mascotas y basuras",
+  "frase_ciudadana": "El vecino pone música a todo volumen toda la noche",
+  "senales": [
+   "el vecino pone música a todo volumen",
+   "no dejan dormir con la bulla",
+   "el perro del vecino ladra toda la noche",
+   "dejan la popó del perro en la entrada",
+   "tiran la basura en la esquina",
+   "rumba hasta la madrugada",
+   "el bafle a todo timbal"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV07",
+    "si": "es un problema de administración o cuotas del conjunto"
+   },
+   {
+    "id": "POL05",
+    "si": "el animal está siendo maltratado o es de una raza que ataca"
+   },
+   {
+    "id": "CIV05",
+    "si": "el vecino te causó un daño, como una humedad"
+   }
+  ],
+  "pregunta": "¿Pasa dentro de tu mismo edificio o conjunto?"
+ },
+ {
+  "id": "POL02",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Perturbación de la posesión",
+  "frase_ciudadana": "El vecino se metió a mi lote y corrió la cerca",
+  "senales": [
+   "el vecino se metió en mi lote",
+   "me corrió la cerca",
+   "me tapó el camino",
+   "invadieron el lote",
+   "me cerraron el paso a la finca",
+   "se metieron unos a vivir en el terreno"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV06",
+    "si": "la discusión es quién es el dueño o hay que hacer escrituras"
+   },
+   {
+    "id": "AGR02",
+    "si": "es un baldío rural sin títulos"
+   },
+   {
+    "id": "POL04",
+    "si": "el problema es una construcción del vecino que afecta tu casa"
+   }
+  ],
+  "pregunta": "¿Han pasado más de 4 meses desde que empezó la ocupación o el daño?"
+ },
+ {
+  "id": "POL03",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Espacio público y obras",
+  "frase_ciudadana": "Invadieron el andén y no deja pasar a nadie",
+  "senales": [
+   "invadieron el andén",
+   "cerraron el parque",
+   "hay un hueco enorme en la calle",
+   "un negocio se tomó la acera",
+   "la obra de la alcaldía no avanza",
+   "parquean motos en el andén"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM06",
+    "si": "la obra o el hueco causó un daño a una persona o a su casa"
+   },
+   {
+    "id": "POL04",
+    "si": "es una construcción privada de un vecino"
+   },
+   {
+    "id": "AMB01",
+    "si": "hay un daño ambiental, como tala o contaminación"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "POL04",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Construcciones del vecino",
+  "frase_ciudadana": "El vecino construye un piso más sin licencia",
+  "senales": [
+   "el vecino construye sin licencia",
+   "la obra me tapó la luz",
+   "la obra del lado me agrietó la pared",
+   "están echando plancha sin permiso",
+   "el vecino levantó un muro en el patio",
+   "la construcción me llena de polvo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL03",
+    "si": "la obra es pública o está en el andén o el parque"
+   },
+   {
+    "id": "CIV05",
+    "si": "solo quieres que te paguen un daño ya hecho"
+   },
+   {
+    "id": "POL02",
+    "si": "el vecino se metió en tu terreno"
+   }
+  ],
+  "pregunta": "¿La obra ya causó daños en tu casa?"
+ },
+ {
+  "id": "POL05",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Animales",
+  "frase_ciudadana": "El vecino le pega al perro y lo tiene amarrado sin comida",
+  "senales": [
+   "maltratan a un animal",
+   "le pegan al perro",
+   "tienen al perro amarrado sin agua",
+   "perro peligroso sin bozal",
+   "envenenaron a los gatos",
+   "abandonaron un caballo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "el problema es el ruido o la suciedad de la mascota"
+   },
+   {
+    "id": "PEN02",
+    "si": "un perro mordió a una persona y hubo lesiones"
+   },
+   {
+    "id": "AMB01",
+    "si": "se trata de fauna silvestre o tráfico de animales"
+   }
+  ],
+  "pregunta": "¿El animal está siendo maltratado o está en peligro?"
+ },
+ {
+  "id": "POL06",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Riñas y seguridad del barrio",
+  "frase_ciudadana": "Todas las noches hay peleas en la esquina",
+  "senales": [
+   "peleas en la cuadra",
+   "consumen vicio en el parque",
+   "una gallera de peleas",
+   "se agarran a piedra",
+   "los muchachos sacan cuchillo",
+   "problemas de convivencia en el barrio"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN02",
+    "si": "a una persona concreta la golpearon o amenazaron"
+   },
+   {
+    "id": "POL01",
+    "si": "el problema es ruido o basura"
+   },
+   {
+    "id": "FAM03",
+    "si": "la pelea es dentro de la familia"
+   }
+  ],
+  "pregunta": "¿Alguna persona resultó herida?"
+ },
+ {
+  "id": "ADM01",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Entidad que no responde o negó algo",
+  "frase_ciudadana": "Mandé un derecho de petición y no me responden",
+  "senales": [
+   "no me responden el derecho de petición",
+   "la alcaldía no contesta",
+   "me negaron la solicitud",
+   "radiqué hace meses y nada",
+   "me respondieron cualquier cosa",
+   "la entidad me dijo que no",
+   "no me dan copia de mis documentos"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM07",
+    "si": "lo negado es un subsidio o programa social"
+   },
+   {
+    "id": "SSO01",
+    "si": "es la EPS la que no responde o niega un servicio de salud"
+   },
+   {
+    "id": "SPD02",
+    "si": "es la empresa de agua, luz o gas"
+   }
+  ],
+  "pregunta": "¿La entidad ya te respondió negando lo que pediste?"
+ },
+ {
+  "id": "ADM02",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Comparendos, multas e impuestos",
+  "frase_ciudadana": "Me llegó una fotomulta de un carro que ya vendí",
+  "senales": [
+   "me llegó una fotomulta",
+   "me pusieron un comparendo injusto",
+   "me cobran un impuesto que no debo",
+   "me cobran el predial dos veces",
+   "me sacaron un parte de tránsito",
+   "me embargaron por una multa"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN07",
+    "si": "el comparendo es por un choque donde hubo heridos"
+   },
+   {
+    "id": "ADM01",
+    "si": "la entidad no responde una petición de otro tema"
+   },
+   {
+    "id": "COM04",
+    "si": "el cobro es de un banco o una empresa privada"
+   }
+  ],
+  "pregunta": "¿Es un comparendo de tránsito o un cobro de impuestos?"
+ },
+ {
+  "id": "ADM03",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Identidad y registro civil",
+  "frase_ciudadana": "Mi registro civil tiene el apellido mal escrito",
+  "senales": [
+   "mi registro civil tiene un error",
+   "me escribieron mal el apellido",
+   "la cédula tiene la fecha mal",
+   "no tengo registro civil",
+   "en el registro aparece otro papá",
+   "no me sale en la registraduría"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM06",
+    "si": "lo que se busca es reconocer o impugnar la paternidad"
+   },
+   {
+    "id": "ADM04",
+    "si": "la persona es migrante y necesita su documento migratorio"
+   },
+   {
+    "id": "ADM01",
+    "si": "la registraduría no responde una petición"
+   }
+  ],
+  "pregunta": "¿El error es de escritura (una letra, un número) o cambia datos como quiénes son tus padres?"
+ },
+ {
+  "id": "ADM04",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Migrantes",
+  "frase_ciudadana": "Soy venezolano y no tengo papeles para trabajar",
+  "senales": [
+   "soy venezolano y no tengo papeles",
+   "el PPT se me venció",
+   "quiero la nacionalidad para mi hijo",
+   "no me dan el permiso",
+   "estoy irregular",
+   "mi hijo nació aquí y no lo registran"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM03",
+    "si": "la persona es colombiana con un error en su registro"
+   },
+   {
+    "id": "LAB01",
+    "si": "el problema es que no le pagan el trabajo"
+   },
+   {
+    "id": "SSO01",
+    "si": "le niegan un servicio de salud"
+   }
+  ],
+  "pregunta": "¿Es para registrar a un hijo o hija nacido en Colombia?"
+ },
+ {
+  "id": "ADM05",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Queja contra un servidor público",
+  "frase_ciudadana": "Un funcionario de la alcaldía me trató mal y no me atendió",
+  "senales": [
+   "un funcionario me trató mal",
+   "un policía me quitó la mercancía",
+   "me pidieron plata para hacer el trámite",
+   "el funcionario no me quiso atender",
+   "quiero poner una queja contra un empleado público",
+   "el inspector se perdió el expediente"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM01",
+    "si": "lo que buscas es que respondan tu solicitud, no quejarte de la persona"
+   },
+   {
+    "id": "PEN06",
+    "si": "es una captura y necesitas defensor"
+   },
+   {
+    "id": "CON01",
+    "si": "el trato fue por tu origen, género u orientación"
+   }
+  ],
+  "pregunta": "¿El servidor te pidió plata o hizo algo que quieras denunciar en la Fiscalía?"
+ },
+ {
+  "id": "ADM06",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Daño causado por el Estado",
+  "frase_ciudadana": "La obra de la alcaldía me agrietó la casa",
+  "senales": [
+   "una obra pública me dañó la casa",
+   "el hueco de la calle me tumbó de la moto",
+   "un error de la entidad me causó un perjuicio",
+   "el árbol del parque cayó sobre mi carro",
+   "en el hospital público me dejaron una secuela",
+   "la inundación fue por el canal sin limpiar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL03",
+    "si": "solo quieres que arreglen el hueco o despejen el espacio, sin reclamar un daño"
+   },
+   {
+    "id": "POL04",
+    "si": "la obra es de un vecino particular"
+   },
+   {
+    "id": "SSO01",
+    "si": "lo que necesitas ahora es el servicio de salud"
+   }
+  ],
+  "pregunta": null
+ },
+ {
+  "id": "ADM07",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Subsidios y programas sociales",
+  "frase_ciudadana": "Me sacaron de Renta Ciudadana sin explicación",
+  "senales": [
+   "me sacaron de Renta Ciudadana",
+   "no me llega Colombia Mayor",
+   "me quitaron el subsidio",
+   "no me pagan el bono",
+   "me bajaron el puntaje del Sisbén y perdí el apoyo",
+   "me suspendieron el programa"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM01",
+    "si": "es otra solicitud a una entidad, no un programa social"
+   },
+   {
+    "id": "SSO03",
+    "si": "es una pensión, no un subsidio"
+   },
+   {
+    "id": "VIC02",
+    "si": "es la ayuda o indemnización para víctimas del conflicto"
+   }
+  ],
+  "pregunta": "¿Te retiraron con una carta o decisión escrita?"
+ },
+ {
+  "id": "ADM08",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Colegio y matoneo",
+  "frase_ciudadana": "A mi hijo le hacen matoneo en el colegio y nadie hace nada",
+  "senales": [
+   "a mi hijo le hacen matoneo",
+   "le hacen bullying a la niña",
+   "el rector no hace nada",
+   "no me dan cupo en el colegio",
+   "le pegan en el recreo",
+   "lo molestan por redes los compañeros"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN03",
+    "si": "hay contacto o violencia de tipo sexual"
+   },
+   {
+    "id": "FAM03",
+    "si": "la violencia contra el niño viene de la familia"
+   },
+   {
+    "id": "ADM01",
+    "si": "solo es un trámite del colegio sin respuesta, sin matoneo"
+   }
+  ],
+  "pregunta": "¿Hubo golpes, amenazas o algo de tipo sexual contra el niño o la niña?"
+ },
+ {
+  "id": "FX01",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Matrimonio: separación de hecho",
+  "frase_ciudadana": "Llevamos años separados pero seguimos casados, ¿eso ya es estar divorciados?",
+  "senales": [
+   "casados por lo civil",
+   "se fue de la casa",
+   "nunca firmamos nada",
+   "comprar apartamento",
+   "casados por notaría",
+   "cada quien por su lado"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX02",
+    "si": "terminar el matrimonio, y estamos de acuerdo"
+   },
+   {
+    "id": "FX04",
+    "si": "terminar el matrimonio, sin acuerdo"
+   },
+   {
+    "id": "FX07",
+    "si": "vivir aparte con efectos, sin divorcio"
+   }
+  ],
+  "pregunta": "¿Qué quieres: terminar el matrimonio, vivir aparte con efectos legales sin divorciarte, o solo repartir los bienes?"
+ },
+ {
+  "id": "FX02",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Matrimonio: divorcio de mutuo acuerdo sin hijos menores",
+  "frase_ciudadana": "Los dos queremos divorciarnos y no tenemos hijos menores de edad",
+  "senales": [
+   "no tenemos hijos",
+   "nos casamos",
+   "no tuvimos hijos",
+   "divorciarnos en buenos términos",
+   "repartir carro",
+   "divorciar por las buenas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX04",
+    "si": "no"
+   }
+  ],
+  "pregunta": "¿Están de acuerdo en todo, incluidos bienes y alimentos?"
+ },
+ {
+  "id": "FX03",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Matrimonio: divorcio de mutuo acuerdo con hijos menores",
+  "frase_ciudadana": "Nos vamos a divorciar de común acuerdo pero tenemos dos niños pequeños",
+  "senales": [
+   "divorciar de acuerdo",
+   "nos queremos divorciar",
+   "los niños se quedan conmigo",
+   "da 600 mil",
+   "los ve cada quince días",
+   "de acuerdo en divorciarnos"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX24",
+    "si": "no"
+   }
+  ],
+  "pregunta": "¿Ya están de acuerdo en cuota, custodia y visitas?"
+ },
+ {
+  "id": "FX04",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Matrimonio: divorcio sin acuerdo (unilateral)",
+  "frase_ciudadana": "Quiero divorciarme y mi esposa no quiere firmar nada",
+  "senales": [
+   "me quiero divorciar",
+   "no quiere el divorcio",
+   "ella no quiere firmar",
+   "no hay violencia",
+   "no me quiere dar el divorcio",
+   "casados quince años"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX05",
+    "si": "sí"
+   }
+  ],
+  "pregunta": "¿Hubo violencia de tu pareja contra ti o los hijos?"
+ },
+ {
+  "id": "FX05",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Matrimonio: divorcio con violencia intrafamiliar",
+  "frase_ciudadana": "Me quiero divorciar porque mi esposo me pega y me amenaza",
+  "senales": [
+   "mi esposo me pega",
+   "me quiero divorciar",
+   "miedo a conciliar",
+   "marido borracho afuera",
+   "va a entrar",
+   "estoy con los niños"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Hay riesgo ahora para tu vida o la de los niños?"
+ },
+ {
+  "id": "FX06",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Matrimonio religioso: cesación de efectos civiles o nulidad religiosa",
+  "frase_ciudadana": "Me casé por la iglesia, ¿me divorcio en notaría o en la parroquia?",
+  "senales": [
+   "casé por la iglesia",
+   "anular el matrimonio",
+   "volverme a casar por la iglesia",
+   "casamos por la iglesia",
+   "nos queremos divorciar",
+   "con el cura o abogado"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX02",
+    "si": "los efectos civiles (estado civil y bienes)"
+   }
+  ],
+  "pregunta": "¿Qué quieres terminar: los efectos civiles (estado civil, bienes) o el vínculo ante tu iglesia?"
+ },
+ {
+  "id": "FX07",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Matrimonio: separación de cuerpos de mutuo acuerdo",
+  "frase_ciudadana": "Queremos vivir aparte sin divorciarnos, por la religión y por los niños",
+  "senales": [
+   "de acuerdo",
+   "separación de cuerpos",
+   "vivir separados un tiempo",
+   "sin divorciarnos",
+   "por escrito",
+   "no seguir bajo el mismo techo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX08",
+    "si": "no"
+   }
+  ],
+  "pregunta": "¿Están de acuerdo los dos?"
+ },
+ {
+  "id": "FX08",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Matrimonio: separación de bienes o de cuerpos sin acuerdo",
+  "frase_ciudadana": "Mi esposo está gastando todo lo nuestro y no me quiero divorciar",
+  "senales": [
+   "separación de bienes",
+   "separar los bienes",
+   "sin divorciarme",
+   "él no quiere",
+   "vendiendo las cosas",
+   "sin preguntarme"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX05",
+    "si": "sí"
+   }
+  ],
+  "pregunta": "¿Hay violencia de tu pareja contra ti o tus hijos?"
+ },
+ {
+  "id": "FX09",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Bienes del matrimonio: repartir con acuerdo (liquidación)",
+  "frase_ciudadana": "Ya nos divorciamos y estamos de acuerdo en cómo repartir la casa",
+  "senales": [
+   "de acuerdo",
+   "liquidar sociedad conyugal",
+   "nos divorciamos en notaría",
+   "no repartimos",
+   "una casa",
+   "divorciados"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX10",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Hay casa, lote o carro?"
+ },
+ {
+  "id": "FX10",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Bienes del matrimonio: repartir sin acuerdo después de divorcio judicial",
+  "frase_ciudadana": "El juez nos divorció pero mi ex no quiere repartir los bienes",
+  "senales": [
+   "el juez nos divorció",
+   "dos semanas",
+   "no quiere repartir la casa",
+   "salió la sentencia",
+   "no quiere partir nada",
+   "todo es de ella"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX09",
+    "si": "fue en notaría"
+   }
+  ],
+  "pregunta": "¿El divorcio o la separación lo decretó un juez?"
+ },
+ {
+  "id": "FX11",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Vivienda familiar: afectación y patrimonio de familia",
+  "frase_ciudadana": "La casa está a mi nombre y no puedo venderla sin firma de mi ex",
+  "senales": [
+   "afectación a vivienda familiar",
+   "vivienda familiar",
+   "vender",
+   "no firma",
+   "ya nos separamos",
+   "de acuerdo en quitarlo"
+  ],
+  "no_confundir_con": [],
+  "pregunta": "¿El otro está de acuerdo en levantar la afectación?"
+ },
+ {
+  "id": "FX12",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Deudas después de la separación",
+  "frase_ciudadana": "Mi ex sacó créditos cuando vivíamos juntos y ahora me cobran a mí",
+  "senales": [
+   "crédito del carro",
+   "a nombre de los dos",
+   "no paga",
+   "el banco me llama",
+   "embalada",
+   "sacó tarjetas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV02",
+    "si": "me cobra otra persona"
+   }
+  ],
+  "pregunta": "¿Lo que necesitas es repartir las deudas con tu ex o responderle a quien te cobra?"
+ },
+ {
+  "id": "FX13",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "El otro cónyuge desapareció o no sé dónde vive",
+  "frase_ciudadana": "Mi esposo se fue hace años y no sé dónde está, ¿cómo me divorcio?",
+  "senales": [
+   "se fue hace ocho años",
+   "no sé dónde vive",
+   "divorciarme",
+   "se esfumó",
+   "nadie sabe",
+   "sigo casada en el papel"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX14",
+    "si": "sí, en el exterior"
+   },
+   {
+    "id": "FX04",
+    "si": "sí, en colombia"
+   }
+  ],
+  "pregunta": "¿Sabes en qué país o ciudad vive?"
+ },
+ {
+  "id": "FX14",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "El otro cónyuge vive en el exterior",
+  "frase_ciudadana": "Mi esposa vive en España y los dos queremos el divorcio",
+  "senales": [
+   "vive en Estados Unidos",
+   "los dos queremos",
+   "no tenemos hijos",
+   "tiene que venir",
+   "se fue pa Chile",
+   "queremos el divorcio"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX04",
+    "si": "no"
+   },
+   {
+    "id": "FX13",
+    "si": "no sé su dirección"
+   }
+  ],
+  "pregunta": "¿Están de acuerdo?"
+ },
+ {
+  "id": "FX15",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Unión marital de hecho: declararla con acuerdo",
+  "frase_ciudadana": "Vivimos juntos hace 5 años y queremos que conste que somos compañeros",
+  "senales": [
+   "nueve años viviendo juntos",
+   "sin casarnos",
+   "reconocida la unión",
+   "mi compañero",
+   "veinte años",
+   "papel de la unión libre"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX16",
+    "si": "no, o ya nos separamos"
+   }
+  ],
+  "pregunta": "¿Los dos están de acuerdo en declarar la unión?"
+ },
+ {
+  "id": "FX16",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Unión marital de hecho: separación sin acuerdo y bienes (plazo de 1 año)",
+  "frase_ciudadana": "Vivimos juntos 8 años sin casarnos, nos separamos y no quiere repartir",
+  "senales": [
+   "no quiere repartir",
+   "once años",
+   "casa a nombre de él",
+   "hace cuatro meses",
+   "dice que es suya",
+   "doce años"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX17",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   },
+   {
+    "id": "FAM03",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Hace cuánto se separaron?"
+ },
+ {
+  "id": "FX17",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Unión marital de hecho de menos de 2 años",
+  "frase_ciudadana": "Vivimos juntos año y medio, ¿tengo derecho a la mitad de lo que compramos?",
+  "senales": [
+   "viví un año",
+   "un año y medio",
+   "compramos entre los dos",
+   "se quedó con todo",
+   "arrejuntados ocho meses",
+   "puse plata"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX16",
+    "si": "sí"
+   }
+  ],
+  "pregunta": "¿Convivieron 2 años o más?"
+ },
+ {
+  "id": "FX18",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Unión marital de hecho: uno sigue casado con otra persona",
+  "frase_ciudadana": "Mi compañero nunca se divorció de su esposa, ¿igual tengo derechos?",
+  "senales": [
+   "nunca se divorció",
+   "diez años",
+   "seguía casado con otra",
+   "la casa",
+   "todavía está casado",
+   "separados de hecho"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX15",
+    "si": "sí"
+   }
+  ],
+  "pregunta": "¿La sociedad conyugal del matrimonio anterior ya se disolvió (por divorcio, separación de bienes o de cuerpos)?"
+ },
+ {
+  "id": "FX19",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Parejas del mismo sexo",
+  "frase_ciudadana": "Somos dos mujeres, vivimos juntas 6 años y nos vamos a separar",
+  "senales": [
+   "dos hombres",
+   "vivimos juntos seis años",
+   "declarar la unión",
+   "dos mujeres casadas",
+   "divorciarnos de acuerdo",
+   "no tenemos hijos"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX02",
+    "si": "casadas o casados"
+   },
+   {
+    "id": "FX15",
+    "si": "unión libre, y estamos de acuerdo"
+   },
+   {
+    "id": "FX16",
+    "si": "nos separamos sin acuerdo"
+   }
+  ],
+  "pregunta": "¿Están casadas o en unión libre?"
+ },
+ {
+  "id": "FX20",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Muerte de uno de los dos (compañero permanente o cónyuge)",
+  "frase_ciudadana": "Mi compañero murió, vivíamos juntos 15 años y sus hijos me quieren sacar",
+  "senales": [
+   "mi compañero murió",
+   "catorce años",
+   "a nombre de él",
+   "hijos repartiendo",
+   "se me murió el compañero",
+   "dieciséis años"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM06",
+    "si": "casados"
+   }
+  ],
+  "pregunta": "¿Estaban casados o en unión libre?"
+ },
+ {
+  "id": "FX21",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Nulidad del matrimonio civil",
+  "frase_ciudadana": "Me casaron sin saber que él ya estaba casado, quiero anular el matrimonio",
+  "senales": [
+   "casé por lo civil",
+   "ya estaba casado",
+   "sin valor",
+   "me casaron obligada",
+   "diecisiete",
+   "quiero que no valga"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FX06",
+    "si": "religioso"
+   }
+  ],
+  "pregunta": "¿El matrimonio fue civil o religioso?"
+ },
+ {
+  "id": "FX22",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Personas mayores que se separan",
+  "frase_ciudadana": "Tengo 72 años, mi esposo se fue y me dejó sin con qué vivir",
+  "senales": [
+   "71 años",
+   "se fue con otra",
+   "sin con qué vivir",
+   "tiene pensión",
+   "muy cuchos",
+   "nos separamos"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "sí"
+   }
+  ],
+  "pregunta": "¿Hay maltrato, abandono o violencia de un familiar?"
+ },
+ {
+  "id": "FX23",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Personas con discapacidad que se separan (Ley 1996 de 2019)",
+  "frase_ciudadana": "Mi esposa tiene una discapacidad intelectual y queremos divorciarnos, ¿quién firma por ella?",
+  "senales": [
+   "discapacidad intelectual",
+   "divorciarnos de acuerdo",
+   "no puede firmar",
+   "hijo con autismo",
+   "le quiere hacer firmar",
+   "no entiende"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM10",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿La persona puede expresar su voluntad, aunque sea con ayuda?"
+ },
+ {
+  "id": "FX24",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Hijos menores en la separación: cuota, custodia y visitas (quién concilia)",
+  "frase_ciudadana": "Nos separamos y no nos ponemos de acuerdo en con quién se quedan los niños",
+  "senales": [
+   "me separé",
+   "no da la cuota",
+   "cinco meses",
+   "no hay violencia",
+   "no me la quiere devolver",
+   "se la llevó en vacaciones"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "sí"
+   }
+  ],
+  "pregunta": "¿Hay violencia en la familia?"
+ },
+ {
+  "id": "FX25",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Dónde no hay juez de familia ni defensor de familia",
+  "frase_ciudadana": "En mi pueblo no hay juez de familia, ¿a dónde voy para el divorcio?",
+  "senales": [
+   "no hay juzgado de familia",
+   "no hay juez de familia",
+   "divorcio",
+   "cuota para mis hijos",
+   "ir a San Gil",
+   "no quiere"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM04",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Qué vas a pedir?"
+ },
+ {
+  "id": "CP01",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Violencia en la familia",
+  "frase_ciudadana": "Mi pareja me pegó anoche y me amenaza si lo denuncio",
+  "senales": [
+   "mi marido",
+   "me reventó la boca",
+   "si voy a la policía me va peor",
+   "el man con el que vivo",
+   "me cascó",
+   "no me deja salí"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN02",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Hay peligro ahora mismo?"
+ },
+ {
+  "id": "CP02",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Violencia en la familia",
+  "frase_ciudadana": "Mi esposo me grita y le pega a los niños cuando toma",
+  "senales": [
+   "mi marido",
+   "mi esposo",
+   "llega tomado",
+   "le ha dado con la correa",
+   "Bienestar o comisaría",
+   "se emborracha"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM08",
+    "si": "no"
+   }
+  ],
+  "pregunta": "¿El daño a los niños viene de alguien de la familia con quien viven?"
+ },
+ {
+  "id": "CP03",
+  "tipo": "compleja",
+  "rama": "PEN",
+  "nombre": "Violencia en la familia",
+  "frase_ciudadana": "Mi hija de 8 años me contó que el tío la toca",
+  "senales": [
+   "mi niña de 8 años",
+   "el tío la toca",
+   "pasó ayer",
+   "mi guagua de 10 años",
+   "le anduvo manoseando",
+   "me avisó hoy"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN03",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Pasó en las últimas 72 horas?"
+ },
+ {
+  "id": "CP04",
+  "tipo": "compleja",
+  "rama": "LAB",
+  "nombre": "Trabajo",
+  "frase_ciudadana": "Mi jefe me humilla delante de todos y me carga de trabajo",
+  "senales": [
+   "me humilla delante de todos",
+   "me carga de trabajo",
+   "empresa",
+   "supervisor",
+   "me tiene montada la perseguidora",
+   "me grita"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CP05",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Trabaja en una empresa privada o en una entidad pública?"
+ },
+ {
+  "id": "CP05",
+  "tipo": "compleja",
+  "rama": "LAB",
+  "nombre": "Trabajo",
+  "frase_ciudadana": "Mi jefe me hace propuestas sexuales y me toca sin permiso",
+  "senales": [
+   "me tocó",
+   "mi jefe",
+   "propuestas sexuales",
+   "el patrón",
+   "me anda echando los perros",
+   "me arrinconó"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CP04",
+    "si": "no, son gritos, humillaciones o cargas"
+   }
+  ],
+  "pregunta": "¿Hubo contacto físico, propuestas sexuales o presión sexual?"
+ },
+ {
+  "id": "CP06",
+  "tipo": "compleja",
+  "rama": "LAB",
+  "nombre": "Trabajo",
+  "frase_ciudadana": "Me echaron cuando le dije a mi jefe que estoy embarazada",
+  "senales": [
+   "me echaron",
+   "estoy embarazada",
+   "me terminaron el contrato",
+   "en embarazo",
+   "me sacaron del call center",
+   "esperando bebé"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB05",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Se quedó sin ningún ingreso y necesita el salario o la EPS ya?"
+ },
+ {
+  "id": "CP07",
+  "tipo": "compleja",
+  "rama": "LAB",
+  "nombre": "Trabajo",
+  "frase_ciudadana": "Me despidieron estando incapacitado por una operación de la columna",
+  "senales": [
+   "me despidieron",
+   "incapacitado",
+   "sigo en terapias",
+   "me sacaron",
+   "con la incapacidad",
+   "me echaron"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CP12",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Quedó sin salario ni EPS y en tratamiento?"
+ },
+ {
+  "id": "CP08",
+  "tipo": "compleja",
+  "rama": "LAB",
+  "nombre": "Trabajo",
+  "frase_ciudadana": "Trabajé un año sin contrato y no me pagaron prima ni liquidación",
+  "senales": [
+   "sin contrato",
+   "liquidación",
+   "no me pagaron prima",
+   "le camellé",
+   "pura palabra",
+   "no me debe ni un peso"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV04",
+    "si": "por obra con cuenta de cobro"
+   }
+  ],
+  "pregunta": "¿Tenías horario y jefe, o trabajabas por obra con cuenta de cobro?"
+ },
+ {
+  "id": "CP09",
+  "tipo": "compleja",
+  "rama": "LAB",
+  "nombre": "Trabajo",
+  "frase_ciudadana": "Me descuentan salud y pensión pero mi jefe no me tiene afiliado",
+  "senales": [
+   "me descuentan salud y pensión",
+   "no aparezco afiliado",
+   "dolor de pecho",
+   "en urgencias",
+   "no tengo EPS",
+   "me descuentan"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB03",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Necesita atención médica ya y no aparece afiliado?"
+ },
+ {
+  "id": "CP10",
+  "tipo": "compleja",
+  "rama": "LAB",
+  "nombre": "Trabajo",
+  "frase_ciudadana": "Me accidenté en la obra y la ARL dice que no fue laboral",
+  "senales": [
+   "me accidenté en la obra",
+   "la ARL dice que no fue laboral",
+   "me corté la mano",
+   "máquina en el taller",
+   "no sé si me tenían en ARL",
+   "me machuqué la mano"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB04",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿La empresa reportó el accidente y lo tenía afiliado a ARL?"
+ },
+ {
+  "id": "CP11",
+  "tipo": "compleja",
+  "rama": "SSO",
+  "nombre": "Salud",
+  "frase_ciudadana": "La EPS no me autoriza la cirugía que me mandó el médico",
+  "senales": [
+   "la EPS no me autoriza",
+   "la cirugía",
+   "hace dos meses",
+   "cáncer",
+   "no le entrega la quimio",
+   "no puede esperar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO01",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Hay riesgo para la vida o la demora le causa un daño grave?"
+ },
+ {
+  "id": "CP12",
+  "tipo": "compleja",
+  "rama": "SSO",
+  "nombre": "Salud",
+  "frase_ciudadana": "Llevo tres meses incapacitada y nadie me paga las incapacidades",
+  "senales": [
+   "tres meses incapacitada",
+   "nadie me paga",
+   "muchísimo tiempo incapacitado",
+   "nadie me responde",
+   "ya le consignó a la empresa",
+   "el patrón se hace el loco"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO04",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Cuántos días suma la incapacidad?"
+ },
+ {
+  "id": "CP13",
+  "tipo": "compleja",
+  "rama": "PEN",
+  "nombre": "Tránsito",
+  "frase_ciudadana": "Una moto me atropelló y el conductor no tenía SOAT",
+  "senales": [
+   "una moto me atropelló",
+   "no tenía SOAT",
+   "pierna fracturada",
+   "acabo de chocar",
+   "sangrando de la cabeza",
+   "me chocaron el carro"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV05",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿El vehículo tenía SOAT?"
+ },
+ {
+  "id": "CP14",
+  "tipo": "compleja",
+  "rama": "COM",
+  "nombre": "Consumidor",
+  "frase_ciudadana": "El celular nuevo se dañó al mes y la tienda no responde",
+  "senales": [
+   "se dañó al mes",
+   "la tienda no me responde",
+   "compré una nevera",
+   "se me tiró",
+   "me tienen de aquí para allá",
+   "que castiguen a esa tienda"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV04",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Quieres que te arreglen, cambien o devuelvan la plata, o solo que revisen a la empresa?"
+ },
+ {
+  "id": "CP15",
+  "tipo": "compleja",
+  "rama": "COM",
+  "nombre": "Consumidor financiero",
+  "frase_ciudadana": "Me vaciaron la cuenta de ahorros con transferencias que yo no hice",
+  "senales": [
+   "me vaciaron la cuenta",
+   "transferencias que yo no hice",
+   "ahorita",
+   "compras con mi tarjeta",
+   "que yo no estoy haciendo",
+   "me sacaron plata"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN01",
+    "si": "no, la entregué en persona"
+   }
+  ],
+  "pregunta": "¿La plata salió de su cuenta o tarjeta sin su autorización?"
+ },
+ {
+  "id": "CP16",
+  "tipo": "compleja",
+  "rama": "COM",
+  "nombre": "Consumidor financiero",
+  "frase_ciudadana": "Sacaron un crédito a mi nombre y ahora estoy reportado en Datacrédito",
+  "senales": [
+   "crédito a mi nombre",
+   "reportada en Datacrédito",
+   "deuda de un plan",
+   "nunca saqué",
+   "estoy reportado",
+   "aparesco reportado"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM04",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Quién lo reportó?"
+ },
+ {
+  "id": "CP17",
+  "tipo": "compleja",
+  "rama": "CIV",
+  "nombre": "Deudas",
+  "frase_ciudadana": "Pedí un gota a gota y ahora me amenazan si no pago",
+  "senales": [
+   "gota a gota",
+   "me amenazan si no pago",
+   "afuera de mi casa",
+   "préstamo diario",
+   "me queman el local",
+   "pagadiario"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV02",
+    "si": "no, es un préstamo entre conocidos"
+   }
+  ],
+  "pregunta": "¿Hay amenazas, intimidación o visitas para presionar el pago?"
+ },
+ {
+  "id": "CP18",
+  "tipo": "compleja",
+  "rama": "CIV",
+  "nombre": "Deudas",
+  "frase_ciudadana": "Ya no puedo pagar las tarjetas, el crédito y el carro",
+  "senales": [
+   "insolvencia",
+   "ya no puedo pagar",
+   "tarjetas",
+   "libranza",
+   "carro",
+   "hasta el cogote de deudas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV03",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Es persona natural no comerciante o pequeño comerciante con activos de menos de 1.000 salarios mínimos (sin contar vivienda familiar ni vehículo de trabajo)?"
+ },
+ {
+  "id": "CP19",
+  "tipo": "compleja",
+  "rama": "SPD",
+  "nombre": "Servicios públicos",
+  "frase_ciudadana": "Me llegó el recibo del agua tres veces más caro y me van a cortar",
+  "senales": [
+   "recibo del agua",
+   "tres veces más caro",
+   "me cortan",
+   "la luz me llegó en 600 mil",
+   "vivo sola con un abanico",
+   "cobro alto del gas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SPD02",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Hay niños, personas enfermas o mayores que dependen del servicio y ya lo cortaron?"
+ },
+ {
+  "id": "CP20",
+  "tipo": "compleja",
+  "rama": "CIV",
+  "nombre": "Vivienda",
+  "frase_ciudadana": "El dueño me cambió la chapa y sacó mis cosas porque le debo arriendo",
+  "senales": [
+   "me cambió la chapa",
+   "sacó mis cosas",
+   "le debo arriendo",
+   "nos está sacando a la fuerza",
+   "mis tres niños",
+   "no tenemos para dónde ir"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV08",
+    "si": "no, me llegó una demanda"
+   }
+  ],
+  "pregunta": "¿Ya lo sacaron o le cortaron servicios sin orden de un juez o autoridad?"
+ },
+ {
+  "id": "CP21",
+  "tipo": "compleja",
+  "rama": "CIV",
+  "nombre": "Vivienda",
+  "frase_ciudadana": "La administración del conjunto me cobra multas y me cortó el acceso al parqueadero",
+  "senales": [
+   "la administración del conjunto",
+   "multas",
+   "el parqueadero",
+   "Superintendencia de Industria y Comercio",
+   "el conjunto",
+   "multa por la mascota"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "no, es convivencia con un vecino"
+   }
+  ],
+  "pregunta": "¿Es por cuotas, multas, actas o decisiones de la asamblea?"
+ },
+ {
+  "id": "CP22",
+  "tipo": "compleja",
+  "rama": "POL",
+  "nombre": "Vivienda",
+  "frase_ciudadana": "La construcción de al lado me agrietó las paredes de la casa",
+  "senales": [
+   "la construcción de al lado",
+   "me agrietó las paredes",
+   "la obra del puente",
+   "se me están rajando",
+   "se está cayendo",
+   "excavación"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM06",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿La obra es de un vecino o empresa particular, o de una entidad pública o su contratista?"
+ },
+ {
+  "id": "CP23",
+  "tipo": "compleja",
+  "rama": "POL",
+  "nombre": "Convivencia",
+  "frase_ciudadana": "El vecino pone música a todo volumen todas las noches",
+  "senales": [
+   "el vecino",
+   "música a todo volumen",
+   "todas las noches",
+   "abrieron un bar",
+   "el ruido",
+   "hasta la madrugada"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   },
+   {
+    "id": "PEN02",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿El ruido viene de una vivienda o de un negocio (bar, taller, iglesia)?"
+ },
+ {
+  "id": "CP24",
+  "tipo": "compleja",
+  "rama": "ADM",
+  "nombre": "Estado",
+  "frase_ciudadana": "Mandé un derecho de petición a la alcaldía hace dos meses y nada",
+  "senales": [
+   "derecho de petición",
+   "hace dos meses",
+   "no me han contestado",
+   "me respondió que no",
+   "subsidio de vivienda",
+   "secretaría de salud"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM01",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿La entidad no respondió nada, o respondió negando?"
+ },
+ {
+  "id": "CP25",
+  "tipo": "compleja",
+  "rama": "ADM",
+  "nombre": "Estado",
+  "frase_ciudadana": "Me llegó una fotomulta de una ciudad donde no he estado",
+  "senales": [
+   "fotomulta",
+   "donde nunca he estado",
+   "comparendos",
+   "una moto que vendí",
+   "estaba en el taller",
+   "tengo la factura"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CP26",
+    "si": "sí"
+   }
+  ],
+  "pregunta": "¿Ya pasó el plazo para pedir audiencia y le llegó un mandamiento de pago o embargo?"
+ },
+ {
+  "id": "CP26",
+  "tipo": "compleja",
+  "rama": "ADM",
+  "nombre": "Estado",
+  "frase_ciudadana": "Me embargaron la cuenta por un impuesto predial que dicen que debo",
+  "senales": [
+   "me embargaron la cuenta",
+   "impuesto predial",
+   "de hace años",
+   "pensionado de 72 años",
+   "me embargaron la pensión",
+   "ya pagué"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM02",
+    "si": "no, solo discuto el impuesto liquidado"
+   }
+  ],
+  "pregunta": "¿Le notificaron un mandamiento de pago?"
+ },
+ {
+  "id": "CP27",
+  "tipo": "compleja",
+  "rama": "COM",
+  "nombre": "Consumidor financiero",
+  "frase_ciudadana": "La cobranza del banco me llama diez veces al día y a mi familia",
+  "senales": [
+   "la cobranza del banco",
+   "diez veces al día",
+   "a mi mamá y a mi jefe",
+   "empresa de cobranzas",
+   "11 de la noche",
+   "un almacén"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CP17",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿El acreedor es un banco o entidad vigilada?"
+ },
+ {
+  "id": "TR01",
+  "tipo": "compleja",
+  "rama": "VIC",
+  "nombre": "Conflicto armado",
+  "frase_ciudadana": "Nos tocó salir de la vereda hace ocho días por las amenazas",
+  "senales": [
+   "nos desplazaron",
+   "nos tocó salir de la vereda",
+   "nos dieron 24 horas",
+   "hace ocho días",
+   "nos sacaron de la finca",
+   "nos echaron el aviso"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "TR02",
+    "si": "hace más de 3 años"
+   }
+  ],
+  "pregunta": "¿El desplazamiento pasó hace menos de 3 meses?"
+ },
+ {
+  "id": "TR02",
+  "tipo": "compleja",
+  "rama": "VIC",
+  "nombre": "Conflicto armado",
+  "frase_ciudadana": "Nos desplazaron hace diez años y nunca declaramos nada",
+  "senales": [
+   "hace diez años",
+   "nunca declaramos",
+   "nos daba miedo",
+   "nos sacaron",
+   "en el 2001",
+   "ya se perdió"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC01",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Ya declaró alguna vez y le negaron la inclusión?"
+ },
+ {
+  "id": "TR03",
+  "tipo": "compleja",
+  "rama": "VIC",
+  "nombre": "Conflicto armado",
+  "frase_ciudadana": "Soy líder de la junta y me llegó un panfleto amenazándome",
+  "senales": [
+   "presidente de la junta",
+   "me llegó un panfleto",
+   "que me vaya",
+   "dos motos dando vueltas",
+   "soy lideresa",
+   "ya me habían amenazado"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC04",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿El peligro es para hoy (hay gente rondando la casa)?"
+ },
+ {
+  "id": "TR04",
+  "tipo": "compleja",
+  "rama": "VIC",
+  "nombre": "Conflicto armado",
+  "frase_ciudadana": "Los armados no nos dejan salir de la vereda ni a mercar",
+  "senales": [
+   "no nos dejan salir de la vereda",
+   "ni a mercar",
+   "tres semanas",
+   "no se puede andar",
+   "toque de queda",
+   "sin comida"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC01",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿La comunidad es indígena o afro?"
+ },
+ {
+  "id": "TR05",
+  "tipo": "compleja",
+  "rama": "VIC",
+  "nombre": "Conflicto armado",
+  "frase_ciudadana": "A mi hermano se lo llevaron los armados en 2003 y nunca volvió",
+  "senales": [
+   "se lo llevaron los armados",
+   "en 2003",
+   "nunca volvió",
+   "lo desaparecieron",
+   "en el 98",
+   "quién busca eso"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "TR06",
+    "si": "no"
+   }
+  ],
+  "pregunta": "¿La desaparición pasó antes del 1-dic-2016 y en el contexto del conflicto?"
+ },
+ {
+  "id": "TR06",
+  "tipo": "compleja",
+  "rama": "VIC",
+  "nombre": "Conflicto armado",
+  "frase_ciudadana": "Mi hija de 15 años salió ayer de la vereda y no ha vuelto",
+  "senales": [
+   "mi hija de 15 años",
+   "no ha vuelto",
+   "ahorita se llevaron",
+   "en una camioneta",
+   "no aparese",
+   "desde el savado"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "TR07",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿La persona desaparecida es menor de 18 años?"
+ },
+ {
+  "id": "TR07",
+  "tipo": "compleja",
+  "rama": "VIC",
+  "nombre": "Conflicto armado",
+  "frase_ciudadana": "Se llevaron a mi hijo de 14 años para el grupo armado",
+  "senales": [
+   "mi hijo de 14 años",
+   "para el grupo armado",
+   "pelaíta mía de 13",
+   "unos del grupo",
+   "no llegó a la casa",
+   "se voló del grupo"
+  ],
+  "no_confundir_con": [],
+  "pregunta": "¿El niño ya salió del grupo y está con la familia?"
+ },
+ {
+  "id": "TR08",
+  "tipo": "compleja",
+  "rama": "VIC",
+  "nombre": "Conflicto armado",
+  "frase_ciudadana": "Mi papá pisó una mina en el potrero y perdió la pierna",
+  "senales": [
+   "pisó una mina",
+   "perdió la pierna",
+   "ya está en el hospital",
+   "acaba de pisar",
+   "explotó",
+   "sangrando mucho"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC01",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿La persona ya recibió la atención de urgencias?"
+ },
+ {
+  "id": "TR09",
+  "tipo": "compleja",
+  "rama": "AGR",
+  "nombre": "Tierras",
+  "frase_ciudadana": "Nos sacaron de la finca en 2002 y ahora otro la tiene",
+  "senales": [
+   "nos sacaron de la finca",
+   "en 2002",
+   "otro la tiene",
+   "le tocó venderle la finca",
+   "por cualquier peso",
+   "en el 99"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "TR12",
+    "si": "no, es un pleito con un vecino o heredero"
+   }
+  ],
+  "pregunta": "¿Perdió la tierra por el conflicto armado (amenaza, desplazamiento, venta forzada) desde 1991?"
+ },
+ {
+  "id": "TR10",
+  "tipo": "compleja",
+  "rama": "AGR",
+  "nombre": "Tierras",
+  "frase_ciudadana": "Llevo 20 años trabajando una finca que era baldía y no tengo título",
+  "senales": [
+   "20 años trabajando",
+   "era baldía",
+   "no tengo título",
+   "mi fundo",
+   "era monte",
+   "nadie me dio papeles"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "AGR02",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿El predio tiene folio de matrícula inmobiliaria a nombre de otra persona?"
+ },
+ {
+  "id": "TR11",
+  "tipo": "compleja",
+  "rama": "AGR",
+  "nombre": "Tierras",
+  "frase_ciudadana": "El vecino de la finca me corrió la cerca y me tapó el camino",
+  "senales": [
+   "hace un mes",
+   "me corrió la cerca",
+   "me tapó el camino",
+   "candado en la servidumbre",
+   "hace quince días",
+   "me tumbo el alambrado"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "TR12",
+    "si": "no, o discutimos quién es el dueño o el lindero"
+   }
+  ],
+  "pregunta": "¿La cerca o el cierre pasó hace menos de 4 meses y quiere que le devuelvan el paso?"
+ },
+ {
+  "id": "TR12",
+  "tipo": "compleja",
+  "rama": "AGR",
+  "nombre": "Tierras",
+  "frase_ciudadana": "Con el vecino no nos ponemos de acuerdo en dónde va el lindero",
+  "senales": [
+   "dónde va el lindero",
+   "no nos ponemos de acuerdo",
+   "el mojón está más acá",
+   "llevamos años",
+   "no hubo acuerdo",
+   "me dieron una constancia"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "TR11",
+    "si": "sí"
+   }
+  ],
+  "pregunta": "¿Hay un cierre reciente (menos de 4 meses) que quiera frenar ya?"
+ },
+ {
+  "id": "TR13",
+  "tipo": "compleja",
+  "rama": "AGR",
+  "nombre": "Tierras",
+  "frase_ciudadana": "Mi papá murió y la finca de la vereda no tiene escritura",
+  "senales": [
+   "mi papá murió",
+   "no tiene escritura",
+   "está a nombre de ella",
+   "estamos de acuerdo",
+   "a nombre de él",
+   "no se ponen de acuerdo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "TR10",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿La finca tiene folio de matrícula a nombre del papá?"
+ },
+ {
+  "id": "TR14",
+  "tipo": "compleja",
+  "rama": "POL",
+  "nombre": "Tierras",
+  "frase_ciudadana": "Unas familias se metieron a vivir en mi lote rural",
+  "senales": [
+   "se metieron a vivir",
+   "mi lote rural",
+   "hace dos meses",
+   "hace un año",
+   "armaron ranchos",
+   "dicen que son desplazadas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL02",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿La ocupación empezó hace menos de 4 meses?"
+ },
+ {
+  "id": "TR15",
+  "tipo": "compleja",
+  "rama": "AGR",
+  "nombre": "Pueblos étnicos",
+  "frase_ciudadana": "Soy del resguardo y el cabildo me quitó la parcela",
+  "senales": [
+   "soy del resguardo",
+   "el cabildo me quitó la parcela",
+   "soy wayuu",
+   "el jagüey",
+   "el palabrero",
+   "un finquero de afuera"
+  ],
+  "no_confundir_con": [],
+  "pregunta": "¿El conflicto es entre miembros de la comunidad y dentro del territorio?"
+ },
+ {
+  "id": "TR16",
+  "tipo": "compleja",
+  "rama": "FAM",
+  "nombre": "Pueblos étnicos",
+  "frase_ciudadana": "Soy indígena, mi marido me pega y el cabildo dice que es asunto interno",
+  "senales": [
+   "soy indígena",
+   "mi marido me pega",
+   "asunto interno",
+   "me está buscando con un palo",
+   "estoy escondida",
+   "resguardo"
+  ],
+  "no_confundir_con": [],
+  "pregunta": "¿Está en peligro ahora?"
+ },
+ {
+  "id": "TR17",
+  "tipo": "compleja",
+  "rama": "AMB",
+  "nombre": "Pueblos étnicos",
+  "frase_ciudadana": "Van a hacer una obra en nuestro territorio y nadie consultó a la comunidad",
+  "senales": [
+   "por nuestro territorio",
+   "nadie le consultó",
+   "familias afro",
+   "no tenemos consejo comunitario",
+   "están metiendo maquinaria",
+   "el taita gobernador"
+  ],
+  "no_confundir_con": [],
+  "pregunta": "¿La comunidad tiene autoridad propia reconocida (cabildo o consejo comunitario)?"
+ },
+ {
+  "id": "TR18",
+  "tipo": "compleja",
+  "rama": "AGR",
+  "nombre": "Pueblos étnicos",
+  "frase_ciudadana": "Somos consejo comunitario y queremos el título colectivo de nuestras tierras",
+  "senales": [
+   "título colectivo",
+   "consejo comunitario",
+   "perdió parte del territorio",
+   "cuando nos desplazaron",
+   "puso una cerca el mes pasado",
+   "del río mira"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "AGR02",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Los de afuera llegaron por el conflicto armado (amenazas, desplazamiento)?"
+ },
+ {
+  "id": "TR19",
+  "tipo": "compleja",
+  "rama": "ADM",
+  "nombre": "Migrantes",
+  "frase_ciudadana": "Soy venezolano, no tengo papeles y no me quieren atender al niño",
+  "senales": [
+   "no tengo papeles",
+   "soy venezolano",
+   "no me quieren atender al niño",
+   "chamo",
+   "no me reciben a la niña",
+   "no tiene el ppt"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "TR21",
+    "si": "lo indica la pregunta de desempate o la condición para remitir"
+   }
+  ],
+  "pregunta": "¿Qué necesita primero?"
+ },
+ {
+  "id": "TR20",
+  "tipo": "compleja",
+  "rama": "ADM",
+  "nombre": "Migrantes",
+  "frase_ciudadana": "Mi bebé nació aquí y en la Registraduría no le dan la nacionalidad",
+  "senales": [
+   "mi bebé nació aquí",
+   "no le dan la nacionalidad",
+   "fui a migracion",
+   "nacionalidad de mi hija",
+   "nacio",
+   "mi hijo nació aquí"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM04",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿El niño nació en Colombia y los dos padres son venezolanos?"
+ },
+ {
+  "id": "TR21",
+  "tipo": "compleja",
+  "rama": "PEN",
+  "nombre": "Migrantes",
+  "frase_ciudadana": "Me trajeron con promesa de trabajo, me quitaron el pasaporte y no me pagan",
+  "senales": [
+   "promesa de trabajo",
+   "me quitaron el pasaporte",
+   "no me pagan",
+   "estoy encerrada",
+   "no me dejan salir",
+   "me quitaron el celular"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CP08",
+    "si": "no, solo no me pagan"
+   }
+  ],
+  "pregunta": "¿Le retienen los documentos, la vigilan o no la dejan irse?"
+ },
+ {
+  "id": "TR22",
+  "tipo": "compleja",
+  "rama": "AMB",
+  "nombre": "Emergencias y ambiente",
+  "frase_ciudadana": "El río se llevó mi casa y no sé a quién pedir ayuda",
+  "senales": [
+   "el río se llevó mi casa",
+   "a quién pedir ayuda",
+   "estamos en el censo",
+   "la ayuda nunca llegó",
+   "el agua de la mojana",
+   "lo tumbó"
+  ],
+  "no_confundir_con": [],
+  "pregunta": "¿Ya está en el censo de damnificados de la alcaldía?"
+ },
+ {
+  "id": "TR23",
+  "tipo": "compleja",
+  "rama": "AMB",
+  "nombre": "Emergencias y ambiente",
+  "frase_ciudadana": "Las dragas de la minería están volviendo lodo el río",
+  "senales": [
+   "las dragas",
+   "volviendo lodo el río",
+   "no se puede pescar",
+   "retroexcavadoras",
+   "hombres armados",
+   "nadie se atreve"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "AMB01",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Hay grupos armados controlando la mina?"
+ },
+ {
+  "id": "TR24",
+  "tipo": "compleja",
+  "rama": "PNT",
+  "nombre": "Personas privadas de la libertad",
+  "frase_ciudadana": "Mi hijo está en la cárcel, está enfermo y no lo atienden",
+  "senales": [
+   "en la cárcel",
+   "está enfermo",
+   "no lo atienden",
+   "detenido en la estación",
+   "esperando juicio",
+   "más de la mitad de la pena"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PNT01",
+    "si": "es el trámite simple, sin lo que hace compleja esta situación"
+   }
+  ],
+  "pregunta": "¿Ya tiene condena en firme?"
+ },
+ {
+  "id": "TR25",
+  "tipo": "compleja",
+  "rama": "ADM",
+  "nombre": "Zonas sin la entidad",
+  "frase_ciudadana": "En mi pueblo no hay juez de familia ni Fiscalía y mandan los armados",
+  "senales": [
+   "no hay juez de familia ni fiscalía",
+   "mandan los armados",
+   "no hay ni personero ni juez",
+   "coger lancha dos días",
+   "los arregla el comandante del grupo",
+   "la cuota del niño"
+  ],
+  "no_confundir_con": [],
+  "pregunta": "¿La puerta que necesita está en su municipio?"
+ }
+]
