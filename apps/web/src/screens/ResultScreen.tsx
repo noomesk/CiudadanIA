@@ -135,8 +135,58 @@ export function ResultScreen({ card, text, streaming, relato, onRestart, onEdit 
           ))}
         </ul>
 
+        {/* Por qué esta puerta: fundamento + norma + remisión (rúbrica: "explica en qué se basa y cita la norma") */}
+        <div className="mt-6 rounded-[1.25rem] bg-white p-5 sm:p-6">
+          <h2 className="text-xl font-medium tracking-tight sm:text-2xl">¿Por qué <span className="serif-em">esta puerta</span>?</h2>
+          <p className="mt-3 text-lg leading-snug">
+            Tu caso es sobre <strong className="font-medium">{card.submateria.toLowerCase()}</strong>. Para este tipo de casos, la ruta indicada es acudir a{" "}
+            <strong className="font-medium">{card.primera_puerta.map((d) => d.nombre.toLowerCase()).join(" o ")}</strong>.
+          </p>
+          {card.notas.length > 0 && (
+            <ul className="mt-3 grid gap-1.5 text-muted">
+              {card.notas.map((n) => (
+                <li key={n} className="flex gap-2"><Icon name="check" className="mt-1 size-4 shrink-0 text-night" />{n}</li>
+              ))}
+            </ul>
+          )}
+
+          {card.normas.length > 0 && (
+            <div className="mt-5">
+              <p className="flex items-center gap-2 text-sm font-medium"><Icon name="scale" className="size-4" strokeWidth={1.8} /> Se basa en</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {card.normas.map((n) => <li key={n} className="rounded-full bg-mist px-3.5 py-1.5 text-sm">{n}</li>)}
+              </ul>
+            </div>
+          )}
+
+          {(card.remitir_a_persona || card.certeza !== "alta") && (
+            <p className="mt-5 flex gap-2 rounded-xl bg-cream px-4 py-3">
+              <Icon name="person" className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} />
+              <span>
+                {card.remitir_a_persona
+                  ? <>{card.remitir_a_persona.motivo} Te remitimos a: <strong className="font-medium">{card.remitir_a_persona.a_quien}</strong>.</>
+                  : <>No tenemos certeza total de la ruta para tu caso. Confírmalo gratis en la <strong className="font-medium">personería o un consultorio jurídico</strong>.</>}
+              </span>
+            </p>
+          )}
+
+          {(() => {
+            const src = card.fuentes.find((f) => f.url);
+            return (
+              <p className="mt-4 text-xs text-muted">
+                {src ? <>Fuente: <a href={src.url!} target="_blank" rel="noreferrer" className="link-line hover:text-night">{src.titulo}</a>. </> : null}
+                Validación: {card.estado_validacion}.
+              </p>
+            );
+          })()}
+        </div>
+      </Card>
+
+      {/* Sede más cercana (separada del fundamento) */}
         {card.sede ? (
-          <div className="mt-6 rounded-[1.25rem] bg-white p-5 sm:p-6">
+          <Card>
+            <Eyebrow>¿Dónde queda?</Eyebrow>
+            <div className="mt-3">
             <p className="flex items-start justify-between gap-3 text-lg font-medium leading-snug">
               {card.sede.nombre}
               {card.sede.distancia_km != null && <Pill tone="primary" className="shrink-0">{card.sede.distancia_km} km</Pill>}
@@ -160,11 +210,11 @@ export function ResultScreen({ card, text, streaming, relato, onRestart, onEdit 
               {tel && <Button href={`tel:${tel}`} icon="phone" variant="secondary">Llamar</Button>}
             </div>
             <p className="mt-4 text-xs text-muted">Dato de: {card.sede.fuente}. Confírmalo antes de ir.</p>
-          </div>
+            </div>
+          </Card>
         ) : (
-          <p className="mt-6 rounded-[1.25rem] bg-white/70 p-5">Dinos tu municipio arriba para mostrarte la sede más cercana.</p>
+          <Card><Eyebrow>¿Dónde queda?</Eyebrow><p className="mt-3">Dinos tu municipio arriba para mostrarte la sede más cercana.</p></Card>
         )}
-      </Card>
 
       <div className="grid items-start gap-3 sm:gap-4 lg:grid-cols-2">
         {/* Paso previo */}
