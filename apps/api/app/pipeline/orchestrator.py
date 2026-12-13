@@ -24,7 +24,8 @@ from app.observability.anonymize import hash_session
 from app.integrations import croma
 from app.integrations.croma import Procedure
 from app.pipeline import (
-    clarify, compose, contrast, curate, enrich, extract, locate, photo, refine, retrieve, route, triage, verify_log,
+    clarify, compose, contrast, curate, enrich, entiapp, extract, locate, photo, refine, retrieve, route, triage,
+    verify_log,
 )
 from app.rag.retriever import Doc, LexicalRetriever, Retriever, get_retriever
 from app.rules.engine import default_rules, rescue
@@ -59,6 +60,7 @@ class PipelineInput:
     lat: float | None = None
     lon: float | None = None
     answers: list[str] = field(default_factory=list)
+    hechos: list[str] = field(default_factory=list)  # datos del caso "clave=valor" que manda el front
     session_token: str | None = None
     channel: str = "sse"
     mode: str = "text"
@@ -266,6 +268,22 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         yield DoneMsg()
         return
 
+    # 1b · Alcance (data/entiapp/alcance.json): un trámite sin conflicto ni derecho en juego no recibe ruta de
+    # puertas. Va antes de clasificar para no forzar el relato a la submateria más parecida.
+    if fuera := entiapp.alcance(relato):
+        card = entiapp.tarjeta(fuera)
+        yield RouteCardMsg(card=card, habla=detect_habla(relato)[0])
+        yield TokenMsg(text=entiapp.texto_tarjeta(fuera))
+        event.update(submateria_id="FUERA_DE_ALCANCE", rama="Fuera de alcance", certeza="alta", referred=False,
+                     primary_doors=[], has_office=False, clarify_count=0, rules_applied=["ALCANCE"],
+                     tipo="fuera_de_alcance")
+        lat["total"] = int((time.perf_counter() - t0) * 1000)
+        verify_log.log_event({**event, "latency_ms": lat})
+        turnos.save_in_background(turnos.row(event["session_hash"], inp.via, card, relato,
+                                             entiapp.texto_tarjeta(fuera), lat["total"]))
+        yield DoneMsg()
+        return
+
     # 2 · Extracción (LLM rápido)
     try:
         ext = await asyncio.wait_for(extract.run(deps.llm, relato, inp.answers), s.extract_timeout_s)
@@ -319,6 +337,10 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     t = mark("locate", t)
 
     card = directorio.annotate(assemble_card(decision, ev, office), inp.codigo_dane)
+    # Ruta del motor de ENTIAPP con los datos del caso ("clave=valor"): sin ellos las reglas de familia no se disparan
+    hechos = entiapp.hechos(relato, inp.answers, inp.hechos)
+    card.ruta_entiapp = entiapp.ruta(decision.submateria_id, relato, hechos)
+    card.explicacion = entiapp.explicacion(card.ruta_entiapp, decision.submateria_id)
     if document:
         card.documento = document
         if document.menciona_plazo:
