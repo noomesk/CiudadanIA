@@ -41,3 +41,21 @@ Las 67 entidades tienen ficha con funciones, atribuciones, lo que no hacen, tema
 - Cuando la ficha general no le encuentra competencia a una entidad en una situación, pero el paso de la ruta cita un artículo comprobado que se la da, prevalece el paso (`competencia_por_paso`). Ejemplos: centros de conciliación en lo laboral (Ley 2220 de 2022 art. 67 par. 1), centros y notarías en insolvencia (CGP arts. 531 a 533), comisaría en matoneo con violencia en la familia (Ley 1620 de 2013 art. 31).
 - Diez entidades son transversales (personería, Defensoría, consultorio jurídico, autoridad étnica, Policía, conciliadores en equidad y en derecho, comisaría, juez municipal y alcaldía): las reglas de urgencia, enfoque o falta de recursos las ponen en cualquier tema.
 - Pendientes de código: MED y MLG son la misma entidad (Medicina Legal); EMP junta empresa de servicios, vendedor y empleador; JEP es el juzgado de ejecución de penas (no la Jurisdicción Especial para la Paz, que es JPAZ); CCV junta tres comités distintos.
+
+## Regla de alcance (13-dic, Kevin)
+
+Las preguntas, casos u opciones que no tienen un conflicto ni un derecho en juego no hacen parte del reto y no reciben ruta (`alcance.json`, `Motor.alcance`).
+- Revisión de las 149 situaciones y los 1.173 casos con este criterio: todas tienen un conflicto o un derecho en juego. El único caso que no cumplía (COM06-08, "¿cómo registro mi marca?") pasó a `casos_fuera_de_alcance`, y en su lugar quedó un cobro a un cliente en el exterior.
+- Registrar una marca o una patente (SIC, SUIT T574 y T591), inscribir una obra o un software (Derecho de Autor, SUIT T88) y crear una empresa (cámara de comercio) son trámites: la app lo dice y da el enlace oficial, sin conciliación ni pasos de cobro.
+- Nueva situación COM07 "Uso de tu marca, invento u obra sin permiso" (conflicto): SIC (Ley 1564 de 2012 art. 24 num. 3 lit. a) o Derecho de Autor (lit. b) como juez, consultorio jurídico como alternativa, conciliación previa salvo medidas cautelares (Ley 2220 de 2022 arts. 67 par. 3 y 68). Regla N-COM-R08 lleva de Negocio propio a COM07 cuando alguien usa la marca sin permiso; N-COM-R09 devuelve a Negocio propio si la disputa es entre socios.
+- Nueva entidad DNDA (Dirección Nacional de Derecho de Autor), con ficha de funciones (Decreto 4835 de 2008 art. 1 num. 10).
+- La fila propuesta para la taxonomía de `apps/api` está en `PROPUESTA_TAXONOMIA_COM07.md`.
+
+## Reducción de casos por revisar (13-dic): 189 → 158
+
+Análisis por tipo de falla de los 189 casos. Tres causas y lo que se hizo:
+1. **Reglas que se disparaban sin el dato.** Las condiciones sobre datos del caso (estado_vinculo, hijos_menores, plazo_vencido...) se cumplían con cualquier respuesta "sí". Ahora solo se cumplen si el dato llega en `hechos` como "clave=valor". Complejas en modo relato: 48,0 % → 58,4 %, sin cambio en el modo oráculo.
+2. **Remisión, conciliación y tipo de ruta desalineados con la etiqueta.** Se probó cada regla y cada variante por separado y solo se aceptó el ajuste cuando todos los casos que la citan esperan el mismo valor, sube el número de casos completos y no empeora ningún campo de ningún caso (`ajustes_alineacion.json`, 22 reglas y 5 variantes). Ejemplos: los reclamos ante superintendencias y servicios públicos no exigen acompañamiento de una persona (CP-R52, CP19_V2); peligro inmediato, violencia, trata o reclutamiento sí (TR-R01, TR-R33); reportes en centrales de riesgo, derechos de petición y cobro coactivo no van a conciliación (CP-R24, CP-R32, CP-R34). En violencia en la familia (CP01_V1) se mantiene la remisión aunque algunas etiquetas digan lo contrario.
+3. **Reconocer otras formas de las palabras** ("me amenazó" por "amenaza"): se probó y no mejoró, así que no se integró.
+
+Lo que queda en `por_revisar.csv` (158) son desacuerdos de puerta 1 entre entidades igual de competentes, casos que dependen de un dato que la app aún no pregunta y etiquetas que el equipo de Derecho debe decidir.

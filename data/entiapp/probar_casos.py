@@ -63,3 +63,9 @@ if modo == "oraculo":  # por_revisar.csv: solo los desajustes reales (lo equival
             w.writerow([idc, c.get("tipo"), c.get("id_situacion"), c.get("variante_caso", c.get("variante")), c.get("relato"),
                         c.get("respuesta"), c.get("regla_id"), " | ".join(difs)])
     print(f"por_revisar.csv: {len(porc)} casos")
+# regla de alcance: lo que no tiene conflicto ni derecho en juego no recibe ruta
+fa = [json.loads(l) for l in (AQUI / "casos_fuera_de_alcance.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()] \
+    if (AQUI / "casos_fuera_de_alcance.jsonl").exists() else []
+oka = sum(1 for c in fa if (not m.alcance(c["relato"])["en_alcance"]) == (c["esperado"] == "fuera_de_alcance"))
+if fa:
+    print(f"alcance: {oka}/{len(fa)} casos bien separados (fuera de alcance vs. con conflicto)")

@@ -61,6 +61,15 @@ for c in casos:
         c["urgencia"] = True; ajustes.append(c["id_caso"])
 print(f"urgencia ajustada por convención en {len(ajustes)} casos")
 json.dump(ajustes, open(A / "ajustes_urgencia.json", "w", encoding="utf-8"), ensure_ascii=False)
+# alineación con las etiquetas de los casos (ajustes_alineacion.json, ver criterio dentro)
+AJ = json.load(open(A / "ajustes_alineacion.json", encoding="utf-8"))
+_rid = {r["regla_id"]: r for r in reglas}
+for x in AJ["reglas"]:
+    if x["regla_id"] in _rid: _rid[x["regla_id"]]["accion"][x["campo"]] = x["valor"]
+_var = {v["id"]: v for s in sits for v in s["variantes"]}
+for x in AJ["variantes"]:
+    if x["variante"] in _var: _var[x["variante"]][x["campo"]] = x["valor"]
+print(f"ajustes de alineación: {len(AJ['reglas'])} reglas, {len(AJ['variantes'])} variantes")
 # urgentes primero, luego reglas con cambio de situación, luego el resto
 orden = {"urgencia": 0, "remitir": 5, "enfoque_diferencial": 3, "territorial": 4}
 reglas.sort(key=lambda r: (orden.get(r["tipo"], 2), r["regla_id"]))
@@ -113,6 +122,12 @@ for e in ent.values():
 json.dump({k: sorted(v) for k, v in sorted(competencia.items())}, open(A / "competencia.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"entidades con funciones: {sum(1 for e in ent.values() if e.get('funciones'))}/{len(ent)}")
 json.dump(list(ent.values()), open(A / "entidades.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+import shutil
+shutil.copy(N / "alcance.json", A / "alcance.json")
+import csv as _csv
+with open(A / "casos_fuera_de_alcance.jsonl", "w", encoding="utf-8") as fh:
+    for row in _csv.DictReader(open(N / "casos_fuera_de_alcance.csv", encoding="utf-8")):
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 json.dump(tax["enfoques"], open(A / "enfoques.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 with open(A / "casos.jsonl", "w", encoding="utf-8") as f:
     for c in casos: f.write(json.dumps(c, ensure_ascii=False) + "\n")

@@ -169,7 +169,8 @@
    "agregar": [
     "FIS",
     "MED"
-   ]
+   ],
+   "tipo_ruta": "paralelo"
   },
   "condicion_original": {
    "senal_alguna": [
@@ -806,7 +807,8 @@
    "lineas": [
     "123"
    ],
-   "situacion": "PEN07"
+   "situacion": "PEN07",
+   "tipo_ruta": "paralelo"
   },
   "condicion_original": {
    "situacion": [
@@ -1534,7 +1536,8 @@
    "lineas": [
     "123"
    ],
-   "puerta_1": "POL"
+   "puerta_1": "POL",
+   "remitir_a_persona": true
   },
   "condicion_original": {
    "senal_alguna": [
@@ -2863,7 +2866,8 @@
       "SIC"
      ]
     }
-   }
+   },
+   "conciliar": "no"
   },
   "condicion_original": {
    "situacion": [
@@ -3237,7 +3241,8 @@
      "situacion": "POL01",
      "puerta_1": "INS"
     }
-   }
+   },
+   "tipo_ruta": "secuencia"
   },
   "condicion_original": {
    "situacion": [
@@ -3485,7 +3490,8 @@
       "JAD"
      ]
     }
-   }
+   },
+   "conciliar": "no"
   },
   "condicion_original": {
    "situacion": [
@@ -3633,7 +3639,8 @@
      "situacion": "ADM02",
      "puerta_1": "ALC"
     }
-   }
+   },
+   "conciliar": "no"
   },
   "condicion_original": {
    "situacion": [
@@ -3783,7 +3790,8 @@
       "situacion_en: ['FAM01', 'FAM03']"
      ]
     }
-   }
+   },
+   "tipo_ruta": "una"
   },
   "condicion_original": {
    "senal_alguna": [
@@ -4466,7 +4474,8 @@
    "avisos": [
     "exige_reclamo_previo: True"
    ],
-   "conciliar": "no"
+   "conciliar": "no",
+   "remitir_a_persona": false
   },
   "condicion_original": {
    "ruta_incluye": [
@@ -5030,7 +5039,7 @@
     "FX03",
     "FX04"
    ],
-   "situacion": "FX24",
+   "situacion": "FX03",
    "puerta_1_una_de": [
     "ICBF",
     "CC"
@@ -6004,7 +6013,8 @@
     "CJU",
     "JFA"
    ],
-   "conciliar": "no"
+   "conciliar": "no",
+   "remitir_a_persona": false
   },
   "condicion_original": {
    "senal_alguna": [
@@ -6266,7 +6276,8 @@
     "SED": [
      "FIS"
     ]
-   }
+   },
+   "tipo_ruta": "paralelo"
   },
   "condicion_original": {
    "situacion": [
@@ -6408,7 +6419,7 @@
      "ITR"
     ]
    },
-   "situacion": "LAB01"
+   "situacion": "CIV02"
   },
   "condicion_original": {
    "situacion": [
@@ -6478,6 +6489,98 @@
   "origen": "g3"
  },
  {
+  "regla_id": "N-COM-R08",
+  "tipo": "desempate",
+  "si": "Un negocio cuenta que otro usa su marca, invento u obra sin permiso",
+  "entonces": "cambiar a COM07 (uso sin permiso de propiedad intelectual)",
+  "excepto": "",
+  "norma": "Ley 1564 de 2012 art. 24 num. 3",
+  "situaciones": [
+   "COM06"
+  ],
+  "n_casos": 0,
+  "condicion": {
+   "situacion": [
+    "COM06"
+   ],
+   "senal_alguna": [
+    "usan mi marca",
+    "usando mi marca",
+    "me copiaron la marca",
+    "copiaron mi logo",
+    "copiaron mi invento",
+    "sin permiso mi marca",
+    "mi marca sin permiso",
+    "plagio"
+   ]
+  },
+  "accion": {
+   "situacion": "COM07"
+  },
+  "condicion_original": {
+   "situacion": [
+    "COM06"
+   ],
+   "senal_alguna": [
+    "usan mi marca",
+    "usando mi marca",
+    "me copiaron la marca",
+    "copiaron mi logo",
+    "copiaron mi invento",
+    "sin permiso mi marca",
+    "mi marca sin permiso",
+    "plagio"
+   ]
+  },
+  "accion_original": {
+   "situacion": "COM07"
+  },
+  "origen": "g3"
+ },
+ {
+  "regla_id": "N-COM-R09",
+  "tipo": "desempate",
+  "si": "La marca está en disputa entre socios",
+  "entonces": "cambiar a COM06 (negocio propio): es un conflicto entre socios",
+  "excepto": "",
+  "norma": "Ley 2220 de 2022 arts. 11 y 68",
+  "situaciones": [
+   "COM07"
+  ],
+  "n_casos": 1,
+  "condicion": {
+   "situacion": [
+    "COM07"
+   ],
+   "senal_alguna": [
+    "mi socio",
+    "mi socia",
+    "los socios"
+   ]
+  },
+  "accion": {
+   "avisos": [
+    "respuesta: no"
+   ],
+   "situacion": "COM06"
+  },
+  "condicion_original": {
+   "situacion": [
+    "COM07"
+   ],
+   "senal_alguna": [
+    "mi socio",
+    "mi socia",
+    "los socios"
+   ]
+  },
+  "accion_original": {
+   "situacion": "COM06",
+   "respuesta": "no"
+  },
+  "origen": "g3"
+ },
+ {
   "regla_id": "N-CON-R03",
   "tipo": "varios_temas",
   "si": "La discriminación ocurre en el trabajo",
@@ -6505,7 +6608,7 @@
      "ITR"
     ]
    },
-   "situacion": "LAB02"
+   "situacion": "CON01"
   },
   "condicion_original": {
    "situacion": [
@@ -6692,7 +6795,8 @@
     "FIS": [
      "CC"
     ]
-   }
+   },
+   "tipo_ruta": "secuencia"
   },
   "condicion_original": {
    "situacion": [
@@ -6739,7 +6843,8 @@
     "FIS": [
      "COM"
     ]
-   }
+   },
+   "tipo_ruta": "secuencia"
   },
   "condicion_original": {
    "situacion": [
@@ -8080,7 +8185,8 @@
      "valor": "arreglo con el agresor, el empleador que retiene o el grupo armado"
     }
    ],
-   "conciliar": "no"
+   "conciliar": "no",
+   "remitir_a_persona": true
   },
   "condicion_original": {
    "senal_alguna": [
@@ -9856,7 +9962,8 @@
      "puerta_1": "ICBF",
      "urgencia": true
     }
-   }
+   },
+   "remitir_a_persona": true
   },
   "condicion_original": {
    "enfoque": "NNA",
@@ -9969,7 +10076,8 @@
    "agregar": [
     "PER",
     "JCM"
-   ]
+   ],
+   "puerta_1": "PER"
   },
   "condicion_original": {
    "situacion": [
@@ -10133,7 +10241,8 @@
    "avisos": [
     "mantener_puerta: True",
     "mostrar_canal_virtual: True"
-   ]
+   ],
+   "remitir_a_persona": false
   },
   "condicion_original": {
    "municipio_sin": [
@@ -10250,7 +10359,8 @@
   "accion": {
    "reemplazar": {
     "INS": "ALC"
-   }
+   },
+   "remitir_a_persona": false
   },
   "condicion_original": {
    "municipio_sin": "INS",
@@ -12010,7 +12120,8 @@
    "urgencia": true,
    "remitir_a_persona": true,
    "puerta_1": "CJU",
-   "conciliar": "no"
+   "conciliar": "no",
+   "tipo_ruta": "persona"
   },
   "condicion_original": {
    "situacion": [

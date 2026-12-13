@@ -1,0 +1,9 @@
+{"id_caso": "FA-01", "relato": "quiero registrar la marca de mi emprendimiento de café", "esperado": "fuera_de_alcance", "tramite": "marca", "por_que": "Trámite sin conflicto ni derecho en juego: no entra en el reto."}
+{"id_caso": "FA-02", "relato": "Inventé una máquina para despulpar café y quiero patentarla.", "esperado": "fuera_de_alcance", "tramite": "patente", "por_que": "Trámite sin conflicto ni derecho en juego: no entra en el reto."}
+{"id_caso": "FA-03", "relato": "Compuse una canción y quiero registrar mi canción para que quede a mi nombre.", "esperado": "fuera_de_alcance", "tramite": "obra", "por_que": "Trámite sin conflicto ni derecho en juego: no entra en el reto."}
+{"id_caso": "FA-04", "relato": "Quiero crear una empresa de domicilios, ¿dónde la registro?", "esperado": "fuera_de_alcance", "tramite": "empresa", "por_que": "Trámite sin conflicto ni derecho en juego: no entra en el reto."}
+{"id_caso": "FA-05", "relato": "komo registro mi marca de ropa", "esperado": "fuera_de_alcance", "tramite": "marca", "por_que": "Trámite sin conflicto ni derecho en juego: no entra en el reto."}
+{"id_caso": "FA-06", "relato": "Hice una app y quiero registrar mi software.", "esperado": "fuera_de_alcance", "tramite": "obra", "por_que": "Trámite sin conflicto ni derecho en juego: no entra en el reto."}
+{"id_caso": "FA-07", "relato": "Otra tienda está usando mi marca sin permiso, quiero registrar la marca ya", "esperado": "en_alcance", "tramite": "", "por_que": "Hay un conflicto o un derecho negado: sí entra."}
+{"id_caso": "FA-08", "relato": "Me negaron el registro de la marca y no entiendo por qué", "esperado": "en_alcance", "tramite": "", "por_que": "Hay un conflicto o un derecho negado: sí entra."}
+{"id_caso": "FA-09", "relato": "¿Cómo registro mi marca para que nadie me la copie?", "esperado": "fuera_de_alcance", "tramite": "marca", "por_que": "Antes era COM06-08: pedía registrar la marca, sin conflicto todavía."}

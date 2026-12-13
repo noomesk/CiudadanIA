@@ -1454,6 +1454,34 @@
   "pregunta": "¿Lo que quieres es cobrar un cheque, una factura o un pagaré?"
  },
  {
+  "id": "COM07",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Uso de tu marca, invento u obra sin permiso",
+  "frase_ciudadana": "Otro negocio está usando mi marca sin permiso",
+  "senales": [
+   "usan mi marca sin permiso",
+   "me copiaron la marca",
+   "copiaron mi logo",
+   "están usando mi nombre comercial",
+   "copiaron mi invento",
+   "copiaron mi canción",
+   "plagio de mi obra",
+   "usan mi software sin permiso"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM06",
+    "si": "es un cobro o un conflicto con un socio o un cliente"
+   },
+   {
+    "id": "PEN05",
+    "si": "suplantaron tu identidad o hackearon tus cuentas"
+   }
+  ],
+  "pregunta": "¿Lo que usan sin permiso es una marca o un invento, o una obra o un software?"
+ },
+ {
   "id": "AMB01",
   "tipo": "normal",
   "rama": "AMB",

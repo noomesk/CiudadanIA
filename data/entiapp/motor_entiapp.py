@@ -62,7 +62,30 @@ class Motor:
         r = json.loads((carpeta / "reglas.json").read_text(encoding="utf-8"))
         fe = carpeta / "entidades.json"
         e = json.loads(fe.read_text(encoding="utf-8")) if fe.exists() else []
-        return cls(s, r, e)
+        m = cls(s, r, e)
+        fa = carpeta / "alcance.json"
+        m.alcance_def = json.loads(fa.read_text(encoding="utf-8")) if fa.exists() else None
+        return m
+
+    alcance_def: dict | None = None
+
+    def alcance(self, relato: str) -> dict:
+        """Regla de alcance: sin conflicto ni derecho en juego, el caso no entra en el reto (no recibe ruta).
+        Devuelve {"en_alcance": bool, ...}; si es un trámite conocido, trae la entidad y el enlace oficial."""
+        d = self.alcance_def
+        rel = norm(relato)
+        if not d or not rel:
+            return {"en_alcance": True}
+        if any(norm(x) in rel for x in d["senales_conflicto"]):
+            return {"en_alcance": True}
+        for tr in d["tramites"]:
+            if any(norm(x) in rel for x in tr["senales"]):
+                info = {k: tr[k] for k in ("entidad", "nombre", "tramite", "url")}
+                if tr.get("norma_verificada"):
+                    info.update(norma=tr["norma"], norma_fuente=tr["norma_fuente"])
+                return {"en_alcance": False, "motivo": "tramite_sin_conflicto", "regla": d["regla"],
+                        "mensaje": d["mensaje"], "tramite": info}
+        return {"en_alcance": True}
 
     # 1. variante base
     def _variante(self, s: dict, respuesta: str | None):
@@ -79,13 +102,43 @@ class Motor:
                 return s, next(v for v in s["variantes"] if v["id"] == ns["variante"])
         return s, s["variantes"][0]
 
+    @staticmethod
+    def _hechos_cumplen(req: dict, hechos: set) -> bool:
+        """Una condición sobre datos del caso (estado_vinculo, hijos_menores, plazo_vencido...) solo se cumple si esos datos
+        se conocen: llegan en `hechos` como "clave=valor". Sin el dato, la regla no se dispara (antes bastaba un "sí" cualquiera)."""
+        conocidos = {}
+        for h in hechos:
+            if "=" in h:
+                k, v = h.split("=", 1); conocidos[k] = v
+        if not conocidos:
+            return False
+        for k, v in req.items():
+            if k not in conocidos:
+                return False
+            vals = [str(x) for x in (v if isinstance(v, list) else [v])]
+            got = conocidos[k]
+            ok = False
+            for x in vals:
+                if x.startswith((">=", "<=", "<", ">")):
+                    num = re.findall(r"[0-9.]+", x); gn = re.findall(r"[0-9.]+", got)
+                    if num and gn:
+                        a, b = float(gn[0]), float(num[0])
+                        ok = (a >= b if x.startswith(">=") else a <= b if x.startswith("<=") else a < b if x.startswith("<") else a > b)
+                elif got == x:
+                    ok = True
+                if ok:
+                    break
+            if not ok:
+                return False
+        return True
+
     def _coincide(self, c: dict, sid: str, respuesta: str | None, relato_n: str, enfoques: set, sin: set,
                   hechos: set, puertas: list) -> bool:
         if "situacion" in c and sid not in lista(c["situacion"]):
             return False
         if "bloque" in c and not any(sid.startswith(b) for b in lista(c["bloque"])):
             return False
-        if "respuesta_pregunta" in c and (respuesta or "") not in [str(x) for x in c["respuesta_pregunta"].values()]:
+        if "respuesta_pregunta" in c and not self._hechos_cumplen(c["respuesta_pregunta"], hechos):
             return False
         if "ruta_incluye" in c and not set(lista(c["ruta_incluye"])) & set(puertas):
             return False
@@ -106,6 +159,12 @@ class Motor:
     def decidir(self, id_situacion: str, respuesta: str | None = None, relato: str = "",
                 enfoques: list[str] | None = None, municipio_sin: list[str] | None = None,
                 solo_reglas: list[str] | None = None, hechos: list[str] | None = None, _saltos: int = 0) -> dict:
+        if _saltos == 0 and relato:
+            al = self.alcance(relato)
+            if not al["en_alcance"]:
+                return {"id_situacion": None, "fuera_de_alcance": True, "alcance": al, "tipo_ruta": "fuera_de_alcance",
+                        "puerta_1": None, "puertas_siguientes": [], "pasos": [], "conciliar": "no_aplica",
+                        "remitir_a_persona": False, "urgencia": False, "lineas": [], "reglas_aplicadas": ["ALCANCE"]}
         s = self.sit[id_situacion]
         s2, v = self._variante(s, respuesta)
         if v is None:  # la respuesta manda a otra situación

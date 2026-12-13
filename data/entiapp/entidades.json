@@ -750,6 +750,7 @@
    "COM01",
    "COM03",
    "COM06",
+   "COM07",
    "CON02",
    "CP06",
    "CP08",
@@ -788,7 +789,9 @@
    "TR12",
    "TR13"
   ],
-  "competencia_por_paso": [],
+  "competencia_por_paso": [
+   "COM07"
+  ],
   "transversal": true,
   "transversal_por": "Ley 2113 de 2021: asesoría y representación gratuita en asuntos de mínima cuantía"
  },
@@ -1627,7 +1630,8 @@
    "Decide como juez reclamos de consumidores por garantía, productos y servicios.",
    "Vigila a las centrales de riesgo y el manejo de tus datos personales.",
    "Atiende quejas de usuarios de celular, internet y televisión después de reclamar a la empresa.",
-   "Puede sancionar a empresas que incumplan las normas de consumo o de datos."
+   "Puede sancionar a empresas que incumplan las normas de consumo o de datos.",
+   "Actúa como juez en procesos por infracción de propiedad industrial (marcas y patentes)."
   ],
   "atribuciones": [
    "decide",
@@ -1649,7 +1653,9 @@
    "datos personales",
    "operador de celular",
    "internet",
-   "publicidad engañosa"
+   "publicidad engañosa",
+   "marca",
+   "patente"
   ],
   "norma": "Ley 1564 de 2012 art. 24 num. 1; Ley 1480 de 2011 art. 59; Ley 1266 de 2008 art. 17; Ley 1581 de 2012 art. 21",
   "norma_verificada": true,
@@ -1660,6 +1666,7 @@
    "COM03",
    "COM04",
    "COM06",
+   "COM07",
    "CP14",
    "CP16",
    "CP27"
@@ -1668,6 +1675,7 @@
    "COM01",
    "COM03",
    "COM04",
+   "COM07",
    "CP14",
    "CP16",
    "CP27"
@@ -3914,6 +3922,47 @@
   ],
   "usada_en_rutas": [
    "TR22"
+  ],
+  "competencia_por_paso": []
+ },
+ {
+  "codigo": "DNDA",
+  "nombre": "Dirección Nacional de Derecho de Autor",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true,
+  "naturaleza": "pública nacional (unidad administrativa especial adscrita al Ministerio del Interior)",
+  "funciones": [
+   "Lleva el Registro Nacional de Derecho de Autor, donde se inscriben obras y software.",
+   "Actúa como juez en procesos sobre derechos de autor y derechos conexos.",
+   "Orienta sobre derechos de autor."
+  ],
+  "atribuciones": [
+   "registra",
+   "decide",
+   "orienta"
+  ],
+  "no_hace": [
+   "No registra marcas ni patentes: eso es de la SIC.",
+   "No registra empresas: eso es de la cámara de comercio."
+  ],
+  "palabras_clave": [
+   "derechos de autor",
+   "canción",
+   "obra",
+   "libro",
+   "software",
+   "plagio",
+   "registro de obra"
+  ],
+  "norma": "Decreto 4835 de 2008 art. 1 num. 10; Ley 1564 de 2012 art. 24 num. 3 lit. b",
+  "norma_verificada": true,
+  "fuente": "Función Pública 66376; SIDN N5838",
+  "nota": "Ficha hecha el 13-dic con la verificación de propiedad intelectual.",
+  "temas": [
+   "COM07"
+  ],
+  "usada_en_rutas": [
+   "COM07"
   ],
   "competencia_por_paso": []
  },
