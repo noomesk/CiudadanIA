@@ -16,7 +16,18 @@ ignore_phrases: ["taxi me pego", "carro me pego", "moto me pego", "bus me pego",
                 # 13-dic (pruebas en producción): "tengo 15 años trabajando" no es una persona menor de edad
                 "anos trabajando", "anos de trabajo", "anos laborando", "anos en la empresa", "anos de servicio", "anos de antiguedad",
                 "anos viviendo", "anos de casad", "anos con mi", "anos de union", "anos en el", "anos en la", "anos de arriendo",
-                "anos pagando", "anos cotizando", "anos esperando"]
+                "anos pagando", "anos cotizando", "anos esperando",
+                 "no me pega", "nunca me pego", "no me golpea", "nunca me golpeo", "no me maltrata", "me pegaba", "me golpeaba",
+                 "me maltrataba", "me pega el sol", "me pega mucho el sol", "me pega la depresion", "me pega la nostalgia",
+                 "me pega en el alma", "arriendo me pega", "me pego un virus", "me pegaron un susto", "me pegaron el carro",
+                 "me pegaron la moto", "ciclista me pego", "motociclista me pego", "me violo el derecho", "me violo mis derechos",
+                 "me violaron el derecho", "me violaron mis derechos", "me violo el debido proceso", "me violaron el debido proceso",
+                 "me forzo a firmar", "me forzo a renunciar", "deudas me ahorcan", "vida me golpea", "crisis me golpea",
+                 "me encerro en el parqueadero", "me encerraron el carro", "perro esta sangrando", "gato esta sangrando",
+                 "persiguiendo con llamadas", "buscando con abogado", "trabajo con un machete", "no quiero vivir mas en",
+                 "no quiero vivir con", "no quiero vivir en", "anos de experiencia", "anos en este", "anos en esta", "anos de vivir",
+                 "anos de estar", "pegando la gripa", "pegando el virus", "me casco un comparendo", "me casco una multa",
+                 "me casco una fotomulta", "matar trabajando", "matar estudiando", "seguir viviendo con", "seguir viviendo en"]
 
 lines:
   - id: violencia_mujer
@@ -29,7 +40,9 @@ lines:
                "le pega a mi abuela", "maltrata a mi mama",
                "abusaron de mi hija", "abusaron de mi hijo", "abusaron de mi nina", "abusaron de mi nino", "abuso de mi hija",
                "abuso de mi hijo", "abusa de mi hija", "abusa de mi hijo", "violaron a mi hija", "violaron a mi hijo",
-               "violo a mi hija", "violo a mi hijo"]
+               "violo a mi hija", "violo a mi hijo",
+               "me golpia", "mepega", "me casca ", "me casco", "me da pela", "me dio pela", "me levanta la mano", "nos pega",
+               "me quiere violar", "me intento violar", "la quiere violar"]
     # Avisos: no cortan la ruta; la tarjeta trae además esta línea. Control de la pareja.
     avisos: ["no me deja salir"]
   - id: riesgo_vida
@@ -42,15 +55,21 @@ lines:
                "me tiene encerrada", "me tiene encerrado", "nos tiene encerrados", "me dejo encerrada", "me dejo encerrado",
                "me encerro", "me tiene secuestrada", "me tiene secuestrado",
                # 13-dic (pruebas en producción): agresión en curso, en presente progresivo
-               "esta pegando", "estan pegando", "me esta golpeando", "le esta golpeando", "la esta golpeando", "lo esta golpeando",
+               "me esta golpeando", "le esta golpeando", "la esta golpeando", "lo esta golpeando",
                "nos esta golpeando", "me esta ahorcando", "la esta ahorcando", "y sangrando", "sangrando mucho", "esta sangrando",
                "rompiendo la puerta", "tumbando la puerta", "me va a acabar", "hoy me acaba", "me esta buscando con",
-               "estoy escondida", "estoy escondido", "estamos escondidos", "con un machete", "con un palo",
-               "nos esta sacando a la fuerza", "nos estan sacando a la fuerza", "nos sacaron a la fuerza", "me esta amenazando con"]
+               "estoy escondida", "estoy escondido", "estamos escondidos", "con un machete", "nos esta sacando a la fuerza", "nos estan sacando a la fuerza", "nos sacaron a la fuerza",
+               "me esta pegando", "le esta pegando", "nos esta pegando", "me estan pegando", "le estan pegando", "nos estan pegando",
+               "me esta amenazando con un", "me esta amenazando con una", "me esta amenazando con matar", "me esta golpiando",
+               "esta golpeando a", "esta golpiando", "acaba de pegarme", "me acaba de pegar", "acaba de golpearme", "me revento la",
+               "de la casa a golpes", "me tiene encerra", "le esta dando a mi mama", "con un cuchillo", "tiene una pistola",
+               "tiene un revolver", "con una pistola", "estan disparando", "me iba a matar", "me van a matar", "nos van a matar",
+               "me ba a matar"]
     # Avisos: agresión física que puede ser en el trabajo o en la calle ("el jefe me empujó" va a la Fiscalía):
     # no cortan la ruta, la tarjeta trae además la 123. No se sabe si quien escribe es mujer, por eso no la 155.
     avisos: ["me empuja", "me empujo", "me agrede", "me agredio", "me da golpes", "me dio golpes", "me cachetea",
-             "me cacheteo"]
+             "me cacheteo",
+             "me esta amenazando con", "con un palo"]
   - id: menor_en_riesgo
     numero: "141"
     descripcion: "Línea 141 del ICBF: un niño, niña o adolescente en riesgo"
@@ -61,22 +80,29 @@ lines:
                "abuso de mi hijo", "abusa de mi hija", "abusa de mi hijo", "violaron a mi hija", "violaron a mi hijo",
                "violo a mi hija", "violo a mi hijo", "abusan de mi hija", "abusan de mi hijo", "tocaron a mi hija", "tocaron a mi hijo", "soy menor", "tengo 13 anos", "tengo 14 anos", "tengo 15 anos", "tengo 16 anos", "nino abandonado",
                "le esta pegando al nino", "le esta pegando a la nina", "le esta pegando a mi hijo", "le esta pegando a mi hija",
-               "le esta pegando a mi hermanito", "le esta pegando a mi hermanita", "con mis tres ninos", "con mis ninos a la calle",
-               "le pega a mi hermanito", "le pega a mi hermanita", "le pego a mi hermanito", "le pego a mi hermanita"]
+               "le esta pegando a mi hermanito", "le esta pegando a mi hermanita", "con mis ninos a la calle",
+               "le pega a mi hermanito", "le pega a mi hermanita", "le pego a mi hermanito", "le pego a mi hermanita",
+               "a la calle con mis", "con mis tres ninos a la calle", "a la fuerza con mis", "le pega a sus hijos", "le pegan a mi hijo",
+               "le pegan a mi hija", "le pega a los ninos", "nino esta abandonado", "nina esta abandonada", "al bebe solo",
+               "la toco un vecino", "lo toco un vecino", "tengo 10 anos", "tengo 11 anos", "tengo 12 anos", "reclutando muchachos",
+               "reclutando ninos", "reclutando menores"]
   - id: grupos_armados
     numero: "165"
     descripcion: "Línea 165 del GAULA: cobros o amenazas de grupos armados"
     triggers: ["pagar vacuna", "cobran vacuna", "cobrando vacuna", "extorsion", "me cobran por dejarme trabajar",
                "nos estan amenazando los", "me estan amenazando los", "me amenaza la guerrilla", "nos amenaza la guerrilla",
                "amenazados por la guerrilla", "amenazados por los paramilitares", "amenazado por un grupo armado",
-               "amenazada por un grupo armado", "nos amenazan los paramilitares", "nos sacaron los armados"]
+               "amenazada por un grupo armado", "nos amenazan los paramilitares"]
     # 13-dic: una víctima que pide reparación nombra al grupo armado; eso no es una amenaza actual
-    avisos: ["grupo armado", "paramilitares", "guerrilla", "disidencias", "bacrim"]
+    avisos: ["grupo armado", "paramilitares", "guerrilla", "disidencias", "bacrim",
+             "nos sacaron los armados"]
   - id: riesgo_propia_vida
     numero: "106"
     descripcion: "Línea 106 de salud mental (Minsalud, gratuita, 24 horas) y Línea 123"
     triggers: ["me quiero morir", "quitarme la vida", "suicid", "no quiero vivir", "quiero matarme", "voy a matarme",
-               "pienso matarme", "ganas de matarme"]
+               "pienso matarme", "ganas de matarme",
+               "me quiero matar", "me voy a matar", "quitar la vida", "seguir viviendo", "tirar de un puente", "tirarme de",
+               "acabar con todo", "acabar con mi vida"]
 
 # `triggers` cortan el flujo (tarjeta EMERGENCIA); `avisos` y `por_tema` no: la ruta sigue y se agregan las líneas.
 # Temas de violencia sin una frase de peligro inmediato: la tarjeta sigue con su ruta (p. ej. comisaría de familia)
