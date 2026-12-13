@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.9.0
+# Contrato de la API · versión 1.9.1
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -207,7 +207,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 `200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
 
 ```
-data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.9.0"}
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.9.1"}
 
 data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
 
@@ -846,6 +846,9 @@ La API usa el motor de `data/entiapp` (`apps/api/app/pipeline/entiapp.py`) en do
 1. **Antes de clasificar** (después del triage): si el relato es un trámite sin conflicto ni derecho en juego (registrar una marca, patentar, inscribir una obra o crear una empresa), el turno termina sin llamar a la IA: `route_card` con `submateria_id` = `FUERA_DE_ALCANCE`, `primera_puerta` vacía, `alcance` con el mensaje y el enlace oficial (p. ej. marca: SIC, `https://www.gov.co/ficha-tramites-y-servicios/T574`), un `token` con ese texto y `done`. Si el relato trae una señal de conflicto ("usa mi marca sin permiso", "me copiaron"), sigue el flujo normal.
 2. **Después de la ruta**: la tarjeta trae `ruta_entiapp`, la ruta del motor para la situación elegida, decidida con los datos del caso como `"clave=valor"`. Esos datos salen de `hechos` (lo que mande el front), de `answers` que tengan esa forma y del relato cuando lo dice con palabras claras (`data/entiapp/hechos_api.json`; si el relato da dos valores para la misma clave, queda sin dato). En separación, divorcio, unión marital y herencias (FAM04, FAM05, FAM06), si los datos disparan una regla de familia, la ruta sale de la situación compleja (FX) y trae `puente_desde`.
 
+3. **Cuando los datos del caso disparan una regla de familia** (`ruta_entiapp.puente_desde` presente), las puertas, la conciliación y la remisión de la tarjeta salen de esa ruta, para que lo que se ve y lo que se lee digan lo mismo. Ejemplo: divorcio con `acuerdo_en_todo=no` → `primera_puerta` = Centro de conciliación (no Notaría), `conciliacion_previa` = `requisito`. Sin puente, la tarjeta queda como la decide la API. La redacción (IA) no recibe `ruta_entiapp`: el texto sigue a la tarjeta.
+4. **Si el clasificador decide `FUERA_DE_ALCANCE`** sin que la regla reconozca un trámite (p. ej. "¿cómo hago arroz con pollo?"), la tarjeta igual trae `alcance` con `motivo` = `sin_conflicto`, el `mensaje` y `tramite` = null. El front nunca recibe un `FUERA_DE_ALCANCE` sin `alcance`.
+
 Ejemplo: "Mi esposo y yo queremos divorciarnos de mutuo acuerdo, no tenemos hijos" → `hechos_usados` = `acuerdo_en_todo=si, estado_vinculo=casados, hijos_menores=no, quiere=terminar`, `ruta_entiapp.id_situacion` = `FX02`, regla `FX-R06`.
 
 ## 8. Manejo de errores
@@ -904,7 +907,7 @@ Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
 Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
 
 ```
-0,6 s  session      {"session_token":"kvJO…","version":"1.9.0"}
+0,6 s  session      {"session_token":"kvJO…","version":"1.9.1"}
 0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
        status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
 2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
@@ -1145,6 +1148,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.9.1 | Sin campos nuevos (§7.10). Con `puente_desde`, la tarjeta toma las puertas, la conciliación y la remisión de `ruta_entiapp`; la redacción ya no recibe `ruta_entiapp`; todo `FUERA_DE_ALCANCE` trae `alcance` (`motivo` = `sin_conflicto` si no hay trámite). Datos: regla de alcance por inicio de palabra y con más señales de conflicto (herencia, socio, "a su nombre"); triage con agresión en curso ("le está pegando", "estoy escondida") y sin las falsas alarmas "tengo 15 años trabajando", "me pegó una infección" y la mención de un grupo armado sin amenaza actual (pasa a líneas sin corte); textos de la taxonomía sin palabras vetadas |
 | 1.9.0 | Fuentes oficiales: la tarjeta trae `jurisprudencia` (sentencias ancla de la Corte Constitucional) y en `fuentes` las normas con enlace oficial que el equipo verificó con Croma; las guías de LegalApp solo se citan si no hay ninguna fuente oficial. `POST /v1/explicar` responde preguntas sobre leyes y sentencias consultando Croma por MCP y devuelve `fuentes` (§4.9); esas respuestas se guardan 30 días por tema y pregunta (la misma pregunta dicha distinto no vuelve a Croma). Avance del caso: `etapa` en la tarjeta y `rehacer_ruta` en `/v1/explicar`; las `answers` cuentan para las reglas. Sin Jev, un caso guardado en la base se usa si su similitud es ≥ 0,85 (`BASE_SIMILITUD_MIN`) en vez de volver a Croma. Voz: si la GPU está ocupada, el servidor reintenta; el audio de frases repetidas se guarda una hora. Croma se consulta también con encaje de Jev menor que 0,65 (antes 0,50) o sin Jev con confianza menor que 0,80 (`CROMA_ENCAJE_MIN`, `CROMA_CONFIANZA_MIN`) |
 | 1.8.0 | Nuevo `POST /v1/explicar`: preguntas de seguimiento sobre la ruta ya entregada, por texto o voz, solo con los datos de la tarjeta; marca `nuevo_caso`, sugiere la `seccion` de la pantalla y responde con las líneas si hay peligro (§4.9). Nada cambia en los endpoints anteriores |
 | 1.7.0 | Motor de ENTIAPP en la API (§7.10): regla de alcance antes de clasificar (un trámite sin conflicto responde `FUERA_DE_ALCANCE` con `alcance` y el enlace oficial, sin IA); `hechos` ("clave=valor") en `POST /v1/chat/stream` y en el mensaje WS `text`; la tarjeta trae `explicacion`, `alcance` y `ruta_entiapp`. Solo se agregan campos opcionales |
