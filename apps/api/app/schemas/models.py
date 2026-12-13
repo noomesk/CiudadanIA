@@ -153,6 +153,14 @@ class Source(BaseModel):
     url: str | None = None
 
 
+class Sentencia(BaseModel):
+    """Sentencia ancla de la Corte Constitucional para el tema (data/croma/tutelas_anclas.csv, revisada por el equipo)."""
+    numero: str
+    fecha: str = ""
+    resumen: str = Field(default="", description="Qué dice que sirve para la persona, en palabras sencillas")
+    url: str
+
+
 class Office(BaseModel):
     nombre: str
     tipo: str
@@ -197,6 +205,8 @@ class RouteDecision(BaseModel):
     preguntas: list[str] = Field(default_factory=list)
     que_llevar: list[str] = Field(default_factory=list, description="Si una regla lo fija, reemplaza el de la submateria")
     tramite: Source | None = Field(default=None, description="Si una regla lo fija, reemplaza el trámite SUIT de la submateria")
+    etapa: Literal["acuerdo_incumplido", "sin_acuerdo"] | None = Field(
+        default=None, description="La persona ya pasó por la primera puerta: la ruta es la del paso siguiente")
     requisito_previo: str = Field(default="", description="Qué hacer antes, con sus excepciones (taxonomía, req_*)")
     plazo: str = ""
     abogado: str = ""
@@ -252,6 +262,11 @@ class RouteCard(BaseModel):
     notas: list[str] = Field(default_factory=list)
     preguntas: list[str] = Field(default_factory=list, max_length=3)
     fuentes: list[Source] = Field(default_factory=list)
+    etapa: Literal["acuerdo_incumplido", "sin_acuerdo"] | None = Field(default=None, description=(
+        "Desde 1.9.0: la persona contó que ya pasó por la primera puerta (\"ya concilié y no cumplió\", \"no hubo acuerdo\"). "
+        "`primera_puerta` es entonces la del paso siguiente (la de `si_no_hay_acuerdo`) y la anterior pasa a `otras_puertas`"))
+    jurisprudencia: list[Sentencia] = Field(
+        default_factory=list, description="Desde 1.9.0: sentencias ancla de la Corte Constitucional para el tema, con enlace oficial")
     sede: Office | None = None
     remitir_a_persona: Referral | None = None
     estado_validacion: str = ""

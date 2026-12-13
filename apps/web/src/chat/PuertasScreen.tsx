@@ -4,7 +4,7 @@ import { Icon } from "../components/Icon";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import type { Ubicacion } from "../hooks/usePrefs";
 import {
-  AyudaGratis, Checklist, ConciliacionCard, Explicacion, FundamentoLegal, PorQue, SedeCard, TopBar,
+  AyudaGratis, Checklist, ConciliacionCard, Explicacion, FundamentoLegal, Jurisprudencia, PorQue, SedeCard, TopBar,
   UrgenciaBanner, conciliation, shareRoute, speechSummary, tipoRuta, type TipoRuta,
 } from "./ruta";
 import { Seguimiento, type SeguirProps } from "./Seguimiento";
@@ -221,6 +221,7 @@ export function PuertasScreen({ card, text, streaming, ubicacion, onPickUbicacio
       </div>
       <SedeCard card={card} ubicacion={ubicacion} onPickUbicacion={onPickUbicacion} id="sede" />
       <div id="explicacion" className="scroll-mt-24 empty:hidden"><Explicacion card={card} text={text} streaming={streaming} habla={seguir.habla} /></div>
+      <Jurisprudencia card={card} id="jurisprudencia" />
       <FundamentoLegal card={card} />
       <AyudaGratis card={card} />
       <Seguimiento {...seguir} donde="puertas" intro={intro}

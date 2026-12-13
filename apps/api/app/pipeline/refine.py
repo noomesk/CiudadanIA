@@ -52,9 +52,10 @@ def from_case(case_id: str, version: int, caso: Caso) -> Procedure:
 
 def _row(row: dict) -> Procedure | None:
     try:
+        sim = float(row["sim"]) if row.get("sim") is not None else None
         if str(row["id"]).startswith("caso:"):
-            return from_case(row["id"], row["version"], Caso(**row["datos"]))
-        return Procedure(**row["datos"])
+            return from_case(row["id"], row["version"], Caso(**row["datos"])).model_copy(update={"similitud": sim})
+        return Procedure(**{**row["datos"], "similitud": sim})
     except (ValueError, TypeError, IndexError) as exc:
         log.warning("Entrada %s ilegible: %s", row.get("id"), type(exc).__name__)
         return None

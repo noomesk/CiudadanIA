@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.8.0
+# Contrato de la API · versión 1.9.0
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -207,7 +207,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 `200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
 
 ```
-data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.8.0"}
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.9.0"}
 
 data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
 
@@ -491,6 +491,8 @@ Donde se llama: `voice.speak(speechSummary(card), habla)` en `chat/ruta.tsx` y `
 
 La voz por región, la velocidad y las etiquetas de estilo se ajustan en el servidor (`VOZ_VOCES`, `VOZ_VELOCIDAD`, `VOZ_INSTRUCCIONES`), sin cambiar el front.
 
+**Una sola voz.** El servidor usa siempre el perfil fijo `co-neutro` con la misma semilla, y en el audio dice "opciones" en lugar de "puertas" (en pantalla no cambia). El front no debe mezclar voces: si `/v1/voz` responde 429, espere 1,5 s y repita una vez; si falla dos veces seguidas, use la voz del navegador por 2 minutos y luego vuelva a probar (`hooks/useSpeech.ts`).
+
 ### 4.9 `POST /v1/explicar` (preguntas de seguimiento)
 
 Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y "Tus puertas": qué es una palabra, qué llevar, qué hacer primero, "explícamelo más fácil". Si la conversación va por voz, la app lee la respuesta y vuelve a escuchar. El modelo responde **solo con los datos de la tarjeta** que manda el front: no busca puertas nuevas, no da asesoría legal y no cita artículos. Cada frase pasa la misma verificación de normas y teléfonos que la explicación del chat (§6). Ni la pregunta ni la respuesta se guardan.
@@ -534,6 +536,8 @@ Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y
 |---|---|
 | `respuesta` | Mostrarla y, en modo voz, leerla con `POST /v1/voz` (con la misma `habla`) y reabrir el micrófono al terminar |
 | `nuevo_caso` | `true` si la pregunta cuenta **otro** problema ("y además mi jefe no me paga"): diga la respuesta (una frase corta) y mande la pregunta como relato nuevo a `POST /v1/chat/stream` |
+| `fuentes` | Desde 1.9.0. Solo cuando la pregunta es sobre leyes, normas o jurisprudencia ("¿qué ley me respalda?", "¿hay sentencias?"): la API consulta Croma por MCP y devuelve las normas y sentencias oficiales que cita la respuesta, `[{titulo, url, tipo}]` con `tipo` = `norma`, `sentencia`, `tramite` o `pagina` y `url` siempre de gov.co. Muéstrelas como enlaces debajo de la respuesta. Esa respuesta tarda más (5 a 15 s): muestre "Buscando en fuentes oficiales…" |
+| `rehacer_ruta` | Desde 1.9.0. `true` si la persona cuenta que ya pasó por la primera puerta ("ya concilié y no cumplió", "no hubo acuerdo"): la respuesta dice cuál es la puerta siguiente y el front pide la ruta otra vez con el mismo `text` y la pregunta agregada a `answers`. La nueva tarjeta trae `etapa` y la primera puerta del paso siguiente |
 | `seccion` | Desde 1.8.0. Dónde ve la persona ese dato en "Tus puertas": `puertas` (a qué entidad ir), `sede` (dirección, teléfono, horario), `checklist` (qué llevar, plazo, abogado), `conciliacion` o `explicacion` (qué es su caso). `null` si no aplica o es un caso nuevo. Úsela para desplazar la pantalla a esa parte o mostrar su tarjeta en el chat |
 | `emergencia` | Si la pregunta muestra peligro claro ("me quiere matar"): llega un `TriageResult` (§7.6) con `lineas`, la respuesta es fija ("Si estás en peligro ahora, llama ya a la línea…"), no pasa por el modelo y `nuevo_caso` es `true`. Muestre el aviso con los botones de llamar |
 
@@ -544,6 +548,8 @@ Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y
 | 422 | Falta la pregunta, pasa de 500 caracteres, más de 6 turnos o una tarjeta inválida | Corregir la petición |
 | 429 | Más de 20 preguntas por minuto desde la misma IP | Mostrar `detail` |
 | 503 | El modelo no respondió o ninguna frase pasó la verificación | Mostrar `detail` (sugiere consultorio jurídico, personería o Defensoría) y dejar volver a preguntar |
+
+**Preguntas sobre leyes y sentencias (1.9.0).** Si la pregunta pide fuentes jurídicas, Claude consulta Croma por su servidor MCP (conector MCP de la API de Claude) con una lista cerrada de herramientas públicas: normas de SIDN y del Gestor Normativo de Función Pública, sentencias de la Corte Constitucional, la Corte Suprema y el Consejo de Estado, trámites de SUIT y páginas oficiales. Las herramientas de Croma sobre personas (cédulas, registro civil, procesos por documento) quedan apagadas. Las búsquedas llevan palabras generales del tema, nunca datos de la persona. Cada frase pasa la verificación de normas y teléfonos (con las normas oficiales encontradas) y la respuesta sale sin formato ni números de artículos. Si Croma no responde en 30 s, se responde con la tarjeta.
 
 En el front de noomesk (`chat/useHilo.ts`) hay un solo hilo de preguntas para el chat, "Tu situación" y "Tus puertas". Los datos exactos (dirección, teléfono, horario, qué llevar, plazo, abogado) se responden al instante con la tarjeta (`chat/intenciones.ts`, sin IA); lo que pide explicar, o trae palabras de miedo o agresión, va a este endpoint. Si el endpoint falla, se responde con la tarjeta lo que se pueda.
 
@@ -611,6 +617,8 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 | `normas` | string[] | Base legal (p. ej. "Ley 820 de 2003") |
 | `notas` | string[] | Aclaraciones importantes |
 | `preguntas` | string[] (≤ 3) | Preguntas que conviene llevar o hacerse (no son una aclaración; no cierran el turno) |
+| `etapa` | `"acuerdo_incumplido"` \| `"sin_acuerdo"` \| null | Desde 1.9.0: el relato o las `answers` dicen que ya pasó por la primera puerta. `primera_puerta` es la de `si_no_hay_acuerdo` (p. ej. alimentos ya conciliados e incumplidos → juzgado de familia); la anterior pasa a `otras_puertas`, `conciliacion_previa` dice que no hace falta volver a conciliar y `que_llevar` empieza por el acta o la constancia. Reglas del producto, pendientes de validar con abogado |
+| `jurisprudencia` | `Sentencia[]` | Desde 1.9.0: sentencias ancla de la Corte Constitucional para el tema (`{numero, fecha, resumen, url}`), revisadas por el equipo (`data/croma/tutelas_anclas.csv`). Hoy hay para 48 temas |
 | `fuentes` | `Source[]` | De dónde sale cada dato (§7.7) |
 | `sede` | `Office` \| null | Sede sugerida de la primera puerta (§7.4) |
 | `remitir_a_persona` | `Referral` \| null | `{motivo, a_quien}`: recomendar que una persona revise el caso. Mostrar destacado |
@@ -896,7 +904,7 @@ Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
 Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
 
 ```
-0,6 s  session      {"session_token":"kvJO…","version":"1.8.0"}
+0,6 s  session      {"session_token":"kvJO…","version":"1.9.0"}
 0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
        status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
 2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
@@ -984,6 +992,7 @@ session → error {"code":"rate_limited","message":"Recibimos muchas consultas s
 - **La lectura en voz alta** (`speechSynthesis`): con una voz local del teléfono (`voice.localService === true`) el texto no sale del dispositivo; las voces "Google …" de Chrome se generan en servidores de Google. Prefiera una voz local en español y use la de Google solo si no hay otra.
 - **La voz colombiana** (`POST /v1/voz`): el texto de la respuesta (no el relato) viaja al PC del equipo, que genera el audio y no lo guarda; tampoco nuestra API. `habla` es una aproximación por palabras de la persona: no la muestre ni la guarde en el navegador más allá de la conversación.
 - **Las preguntas de seguimiento** (`POST /v1/explicar`): la pregunta, el historial y la tarjeta van al modelo para responder y no se guardan. El historial vive solo en la pantalla y se pierde al salir.
+- **Preguntas sobre leyes y sentencias** (1.9.0): Claude arma búsquedas con palabras generales del tema y las envía a Croma por MCP; nunca datos de la persona. El conector MCP de Anthropic no está cubierto por acuerdos de retención cero (ZDR).
 - La foto se lee y se descarta; nunca se guarda.
 - **Ubicación:** pídala solo cuando haga falta (al tocar "Cómo llegar" o "Ver sede") y **no la guarde** en `localStorage` ni en cookies. Use el municipio (`codigo_dane`) cuando baste.
 - **No envíe datos personales en otros campos** (por ejemplo, no ponga el nombre de la persona en `answers`).
@@ -1136,6 +1145,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.9.0 | Fuentes oficiales: la tarjeta trae `jurisprudencia` (sentencias ancla de la Corte Constitucional) y en `fuentes` las normas con enlace oficial que el equipo verificó con Croma; las guías de LegalApp solo se citan si no hay ninguna fuente oficial. `POST /v1/explicar` responde preguntas sobre leyes y sentencias consultando Croma por MCP y devuelve `fuentes` (§4.9); esas respuestas se guardan 30 días por tema y pregunta (la misma pregunta dicha distinto no vuelve a Croma). Avance del caso: `etapa` en la tarjeta y `rehacer_ruta` en `/v1/explicar`; las `answers` cuentan para las reglas. Sin Jev, un caso guardado en la base se usa si su similitud es ≥ 0,85 (`BASE_SIMILITUD_MIN`) en vez de volver a Croma. Voz: si la GPU está ocupada, el servidor reintenta; el audio de frases repetidas se guarda una hora. Croma se consulta también con encaje de Jev menor que 0,65 (antes 0,50) o sin Jev con confianza menor que 0,80 (`CROMA_ENCAJE_MIN`, `CROMA_CONFIANZA_MIN`) |
 | 1.8.0 | Nuevo `POST /v1/explicar`: preguntas de seguimiento sobre la ruta ya entregada, por texto o voz, solo con los datos de la tarjeta; marca `nuevo_caso`, sugiere la `seccion` de la pantalla y responde con las líneas si hay peligro (§4.9). Nada cambia en los endpoints anteriores |
 | 1.7.0 | Motor de ENTIAPP en la API (§7.10): regla de alcance antes de clasificar (un trámite sin conflicto responde `FUERA_DE_ALCANCE` con `alcance` y el enlace oficial, sin IA); `hechos` ("clave=valor") en `POST /v1/chat/stream` y en el mensaje WS `text`; la tarjeta trae `explicacion`, `alcance` y `ruta_entiapp`. Solo se agregan campos opcionales |
 | 1.6.1 | Sin campos nuevos. Triage: más frases de peligro claro (amenazas de muerte, "me quiere matar", encierro, violación, golpes a la mamá); y `emergencia` con `triggered: false` en tarjetas normales de violencia en la familia, violencia sexual, amenazas y niños en riesgo, o con señales como "me empujó", para ofrecer las líneas sin cambiar la ruta (§7.6, §12.1 B) |

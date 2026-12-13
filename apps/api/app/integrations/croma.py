@@ -31,6 +31,7 @@ class Procedure(BaseModel):
     estado: str = ""
     url: str
     caso: Caso | None = None  # si viene de un caso enriquecido de la base (`caso:`)
+    similitud: float | None = None  # si viene de la base: qué tan parecido es al problema (coseno, 0 a 1)
 
 
 def is_official(url: str | None) -> bool:

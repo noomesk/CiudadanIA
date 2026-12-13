@@ -829,9 +829,23 @@
             ],
             "description": "Si la pregunta muestra peligro: las líneas"
           },
+          "fuentes": {
+            "description": "Desde 1.9.0: normas y sentencias oficiales (enlaces gov.co) que cita la respuesta, cuando la pregunta es sobre leyes o jurisprudencia y se consultó Croma",
+            "items": {
+              "$ref": "#/components/schemas/FuenteOficial"
+            },
+            "title": "Fuentes",
+            "type": "array"
+          },
           "nuevo_caso": {
             "description": "La pregunta cuenta otro problema: mándela como un relato nuevo al chat",
             "title": "Nuevo Caso",
+            "type": "boolean"
+          },
+          "rehacer_ruta": {
+            "default": false,
+            "description": "Desde 1.9.0: la persona contó que ya pasó por la primera puerta (\"ya concilié y no cumplió\"). El front pide la ruta otra vez con la pregunta en `answers` (mismo relato) y muestra la nueva primera puerta",
+            "title": "Rehacer Ruta",
             "type": "boolean"
           },
           "respuesta": {
@@ -864,6 +878,29 @@
           "nuevo_caso"
         ],
         "title": "ExplicarResponse",
+        "type": "object"
+      },
+      "FuenteOficial": {
+        "properties": {
+          "tipo": {
+            "title": "Tipo",
+            "type": "string"
+          },
+          "titulo": {
+            "title": "Titulo",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "titulo",
+          "url",
+          "tipo"
+        ],
+        "title": "FuenteOficial",
         "type": "object"
       },
       "HTTPValidationError": {
@@ -1230,6 +1267,23 @@
             "title": "Estado Validacion",
             "type": "string"
           },
+          "etapa": {
+            "anyOf": [
+              {
+                "enum": [
+                  "acuerdo_incumplido",
+                  "sin_acuerdo"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Desde 1.9.0: la persona contó que ya pasó por la primera puerta (\"ya concilié y no cumplió\", \"no hubo acuerdo\"). `primera_puerta` es entonces la del paso siguiente (la de `si_no_hay_acuerdo`) y la anterior pasa a `otras_puertas`",
+            "title": "Etapa"
+          },
           "explicacion": {
             "anyOf": [
               {
@@ -1247,6 +1301,14 @@
               "$ref": "#/components/schemas/Source"
             },
             "title": "Fuentes",
+            "type": "array"
+          },
+          "jurisprudencia": {
+            "description": "Desde 1.9.0: sentencias ancla de la Corte Constitucional para el tema, con enlace oficial",
+            "items": {
+              "$ref": "#/components/schemas/Sentencia"
+            },
+            "title": "Jurisprudencia",
             "type": "array"
           },
           "normas": {
@@ -1409,6 +1471,8 @@
           "notas",
           "preguntas",
           "fuentes",
+          "etapa",
+          "jurisprudencia",
           "sede",
           "remitir_a_persona",
           "estado_validacion",
@@ -1457,6 +1521,38 @@
           "habla"
         ],
         "title": "RouteCardMsg",
+        "type": "object"
+      },
+      "Sentencia": {
+        "description": "Sentencia ancla de la Corte Constitucional para el tema (data/croma/tutelas_anclas.csv, revisada por el equipo).",
+        "properties": {
+          "fecha": {
+            "default": "",
+            "title": "Fecha",
+            "type": "string"
+          },
+          "numero": {
+            "title": "Numero",
+            "type": "string"
+          },
+          "resumen": {
+            "default": "",
+            "description": "Qué dice que sirve para la persona, en palabras sencillas",
+            "title": "Resumen",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "numero",
+          "fecha",
+          "resumen",
+          "url"
+        ],
+        "title": "Sentencia",
         "type": "object"
       },
       "ServerMessage": {
@@ -1633,7 +1729,7 @@
             "type": "string"
           },
           "version": {
-            "default": "1.8.0",
+            "default": "1.9.0",
             "description": "Versión del contrato de la API",
             "title": "Version",
             "type": "string"
@@ -2174,7 +2270,7 @@
   "info": {
     "description": "Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
     "title": "CiudadanIA · ¿A qué puerta toco?",
-    "version": "1.8.0"
+    "version": "1.9.0"
   },
   "openapi": "3.1.0",
   "paths": {

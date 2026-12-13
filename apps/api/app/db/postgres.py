@@ -44,8 +44,9 @@ def search_documents(vector: str | None, words: list[str], k: int) -> list[dict]
 def similar_cases(vector: str, k: int = 5) -> list[dict]:
     """Filas `{id, version, datos}`: trámites de SUIT (`suit:`) y casos enriquecidos (`caso:`)."""
     with get_pool().connection() as conn:
-        return conn.execute("select id, version, datos from casos_verificados where estado = 'verificado_auto' "
-                            "order by embedding <=> %s::vector limit %s", (vector, k)).fetchall()
+        return conn.execute("select id, version, datos, 1 - (embedding <=> %s::vector) as sim from casos_verificados "
+                            "where estado = 'verificado_auto' order by embedding <=> %s::vector limit %s",
+                            (vector, vector, k)).fetchall()
 
 
 def nearest_case(vector: str) -> tuple[str, float] | None:

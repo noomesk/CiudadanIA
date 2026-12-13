@@ -42,6 +42,7 @@ class LocalStore:
     sedes_localidad: list[dict[str, Any]] = field(default_factory=list)
     sedes: dict[str, list[dict[str, Any]]] = field(default_factory=dict)  # código de puerta -> sedes
     legalapp_rutas: list[dict[str, Any]] = field(default_factory=list)
+    anclas: dict[str, list[dict[str, str]]] = field(default_factory=dict)  # submateria -> sentencias ancla
 
     @classmethod
     def load(cls, data_dir: Path) -> "LocalStore":
@@ -54,6 +55,12 @@ class LocalStore:
         s.directorio = {x["codigo_dane"]: x for x in _load(j / "directorio_puertas.json")}
         s.sedes_localidad = _load(j / "sedes_por_localidad.json")
         s.legalapp_rutas = _load(j / "legalapp_rutas.json")
+        # Sentencias ancla de la Corte Constitucional por submateria (revisadas a mano; data/croma/tutelas_resumen.md).
+        anclas = data_dir / "croma" / "tutelas_anclas.csv"
+        if anclas.exists():
+            with anclas.open(encoding="utf-8-sig", newline="") as fh:
+                for rec in csv.DictReader(fh):
+                    s.anclas.setdefault(rec["id_submateria"], []).append(rec)
         # Matriz de sedes georreferenciadas (data/geo/README.md): ya trae el código de la taxonomía.
         for part in sorted((data_dir / "geo" / "salida").glob("matriz_puntos_*.csv")):
             with part.open(encoding="utf-8-sig", newline="") as fh:

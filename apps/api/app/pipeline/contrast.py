@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+from app.config import get_settings
 from app.integrations import jev
 from app.integrations.croma import Procedure
 from app.pipeline.retrieve import Retrieved
@@ -60,7 +61,13 @@ def cap_confidence(ext: Extraction, fit: float | None) -> Extraction:
 
 
 def needs_official(ext: Extraction, fit: float | None) -> bool:
-    return ext.submateria_id == "FUERA_DE_ALCANCE" or (fit is not None and fit < FIT_MEDIUM)
+    """Fuera de la taxonomía, encaje bajo según Jev, o Jev sin responder con una confianza que no es alta."""
+    s = get_settings()
+    if ext.submateria_id == "FUERA_DE_ALCANCE":
+        return True
+    if fit is None:
+        return ext.confianza < s.croma_confianza_min
+    return fit < s.croma_encaje_min
 
 
 async def official(ext: Extraction, docs: list[Doc], procs: list[Procedure]) -> tuple[list[Doc], list[Procedure]]:
@@ -73,7 +80,13 @@ async def official(ext: Extraction, docs: list[Doc], procs: list[Procedure]) -> 
         "El trámite atiende justo lo que la persona necesita hacer.",
         "El trámite es para otra situación, otro tipo de persona u otro asunto.",
     ) for i, p in enumerate(procs)}
-    answers = await jev.ask(_state(ext), questions) or {}
+    answers = await jev.ask(_state(ext), questions)
+    if answers is None:
+        # Sin Jev: lo que ya está en la base y se parece mucho se usa igual (no hace falta volver a Croma);
+        # lo demás no se muestra, como antes.
+        minimo = get_settings().base_similitud_min
+        cercanos = sorted((p for p in procs if p.similitud is not None and p.similitud >= minimo), key=lambda p: -p.similitud)
+        return [], cercanos[:MAX_OFFICIAL]
 
     def confirmed(prefix: str, items: list) -> list:
         good = sorted(((answers.get(f"{prefix}_{i}", 0.0), i) for i in range(len(items))), reverse=True)

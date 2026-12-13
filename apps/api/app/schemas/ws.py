@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field, TypeAdapter, model_validator
 from app.schemas.models import Photo, RouteCard, Via
 from app.utils.habla import Habla
 
-CONTRACT_VERSION = "1.8.0"
+CONTRACT_VERSION = "1.9.0"
 
 
 # ---------------------------------------------------------------- Cliente -> servidor

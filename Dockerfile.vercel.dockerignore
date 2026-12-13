@@ -10,6 +10,7 @@
 !data/prompt_clasificador.md
 !data/entiapp/*.json
 !data/entiapp/motor_entiapp.py
+!data/croma/tutelas_anclas.csv
 **/__pycache__
 **/*.py[cod]
 **/.env*

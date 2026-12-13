@@ -24,7 +24,7 @@ from app.observability.anonymize import hash_session
 from app.integrations import croma
 from app.integrations.croma import Procedure
 from app.pipeline import (
-    clarify, compose, contrast, curate, enrich, entiapp, extract, locate, photo, refine, retrieve, route, triage,
+    clarify, compose, contrast, curate, enrich, entiapp, etapa, extract, locate, photo, refine, retrieve, route, triage,
     verify_log,
 )
 from app.rag.retriever import Doc, LexicalRetriever, Retriever, get_retriever
@@ -160,6 +160,7 @@ def assemble_card(decision: RouteDecision, ev: Evidence, office) -> RouteCard:
         fuentes=found.all_sources() + suit + [Source(titulo="Reglas aplicadas: " + ", ".join(decision.reglas_aplicadas),
                                         ref="apps/api/app/rules/*.yaml")],
         sede=office, remitir_a_persona=decision.remitir_a_persona, estado_validacion=decision.estado_validacion,
+        jurisprudencia=found.jurisprudencia, etapa=decision.etapa,
     )
 
 
@@ -313,7 +314,11 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     t = mark("evidence", t)
 
     # 5 · Ruta (motor determinista) — va antes de clarify porque la certeza sale del motor
-    decision = entities.annotate(refine.apply(route.run(deps.store, ext, relato), ev.case), deps.store)
+    # Lo que la persona agregó después ("ya concilié y no cumplió") también cuenta para las reglas y el avance del caso.
+    texto_caso = " ".join([relato, *inp.answers])
+    decision = route.run(deps.store, ext, texto_caso)
+    decision = etapa.aplicar(deps.store, decision, etapa.detectar(texto_caso))
+    decision = entities.annotate(refine.apply(decision, ev.case), deps.store)
     t = mark("route", t)
 
     # 3 · Aclaración

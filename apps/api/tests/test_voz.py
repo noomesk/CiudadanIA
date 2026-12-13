@@ -48,8 +48,19 @@ def test_lee_el_texto_con_los_parametros_configurados(client, pc):
     assert str(req.url) == "https://pc.ejemplo.ngrok-free.app/v1/audio/speech"
     assert req.headers["authorization"] == "Bearer clave-pc" and req.headers["ngrok-skip-browser-warning"] == "1"
     body = httpx.Response(200, content=req.content).json()
-    assert body == {"model": "omnivoice", "input": "Su primera puerta es la comisaría de familia.", "voice": "perfil-1",
-                    "response_format": "mp3", "speed": 0.9, "language": "es", "instructions": "tono cálido"}
+    # En voz dice "opción" en vez de "puerta", siempre con la misma semilla (la voz no cambia entre frases).
+    assert body == {"model": "omnivoice", "input": "Su primera opción es la comisaría de familia.", "voice": "perfil-1",
+                    "response_format": "mp3", "speed": 0.9, "language": "es", "seed": 20261213, "instructions": "tono cálido"}
+
+
+def test_dice_opciones_en_lugar_de_puertas():
+    assert voicestudio.para_voz("Tus puertas: Puerta 1 y otras puertas. La puerta.") == "Tus opciones: Opción 1 y otras opciones. La opción."
+    assert voicestudio.para_voz("Soporte en la oportunidad") == "Soporte en la oportunidad"
+
+
+def test_voz_por_defecto_es_un_perfil_fijo():
+    from app.config import Settings
+    assert Settings().voz_voz == "co-neutro" and Settings().voz_semilla is not None
 
 
 def test_pc_apagado_o_sin_configurar_responde_503_sin_detalles(client, pc, monkeypatch):
@@ -111,3 +122,24 @@ def test_route_card_trae_la_habla_para_elegir_la_voz(client):
             msgs.append(json.loads(ws.receive_text()))
     card = next(m for m in msgs if m["type"] == "route_card")
     assert card["habla"] == "paisa" and "habla" not in card["card"]  # va en el mensaje, no en la tarjeta
+
+
+def test_gpu_ocupada_se_reintenta(client, pc, monkeypatch):
+    import asyncio
+    estados = iter([429, 429, 200])
+    monkeypatch.setattr(voicestudio, "REINTENTOS_S", (0.0, 0.0, 0.0, None))
+    real = pc["status"]
+
+    def siguiente():
+        pc["status"] = next(estados, real)
+    orig_sleep = asyncio.sleep
+    calls = []
+
+    async def dormir(t):
+        calls.append(t)
+        siguiente()
+        await orig_sleep(0)
+    pc["status"] = 429
+    monkeypatch.setattr(voicestudio.asyncio, "sleep", dormir)
+    r = client.post("/v1/voz", json={"texto": "Hola de nuevo"})
+    assert r.status_code == 200 and len(calls) >= 1
