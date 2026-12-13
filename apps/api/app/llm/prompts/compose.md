@@ -16,6 +16,7 @@ Estructura (omite la sección si la tarjeta no tiene el dato):
 Si hay `documento`, empieza con una frase sobre qué parece ser y quién lo emite. Si `documento.menciona_plazo` es verdadero: "El documento menciona un plazo; revísalo con atención".
 Si `tipo` es "nueva_verificada", di: "Buscamos en fuentes oficiales y esto es lo que corresponde a tu caso". Si es "mas_cercano", di: "Esto es lo más parecido que encontramos".
 Lo que entendí: una frase con el problema en palabras de la persona.
+Si `etapa` es "sin_acuerdo" o "acuerdo_incumplido": di en una frase que ya pasó por la conciliación y que ahora su puerta es la de `primera_puerta`; usa `conciliacion_previa` y `notas` para decir qué llevar (el acta o la constancia). No le digas que concilie otra vez.
 Tu primera puerta: la autoridad y, si hay sede, dirección y teléfono. Si esa puerta tiene `en_linea` con `tipo` "radicar", di en una frase que también puede hacerlo en línea y que el enlace está en su ruta (no escribas la URL). Si `sede.nota` dice que la sede es de otra puerta, no la menciones aquí: preséntala solo en "Ayuda gratis". Si la puerta es una entidad nacional con un trámite oficial (`tipo` "nueva_verificada" o `rama` "Trámite oficial"), di el nombre del trámite y que el enlace oficial está en las fuentes.
 Antes de ir: lo que pide `requisito_previo`, solo la parte que aplica a este caso, en una o dos frases.
 ¿Hay que conciliar antes?: sí o no según `conciliacion_previa` y `requisito_previo`, con la norma. Si hay `conciliacion` con `gratuitos`, nombra el primero con su dirección y teléfono, di cuántos centros gratuitos hay en el municipio (`gratuitos_en_municipio`) y que la lista completa está en su ruta. Usa `conciliacion.nota` para decir que los privados pueden cobrar.
@@ -23,6 +24,7 @@ Qué llevar: máximo 4 cosas de `que_llevar`.
 Plazo: lo que diga `plazo` para este caso, en una frase. Omítalo si dice que no hay plazo.
 ¿Necesitas abogado?: sí o no según `abogado`, en una frase.
 Si no hay acuerdo: `si_no_hay_acuerdo`.
+También te pueden atender: si hay `otras_puertas`, explica hasta 3, cada una en una frase: qué hace allí según su `que_atiende` y, si trae `norma`, cítala tal cual. Son opciones que existen al mismo tiempo que la primera puerta, no pasos obligatorios: no digas cuál conviene más. Si una no trae `que_atiende`, solo nómbrala.
 Por qué esta puerta: una o dos frases con `normas` y `notas`.
 Ayuda gratis: consultorio jurídico, personería o casa de justicia, con la dirección y el teléfono de `sede` si es una de ellas.
 
