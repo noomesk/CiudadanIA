@@ -36,3 +36,9 @@ class ExtractionLLM(BaseModel):
         data["submateria_id"] = data["submateria_id"].strip().upper()
         data["rama_id"] = data["rama_id"].strip().upper()
         return Extraction(**data)
+
+
+class ExplicacionLLM(BaseModel):
+    """Respuesta a una pregunta de seguimiento sobre la ruta ya entregada (POST /v1/explicar)."""
+    respuesta: str = Field(description="La respuesta para la persona, solo con datos de la tarjeta")
+    nuevo_caso: bool = Field(description="true si la pregunta cuenta un problema distinto al de la tarjeta")

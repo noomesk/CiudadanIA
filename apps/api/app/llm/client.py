@@ -14,7 +14,7 @@ from typing import Protocol
 
 from app.config import get_settings
 from app.db.local_store import LocalStore, get_store
-from app.llm.schemas import ExtractionLLM
+from app.llm.schemas import ExplicacionLLM, ExtractionLLM
 from app.observability import meter, usage
 from app.schemas.caso import AutoridadPropuesta, CasoPropuesta
 from app.schemas.curaduria import InformeCuraduria
@@ -43,6 +43,9 @@ class LLMClient(Protocol):
 
     async def review_turn(self, turno: dict) -> InformeCuraduria: ...
 
+    async def explain(self, card: RouteCard, pregunta: str, historial: list[dict], voice: bool = False,
+                      habla: str = "") -> ExplicacionLLM: ...
+
 
 def case_user_text(consulta: dict, evidencia: dict) -> str:
     """Solo el tema abstraído y la evidencia oficial: nunca el relato."""
@@ -64,6 +67,14 @@ def _user_text(relato: str, answers: list[str]) -> str:
 def extract_system_prompt(data_dir: Path) -> str:
     clasificador = (data_dir / "prompt_clasificador.md").read_text(encoding="utf-8")
     return (PROMPTS / "extract.md").read_text(encoding="utf-8").replace("{clasificador}", clasificador)
+
+
+def explain_user_text(card: RouteCard, pregunta: str, historial: list[dict], voice: bool, habla: str) -> str:
+    payload = card.model_dump(exclude={"aviso", "fuentes"}, exclude_none=True)
+    turnos = "\n".join(f"Persona: {t['pregunta']}\nAsistente: {t['respuesta']}" for t in historial)
+    return (f"<tarjeta>\n{json.dumps(payload, ensure_ascii=False)}\n</tarjeta>\n<historial>\n{turnos}\n</historial>\n"
+            f"<habla>\n{habla or 'neutro; trato: usted'}\n</habla>\n<modo>\n{'voz' if voice else 'texto'}\n</modo>\n"
+            f"<pregunta>\n{pregunta}\n</pregunta>")
 
 
 def compose_system_prompt(voice: bool = False) -> str:
@@ -182,6 +193,27 @@ class AnthropicLLM:
             raise LLMError(f"revisión sin resultado (stop_reason={resp.stop_reason})")
         return resp.parsed_output
 
+    async def explain(self, card: RouteCard, pregunta: str, historial: list[dict], voice: bool = False,
+                      habla: str = "") -> ExplicacionLLM:
+        a = self._anthropic
+        try:
+            resp = await self.client.messages.parse(
+                model=self.model_fast,
+                max_tokens=1500,
+                system=[{"type": "text", "text": (PROMPTS / "explicar.md").read_text(encoding="utf-8"),
+                         "cache_control": {"type": "ephemeral"}}],
+                messages=[{"role": "user", "content": explain_user_text(card, pregunta, historial, voice, habla)}],
+                output_format=ExplicacionLLM,
+            )
+        except (a.APIConnectionError, a.RateLimitError, a.APIStatusError) as exc:
+            usage.fallback("anthropic")
+            raise LLMError(type(exc).__name__) from exc
+        usage.ok("anthropic")
+        meter.tokens(self.model_fast, resp.usage)
+        if resp.stop_reason == "refusal" or resp.parsed_output is None:
+            raise LLMError(f"explicación sin resultado (stop_reason={resp.stop_reason})")
+        return resp.parsed_output
+
     async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
                              said: str = "", habla: str = "") -> AsyncIterator[str]:
         a = self._anthropic
@@ -258,6 +290,14 @@ class MockLLM:
             autoridades=[AutoridadPropuesta(nombre=e, tipo_entidad="administrativa", para_que_sirve="Atiende este trámite.",
                                             norma_aplicable=norm, evidencia_url=u) for e, u in found[:1]],
         )
+
+    async def explain(self, card: RouteCard, pregunta: str, historial: list[dict], voice: bool = False,
+                      habla: str = "") -> ExplicacionLLM:
+        """Sin modelo: repite lo esencial de la tarjeta (sirve para tests y como respaldo)."""
+        puerta = " o ".join(d.nombre for d in card.primera_puerta) or "la entidad de la tarjeta"
+        llevar = ", ".join(card.que_llevar[:2])
+        texto = f"Su primera puerta es {puerta}." + (f" Lleve {llevar}." if llevar else "")
+        return ExplicacionLLM(respuesta=texto, nuevo_caso=False)
 
     async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
                              said: str = "", habla: str = "") -> AsyncIterator[str]:

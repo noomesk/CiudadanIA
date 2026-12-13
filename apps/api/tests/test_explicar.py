@@ -1,0 +1,91 @@
+"""POST /v1/explicar: preguntas de seguimiento sobre la ruta ya entregada (LLM simulado, sin red)."""
+import pytest
+from fastapi.testclient import TestClient
+
+from app.api import explicar, security
+from app.llm.schemas import ExplicacionLLM
+from app.main import app
+from app.schemas.models import Door, RouteCard
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setattr(security.sessions, "memory", security.MemorySessions())
+    with TestClient(app) as c:
+        yield c
+
+
+def _card() -> dict:
+    return RouteCard(submateria_id="CIV01", submateria="Arriendo", rama="Civil", certeza="alta",
+                     primera_puerta=[Door(codigo="CC", nombre="Centro de conciliación")],
+                     que_llevar=["Contrato de arriendo", "Recibos de pago"]).model_dump()
+
+
+class FakeLLM:
+    def __init__(self, out: ExplicacionLLM):
+        self.out, self.calls = out, []
+
+    async def explain(self, card, pregunta, historial, voice=False, habla=""):
+        self.calls.append({"pregunta": pregunta, "historial": historial, "voice": voice, "habla": habla})
+        return self.out
+
+
+def test_responde_con_la_tarjeta_y_pasa_voz_habla_e_historial(client, monkeypatch):
+    llm = FakeLLM(ExplicacionLLM(respuesta="Conciliar es sentarse a hablar con un conciliador. Lleve el contrato.",
+                                 nuevo_caso=False))
+    monkeypatch.setattr(explicar, "get_llm", lambda: llm)
+    r = client.post("/v1/explicar", json={"pregunta": " ¿Qué es conciliar? ", "card": _card(), "via": "voz_tiempo_real",
+                                          "habla": "paisa", "trato": "tu",
+                                          "historial": [{"pregunta": "¿Dónde?", "respuesta": "En el centro."}]})
+    assert r.status_code == 200
+    assert r.json() == {"respuesta": "Conciliar es sentarse a hablar con un conciliador. Lleve el contrato.",
+                        "nuevo_caso": False, "emergencia": None}
+    c = llm.calls[0]
+    assert c["pregunta"] == "¿Qué es conciliar?" and c["voice"] and c["habla"] == "paisa; trato: tu"
+    assert c["historial"] == [{"pregunta": "¿Dónde?", "respuesta": "En el centro."}]
+
+
+def test_quita_frases_con_telefonos_o_normas_que_no_estan_en_la_tarjeta(client, monkeypatch):
+    out = ExplicacionLLM(respuesta="Vaya al centro de conciliación. Llame al 601 555 1234. Según el artículo 35 de la Ley 640 de 2001 debe ir.",
+                         nuevo_caso=False)
+    monkeypatch.setattr(explicar, "get_llm", lambda: FakeLLM(out))
+    assert client.post("/v1/explicar", json={"pregunta": "¿A dónde voy?", "card": _card()}).json()["respuesta"] == \
+        "Vaya al centro de conciliación."
+
+
+def test_peligro_responde_las_lineas_sin_modelo(client, monkeypatch):
+    llm = FakeLLM(ExplicacionLLM(respuesta="no", nuevo_caso=False))
+    monkeypatch.setattr(explicar, "get_llm", lambda: llm)
+    body = client.post("/v1/explicar", json={"pregunta": "Es que mi pareja me quiere matar", "card": _card()}).json()
+    assert body["nuevo_caso"] and "123" in body["respuesta"] and body["emergencia"]["lineas"][0]["tel_url"]
+    assert llm.calls == []
+
+
+def test_ia_caida_da_503_con_mensaje(client, monkeypatch):
+    class Caida:
+        async def explain(self, *a, **k):
+            raise explicar.LLMError("x")
+    monkeypatch.setattr(explicar, "get_llm", lambda: Caida())
+    r = client.post("/v1/explicar", json={"pregunta": "¿Qué llevo?", "card": _card()})
+    assert r.status_code == 503 and "consultorio" in r.json()["detail"]
+
+
+def test_limites(client, monkeypatch):
+    monkeypatch.setattr(explicar.get_settings(), "explicar_por_minuto", 2)
+    body = {"pregunta": "¿Qué llevo?", "card": _card()}
+    assert [client.post("/v1/explicar", json=body).status_code for _ in range(3)] == [200, 200, 429]
+    assert client.post("/v1/explicar", json={**body, "pregunta": "x" * 501}).status_code == 422
+    assert client.post("/v1/explicar", json={**body, "pregunta": "   "}).status_code == 422
+
+
+def test_llm_simulado_responde_con_la_puerta(client):
+    r = client.post("/v1/explicar", json={"pregunta": "No entendí", "card": _card()})
+    assert r.status_code == 200 and "Centro de conciliación" in r.json()["respuesta"]
+
+
+def test_en_voz_como_mucho_cuatro_frases(client, monkeypatch):
+    largo = " ".join(f"Frase número {i}." for i in range(1, 8))
+    monkeypatch.setattr(explicar, "get_llm", lambda: FakeLLM(ExplicacionLLM(respuesta=largo, nuevo_caso=False)))
+    body = {"pregunta": "Explícame", "card": _card()}
+    assert client.post("/v1/explicar", json={**body, "via": "voz_tiempo_real"}).json()["respuesta"].count(".") == 4
+    assert client.post("/v1/explicar", json=body).json()["respuesta"].count(".") == 7
