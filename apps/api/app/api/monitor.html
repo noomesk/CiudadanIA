@@ -73,7 +73,7 @@ async function load() {
   } else m.append(card("Resumen", $("p", { className: "bad" }, "ClickHouse no respondió (puede estar despertando: reintente en 20 s)."), true));
   m.append(card("Latencia por etapa", table(ch.etapas, [["etapa","etapa"],["n","n"],["p50_ms","p50 ms"],["p95_ms","p95 ms"]], "p50_ms")));
   m.append(card("Por vía", table(ch.por_via, [["via","vía"],["turnos","turnos"],["costo_medio_usd","USD medio"],["p50_ms","p50 ms"]], "turnos")));
-  m.append(card("Tokens por modelo", table(ch.tokens, [["modelo","modelo"],["clase","clase"],["tokens","tokens"]], "tokens")));
+  m.append(card("Tokens por modelo", table(ch.tokens, [["modelo","modelo"],["clase","clase"],["total","tokens"]], "total")));
   const calls = ch.llamadas_hoy; if (calls) for (const c of calls) c.uso = c.cupo_diario ? `${Math.round(100 * c.llamadas / c.cupo_diario)} % del cupo` : "";
   m.append(card("Llamadas de hoy (Croma: 100 por endpoint)", table(calls, [["servicio","servicio"],["llamadas","llamadas"],["uso","uso"]], "llamadas")));
   m.append(card("Tipo de respuesta y certeza", table(ch.por_tipo, [["tipo","tipo"],["certeza","certeza"],["turnos","turnos"]], "turnos")));

@@ -51,7 +51,7 @@ QUERIES: dict[str, str] = {
         FROM ciudadania_events ARRAY JOIN mapKeys(latency_ms) AS etapa WHERE {_TURNS}
         GROUP BY etapa ORDER BY p50_ms DESC""",
     "tokens": """
-        SELECT splitByChar('|', k)[1] AS modelo, splitByChar('|', k)[2] AS clase, sum(tokens[k]) AS tokens
+        SELECT splitByChar('|', k)[1] AS modelo, splitByChar('|', k)[2] AS clase, sum(tokens[k]) AS total
         FROM ciudadania_events ARRAY JOIN mapKeys(tokens) AS k WHERE ts >= now() - INTERVAL {h:UInt32} HOUR
         GROUP BY modelo, clase ORDER BY modelo, clase""",
     "llamadas_hoy": """

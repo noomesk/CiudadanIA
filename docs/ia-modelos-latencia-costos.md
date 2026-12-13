@@ -104,3 +104,24 @@ Para bajar más el tiempo hasta la primera frase, la siguiente palanca es empeza
 - El municipio sale del código DANE que envía el front o, con GPS, del municipio de la sede más cercana.
 
 Todas se consultan con sentencias fijas y parámetros (nunca texto pegado en el SQL). Las filas pasan por un esquema (códigos `^[A-Z]{2,5}$`, roles de una lista cerrada, largos máximos) antes de usarse. Si Postgres no responde, la API sigue con los archivos de `data/`.
+
+## Métricas y tablero de prueba (`/monitor`)
+
+Cada turno abre un medidor (`app/observability/meter.py`) y su evento anonimizado llega a ClickHouse (`ciudadania_events`) con:
+
+| Campo | Qué guarda |
+|---|---|
+| `via` | texto, nota_voz o voz_tiempo_real |
+| `tokens` | por modelo y clase: `claude-haiku-5-5\|in`, `…\|out`, `…\|cache_read`, `…\|cache_write`, y `voyage\|in` |
+| `cost_usd` | costo estimado de Anthropic con los precios de `meter.py` (no es la factura; la de Haiku en lectura de caché se cobra como entrada normal, cota superior) |
+| `calls` | llamadas de red reales (no las que salen de Redis): `croma:<endpoint>`, `jev`, `voyage`. Croma tiene cupo de 100 por endpoint y día |
+| `latency_ms` | por etapa: extract, evidence, route, clarify, locate, compose, total |
+| `tipo`, `certeza`, `conciliacion`, `canales` | qué tarjeta recibió la persona |
+
+El enriquecimiento en segundo plano (spec 05) registra su propio evento con `mode = 'enriquecimiento'` y `resultado`.
+
+Las preguntas y respuestas se guardan **redactadas** (sin correos, teléfonos, cédulas ni nombres presentados) en Postgres, tabla `turnos` (migración 006), y se borran a los 7 días: al arrancar y cada hora.
+
+`GET /monitor` es un tablero sencillo de prueba (el definitivo es del front) y `GET /monitor/datos` da lo mismo en JSON. Pide usuario y contraseña (HTTP Basic, `MONITOR_USER` y `MONITOR_PASSWORD`); sin contraseña configurada responde 404. No está en el contrato público ni en `openapi.json`. Muestra: resumen (turnos, sesiones, p50 y p95, costo total y por turno, errores, conciliación y canales mostrados), latencia por etapa, uso por vía, tokens por modelo, llamadas de hoy frente al cupo de Croma, tipo y certeza, submaterias más consultadas, errores, turnos por hora, la base de casos que crece y las últimas 30 preguntas y respuestas redactadas.
+
+Primera medición real (1 hora, 4 turnos con la versión nueva): texto ≈ US$0,014 por turno, nota de voz ≈ US$0,007, voz en tiempo real ≈ US$0,011.
