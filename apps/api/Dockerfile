@@ -20,6 +20,8 @@ COPY data/json /srv/data/json
 COPY data/entidades/*.json /srv/data/entidades/
 COPY data/geo/salida/matriz_puntos_*.csv /srv/data/geo/salida/
 COPY data/guia_respuesta.md data/prompt_clasificador.md /srv/data/
+# Motor de ENTIAPP: regla de alcance y ruta con los datos del caso (app/pipeline/entiapp.py)
+COPY data/entiapp/*.json data/entiapp/motor_entiapp.py /srv/data/entiapp/
 COPY apps/api/app ./app
 USER app
 EXPOSE 8000
