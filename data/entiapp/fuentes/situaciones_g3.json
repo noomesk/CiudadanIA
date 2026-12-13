@@ -1249,9 +1249,9 @@
       "que_haces": "Pregunta por la división de común acuerdo",
       "por_que_aqui": "si todos los dueños están de acuerdo, la división puede hacerse por escritura pública",
       "para_que": "dividir sin juicio si todos están de acuerdo",
-      "norma": "Código Civil (escritura pública de división)",
-      "norma_fuente": "sin leer",
-      "norma_verificada": false,
+      "norma": "Decreto 960 de 1970 arts. 3 num. 1 y 12",
+      "norma_fuente": "Función Pública 149249",
+      "norma_verificada": true,
       "costo": "tarifa",
       "abogado": "no"
      },
@@ -2996,6 +2996,177 @@
    "SIDN N53253",
    "SIDN N5838",
    "falta_codigo: Superintendencia de Sociedades (conflictos entre socios)"
+  ]
+ },
+ {
+  "id": "COM07",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Uso de tu marca, invento u obra sin permiso",
+  "frase_ciudadana": "Otro negocio está usando mi marca sin permiso",
+  "senales": [
+   "usan mi marca sin permiso",
+   "me copiaron la marca",
+   "copiaron mi logo",
+   "están usando mi nombre comercial",
+   "copiaron mi invento",
+   "copiaron mi canción",
+   "plagio de mi obra",
+   "usan mi software sin permiso"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM06",
+    "si": "es un cobro o un conflicto con un socio o un cliente"
+   },
+   {
+    "id": "PEN05",
+    "si": "suplantaron tu identidad o hackearon tus cuentas"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la protección de la propiedad intelectual.",
+   "texto": "La ley prevé que quien registró una marca o una patente pueda pedir que otros dejen de usarla sin permiso. Las obras y el software se protegen desde su creación, sin necesidad de registro.",
+   "lo_que_puedes_solicitar": "solicitar que dejen de usar tu marca, invento u obra sin permiso.",
+   "norma": "Decisión 486 de 2000 art. 154; Ley 23 de 1982 art. 9",
+   "norma_fuente": "CAN Decisión 486 (comunidadandina.org/StaticFiles/DocOf/DEC486.pdf); Función Pública 3431",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "COM07_P1",
+   "texto": "¿Lo que usan sin permiso es una marca o un invento, o una obra o un software?",
+   "opciones": [
+    {
+     "valor": "marca",
+     "etiqueta": "Una marca, un logo o un invento",
+     "variante": "COM07_V1"
+    },
+    {
+     "valor": "obra",
+     "etiqueta": "Una obra, una canción o un software",
+     "variante": "COM07_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "COM07_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "COM07_V1",
+    "nombre": "Uso de marca o invento sin permiso",
+    "tipo_ruta": "alternativas",
+    "conciliar": "si",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "SIC",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Industria y Comercio",
+      "que_haces": "Presenta la demanda por infracción",
+      "por_que_aqui": "la ley le da funciones de juez en procesos de infracción de propiedad industrial",
+      "para_que": "que se decida si deben dejar de usar tu marca o invento",
+      "norma": "Ley 1564 de 2012 art. 24 num. 3 lit. a",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría gratis antes de demandar",
+      "por_que_aqui": "los consultorios jurídicos asesoran gratis a quien no puede pagar abogado",
+      "para_que": "revisar el registro y las pruebas del uso",
+      "norma": "Ley 2113 de 2021 arts. 2 y 6",
+      "norma_fuente": "Croma sidn N52183",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "certificado del registro, si lo tienes",
+      "fotos, enlaces o facturas donde aparece el uso",
+      "datos de quien lo usa"
+     ],
+     "ten_en_cuenta": [
+      "Sin registro no hay uso exclusivo de la marca.",
+      "Antes de demandar se intenta conciliar, salvo que pidas medidas cautelares.",
+      "La entidad conoce a prevención: también puede conocer un juez."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, con la constancia puedes demandar ante la SIC o el juez."
+    }
+   },
+   {
+    "id": "COM07_V2",
+    "nombre": "Uso de obra o software sin permiso",
+    "tipo_ruta": "alternativas",
+    "conciliar": "si",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "DNDA",
+      "alternativa": false,
+      "nombre_ciudadano": "Dirección Nacional de Derecho de Autor",
+      "que_haces": "Presenta la demanda por uso de tu obra",
+      "por_que_aqui": "la ley le da funciones de juez en procesos sobre derechos de autor",
+      "para_que": "que se decida si deben dejar de usar tu obra",
+      "norma": "Ley 1564 de 2012 art. 24 num. 3 lit. b",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría gratis antes de demandar",
+      "por_que_aqui": "los consultorios jurídicos asesoran gratis a quien no puede pagar abogado",
+      "para_que": "revisar el registro y las pruebas del uso",
+      "norma": "Ley 2113 de 2021 arts. 2 y 6",
+      "norma_fuente": "Croma sidn N52183",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "certificado del registro, si lo tienes",
+      "fotos, enlaces o facturas donde aparece el uso",
+      "datos de quien lo usa"
+     ],
+     "ten_en_cuenta": [
+      "La obra está protegida desde su creación; la inscripción ayuda como prueba.",
+      "Antes de demandar se intenta conciliar, salvo que pidas medidas cautelares.",
+      "La entidad conoce a prevención: también puede conocer un juez."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, con la constancia puedes demandar ante Derecho de Autor o el juez."
+    }
+   }
+  ],
+  "remitir_si": "Siempre conviene asesoría: remitir a consultorio jurídico.",
+  "enfoques": [],
+  "fuentes": [
+   "Ley 1564 de 2012 art. 24 (SIDN N5838)",
+   "Decisión 486 de 2000 (CAN)",
+   "Ley 23 de 1982 (Función Pública 3431)",
+   "Ley 2220 de 2022 arts. 67 y 68 (SIDN N53253)"
   ]
  },
  {

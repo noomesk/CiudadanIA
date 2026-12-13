@@ -1,8 +1,8 @@
 import json,csv,sys,re,os
 g=sys.argv[1]; CX=g.startswith('complejas'); d=os.path.dirname(os.path.abspath(__file__)); err=[]
-tax=json.load(open(os.path.join(d,'../../json/taxonomia.json') if os.path.exists(os.path.join(d,'../../json/taxonomia.json')) else os.path.join(d,'../../kit/justicia/json/taxonomia.json'),encoding='utf-8'))
-COD=set(tax['entidades'])|set('ADRES ARL ASE BAN CONS CPV CRI DCF EMP ENT EPS GAU GRD INPC IPS JPAZ JRT LIN MED MIN MLG ORIP PHA PNN SAL TEC UGPP'.split())
-SUB={r['id_submateria']:r for r in csv.DictReader(open(os.path.join(d,'../../csv/taxonomia_submaterias.csv') if os.path.exists(os.path.join(d,'../../csv/taxonomia_submaterias.csv')) else os.path.join(d,'../../kit/justicia/taxonomia_submaterias.csv'),encoding='utf-8'))}
+tax=json.load(open(os.path.join(d,'../../kit/justicia/json/taxonomia.json'),encoding='utf-8'))
+COD=set(tax['entidades'])|set('DNDA ADRES ARL ASE BAN CONS CPV CRI DCF EMP ENT EPS GAU GRD INPC IPS JPAZ JRT LIN MED MIN MLG ORIP PHA PNN SAL TEC UGPP'.split())
+SUB={r['id_submateria']:r for r in csv.DictReader(open(os.path.join(d,'../../kit/justicia/taxonomia_submaterias.csv'),encoding='utf-8'))}
 PROH=re.compile(r'\b(delito|ilegal|legal|estafa|culpable|culpa|grave|gravísim\w*|abuso|víctima de un delito|te deben|tienes razón|vas a ganar)\b',re.I)
 RUT={'una','alternativas','secuencia','paralelo','persona','varios_temas'}; CON={'si','no','no_aplica'}
 VARS={'tipico','jerga_regional','confuso_o_mal_escrito','ambiguo_necesita_pregunta','urgente','varios_temas','no_es_esta_situacion','enfoque_diferencial','municipio_sin_la_entidad','fuera_de_alcance'}

@@ -1,0 +1,10 @@
+id_caso,relato,esperado,tramite,por_que
+FA-01,quiero registrar la marca de mi emprendimiento de café,fuera_de_alcance,marca,Trámite sin conflicto ni derecho en juego: no entra en el reto.
+FA-02,Inventé una máquina para despulpar café y quiero patentarla.,fuera_de_alcance,patente,Trámite sin conflicto ni derecho en juego: no entra en el reto.
+FA-03,Compuse una canción y quiero registrar mi canción para que quede a mi nombre.,fuera_de_alcance,obra,Trámite sin conflicto ni derecho en juego: no entra en el reto.
+FA-04,"Quiero crear una empresa de domicilios, ¿dónde la registro?",fuera_de_alcance,empresa,Trámite sin conflicto ni derecho en juego: no entra en el reto.
+FA-05,komo registro mi marca de ropa,fuera_de_alcance,marca,Trámite sin conflicto ni derecho en juego: no entra en el reto.
+FA-06,Hice una app y quiero registrar mi software.,fuera_de_alcance,obra,Trámite sin conflicto ni derecho en juego: no entra en el reto.
+FA-07,"Otra tienda está usando mi marca sin permiso, quiero registrar la marca ya",en_alcance,,Hay un conflicto o un derecho negado: sí entra.
+FA-08,Me negaron el registro de la marca y no entiendo por qué,en_alcance,,Hay un conflicto o un derecho negado: sí entra.
+FA-09,¿Cómo registro mi marca para que nadie me la copie?,fuera_de_alcance,marca,"Antes era COM06-08: pedía registrar la marca, sin conflicto todavía."

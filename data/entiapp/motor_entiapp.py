@@ -30,15 +30,62 @@ def norm(t: str) -> str:
 
 
 class Motor:
-    def __init__(self, situaciones: list[dict], reglas: list[dict]):
+    def __init__(self, situaciones: list[dict], reglas: list[dict], entidades: list[dict] | None = None):
         self.sit = {s["id"]: s for s in situaciones}
         self.reglas = reglas
+        # Cruce de funciones: cada entidad trae funciones, atribuciones y los temas (situaciones) donde la ley le da competencia
+        self.ent = {e["codigo"]: e for e in (entidades or [])}
+        self.compet: dict[str, set] = {}
+        for e in self.ent.values():
+            for sid in e.get("temas", []):
+                self.compet.setdefault(sid, set()).add(e["codigo"])
+        for s in situaciones:  # las puertas que la propia situación ya usa también son competentes
+            for v in s["variantes"]:
+                for ps in v["pasos"]:
+                    self.compet.setdefault(s["id"], set()).add(ps["puerta"])
+
+    def competente(self, codigo: str, sid: str) -> bool:
+        """True si la entidad tiene funciones para esa situación (o si no hay ficha con temas para juzgarlo)."""
+        e = self.ent.get(codigo)
+        if not e or not e.get("temas") or e.get("transversal"):
+            return True
+        return codigo in self.compet.get(sid, set())
+
+    def entidades_para(self, sid: str) -> list[str]:
+        """Entidades con competencia para la situación: sirve para identificar la puerta rápido."""
+        return sorted(self.compet.get(sid, set()))
 
     @classmethod
-    def desde_carpeta(cls, carpeta: Path = AQUI) -> "Motor":
+    def desde_carpeta(cls, carpeta: Path | str = AQUI) -> "Motor":
+        carpeta = Path(carpeta)
         s = json.loads((carpeta / "situaciones.json").read_text(encoding="utf-8"))
         r = json.loads((carpeta / "reglas.json").read_text(encoding="utf-8"))
-        return cls(s, r)
+        fe = carpeta / "entidades.json"
+        e = json.loads(fe.read_text(encoding="utf-8")) if fe.exists() else []
+        m = cls(s, r, e)
+        fa = carpeta / "alcance.json"
+        m.alcance_def = json.loads(fa.read_text(encoding="utf-8")) if fa.exists() else None
+        return m
+
+    alcance_def: dict | None = None
+
+    def alcance(self, relato: str) -> dict:
+        """Regla de alcance: sin conflicto ni derecho en juego, el caso no entra en el reto (no recibe ruta).
+        Devuelve {"en_alcance": bool, ...}; si es un trámite conocido, trae la entidad y el enlace oficial."""
+        d = self.alcance_def
+        rel = norm(relato)
+        if not d or not rel:
+            return {"en_alcance": True}
+        if any(norm(x) in rel for x in d["senales_conflicto"]):
+            return {"en_alcance": True}
+        for tr in d["tramites"]:
+            if any(norm(x) in rel for x in tr["senales"]):
+                info = {k: tr[k] for k in ("entidad", "nombre", "tramite", "url")}
+                if tr.get("norma_verificada"):
+                    info.update(norma=tr["norma"], norma_fuente=tr["norma_fuente"])
+                return {"en_alcance": False, "motivo": "tramite_sin_conflicto", "regla": d["regla"],
+                        "mensaje": d["mensaje"], "tramite": info}
+        return {"en_alcance": True}
 
     # 1. variante base
     def _variante(self, s: dict, respuesta: str | None):
@@ -55,13 +102,43 @@ class Motor:
                 return s, next(v for v in s["variantes"] if v["id"] == ns["variante"])
         return s, s["variantes"][0]
 
+    @staticmethod
+    def _hechos_cumplen(req: dict, hechos: set) -> bool:
+        """Una condición sobre datos del caso (estado_vinculo, hijos_menores, plazo_vencido...) solo se cumple si esos datos
+        se conocen: llegan en `hechos` como "clave=valor". Sin el dato, la regla no se dispara (antes bastaba un "sí" cualquiera)."""
+        conocidos = {}
+        for h in hechos:
+            if "=" in h:
+                k, v = h.split("=", 1); conocidos[k] = v
+        if not conocidos:
+            return False
+        for k, v in req.items():
+            if k not in conocidos:
+                return False
+            vals = [str(x) for x in (v if isinstance(v, list) else [v])]
+            got = conocidos[k]
+            ok = False
+            for x in vals:
+                if x.startswith((">=", "<=", "<", ">")):
+                    num = re.findall(r"[0-9.]+", x); gn = re.findall(r"[0-9.]+", got)
+                    if num and gn:
+                        a, b = float(gn[0]), float(num[0])
+                        ok = (a >= b if x.startswith(">=") else a <= b if x.startswith("<=") else a < b if x.startswith("<") else a > b)
+                elif got == x:
+                    ok = True
+                if ok:
+                    break
+            if not ok:
+                return False
+        return True
+
     def _coincide(self, c: dict, sid: str, respuesta: str | None, relato_n: str, enfoques: set, sin: set,
                   hechos: set, puertas: list) -> bool:
         if "situacion" in c and sid not in lista(c["situacion"]):
             return False
         if "bloque" in c and not any(sid.startswith(b) for b in lista(c["bloque"])):
             return False
-        if "respuesta_pregunta" in c and (respuesta or "") not in [str(x) for x in c["respuesta_pregunta"].values()]:
+        if "respuesta_pregunta" in c and not self._hechos_cumplen(c["respuesta_pregunta"], hechos):
             return False
         if "ruta_incluye" in c and not set(lista(c["ruta_incluye"])) & set(puertas):
             return False
@@ -82,6 +159,12 @@ class Motor:
     def decidir(self, id_situacion: str, respuesta: str | None = None, relato: str = "",
                 enfoques: list[str] | None = None, municipio_sin: list[str] | None = None,
                 solo_reglas: list[str] | None = None, hechos: list[str] | None = None, _saltos: int = 0) -> dict:
+        if _saltos == 0 and relato:
+            al = self.alcance(relato)
+            if not al["en_alcance"]:
+                return {"id_situacion": None, "fuera_de_alcance": True, "alcance": al, "tipo_ruta": "fuera_de_alcance",
+                        "puerta_1": None, "puertas_siguientes": [], "pasos": [], "conciliar": "no_aplica",
+                        "remitir_a_persona": False, "urgencia": False, "lineas": [], "reglas_aplicadas": ["ALCANCE"]}
         s = self.sit[id_situacion]
         s2, v = self._variante(s, respuesta)
         if v is None:  # la respuesta manda a otra situación
@@ -138,9 +221,18 @@ class Motor:
             out["puertas_siguientes"] = [p["puerta"] for p in out["pasos"][1:]]
         return out
 
-    @staticmethod
-    def _paso(cod: str) -> dict:
-        return {"orden": 0, "puerta": cod, "agregado_por_regla": True}
+    def _paso(self, cod: str) -> dict:
+        """Paso que agrega una regla: se llena con la ficha de funciones de la entidad."""
+        e = self.ent.get(cod, {})
+        p = {"orden": 0, "puerta": cod, "agregado_por_regla": True, "nombre_ciudadano": e.get("nombre", cod)}
+        if e.get("funciones"):
+            p["por_que_aqui"] = e["funciones"][0]
+        if e.get("norma"):
+            p.update(norma=e["norma"], norma_fuente=e.get("fuente"), norma_verificada=bool(e.get("norma_verificada")))
+        return p
+
+    def _filtrar(self, codigos: list) -> list:
+        return [c for c in codigos if self.competente(c, self._sid)]
 
     def _aplicar(self, r: dict, a: dict) -> None:
         if a.get("urgencia"):
@@ -164,6 +256,12 @@ class Motor:
             i = next((i for i, p in enumerate(pasos) if p["puerta"] == viejo), None)
             if i is not None:
                 pasos[i:i + 1] = [self._paso(c) for c in nuevos if all(p["puerta"] != c for p in pasos)]
+        a = dict(a)
+        for k in ("agregar_al_inicio", "agregar", "puerta_1_una_de"):
+            if a.get(k):
+                a[k] = self._filtrar(lista(a[k]))
+        if a.get("puerta_1") and not self.competente(a["puerta_1"], self._sid):
+            r.setdefault("descartadas_por_competencia", []).append(a.pop("puerta_1"))
         for c in reversed(lista(a.get("agregar_al_inicio"))):
             pasos[:] = [p for p in pasos if p["puerta"] != c]
             pasos.insert(0, self._paso(c))

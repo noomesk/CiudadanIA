@@ -1,0 +1,147 @@
+{
+ "reglas": [
+  {
+   "regla_id": "CP-R52",
+   "campo": "remitir_a_persona",
+   "valor": false
+  },
+  {
+   "regla_id": "CP-R85",
+   "campo": "remitir_a_persona",
+   "valor": false
+  },
+  {
+   "regla_id": "CP-R88",
+   "campo": "remitir_a_persona",
+   "valor": false
+  },
+  {
+   "regla_id": "FX-R27",
+   "campo": "remitir_a_persona",
+   "valor": false
+  },
+  {
+   "regla_id": "TR-R01",
+   "campo": "remitir_a_persona",
+   "valor": true
+  },
+  {
+   "regla_id": "TR-R33",
+   "campo": "remitir_a_persona",
+   "valor": true
+  },
+  {
+   "regla_id": "TR-R39",
+   "campo": "remitir_a_persona",
+   "valor": true
+  },
+  {
+   "regla_id": "CP-R24",
+   "campo": "conciliar",
+   "valor": "no"
+  },
+  {
+   "regla_id": "CP-R32",
+   "campo": "conciliar",
+   "valor": "no"
+  },
+  {
+   "regla_id": "CP-R34",
+   "campo": "conciliar",
+   "valor": "no"
+  },
+  {
+   "regla_id": "CP-R03",
+   "campo": "tipo_ruta",
+   "valor": "paralelo"
+  },
+  {
+   "regla_id": "CP-R29",
+   "campo": "tipo_ruta",
+   "valor": "secuencia"
+  },
+  {
+   "regla_id": "CP-R36",
+   "campo": "tipo_ruta",
+   "valor": "una"
+  },
+  {
+   "regla_id": "N-ADM-R06",
+   "campo": "tipo_ruta",
+   "valor": "paralelo"
+  },
+  {
+   "regla_id": "N-CIV-R01",
+   "campo": "tipo_ruta",
+   "valor": "persona"
+  },
+  {
+   "regla_id": "N-CIV-R05",
+   "campo": "tipo_ruta",
+   "valor": "paralelo"
+  },
+  {
+   "regla_id": "N-PEN-R07",
+   "campo": "tipo_ruta",
+   "valor": "secuencia"
+  },
+  {
+   "regla_id": "N-PEN-R10",
+   "campo": "tipo_ruta",
+   "valor": "secuencia"
+  },
+  {
+   "regla_id": "CP-R81",
+   "campo": "puerta_1",
+   "valor": "PER"
+  },
+  {
+   "regla_id": "FX-R08",
+   "campo": "situacion",
+   "valor": "FX03"
+  },
+  {
+   "regla_id": "N-CIV-R06",
+   "campo": "situacion",
+   "valor": "CIV02"
+  },
+  {
+   "regla_id": "N-CON-R03",
+   "campo": "situacion",
+   "valor": "CON01"
+  }
+ ],
+ "variantes": [
+  {
+   "variante": "CP12_V2",
+   "campo": "remitir_a_persona",
+   "valor": false,
+   "antes": true
+  },
+  {
+   "variante": "CP19_V2",
+   "campo": "remitir_a_persona",
+   "valor": false,
+   "antes": true
+  },
+  {
+   "variante": "CP20_V1",
+   "campo": "remitir_a_persona",
+   "valor": false,
+   "antes": true
+  },
+  {
+   "variante": "FX16_V2",
+   "campo": "remitir_a_persona",
+   "valor": false,
+   "antes": true
+  },
+  {
+   "variante": "TR20_V2",
+   "campo": "remitir_a_persona",
+   "valor": false,
+   "antes": true
+  }
+ ],
+ "criterio": "Alineación de datos con las etiquetas de los casos (13-dic): un ajuste se acepta solo si todos los casos que citan la regla esperan el mismo valor, sube el número de casos completos y no empeora ningún campo de ningún caso. No se reduce la remisión a una persona en violencia en la familia (CP01_V1 se deja en remitir)."
+}
