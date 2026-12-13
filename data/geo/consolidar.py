@@ -1,4 +1,4 @@
-"""Consolida la matriz de puntos georreferenciados de CiudadanIA (12-dic-2026). El nombre del proyecto vive solo en PROYECTO.
+"""Consolida la matriz de puntos georreferenciados de ENTIAPP (equipo CiudadanIA, 12-dic-2026). El nombre del producto vive solo en PROYECTO.
 
 Entradas (todas opcionales salvo la base):
   base_entidades.csv                      sedes a ubicar (LegalApp + sedes por localidad)
@@ -12,7 +12,7 @@ Salidas en salida/: matriz_puntos_<n>.csv (<= 12.000 filas c/u), geojson/<capa>.
 import csv, glob, json, math, os, re, unicodedata, collections
 from xml.sax.saxutils import escape
 
-PROYECTO = "CiudadanIA"  # nombre del proyecto: cambiar solo aquí
+PROYECTO = "ENTIAPP"  # nombre del producto (el equipo es CiudadanIA): cambiar solo aquí
 AQUI = os.path.dirname(os.path.abspath(__file__))
 F = os.path.join(AQUI, "fuentes"); S = os.path.join(AQUI, "salida")
 NOMBRE_ENT = {"COM": "Comisaría de familia", "ICBF": "ICBF / Defensoría de familia", "INS": "Inspección de policía", "PER": "Personería",
@@ -139,7 +139,8 @@ for x in oficiales + geo_externos:
 # Descarta "oficiales" que en realidad son centroides: muchas sedes distintas en el mismo punto exacto.
 rep = collections.Counter((round(x["_lat"], 5), round(x["_lon"], 5), x["_archivo"]) for x in oficiales)
 # (varias sedes pueden compartir edificio: solo se descartan si además están a <= 300 m del centroide municipal)
-def es_centroide(x):
+def es_centroide(x):  # un punto que la fuente ya declara aproximado (cabecera, centro poblado) no es un centroide disfrazado
+    if x.get("_prec") in APROX: return False
     c = cent.get(x["codigo_dane"])
     return rep[(round(x["_lat"], 5), round(x["_lon"], 5), x["_archivo"])] >= 4 and c is not None and km(x["_lat"], x["_lon"], *c) <= 0.3
 oficiales = [x for x in oficiales if not es_centroide(x)] + geo_externos
@@ -219,7 +220,10 @@ def resolver(reg, opciones):
 for b in base:
     op = []
     if b["id"] in asignado:
-        o = asignado[b["id"]][0]; op.append((o["_lat"], o["_lon"], o.get("_prec", "sede_oficial"), o.get("fuente", o["_archivo"]), o.get("url_fuente", "")))
+        o = asignado[b["id"]][0]
+        for k in ("direccion", "telefono", "horario"):  # el dato oficial completa lo que LegalApp no trae
+            if not (b.get(k) or "").strip() and (o.get(k) or "").strip(): b[k] = o[k].strip()
+        op.append((o["_lat"], o["_lon"], o.get("_prec", "sede_oficial"), o.get("fuente", o["_archivo"]), o.get("url_fuente", "")))
     if b["id"] in geo:
         la, lo, p, fu, u = geo[b["id"]]; op.append((la, lo, p, fu, u))
     if b["legalapp_es_centroide"] == "no":
@@ -231,7 +235,7 @@ for o in nuevos:
     b = dict(id="OF-" + (o.get("fuente_id") or str(len(filas))), fuente_registro=o.get("fuente", o["_archivo"]), codigo_entidad=o["codigo_entidad"],
              capa=CAPA_EXTRA.get(o["codigo_entidad"]) or next((x["capa"] for x in base if x["codigo_entidad"] == o["codigo_entidad"]), "Otras"), tipo_institucion=o.get("tipo", ""),
              nombre=o.get("nombre", ""), departamento=o.get("departamento", ""), municipio=o.get("municipio", ""), codigo_dane=o["codigo_dane"], localidad="",
-             direccion=o.get("direccion", ""), telefono="", correo="", web="", horario="", lat_legalapp="", lon_legalapp="", legalapp_es_centroide="sin dato")
+             direccion=o.get("direccion", ""), telefono=(o.get("telefono") or "").strip(), correo="", web="", horario=(o.get("horario") or "").strip(), lat_legalapp="", lon_legalapp="", legalapp_es_centroide="sin dato")
     la, lo, prec, fu, url, met = resolver(b, [(o["_lat"], o["_lon"], o.get("_prec", "sede_oficial"), o.get("fuente", o["_archivo"]), o.get("url_fuente", ""))])
     filas.append((b, la, lo, prec, fu, url, met))
 

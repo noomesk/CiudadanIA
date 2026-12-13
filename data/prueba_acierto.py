@@ -1,4 +1,4 @@
-"""Prueba de acierto de CiudadanIA con los 120 casos de prueba.
+"""Prueba de acierto de ENTIAPP con los 120 casos de prueba.
 
 Califica en tres niveles:
   1. Rama del derecho (¿clasificó bien el problema?)

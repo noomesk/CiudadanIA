@@ -1,0 +1,22 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "entiapp/regla.schema.json",
+ "title": "Regla ENTIAPP (excepción transversal programable)",
+ "type": "object",
+ "required": ["regla_id","tipo","condicion","accion","norma","situaciones"],
+ "properties": {
+  "regla_id": {"type": "string"},
+  "tipo": {"enum": ["urgencia","desempate","orden_de_puertas","conciliacion","remitir","enfoque_diferencial","territorial","varios_temas"]},
+  "si": {"type": "string"}, "entonces": {"type": "string"}, "excepto": {"type": "string"}, "norma": {"type": "string"},
+  "situaciones": {"type": "array", "items": {"type": "string"}}, "n_casos": {"type": "integer"},
+  "condicion": {"type": "object", "properties": {
+    "situacion": {"type": "array", "items": {"type": "string"}}, "respuesta": {"type": "string"},
+    "senal_alguna": {"type": "array", "items": {"type": "string"}}, "senal_ninguna": {"type": "array", "items": {"type": "string"}},
+    "enfoque": {"type": "string"}, "municipio_sin": {"type": "string"}}},
+  "accion": {"type": "object", "properties": {
+    "urgencia": {"type": "boolean"}, "lineas": {"type": "array", "items": {"type": "string"}},
+    "puerta_1": {"type": "string"}, "agregar_despues_de": {"type": "object"}, "agregar": {"type": "array"}, "quitar": {"type": "array"},
+    "puertas_siguientes": {}, "remitir_a_persona": {"type": "boolean"}, "conciliar": {"enum": ["si","no","no_aplica"]},
+    "tipo_ruta": {"type": "string"}, "situacion": {"type": "string"}}}
+ }
+}

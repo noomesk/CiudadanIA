@@ -1,0 +1,813 @@
+[
+ {
+  "norma": "Ley 1996 de 2019 arts. 32 y 38",
+  "contextos": [
+   {
+    "situacion": "FX23",
+    "tema": "Personas con discapacidad que se separan (Ley 1996 de 2019)",
+    "puerta": "JFA",
+    "paso": "Juzgado de familia",
+    "por_que_aqui": "la ley le asigna adjudicar apoyos cuando la persona no puede expresar su voluntad"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1996 de 2019 arts. 6 (capacidad), 16 y 17 (acuerdos de apoyo ante notario o conciliador) y 32 y 38 (adjudicación judicial)",
+  "contextos": [
+   {
+    "situacion": "FX23",
+    "tema": "Personas con discapacidad que se separan (Ley 1996 de 2019)",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita"
+   },
+   {
+    "situacion": "FX23",
+    "tema": "Personas con discapacidad que se separan (Ley 1996 de 2019)",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita"
+   }
+  ]
+ },
+ {
+  "norma": "CGP art. 17 num. 6 (civil municipal: asuntos de familia de única instancia) y art. 20 num. 6 (civil del circuito: asuntos de familia de primera instancia)",
+  "contextos": [
+   {
+    "situacion": "FX25",
+    "tema": "Dónde no hay juez de familia ni defensor de familia",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1719 de 2014",
+  "contextos": [
+   {
+    "situacion": "CP03",
+    "tema": "Violencia en la familia",
+    "puerta": "SAL",
+    "paso": "Urgencias de cualquier hospital",
+    "por_que_aqui": "la ley prevé atención gratuita; dentro de 72 horas hay profilaxis y toma de muestras"
+   },
+   {
+    "situacion": "CP03",
+    "tema": "Violencia en la familia",
+    "puerta": "MED",
+    "paso": "Medicina Legal",
+    "por_que_aqui": "hace el examen pericial, una sola vez, por orden de la Fiscalía"
+   },
+   {
+    "situacion": "CP03",
+    "tema": "Violencia en la familia",
+    "puerta": "SAL",
+    "paso": "Urgencias de cualquier hospital",
+    "por_que_aqui": "la ley prevé atención gratuita; dentro de 72 horas hay profilaxis y toma de muestras"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 2365 de 2024",
+  "contextos": [
+   {
+    "situacion": "CP05",
+    "tema": "Trabajo",
+    "puerta": "EMP",
+    "paso": "Tu empleador o talento humano",
+    "por_que_aqui": "la ley prevé que la empresa active un procedimiento con medidas de protección"
+   },
+   {
+    "situacion": "CP05",
+    "tema": "Trabajo",
+    "puerta": "ITR",
+    "paso": "Inspección de trabajo",
+    "por_que_aqui": "vigila que el empleador cumpla y atiende quejas por represalias"
+   },
+   {
+    "situacion": "CP05",
+    "tema": "Trabajo",
+    "puerta": "EMP",
+    "paso": "Tu empleador o talento humano",
+    "por_que_aqui": "la ley prevé que la empresa active un procedimiento con medidas de protección"
+   }
+  ]
+ },
+ {
+  "norma": "Código Sustantivo del Trabajo art. 486; Ley 100 de 1993 arts. 22 y 24",
+  "contextos": [
+   {
+    "situacion": "CP09",
+    "tema": "Trabajo",
+    "uso": "explicacion",
+    "texto": "La ley prevé que el empleador afilie a sus trabajadores y pague los aportes a salud y pensión. Se puede acudir a la inspección y a la UGPP a la vez; estos aportes no se concilian."
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1607 de 2012 art. 178",
+  "contextos": [
+   {
+    "situacion": "CP09",
+    "tema": "Trabajo",
+    "puerta": "UGPP",
+    "paso": "UGPP",
+    "por_que_aqui": "la ley le asigna vigilar y cobrar los aportes a seguridad social"
+   },
+   {
+    "situacion": "CP09",
+    "tema": "Trabajo",
+    "puerta": "UGPP",
+    "paso": "UGPP",
+    "por_que_aqui": "la ley le asigna vigilar y cobrar los aportes a seguridad social"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 100 de 1993 arts. 22 y 24",
+  "contextos": [
+   {
+    "situacion": "CP09",
+    "tema": "Trabajo",
+    "puerta": "COLP",
+    "paso": "Tu fondo de pensiones o Colpensiones",
+    "por_que_aqui": "administra tu historia laboral y puede cobrar al empleador"
+   },
+   {
+    "situacion": "CP09",
+    "tema": "Trabajo",
+    "puerta": "COLP",
+    "paso": "Tu fondo de pensiones o Colpensiones",
+    "por_que_aqui": "administra tu historia laboral y puede cobrar al empleador"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1562 de 2012",
+  "contextos": [
+   {
+    "situacion": "CP10",
+    "tema": "Trabajo",
+    "puerta": "ITR",
+    "paso": "Inspección de trabajo",
+    "por_que_aqui": "vigila el cumplimiento de normas de seguridad y del reporte de accidentes"
+   },
+   {
+    "situacion": "CP10",
+    "tema": "Trabajo",
+    "puerta": "ITR",
+    "paso": "Inspección de trabajo",
+    "por_que_aqui": "vigila el cumplimiento de normas de seguridad y del reporte de accidentes"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1751 de 2015",
+  "contextos": [
+   {
+    "situacion": "CP11",
+    "tema": "Salud",
+    "puerta": "EPS",
+    "paso": "Tu EPS",
+    "por_que_aqui": "es la entidad que autoriza los servicios y responde primero"
+   },
+   {
+    "situacion": "CP11",
+    "tema": "Salud",
+    "puerta": "EPS",
+    "paso": "Tu EPS",
+    "por_que_aqui": "es la entidad que autoriza los servicios y responde primero"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 906 de 2004 arts. 74 y 522; Decreto 663 de 1993",
+  "contextos": [
+   {
+    "situacion": "CP13",
+    "tema": "Tránsito",
+    "uso": "explicacion",
+    "texto": "La ley prevé atención de urgencias sin cobro y que la ADRES cubra los gastos si no hay SOAT. Las lesiones en accidentes de tránsito requieren querella en 6 meses, con conciliación obligatoria."
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 663 de 1993",
+  "contextos": [
+   {
+    "situacion": "CP13",
+    "tema": "Tránsito",
+    "puerta": "SAL",
+    "paso": "Hospital o clínica",
+    "por_que_aqui": "la ley prevé atención de urgencias aunque no haya SOAT"
+   },
+   {
+    "situacion": "CP13",
+    "tema": "Tránsito",
+    "puerta": "ASE",
+    "paso": "Aseguradora del SOAT",
+    "por_que_aqui": "la ley prevé que pague el SOAT, o la ADRES si no hay SOAT"
+   },
+   {
+    "situacion": "CP13",
+    "tema": "Tránsito",
+    "puerta": "ADRES",
+    "paso": "ADRES",
+    "por_que_aqui": "la ley prevé que pague el SOAT, o la ADRES si no hay SOAT"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 906 de 2004 arts. 74 y 522",
+  "contextos": [
+   {
+    "situacion": "CP13",
+    "tema": "Tránsito",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar; antes cita a conciliación obligatoria"
+   },
+   {
+    "situacion": "CP13",
+    "tema": "Tránsito",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar; antes cita a conciliación obligatoria"
+   },
+   {
+    "situacion": "CP13",
+    "tema": "Tránsito",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar; antes cita a conciliación obligatoria"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1328 de 2009",
+  "contextos": [
+   {
+    "situacion": "CP15",
+    "tema": "Consumidor financiero",
+    "puerta": "BAN",
+    "paso": "Tu banco (línea oficial)",
+    "por_que_aqui": "es la entidad que puede bloquear cuentas y tarjetas"
+   },
+   {
+    "situacion": "CP15",
+    "tema": "Consumidor financiero",
+    "puerta": "SFC",
+    "paso": "Superintendencia Financiera (quejas)",
+    "por_que_aqui": "vigila a los bancos; la queja no decide tu caso"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1273 de 2009",
+  "contextos": [
+   {
+    "situacion": "CP15",
+    "tema": "Consumidor financiero",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley les asigna recibir denuncias e investigar"
+   },
+   {
+    "situacion": "CP15",
+    "tema": "Consumidor financiero",
+    "puerta": "POL",
+    "paso": "Policía (Línea 123)",
+    "por_que_aqui": "la ley les asigna recibir denuncias e investigar"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 2157 de 2021",
+  "contextos": [
+   {
+    "situacion": "CP16",
+    "tema": "Consumidor financiero",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar, y la denuncia sirve de soporte"
+   },
+   {
+    "situacion": "CP16",
+    "tema": "Consumidor financiero",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar, y la denuncia sirve de soporte"
+   },
+   {
+    "situacion": "CP16",
+    "tema": "Consumidor financiero",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar, y la denuncia sirve de soporte"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1801 de 2016; Ley 906 de 2004",
+  "contextos": [
+   {
+    "situacion": "CP17",
+    "tema": "Deudas",
+    "uso": "explicacion",
+    "texto": "La ley prevé que las amenazas se puedan denunciar ante el GAULA o la Fiscalía y que la Policía proteja a las personas. Las amenazas no se concilian."
+   }
+  ]
+ },
+ {
+  "norma": "Ley 906 de 2004",
+  "contextos": [
+   {
+    "situacion": "CP17",
+    "tema": "Deudas",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar; el GAULA también le remite el caso"
+   },
+   {
+    "situacion": "CP17",
+    "tema": "Deudas",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar; el GAULA también le remite el caso"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 675 de 2001 art. 59",
+  "contextos": [
+   {
+    "situacion": "CP21",
+    "tema": "Vivienda",
+    "puerta": "PHA",
+    "paso": "Administración y consejo de administración",
+    "por_que_aqui": "son los órganos que imponen las sanciones del conjunto"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 675 de 2001 arts. 49 y 58",
+  "contextos": [
+   {
+    "situacion": "CP21",
+    "tema": "Vivienda",
+    "puerta": "JCM",
+    "paso": "Juzgado civil municipal",
+    "por_que_aqui": "la ley le asigna decidir las impugnaciones de decisiones del conjunto"
+   }
+  ]
+ },
+ {
+  "norma": "Código Civil art. 2341",
+  "contextos": [
+   {
+    "situacion": "CP22",
+    "tema": "Vivienda",
+    "puerta": "JCM",
+    "paso": "Juzgado civil municipal",
+    "por_que_aqui": "la ley le asigna decidir la responsabilidad por daños entre particulares"
+   },
+   {
+    "situacion": "CP22",
+    "tema": "Vivienda",
+    "puerta": "JCM",
+    "paso": "Juzgado civil municipal",
+    "por_que_aqui": "la ley le asigna decidir la responsabilidad por daños entre particulares"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1437 de 2011 art. 164; Ley 2220 de 2022",
+  "contextos": [
+   {
+    "situacion": "CP22",
+    "tema": "Vivienda",
+    "puerta": "PRO",
+    "paso": "Procuraduría",
+    "por_que_aqui": "si la obra es pública, la ley prevé la vía administrativa"
+   },
+   {
+    "situacion": "CP22",
+    "tema": "Vivienda",
+    "puerta": "JAD",
+    "paso": "Juzgado administrativo",
+    "por_que_aqui": "si la obra es pública, la ley prevé la vía administrativa"
+   },
+   {
+    "situacion": "CP22",
+    "tema": "Vivienda",
+    "puerta": "PRO",
+    "paso": "Procuraduría",
+    "por_que_aqui": "si la obra es pública, la ley prevé la vía administrativa"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1755 de 2015 art. 14",
+  "contextos": [
+   {
+    "situacion": "CP24",
+    "tema": "Estado",
+    "puerta": "JAD",
+    "paso": "Juzgado administrativo",
+    "por_que_aqui": "la ley asigna al juez administrativo decidir conflictos con entidades públicas"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 769 de 2002 arts. 135 y 136; Ley 1843 de 2017",
+  "contextos": [
+   {
+    "situacion": "CP25",
+    "tema": "Estado",
+    "uso": "explicacion",
+    "texto": "La ley prevé una audiencia ante el organismo de tránsito para presentar pruebas y recursos. Es un trámite administrativo; solo para ir al juez se concilia antes."
+   },
+   {
+    "situacion": "CP25",
+    "tema": "Estado",
+    "puerta": "TTO",
+    "paso": "Organismo de tránsito que puso la multa",
+    "por_que_aqui": "la ley le asigna decidir sobre el comparendo que impuso"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 769 de 2002 art. 136",
+  "contextos": [
+   {
+    "situacion": "CP25",
+    "tema": "Estado",
+    "puerta": "TTO",
+    "paso": "Organismo de tránsito",
+    "por_que_aqui": "la ley prevé recursos ante la misma autoridad que decidió"
+   }
+  ]
+ },
+ {
+  "norma": "Estatuto Tributario arts. 817, 830 y 831; Ley 1066 de 2006",
+  "contextos": [
+   {
+    "situacion": "CP26",
+    "tema": "Estado",
+    "uso": "explicacion",
+    "texto": "La ley prevé presentar excepciones en el cobro coactivo, como pago, prescripción o no ser el obligado, y pedir levantar embargos sobre montos inembargables. Los asuntos tributarios no se concilian."
+   }
+  ]
+ },
+ {
+  "norma": "Estatuto Tributario arts. 830 y 831",
+  "contextos": [
+   {
+    "situacion": "CP26",
+    "tema": "Estado",
+    "puerta": "ENT",
+    "paso": "La entidad pública",
+    "por_que_aqui": "la ley le asigna adelantar el cobro y decidir las excepciones"
+   },
+   {
+    "situacion": "CP26",
+    "tema": "Estado",
+    "puerta": "ALC",
+    "paso": "Alcaldía",
+    "por_que_aqui": "la ley le asigna adelantar el cobro y decidir las excepciones"
+   },
+   {
+    "situacion": "CP26",
+    "tema": "Estado",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "ofrecen asesoría gratuita para redactar escritos"
+   }
+  ]
+ },
+ {
+  "norma": "Estatuto Tributario art. 823",
+  "contextos": [
+   {
+    "situacion": "CP26",
+    "tema": "Estado",
+    "puerta": "ENT",
+    "paso": "Entidad que cobra",
+    "por_que_aqui": "quien ordena el embargo puede levantarlo sobre montos inembargables"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1066 de 2006",
+  "contextos": [
+   {
+    "situacion": "CP26",
+    "tema": "Estado",
+    "puerta": "JAD",
+    "paso": "Juez administrativo",
+    "por_que_aqui": "la ley le asigna revisar las decisiones de cobro"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1448 de 2011 arts. 61 y 155 (mod. Ley 2343 de 2023 art. 3)",
+  "contextos": [
+   {
+    "situacion": "TR02",
+    "tema": "Conflicto armado",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 2124 de 2017",
+  "contextos": [
+   {
+    "situacion": "TR03",
+    "tema": "Conflicto armado",
+    "puerta": "DEF",
+    "paso": "Defensoría del Pueblo",
+    "por_que_aqui": "a la Defensoría le corresponde el Sistema de Alertas Tempranas"
+   },
+   {
+    "situacion": "TR03",
+    "tema": "Conflicto armado",
+    "puerta": "DEF",
+    "paso": "Defensoría del Pueblo",
+    "por_que_aqui": "a la Defensoría le corresponde el Sistema de Alertas Tempranas"
+   },
+   {
+    "situacion": "TR04",
+    "tema": "Conflicto armado",
+    "puerta": "DEF",
+    "paso": "Defensoría del Pueblo",
+    "por_que_aqui": "a la Defensoría le corresponde emitir alertas tempranas sobre riesgos en una zona"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 4065 de 2011 (crea la UNP)",
+  "contextos": [
+   {
+    "situacion": "TR03",
+    "tema": "Conflicto armado",
+    "puerta": "POL",
+    "paso": "Policía (Línea 123)",
+    "por_que_aqui": "la ley asigna a la Policía atender situaciones que ponen en riesgo la vida"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 4800 de 2011",
+  "contextos": [
+   {
+    "situacion": "TR04",
+    "tema": "Conflicto armado",
+    "puerta": "ALC",
+    "paso": "Alcaldía",
+    "por_que_aqui": "a la alcaldía le corresponde activar la ayuda y el comité territorial de justicia transicional"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1448 de 2011 arts. 75, 76, 81 y 82",
+  "contextos": [
+   {
+    "situacion": "TR09",
+    "tema": "Tierras",
+    "puerta": "JRT",
+    "paso": "Juez de restitución de tierras",
+    "por_que_aqui": "la ley asigna a este juez decidir la restitución de tierras"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 160 de 1994",
+  "contextos": [
+   {
+    "situacion": "TR10",
+    "tema": "Tierras",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "al juez le corresponde decidir la pertenencia cuando el predio es privado"
+   },
+   {
+    "situacion": "TR10",
+    "tema": "Tierras",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "al juez le corresponde decidir la pertenencia cuando el predio es privado"
+   }
+  ]
+ },
+ {
+  "norma": "Código General del Proceso",
+  "contextos": [
+   {
+    "situacion": "TR11",
+    "tema": "Tierras",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "al juez le corresponde decidir de fondo sobre la propiedad y la servidumbre"
+   },
+   {
+    "situacion": "TR12",
+    "tema": "Tierras",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "al juez le corresponde decidir el deslinde y la servidumbre"
+   },
+   {
+    "situacion": "TR14",
+    "tema": "Tierras",
+    "puerta": "CC",
+    "paso": "Centro de conciliación",
+    "por_que_aqui": "pasados 4 meses, la restitución corresponde a la vía judicial"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 2220 de 2022 art. 69",
+  "contextos": [
+   {
+    "situacion": "TR13",
+    "tema": "Tierras",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "al juez le corresponde la sucesión cuando los herederos no acuerdan"
+   },
+   {
+    "situacion": "TR13",
+    "tema": "Tierras",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "al juez le corresponde la sucesión cuando los herederos no acuerdan"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto Ley 902 de 2017 art. 58",
+  "contextos": [
+   {
+    "situacion": "TR13",
+    "tema": "Tierras",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita"
+   }
+  ]
+ },
+ {
+  "norma": "Constitución arts. 246 y 330",
+  "contextos": [
+   {
+    "situacion": "TR15",
+    "tema": "Pueblos étnicos",
+    "puerta": "INS",
+    "paso": "Inspección de policía",
+    "por_que_aqui": "la ley asigna a la inspección de policía resolver conflictos de convivencia y perturbación"
+   },
+   {
+    "situacion": "TR15",
+    "tema": "Pueblos étnicos",
+    "puerta": "ANT",
+    "paso": "Agencia Nacional de Tierras",
+    "por_que_aqui": "la ley asigna a la ANT formalizar y adjudicar tierras rurales"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 2353 de 2019",
+  "contextos": [
+   {
+    "situacion": "TR17",
+    "tema": "Pueblos étnicos",
+    "puerta": "CPV",
+    "paso": "Ministerio del Interior, Dirección de Consulta Previa",
+    "por_que_aqui": "a esta dirección le corresponde determinar si un proyecto requiere consulta previa"
+   },
+   {
+    "situacion": "TR17",
+    "tema": "Pueblos étnicos",
+    "puerta": "CPV",
+    "paso": "Ministerio del Interior, Dirección de Consulta Previa",
+    "por_que_aqui": "a esta dirección le corresponde determinar si un proyecto requiere consulta previa"
+   }
+  ]
+ },
+ {
+  "norma": "Resolución 9820 de 2025 de la Registraduría; Constitución art. 96",
+  "contextos": [
+   {
+    "situacion": "TR20",
+    "tema": "Migrantes",
+    "uso": "explicacion",
+    "texto": "Una resolución de la Registraduría, prorrogada por 2 años desde el 21 de agosto de 2025, prevé anotar en el registro civil la nota que permite demostrar la nacionalidad. Se puede pedir cuanto antes."
+   },
+   {
+    "situacion": "TR20",
+    "tema": "Migrantes",
+    "puerta": "REG",
+    "paso": "Registraduría",
+    "por_que_aqui": "le corresponde el registro civil y la aplicación de la medida vigente"
+   },
+   {
+    "situacion": "TR20",
+    "tema": "Migrantes",
+    "puerta": "REG",
+    "paso": "Registraduría",
+    "por_que_aqui": "le corresponde el registro civil y la aplicación de la medida vigente"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 2136 de 2021",
+  "contextos": [
+   {
+    "situacion": "TR21",
+    "tema": "Migrantes",
+    "puerta": "MIG",
+    "paso": "Migración Colombia",
+    "por_que_aqui": "le corresponde orientar sobre la situación migratoria de posibles víctimas de trata"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1333 de 2009 (mod. Ley 2387 de 2024)",
+  "contextos": [
+   {
+    "situacion": "TR23",
+    "tema": "Emergencias y ambiente",
+    "puerta": "CAR",
+    "paso": "Corporación autónoma regional (CAR)",
+    "por_que_aqui": "es la autoridad ambiental de la región"
+   },
+   {
+    "situacion": "TR23",
+    "tema": "Emergencias y ambiente",
+    "puerta": "PNN",
+    "paso": "Parques Nacionales",
+    "por_que_aqui": "es la autoridad ambiental en los parques y áreas protegidas nacionales"
+   },
+   {
+    "situacion": "TR23",
+    "tema": "Emergencias y ambiente",
+    "puerta": "CAR",
+    "paso": "Corporación autónoma regional (CAR)",
+    "por_que_aqui": "es la autoridad ambiental de la región"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1801 de 2016",
+  "contextos": [
+   {
+    "situacion": "TR23",
+    "tema": "Emergencias y ambiente",
+    "puerta": "ALC",
+    "paso": "Alcaldía",
+    "por_que_aqui": "son autoridades locales con funciones de policía en el territorio"
+   },
+   {
+    "situacion": "TR23",
+    "tema": "Emergencias y ambiente",
+    "puerta": "POL",
+    "paso": "Policía (Línea 123)",
+    "por_que_aqui": "son autoridades locales con funciones de policía en el territorio"
+   },
+   {
+    "situacion": "TR23",
+    "tema": "Emergencias y ambiente",
+    "puerta": "ALC",
+    "paso": "Alcaldía",
+    "por_que_aqui": "son autoridades locales con funciones de policía en el territorio"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 906 de 2004 art. 38; Ley 65 de 1993 arts. 104 y 106",
+  "contextos": [
+   {
+    "situacion": "TR24",
+    "tema": "Personas privadas de la libertad",
+    "uso": "explicacion",
+    "texto": "La ley prevé asistencia médica para toda persona privada de la libertad, y que el juez de ejecución de penas decida la libertad condicional. Una persona, como un defensor público, acompaña esto."
+   }
+  ]
+ },
+ {
+  "norma": "Ley 65 de 1993 arts. 104 y 106",
+  "contextos": [
+   {
+    "situacion": "TR24",
+    "tema": "Personas privadas de la libertad",
+    "puerta": "INPC",
+    "paso": "Dirección de la cárcel (INPEC)",
+    "por_que_aqui": "la ley prevé un servicio de sanidad en cada establecimiento de reclusión"
+   }
+  ]
+ }
+]

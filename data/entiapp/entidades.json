@@ -1,0 +1,364 @@
+[
+ {
+  "codigo": "COM",
+  "nombre": "Comisaría de familia",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "ICBF",
+  "nombre": "Defensoría de familia (ICBF)",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "INS",
+  "nombre": "Inspección de policía",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "PER",
+  "nombre": "Personería",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "CJ",
+  "nombre": "Casa de justicia o centro de convivencia",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "CC",
+  "nombre": "Centro de conciliación",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "CEQ",
+  "nombre": "Conciliador en equidad",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "CJU",
+  "nombre": "Consultorio jurídico",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "NOT",
+  "nombre": "Notaría",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "JFA",
+  "nombre": "Juzgado de familia (o municipal donde no hay)",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "JCM",
+  "nombre": "Juzgado civil o promiscuo municipal",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "JLA",
+  "nombre": "Juzgado laboral",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "ITR",
+  "nombre": "Inspección de trabajo (MinTrabajo)",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "FIS",
+  "nombre": "Fiscalía",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "DEF",
+  "nombre": "Defensoría del Pueblo",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "PRO",
+  "nombre": "Procuraduría",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "SIC",
+  "nombre": "Superintendencia de Industria y Comercio",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "SFC",
+  "nombre": "Superfinanciera y defensor del consumidor financiero",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "SSP",
+  "nombre": "Superintendencia de Servicios Públicos",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "SNS",
+  "nombre": "Superintendencia de Salud",
+  "donde_esta_la_direccion": "directorio"
+ },
+ {
+  "codigo": "POL",
+  "nombre": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "ALC",
+  "nombre": "Alcaldía (secretaría que corresponda)",
+  "donde_esta_la_direccion": "alcaldía del directorio"
+ },
+ {
+  "codigo": "TTO",
+  "nombre": "Secretaría u organismo de tránsito",
+  "donde_esta_la_direccion": "alcaldía del directorio"
+ },
+ {
+  "codigo": "SIS",
+  "nombre": "Oficina del Sisbén",
+  "donde_esta_la_direccion": "alcaldía del directorio"
+ },
+ {
+  "codigo": "SSM",
+  "nombre": "Secretaría de salud",
+  "donde_esta_la_direccion": "alcaldía del directorio"
+ },
+ {
+  "codigo": "REG",
+  "nombre": "Registraduría",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "UV",
+  "nombre": "Unidad para las Víctimas",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "URT",
+  "nombre": "Unidad de Restitución de Tierras",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "ANT",
+  "nombre": "Agencia Nacional de Tierras",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "UBPD",
+  "nombre": "Unidad de Búsqueda de Personas dadas por Desaparecidas",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "UNP",
+  "nombre": "Unidad Nacional de Protección",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "JCI",
+  "nombre": "Junta de calificación de invalidez",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "MIG",
+  "nombre": "Migración Colombia",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "CAR",
+  "nombre": "Corporación autónoma regional o autoridad ambiental",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "AUT",
+  "nombre": "Autoridad étnica (cabildo, consejo comunitario)",
+  "donde_esta_la_direccion": "en el territorio"
+ },
+ {
+  "codigo": "JAD",
+  "nombre": "Juzgado administrativo",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "JEP",
+  "nombre": "Juzgado de ejecución de penas",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "CCV",
+  "nombre": "Comité de convivencia (empresa o conjunto)",
+  "donde_esta_la_direccion": "en el lugar"
+ },
+ {
+  "codigo": "SED",
+  "nombre": "Secretaría de educación",
+  "donde_esta_la_direccion": "alcaldía del directorio"
+ },
+ {
+  "codigo": "COLP",
+  "nombre": "Colpensiones o fondo privado de pensiones",
+  "donde_esta_la_direccion": "canal nacional"
+ },
+ {
+  "codigo": "EPS",
+  "nombre": "Tu EPS",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "EMP",
+  "nombre": "La empresa de servicios públicos",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "MED",
+  "nombre": "Medicina Legal",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "BAN",
+  "nombre": "Tu banco o entidad financiera",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "ORIP",
+  "nombre": "Oficina de registro de instrumentos públicos",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "MLG",
+  "nombre": "Medicina Legal",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "LIN",
+  "nombre": "Línea 155",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "ADRES",
+  "nombre": "ADRES",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "DCF",
+  "nombre": "Defensor del consumidor financiero",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "CRI",
+  "nombre": "Central de riesgo (Datacrédito u otra)",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "IPS",
+  "nombre": "Hospital o centro de salud",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "ARL",
+  "nombre": "Tu ARL",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "TEC",
+  "nombre": "Autoridad religiosa de tu iglesia",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "CONS",
+  "nombre": "Consulado de Colombia",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "SAL",
+  "nombre": "Urgencias de cualquier hospital",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "UGPP",
+  "nombre": "UGPP",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "ASE",
+  "nombre": "Aseguradora del SOAT",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "GAU",
+  "nombre": "GAULA, línea 165",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "ENT",
+  "nombre": "La entidad pública",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "CPV",
+  "nombre": "Ministerio del Interior, Dirección de Consulta Previa",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "GRD",
+  "nombre": "Gobernación o UNGRD",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "PHA",
+  "nombre": "Administración y consejo de administración",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "JPAZ",
+  "nombre": "Jurisdicción Especial para la Paz (JEP)",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "JRT",
+  "nombre": "Juez de restitución de tierras",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "MIN",
+  "nombre": "Línea nacional contra la trata (Ministerio del Interior)",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "PNN",
+  "nombre": "Parques Nacionales",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ },
+ {
+  "codigo": "INPC",
+  "nombre": "Dirección de la cárcel (INPEC)",
+  "donde_esta_la_direccion": "sin_directorio",
+  "nuevo": true
+ }
+]

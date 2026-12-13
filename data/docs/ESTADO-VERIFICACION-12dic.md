@@ -1,4 +1,4 @@
-# CiudadanIA · Estado de verificación (12-dic-2026, cierre de la tarde)
+# ENTIAPP · Estado de verificación (12-dic-2026, cierre de la tarde)
 
 **19 piezas:** 9 verificadas · 7 con algo pendiente · 3 que no existen aún (las tres de la entrega formal).
 

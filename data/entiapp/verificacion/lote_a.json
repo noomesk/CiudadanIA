@@ -1,0 +1,727 @@
+[
+ {
+  "norma": "Ley 75 de 1968 art. 13; Ley 1564 de 2012 art. 22 num. 2",
+  "contextos": [
+   {
+    "situacion": "FAM07",
+    "tema": "Paternidad y filiación",
+    "uso": "explicacion",
+    "texto": "La filiación no se concilia. La ley prevé que el defensor de familia pueda promover la acción y que el juez de familia la decida, con prueba de ADN cuando haga falta."
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1564 de 2012 art. 22 num. 2",
+  "contextos": [
+   {
+    "situacion": "FAM07",
+    "tema": "Paternidad y filiación",
+    "puerta": "JFA",
+    "paso": "Juzgado de familia",
+    "por_que_aqui": "el juez de familia decide la filiación si no hay reconocimiento voluntario"
+   },
+   {
+    "situacion": "FAM07",
+    "tema": "Paternidad y filiación",
+    "puerta": "JFA",
+    "paso": "Juzgado de familia",
+    "por_que_aqui": "el juez de familia decide la impugnación de la paternidad o maternidad"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1996 de 2019 art. 17",
+  "contextos": [
+   {
+    "situacion": "FAM10",
+    "tema": "Apoyos para persona con discapacidad",
+    "puerta": "CC",
+    "paso": "Centro de conciliación",
+    "por_que_aqui": "la ley permite firmar acuerdos de apoyo ante un conciliador de un centro de conciliación"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1996 de 2019 (adjudicación judicial de apoyos)",
+  "contextos": [
+   {
+    "situacion": "FAM10",
+    "tema": "Apoyos para persona con discapacidad",
+    "puerta": "JFA",
+    "paso": "Juzgado de familia",
+    "por_que_aqui": "si no hay acuerdo posible, el juez de familia puede fijar los apoyos"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1564 de 2012 (declaración de pertenencia)",
+  "contextos": [
+   {
+    "situacion": "AGR02",
+    "tema": "Títulos y baldíos",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "fuera de zonas focalizadas existe la pertenencia ante el juez"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 65 de 1993",
+  "contextos": [
+   {
+    "situacion": "PNT01",
+    "tema": "Derechos de la persona presa",
+    "puerta": "DEF",
+    "paso": "Defensoría del Pueblo",
+    "por_que_aqui": "la Defensoría del Pueblo orienta y acompaña a personas privadas de la libertad"
+   },
+   {
+    "situacion": "PNT01",
+    "tema": "Derechos de la persona presa",
+    "puerta": "PER",
+    "paso": "Personería",
+    "por_que_aqui": "la personería orienta y vigila el respeto de los derechos en su municipio"
+   },
+   {
+    "situacion": "PNT01",
+    "tema": "Derechos de la persona presa",
+    "puerta": "DEF",
+    "paso": "Defensoría del Pueblo",
+    "por_que_aqui": "la Defensoría del Pueblo orienta y acompaña a personas privadas de la libertad"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1562 de 2012; Decreto 1072 de 2015",
+  "contextos": [
+   {
+    "situacion": "LAB04",
+    "tema": "Accidente o enfermedad de trabajo",
+    "puerta": "ARL",
+    "paso": "Tu ARL",
+    "por_que_aqui": "la ARL atiende y paga las prestaciones por accidente o enfermedad laboral"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 100 de 1993; Ley 1438 de 2011; Ley 1755 de 2015 art. 14",
+  "contextos": [
+   {
+    "situacion": "SSO02",
+    "tema": "Afiliación y Sisbén",
+    "uso": "explicacion",
+    "texto": "La ley prevé que todos los residentes estén afiliados al sistema de salud. La afiliación de quien no tiene EPS la gestiona la secretaría de salud, y la revisión de la encuesta del Sisbén se pide a la "
+   }
+  ]
+ },
+ {
+  "norma": "Ley 100 de 1993; Ley 1438 de 2011",
+  "contextos": [
+   {
+    "situacion": "SSO02",
+    "tema": "Afiliación y Sisbén",
+    "puerta": "SSM",
+    "paso": "Secretaría de salud de tu municipio",
+    "por_que_aqui": "la secretaría de salud gestiona la afiliación de quien no tiene EPS"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 100 de 1993",
+  "contextos": [
+   {
+    "situacion": "SSO03",
+    "tema": "Pensión",
+    "puerta": "SFC",
+    "paso": "Defensor del consumidor financiero o Superfinanciera",
+    "por_que_aqui": "los fondos privados de pensiones son vigilados por la Superintendencia Financiera"
+   },
+   {
+    "situacion": "CP09",
+    "tema": "Trabajo",
+    "puerta": "SFC",
+    "paso": "Superintendencia Financiera",
+    "por_que_aqui": "vigila a los fondos privados; recibe quejas, pero no decide tu caso"
+   },
+   {
+    "situacion": "CP12",
+    "tema": "Salud",
+    "puerta": "JLA",
+    "paso": "Juzgado laboral",
+    "por_que_aqui": "los jueces pueden ordenar el pago que prevé la ley"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 142 de 1994 art. 101 y siguientes",
+  "contextos": [
+   {
+    "situacion": "SPD03",
+    "tema": "Estrato y conexión",
+    "puerta": "SSP",
+    "paso": "Superintendencia de Servicios Públicos",
+    "por_que_aqui": "la Superservicios vigila a las empresas de servicios públicos"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 196 de 1971 art. 30",
+  "contextos": [
+   {
+    "situacion": "CIV01",
+    "tema": "Arriendo",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado"
+   },
+   {
+    "situacion": "CIV01",
+    "tema": "Arriendo",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado"
+   },
+   {
+    "situacion": "CIV02",
+    "tema": "Me deben plata",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado"
+   }
+  ]
+ },
+ {
+  "norma": "Trámite SUIT T22988",
+  "contextos": [
+   {
+    "situacion": "CIV06",
+    "tema": "Propiedad de un inmueble urbano",
+    "puerta": "ALC",
+    "paso": "Alcaldía (secretaría que corresponda)",
+    "por_que_aqui": "algunas alcaldías titulan bienes fiscales a sus ocupantes por un trámite propio"
+   }
+  ]
+ },
+ {
+  "norma": "Código Civil (escritura pública de división)",
+  "contextos": [
+   {
+    "situacion": "CIV06",
+    "tema": "Propiedad de un inmueble urbano",
+    "puerta": "NOT",
+    "paso": "Notaría",
+    "por_que_aqui": "si todos los dueños están de acuerdo, la división puede hacerse por escritura pública"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 675 de 2001 art. 58; Ley 1564 de 2012 art. 17 num. 4; Ley 2220 de 2022 art. 68",
+  "contextos": [
+   {
+    "situacion": "CIV07",
+    "tema": "Propiedad horizontal",
+    "uso": "explicacion",
+    "texto": "La ley prevé que el comité de convivencia ayude de forma voluntaria y que el juez civil municipal resuelva los conflictos del conjunto; antes de demandar o impugnar actas se exige intentar conciliar."
+   }
+  ]
+ },
+ {
+  "norma": "Ley 675 de 2001 art. 58",
+  "contextos": [
+   {
+    "situacion": "CIV07",
+    "tema": "Propiedad horizontal",
+    "puerta": "CCV",
+    "paso": "Comité de convivencia del conjunto",
+    "por_que_aqui": "la ley prevé un comité de convivencia en el conjunto para buscar arreglos, de forma voluntaria"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1564 de 2012 art. 369",
+  "contextos": [
+   {
+    "situacion": "CIV08",
+    "tema": "Me llegó una demanda",
+    "puerta": "CJ",
+    "paso": "Casa de justicia o centro de convivencia",
+    "por_que_aqui": "reúne en un solo sitio servicios gratuitos de orientación jurídica"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 906 de 2004 art. 69",
+  "contextos": [
+   {
+    "situacion": "PEN01",
+    "tema": "Robo y engaño para sacar plata",
+    "puerta": "POL",
+    "paso": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+    "por_que_aqui": "la Policía recibe denuncias y las envía a la Fiscalía"
+   },
+   {
+    "situacion": "PEN01",
+    "tema": "Robo y engaño para sacar plata",
+    "puerta": "POL",
+    "paso": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+    "por_que_aqui": "la Policía recibe denuncias y las envía a la Fiscalía"
+   },
+   {
+    "situacion": "PEN02",
+    "tema": "Amenazas y lesiones",
+    "puerta": "POL",
+    "paso": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+    "por_que_aqui": "la Policía recibe denuncias y las envía a la Fiscalía"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1257 de 2008",
+  "contextos": [
+   {
+    "situacion": "PEN03",
+    "tema": "Violencia sexual",
+    "puerta": "COM",
+    "paso": "Comisaría de familia",
+    "por_que_aqui": "la ley prevé medidas de protección para mujeres en violencia"
+   },
+   {
+    "situacion": "TR16",
+    "tema": "Pueblos étnicos",
+    "puerta": "POL",
+    "paso": "Policía (Línea 123)",
+    "por_que_aqui": "la ley asigna a la Policía atender situaciones que ponen en riesgo la vida"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1098 de 2006",
+  "contextos": [
+   {
+    "situacion": "PEN03",
+    "tema": "Violencia sexual",
+    "puerta": "ICBF",
+    "paso": "Defensoría de familia (ICBF)",
+    "por_que_aqui": "la ley le asigna restablecer los derechos de niñas y niños"
+   },
+   {
+    "situacion": "PEN03",
+    "tema": "Violencia sexual",
+    "puerta": "COM",
+    "paso": "Comisaría de familia",
+    "por_que_aqui": "atiende a niñas y niños en riesgo dentro de la familia"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 2591 de 1991 art. 42 num. 7",
+  "contextos": [
+   {
+    "situacion": "PEN04",
+    "tema": "Injuria y calumnia",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "los consultorios jurídicos orientan gratis"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 941 de 2005",
+  "contextos": [
+   {
+    "situacion": "PEN06",
+    "tema": "Me investigan o me capturaron",
+    "puerta": "PER",
+    "paso": "Personería",
+    "por_que_aqui": "la personería orienta y ayuda a pedir defensor público"
+   },
+   {
+    "situacion": "PEN06",
+    "tema": "Me investigan o me capturaron",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "sus estudiantes pueden actuar ante jueces municipales dentro del sistema"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 2220 de 2022",
+  "contextos": [
+   {
+    "situacion": "POL01",
+    "tema": "Ruido, mascotas y basuras",
+    "puerta": "CEQ",
+    "paso": "Conciliador en equidad",
+    "por_que_aqui": "el conciliador en equidad ayuda a resolver conflictos vecinales"
+   },
+   {
+    "situacion": "POL02",
+    "tema": "Perturbación de la posesión",
+    "puerta": "CEQ",
+    "paso": "Conciliador en equidad",
+    "por_que_aqui": "el conciliador en equidad ayuda en conflictos de linderos y paso"
+   },
+   {
+    "situacion": "POL02",
+    "tema": "Perturbación de la posesión",
+    "puerta": "CEQ",
+    "paso": "Conciliador en equidad",
+    "por_que_aqui": "la ley lo reconoce como conciliador gratuito"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1801 de 2016 arts. 33 y 116 a 124",
+  "contextos": [
+   {
+    "situacion": "POL01",
+    "tema": "Ruido, mascotas y basuras",
+    "puerta": "CCV",
+    "paso": "Comité de convivencia (empresa o conjunto)",
+    "por_que_aqui": "en edificios y conjuntos el comité ayuda a resolver conflictos entre vecinos"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1801 de 2016 art. 80",
+  "contextos": [
+   {
+    "situacion": "POL02",
+    "tema": "Perturbación de la posesión",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "los consultorios jurídicos asesoran gratis a quien no puede pagar"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1755 de 2015 (CPACA art. 23)",
+  "contextos": [
+   {
+    "situacion": "POL03",
+    "tema": "Espacio público y obras",
+    "puerta": "PER",
+    "paso": "Personería",
+    "por_que_aqui": "la personería ayuda a ejercer el derecho de petición"
+   },
+   {
+    "situacion": "ADM01",
+    "tema": "Entidad que no responde o negó algo",
+    "puerta": "PER",
+    "paso": "Personería",
+    "por_que_aqui": "la personería ayuda gratis a ejercer el derecho de petición"
+   },
+   {
+    "situacion": "ADM02",
+    "tema": "Comparendos, multas e impuestos",
+    "puerta": "PER",
+    "paso": "Personería",
+    "por_que_aqui": "la personería orienta gratis frente a cobros de entidades"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1801 de 2016 art. 135",
+  "contextos": [
+   {
+    "situacion": "POL04",
+    "tema": "Construcciones del vecino",
+    "puerta": "ALC",
+    "paso": "Alcaldía (secretaría que corresponda)",
+    "por_que_aqui": "la alcaldía vigila las licencias de construcción"
+   },
+   {
+    "situacion": "POL04",
+    "tema": "Construcciones del vecino",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "la ley le asigna decidir sobre la indemnización de daños"
+   },
+   {
+    "situacion": "CP22",
+    "tema": "Vivienda",
+    "puerta": "ENT",
+    "paso": "La entidad pública",
+    "por_que_aqui": "la entidad que decidió es la primera que puede revisar su decisión"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1801 de 2016 arts. 116 a 134",
+  "contextos": [
+   {
+    "situacion": "POL05",
+    "tema": "Animales",
+    "puerta": "INS",
+    "paso": "Inspección de policía",
+    "por_que_aqui": "la ley le asigna conocer comportamientos con animales y mascotas"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1801 de 2016 arts. 27 y 223",
+  "contextos": [
+   {
+    "situacion": "POL06",
+    "tema": "Riñas y seguridad del barrio",
+    "puerta": "INS",
+    "paso": "Inspección de policía",
+    "por_que_aqui": "la ley le asigna conocer comportamientos contrarios a la convivencia"
+   }
+  ]
+ },
+ {
+  "norma": "CPACA art. 161",
+  "contextos": [
+   {
+    "situacion": "ADM01",
+    "tema": "Entidad que no responde o negó algo",
+    "puerta": "PER",
+    "paso": "Personería",
+    "por_que_aqui": "la personería orienta gratis frente a decisiones de entidades"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 196 de 1971 art. 35",
+  "contextos": [
+   {
+    "situacion": "ADM02",
+    "tema": "Comparendos, multas e impuestos",
+    "puerta": "CJU",
+    "paso": "Consultorio jurídico",
+    "por_que_aqui": "los consultorios jurídicos asesoran gratis"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 1260 de 1970 arts. 89, 90, 91 y 95 (mod. Decreto 999 de 1988)",
+  "contextos": [
+   {
+    "situacion": "ADM03",
+    "tema": "Identidad y registro civil",
+    "uso": "explicacion",
+    "texto": "La ley permite corregir el registro civil. Los errores de escritura se corrigen ante la registraduría o notaría donde está el registro; otros, por escritura pública. Si el cambio altera el estado civi"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 1260 de 1970 art. 91 (mod. Decreto 999 de 1988)",
+  "contextos": [
+   {
+    "situacion": "ADM03",
+    "tema": "Identidad y registro civil",
+    "puerta": "REG",
+    "paso": "Registraduría",
+    "por_que_aqui": "la ley le asigna corregir errores de escritura en el registro que lleva"
+   },
+   {
+    "situacion": "ADM03",
+    "tema": "Identidad y registro civil",
+    "puerta": "NOT",
+    "paso": "Notaría",
+    "por_que_aqui": "la ley le asigna corregir los registros que lleva"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 1260 de 1970 arts. 91 y 95",
+  "contextos": [
+   {
+    "situacion": "ADM03",
+    "tema": "Identidad y registro civil",
+    "puerta": "NOT",
+    "paso": "Notaría",
+    "por_que_aqui": "la ley permite corregir por escritura pública otros errores"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 1260 de 1970 art. 95",
+  "contextos": [
+   {
+    "situacion": "ADM03",
+    "tema": "Identidad y registro civil",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "la ley reserva al juez los cambios que alteran el estado civil"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 216 de 2021",
+  "contextos": [
+   {
+    "situacion": "ADM04",
+    "tema": "Migrantes",
+    "puerta": "DEF",
+    "paso": "Defensoría del Pueblo",
+    "por_que_aqui": "la Defensoría del Pueblo orienta a personas migrantes"
+   },
+   {
+    "situacion": "ADM04",
+    "tema": "Migrantes",
+    "puerta": "DEF",
+    "paso": "Defensoría del Pueblo",
+    "por_que_aqui": "la Defensoría del Pueblo orienta a familias migrantes"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1755 de 2015 (CPACA arts. 13, 14 y 23)",
+  "contextos": [
+   {
+    "situacion": "ADM04",
+    "tema": "Migrantes",
+    "puerta": "PER",
+    "paso": "Personería",
+    "por_que_aqui": "la personería ayuda a ejercer el derecho de petición"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 1260 de 1970",
+  "contextos": [
+   {
+    "situacion": "ADM04",
+    "tema": "Migrantes",
+    "puerta": "REG",
+    "paso": "Registraduría",
+    "por_que_aqui": "la registraduría inscribe los nacimientos ocurridos en Colombia"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 2591 de 1991 arts. 6, 8 y 14",
+  "contextos": [
+   {
+    "situacion": "ADM07",
+    "tema": "Subsidios y programas sociales",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "la ley permite tutela cuando no responden o se afecta el mínimo vital"
+   },
+   {
+    "situacion": "ADM07",
+    "tema": "Subsidios y programas sociales",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "la ley permite tutela transitoria ante riesgo para lo mínimo para vivir"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 2591 de 1991 arts. 8, 10 y 14",
+  "contextos": [
+   {
+    "situacion": "ADM08",
+    "tema": "Colegio y matoneo",
+    "puerta": "JCM",
+    "paso": "Juzgado civil o promiscuo municipal",
+    "por_que_aqui": "la ley permite tutela para proteger derechos de niñas y niños"
+   }
+  ]
+ },
+ {
+  "norma": "Código Penal art. 229",
+  "contextos": [
+   {
+    "situacion": "FX05",
+    "tema": "Matrimonio: divorcio con violencia intrafamiliar",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar la violencia intrafamiliar; la comisaría también le remite el caso"
+   },
+   {
+    "situacion": "FX05",
+    "tema": "Matrimonio: divorcio con violencia intrafamiliar",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar la violencia intrafamiliar; la comisaría también le remite el caso"
+   },
+   {
+    "situacion": "FX05",
+    "tema": "Matrimonio: divorcio con violencia intrafamiliar",
+    "puerta": "FIS",
+    "paso": "Fiscalía",
+    "por_que_aqui": "la ley le asigna investigar la violencia intrafamiliar; la comisaría también le remite el caso"
+   }
+  ]
+ },
+ {
+  "norma": "CC art. 156 inc. 3 (Ley 2442 de 2024 art. 3: reparación integral por causal 3)",
+  "contextos": [
+   {
+    "situacion": "FX05",
+    "tema": "Matrimonio: divorcio con violencia intrafamiliar",
+    "puerta": "ICBF",
+    "paso": "Defensoría de familia (ICBF)",
+    "por_que_aqui": "la ley asigna al defensor de familia restablecer derechos de niños y conciliar asuntos de familia"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 2220 de 2022 art. 12; competencia notarial (LegalApp ruta 67)",
+  "contextos": [
+   {
+    "situacion": "FX07",
+    "tema": "Matrimonio: separación de cuerpos de mutuo acuerdo",
+    "puerta": "NOT",
+    "paso": "Notaría",
+    "por_que_aqui": "la ley permite formalizar el acuerdo por escritura pública o en acta de conciliación"
+   },
+   {
+    "situacion": "FX07",
+    "tema": "Matrimonio: separación de cuerpos de mutuo acuerdo",
+    "puerta": "CC",
+    "paso": "Centro de conciliación",
+    "por_que_aqui": "la ley permite formalizar el acuerdo por escritura pública o en acta de conciliación"
+   },
+   {
+    "situacion": "FX07",
+    "tema": "Matrimonio: separación de cuerpos de mutuo acuerdo",
+    "puerta": "DEF",
+    "paso": "Defensoría del Pueblo",
+    "por_que_aqui": "la ley permite formalizar el acuerdo por escritura pública o en acta de conciliación"
+   }
+  ]
+ },
+ {
+  "norma": "Ley 1328 de 2009 art. 13",
+  "contextos": [
+   {
+    "situacion": "FX12",
+    "tema": "Deudas después de la separación",
+    "puerta": "SFC",
+    "paso": "Superintendencia Financiera",
+    "por_que_aqui": "la ley le asigna atender quejas contra entidades financieras, después de reclamar a la entidad"
+   },
+   {
+    "situacion": "FX12",
+    "tema": "Deudas después de la separación",
+    "puerta": "SFC",
+    "paso": "Superintendencia Financiera",
+    "por_que_aqui": "la ley le asigna atender quejas contra entidades financieras, después de reclamar a la entidad"
+   }
+  ]
+ },
+ {
+  "norma": "Decreto 4436 de 2005 art. 2; funciones notariales de los cónsules",
+  "contextos": [
+   {
+    "situacion": "FX14",
+    "tema": "El otro cónyuge vive en el exterior",
+    "puerta": "CONS",
+    "paso": "Consulado de Colombia",
+    "por_que_aqui": "la ley exige presentar el poder en persona; desde afuera, ante el consulado o con apostilla"
+   },
+   {
+    "situacion": "FX14",
+    "tema": "El otro cónyuge vive en el exterior",
+    "puerta": "CONS",
+    "paso": "Consulado de Colombia",
+    "por_que_aqui": "la ley exige presentar el poder en persona; desde afuera, ante el consulado o con apostilla"
+   }
+  ]
+ }
+]

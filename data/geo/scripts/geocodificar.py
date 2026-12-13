@@ -1,4 +1,4 @@
-"""Geocodificación de sedes sin coordenada real (CiudadanIA, hackatón GovTech, 12-dic-2026).
+"""Geocodificación de sedes sin coordenada real (ENTIAPP, equipo CiudadanIA, hackatón GovTech, 12-dic-2026).
 
 Fuente de calles y sedes: extracto de OpenStreetMap para Colombia de Geofabrik (shapefile "free",
 capas gis_osm_roads_free_1 y gis_osm_pois[_a]_free_1), licencia ODbL. Se procesa en local: no se

@@ -1,0 +1,314 @@
+[
+ {
+  "clave": "TR02_V1#3",
+  "situacion": "TR02",
+  "tema": "Conflicto armado",
+  "puerta": "UV",
+  "paso": "Unidad para las Víctimas, con apoyo de personería o consultorio jurídico",
+  "por_que_aqui": "la misma Unidad revisa sus decisiones; personería y consultorios jurídicos orientan los recursos"
+ },
+ {
+  "clave": "TR03_V1#1",
+  "situacion": "TR03",
+  "tema": "Conflicto armado",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales"
+ },
+ {
+  "clave": "TR03_V2#2",
+  "situacion": "TR03",
+  "tema": "Conflicto armado",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales"
+ },
+ {
+  "clave": "TR05_V1#2",
+  "situacion": "TR05",
+  "tema": "Conflicto armado",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales"
+ },
+ {
+  "clave": "TR05_V1#5",
+  "situacion": "TR05",
+  "tema": "Conflicto armado",
+  "puerta": "JPAZ",
+  "paso": "Jurisdicción Especial para la Paz (JEP)",
+  "por_que_aqui": "a la JEP le corresponde acreditar a familiares en los macrocasos que conoce"
+ },
+ {
+  "clave": "TR05_V2#2",
+  "situacion": "TR05",
+  "tema": "Conflicto armado",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales"
+ },
+ {
+  "clave": "TR07_V1#2",
+  "situacion": "TR07",
+  "tema": "Conflicto armado",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar y puede recibir denuncias con reserva de identidad"
+ },
+ {
+  "clave": "TR08_V1#1",
+  "situacion": "TR08",
+  "tema": "Conflicto armado",
+  "puerta": "IPS",
+  "paso": "Hospital o centro de salud",
+  "por_que_aqui": "a los servicios de salud les corresponde atender las urgencias"
+ },
+ {
+  "clave": "TR08_V1#2",
+  "situacion": "TR08",
+  "tema": "Conflicto armado",
+  "puerta": "POL",
+  "paso": "Policía (Línea 123)",
+  "por_que_aqui": "a la Policía le corresponde atender riesgos para la seguridad de las personas"
+ },
+ {
+  "clave": "TR10_V1#2",
+  "situacion": "TR10",
+  "tema": "Tierras",
+  "puerta": "ALC",
+  "paso": "Alcaldía",
+  "por_que_aqui": "pueden expedir certificados y orientar sobre las pruebas que pide el trámite"
+ },
+ {
+  "clave": "TR10_V1#2",
+  "situacion": "TR10",
+  "tema": "Tierras",
+  "puerta": "PER",
+  "paso": "Personería",
+  "por_que_aqui": "pueden expedir certificados y orientar sobre las pruebas que pide el trámite"
+ },
+ {
+  "clave": "TR10_V2#2",
+  "situacion": "TR10",
+  "tema": "Tierras",
+  "puerta": "ALC",
+  "paso": "Alcaldía",
+  "por_que_aqui": "pueden expedir certificados y orientar sobre las pruebas que pide el trámite"
+ },
+ {
+  "clave": "TR10_V2#2",
+  "situacion": "TR10",
+  "tema": "Tierras",
+  "puerta": "PER",
+  "paso": "Personería",
+  "por_que_aqui": "pueden expedir certificados y orientar sobre las pruebas que pide el trámite"
+ },
+ {
+  "clave": "TR13_V1#1",
+  "situacion": "TR13",
+  "tema": "Tierras",
+  "puerta": "PER",
+  "paso": "Oficina de registro o personería",
+  "por_que_aqui": "el folio muestra a nombre de quién está registrado el predio"
+ },
+ {
+  "clave": "TR13_V1#3",
+  "situacion": "TR13",
+  "tema": "Tierras",
+  "puerta": "NOT",
+  "paso": "Notaría",
+  "por_que_aqui": "la sucesión notarial procede si hay folio y acuerdo de todos los herederos"
+ },
+ {
+  "clave": "TR15_V1#2",
+  "situacion": "TR15",
+  "tema": "Pueblos étnicos",
+  "puerta": "DEF",
+  "paso": "Defensoría del Pueblo (delegada para asuntos étnicos)",
+  "por_que_aqui": "tiene una delegada para asuntos étnicos"
+ },
+ {
+  "clave": "TR15_V2#4",
+  "situacion": "TR15",
+  "tema": "Pueblos étnicos",
+  "puerta": "DEF",
+  "paso": "Defensoría del Pueblo (delegada para asuntos étnicos)",
+  "por_que_aqui": "tiene una delegada para asuntos étnicos"
+ },
+ {
+  "clave": "TR16_V1#2",
+  "situacion": "TR16",
+  "tema": "Pueblos étnicos",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales"
+ },
+ {
+  "clave": "TR16_V1#4",
+  "situacion": "TR16",
+  "tema": "Pueblos étnicos",
+  "puerta": "DEF",
+  "paso": "Defensoría del Pueblo",
+  "por_que_aqui": "tiene delegadas para los derechos de las mujeres y de los pueblos étnicos"
+ },
+ {
+  "clave": "TR16_V2#3",
+  "situacion": "TR16",
+  "tema": "Pueblos étnicos",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales"
+ },
+ {
+  "clave": "TR16_V2#4",
+  "situacion": "TR16",
+  "tema": "Pueblos étnicos",
+  "puerta": "DEF",
+  "paso": "Defensoría del Pueblo",
+  "por_que_aqui": "tiene delegadas para los derechos de las mujeres y de los pueblos étnicos"
+ },
+ {
+  "clave": "TR17_V1#3",
+  "situacion": "TR17",
+  "tema": "Pueblos étnicos",
+  "puerta": "DEF",
+  "paso": "Defensoría del Pueblo",
+  "por_que_aqui": "al Ministerio Público le corresponde vigilar el respeto de los derechos colectivos"
+ },
+ {
+  "clave": "TR17_V1#3",
+  "situacion": "TR17",
+  "tema": "Pueblos étnicos",
+  "puerta": "PRO",
+  "paso": "Procuraduría",
+  "por_que_aqui": "al Ministerio Público le corresponde vigilar el respeto de los derechos colectivos"
+ },
+ {
+  "clave": "TR17_V2#1",
+  "situacion": "TR17",
+  "tema": "Pueblos étnicos",
+  "puerta": "DEF",
+  "paso": "Defensoría del Pueblo",
+  "por_que_aqui": "al Ministerio Público le corresponde vigilar el respeto de los derechos colectivos"
+ },
+ {
+  "clave": "TR17_V2#1",
+  "situacion": "TR17",
+  "tema": "Pueblos étnicos",
+  "puerta": "PRO",
+  "paso": "Procuraduría",
+  "por_que_aqui": "al Ministerio Público le corresponde vigilar el respeto de los derechos colectivos"
+ },
+ {
+  "clave": "TR18_V1#4",
+  "situacion": "TR18",
+  "tema": "Pueblos étnicos",
+  "puerta": "URT",
+  "paso": "Unidad de Restitución de Tierras",
+  "por_que_aqui": "le corresponde la restitución cuando el despojo se relaciona con el conflicto armado"
+ },
+ {
+  "clave": "TR18_V2#2",
+  "situacion": "TR18",
+  "tema": "Pueblos étnicos",
+  "puerta": "URT",
+  "paso": "Unidad de Restitución de Tierras",
+  "por_que_aqui": "le corresponde la restitución cuando el despojo se relaciona con el conflicto armado"
+ },
+ {
+  "clave": "TR21_V1#2",
+  "situacion": "TR21",
+  "tema": "Migrantes",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales"
+ },
+ {
+  "clave": "TR21_V1#4",
+  "situacion": "TR21",
+  "tema": "Migrantes",
+  "puerta": "ITR",
+  "paso": "Inspección de trabajo",
+  "por_que_aqui": "a la inspección de trabajo le corresponde vigilar el cumplimiento de las normas laborales"
+ },
+ {
+  "clave": "TR22_V1#4",
+  "situacion": "TR22",
+  "tema": "Emergencias y ambiente",
+  "puerta": "JCM",
+  "paso": "Juzgado (tutela)",
+  "por_que_aqui": "el juez de tutela protege derechos fundamentales cuando no hay respuesta"
+ },
+ {
+  "clave": "TR22_V3#2",
+  "situacion": "TR22",
+  "tema": "Emergencias y ambiente",
+  "puerta": "JCM",
+  "paso": "Juzgado (tutela)",
+  "por_que_aqui": "el juez de tutela protege derechos fundamentales cuando no hay respuesta"
+ },
+ {
+  "clave": "TR23_V1#3",
+  "situacion": "TR23",
+  "tema": "Emergencias y ambiente",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales; se admite la denuncia anónima"
+ },
+ {
+  "clave": "TR23_V2#1",
+  "situacion": "TR23",
+  "tema": "Emergencias y ambiente",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales; se admite la denuncia anónima"
+ },
+ {
+  "clave": "TR23_V3#3",
+  "situacion": "TR23",
+  "tema": "Emergencias y ambiente",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales; se admite la denuncia anónima"
+ },
+ {
+  "clave": "TR24_V1#4",
+  "situacion": "TR24",
+  "tema": "Personas privadas de la libertad",
+  "puerta": "JCM",
+  "paso": "Juzgado (tutela)",
+  "por_que_aqui": "el juez de tutela protege derechos fundamentales cuando no hay respuesta"
+ },
+ {
+  "clave": "TR24_V2#2",
+  "situacion": "TR24",
+  "tema": "Personas privadas de la libertad",
+  "puerta": "JCM",
+  "paso": "Juzgado (tutela)",
+  "por_que_aqui": "el juez de tutela protege derechos fundamentales cuando no hay respuesta"
+ },
+ {
+  "clave": "TR25_V1#3",
+  "situacion": "TR25",
+  "tema": "Zonas sin la entidad",
+  "puerta": "FIS",
+  "paso": "Fiscalía",
+  "por_que_aqui": "atienden por canales virtuales y telefónicos donde no hay oficina"
+ },
+ {
+  "clave": "TR25_V1#3",
+  "situacion": "TR25",
+  "tema": "Zonas sin la entidad",
+  "puerta": "DEF",
+  "paso": "Defensoría del Pueblo",
+  "por_que_aqui": "atienden por canales virtuales y telefónicos donde no hay oficina"
+ },
+ {
+  "clave": "TR25_V1#4",
+  "situacion": "TR25",
+  "tema": "Zonas sin la entidad",
+  "puerta": "CJ",
+  "paso": "Casa de justicia móvil de MinJusticia",
+  "por_que_aqui": "reúne varias entidades de justicia durante la jornada"
+ }
+]

@@ -1,0 +1,97 @@
+[
+ {
+  "id": "MUJ",
+  "enfoque": "Mujer en violencia",
+  "linea": "Línea 155",
+  "puertas": [
+   "COM",
+   "FIS",
+   "POL"
+  ],
+  "norma": "Ley 1257 de 2008",
+  "nota": "Si la violencia es fuera de la familia, Fiscalía; las medidas las da el juez."
+ },
+ {
+  "id": "NNA",
+  "enfoque": "Niño, niña o adolescente",
+  "linea": "Línea 141",
+  "puertas": [
+   "ICBF",
+   "COM",
+   "FIS"
+  ],
+  "norma": "Ley 1098 de 2006",
+  "nota": "Todo caso con un niño en riesgo suma al ICBF."
+ },
+ {
+  "id": "MAY",
+  "enfoque": "Persona mayor",
+  "linea": "",
+  "puertas": [
+   "COM",
+   "PER"
+  ],
+  "norma": "Ley 1850 de 2017",
+  "nota": "Prioridad en la atención."
+ },
+ {
+  "id": "DIS",
+  "enfoque": "Persona con discapacidad",
+  "linea": "",
+  "puertas": [
+   "PER",
+   "DEF",
+   "NOT"
+  ],
+  "norma": "Ley 1618 de 2013; Ley 1996 de 2019",
+  "nota": "Ajustes razonables en la atención; apoyos en FAM10."
+ },
+ {
+  "id": "ETN",
+  "enfoque": "Pueblo indígena, afro o rom",
+  "linea": "",
+  "puertas": [
+   "AUT",
+   "PER",
+   "DEF"
+  ],
+  "norma": "Constitución art. 246",
+  "nota": "Dentro del territorio, la autoridad propia puede tener la competencia: preguntar."
+ },
+ {
+  "id": "LGB",
+  "enfoque": "Persona LGBTIQ+",
+  "linea": "",
+  "puertas": [
+   "FIS",
+   "DEF",
+   "PER"
+  ],
+  "norma": "Ley 1482 de 2011",
+  "nota": "Mismas puertas; discriminación en CON01."
+ },
+ {
+  "id": "MIG",
+  "enfoque": "Persona migrante",
+  "linea": "",
+  "puertas": [
+   "DEF",
+   "PER",
+   "MIG"
+  ],
+  "norma": "Decreto 216 de 2021",
+  "nota": "Las puertas atienden sin importar el estatus."
+ },
+ {
+  "id": "VCA",
+  "enfoque": "Víctima del conflicto",
+  "linea": "",
+  "puertas": [
+   "PER",
+   "DEF",
+   "UV"
+  ],
+  "norma": "Ley 1448 de 2011",
+  "nota": "Atención prioritaria; ver VIC."
+ }
+]

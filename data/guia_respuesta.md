@@ -1,4 +1,4 @@
-# Guía de respuesta del agente · CiudadanIA "¿A qué puerta toco?"
+# Guía de respuesta del agente · ENTIAPP "¿A qué puerta toco?"
 
 Esta guía manda sobre todo lo demás. Es para Angie (instrucciones del agente), para Edwin (pruebas) y para el guion del video.
 

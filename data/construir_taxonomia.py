@@ -1,4 +1,4 @@
-"""Taxonomía de CiudadanIA: filtro 1 = rama del derecho, filtro 2 = submateria, salida = entidades.
+"""Taxonomía de ENTIAPP: filtro 1 = rama del derecho, filtro 2 = submateria, salida = entidades.
 
 Sale de las rutas verificadas (rutas.csv), las propuestas (rutas_propuestas.csv) y las categorías
 oficiales de LegalApp (MinJusticia). Criterio: orientar a la vía, nunca calificar legal o ilegal.
@@ -43,6 +43,7 @@ ENT = {
     "JEP": ("Juzgado de ejecución de penas", "canal nacional"),
     "CCV": ("Comité de convivencia (empresa o conjunto)", "en el lugar"),
     "SED": ("Secretaría de educación", "alcaldía del directorio"),
+    "COLP": ("Colpensiones o fondo privado de pensiones", "canal nacional"),
 }
 
 # ---------------------------------------------------------------- Filtro 1: ramas
@@ -415,7 +416,7 @@ for rid, nom, cubre, nocubre, kw, cat_la, dane in RAMAS:
 CORR = {
  "FAM01": {6: "ICBF CC", 7: "COM CEQ CJU CJ FIS", 10: "Conciliar antes de demandar, salvo violencia intrafamiliar (la víctima puede ir directo al juez). La comisaría concilia alimentos solo donde no hay defensor de familia. Si hay incumplimiento, además se puede denunciar; la Fiscalía lo evalúa."},
  "FAM02": {6: "ICBF CC", 7: "COM CEQ CJU CJ", 10: "Conciliar antes de demandar, salvo violencia intrafamiliar (la víctima puede ir directo al juez). La comisaría concilia solo donde no hay defensor de familia."},
- "FAM04": {9: "depende", 10: "De mutuo acuerdo: notaría, sin conciliar. Sin acuerdo: la conciliación es requisito antes del juez, salvo violencia intrafamiliar."},
+ "FAM04": {9: "depende", 10: "De mutuo acuerdo: notaría, sin conciliar (con abogado). Sin acuerdo: basta con que uno de los dos lo quiera (Ley 2442 de 2024) y va ante el juez de familia; la conciliación es requisito antes, salvo violencia intrafamiliar."},
  "FAM07": {9: "no se concilia", 10: "La filiación no se concilia; los alimentos del niño sí exigen conciliar (ver cuota de alimentos). El defensor de familia puede citar al presunto padre para que reconozca voluntariamente; si no, se demanda y el ICBF puede presentar la demanda."},
  "CIV01": {9: "depende", 10: "Para que te devuelvan el inmueble arrendado (restitución) o para cobrar con un título ejecutivo no tienes que conciliar. Para otros reclamos del contrato (por ejemplo, el depósito) sí es requisito."},
  "CIV02": {10: "Conciliar antes de demandar, salvo proceso ejecutivo (con título) y monitorio."},
@@ -433,6 +434,31 @@ CORR = {
  "AGR03": {10: "Perturbación: inspección de policía, sin conciliación previa obligatoria. Para que el juez reconozca la servidumbre, la conciliación es requisito."},
  "AMB01": {5: "Para la acción popular: solicitud escrita previa a la autoridad (15 días), salvo peligro inminente"},
 }
+# Revisión de vacíos (12-dic, tarde; ver investigacion/revision_vacios/). Pendiente de visto bueno de Sharon.
+# Respaldo donde no hay la primera puerta: Ley 2220 de 2022 arts. 11 (civil), 12 (familia) y 13 (laboral), Croma SIDN N53253.
+_RESP = {"civil": "Si en tu municipio no hay centro de conciliación, Defensoría del Pueblo, Procuraduría ni notaría, puedes conciliar ante la personería o el juez civil o promiscuo municipal.",
+         "familia": "Si en tu municipio no hay defensor de familia, comisaría, centro de conciliación, Defensoría del Pueblo, Procuraduría ni notaría, puedes conciliar ante la personería o el juez civil o promiscuo municipal.",
+         "laboral": "Si en tu municipio no hay inspector de trabajo, Defensoría del Pueblo ni Procuraduría, puedes conciliar ante la personería o el juez civil o promiscuo municipal."}
+_base = {s[0]: s for s in S}
+def _otras_mas(sid, *cods):
+    actual = CORR.get(sid, {}).get(7, _base[sid][7]).split()
+    return " ".join(actual + [c for c in cods if c not in actual])
+def _nota_mas(sid, txt):
+    actual = CORR.get(sid, {}).get(10, _base[sid][10]).strip()
+    return (actual + " " + txt).strip() if txt not in actual else actual
+for _sid, _tipo in [("FAM01","familia"),("FAM02","familia"),("CIV01","civil"),("CIV02","civil"),("CIV04","civil"),("CIV05","civil"),
+                    ("LAB01","laboral"),("LAB03","laboral"),("LAB04","laboral"),("LAB05","laboral")]:
+    CORR.setdefault(_sid, {})[7] = _otras_mas(_sid, "PER", "JCM")
+    CORR[_sid][10] = _nota_mas(_sid, _RESP[_tipo])
+# Conciliar antes: depende (la ficha de requisitos ya lo explica)
+CORR["PEN01"][9] = "depende"
+CORR["CIV02"][9] = "depende"
+# Pensión: reconoce Colpensiones o el fondo privado; la Superfinanciera vigila
+CORR["SSO03"] = {6: "COLP", 7: "SFC PER DEF CJU",
+    10: "Quien reconoce la pensión es Colpensiones o tu fondo privado: primero la petición escrita a ellos. Si es un fondo privado y no responde, defensor del consumidor financiero y Superfinanciera. Si la niegan, juez laboral."}
+# Corrección del registro civil: juez civil municipal (CGP art. 18 num. 6, Croma SIDN N5838)
+CORR["ADM03"] = {8: "JCM"}
+
 for _n, _t in enumerate(S):
     if _t[0] in CORR:
         _l = list(_t)
