@@ -34,7 +34,8 @@ async def chat_stream(req: ChatRequest, request: Request) -> StreamingResponse:
             yield _sse(DoneMsg())
             return
         inp = orchestrator.PipelineInput(text=req.text, foto=req.foto, codigo_dane=req.codigo_dane, lat=req.lat, lon=req.lon,
-                                         answers=req.answers, session_token=token, channel="sse")
+                                         answers=req.answers, session_token=token, channel="sse",
+                                         via=req.via)
         async for msg in orchestrator.run_safe(inp):
             yield _sse(msg)
 

@@ -8,7 +8,7 @@ from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
-from app.schemas.models import Photo, RouteCard
+from app.schemas.models import Photo, RouteCard, Via
 
 
 # ---------------------------------------------------------------- Cliente -> servidor
@@ -23,6 +23,7 @@ class TextMsg(BaseModel):
     text: str = Field(default="", max_length=4000)
     foto: Photo | None = None
     answers: list[str] = Field(default_factory=list, max_length=3)
+    via: Via = "texto"
 
     @model_validator(mode="after")
     def _text_or_photo(self) -> "TextMsg":

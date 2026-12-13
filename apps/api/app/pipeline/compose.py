@@ -45,12 +45,34 @@ def template_text(card: RouteCard) -> str:
 
 
 CUT_TEXT = "\nEn la tarjeta está la ruta completa.\n"
+VOICE_END = "En la pantalla tiene todo el detalle.\n"
 
 
-async def run(llm: LLMClient, card: RouteCard, relato: str, budget_s: float = 55.0) -> AsyncIterator[str]:
-    """Emite trozos de texto. Si el LLM falla o se acaba el tiempo antes de empezar, usa la plantilla."""
+def spoken_lead(card: RouteCard) -> str:
+    """Primera frase en modo voz, solo con datos de la tarjeta (sin IA): sale apenas está la tarjeta."""
+    if card.remitir_a_persona:
+        return f"Le recomendamos hablar con una persona. Puede acudir a: {card.remitir_a_persona.a_quien}.\n"
+    parts = []
+    if card.certeza == "baja":
+        parts.append("No tenemos certeza de la ruta; confírmela en la personería o en un consultorio jurídico.")
+    if card.primera_puerta:
+        parts.append("Su primera puerta es " + " o ".join(d.nombre for d in card.primera_puerta) + ".")
+    s = card.sede
+    if s and s.direccion and not s.nota:  # con nota, la sede es de otra puerta: no se presenta como la primera
+        parts.append(f"Puede ir a {s.nombre}, en {s.direccion}.")
+    return (" ".join(parts) or f"Su caso es sobre {card.submateria.lower()}.") + "\n"
+
+
+async def run(llm: LLMClient, card: RouteCard, relato: str, budget_s: float = 55.0,
+              voice: bool = False) -> AsyncIterator[str]:
+    """Emite trozos de texto. Si el LLM falla o se acaba el tiempo antes de empezar, usa la plantilla.
+    En voz: primero una frase inmediata con la puerta y la sede, y luego un texto corto para escuchar."""
     emitted, end = False, time.monotonic() + budget_s
-    stream = llm.compose_stream(card, relato)
+    said = ""
+    if voice:
+        said = spoken_lead(card)
+        yield said
+    stream = llm.compose_stream(card, relato, voice=True, said=said) if voice else llm.compose_stream(card, relato)
     try:
         while True:
             chunk = await asyncio.wait_for(anext(stream), max(0.01, end - time.monotonic()))
@@ -61,6 +83,6 @@ async def run(llm: LLMClient, card: RouteCard, relato: str, budget_s: float = 55
     except (LLMError, TimeoutError) as exc:
         if isinstance(exc, TimeoutError) and getattr(llm, "name", "") == "anthropic":
             usage.fallback("anthropic")
-        yield CUT_TEXT if emitted else template_text(card)
+        yield (VOICE_END if voice else CUT_TEXT) if emitted or voice else template_text(card)
     finally:
         await stream.aclose()

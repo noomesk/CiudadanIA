@@ -27,6 +27,9 @@ class PhotoReading(BaseModel):
     menciona_plazo: bool = False
 
 
+Via = Literal["texto", "nota_voz", "voz_tiempo_real"]  # spec 00 R1.6: cómo llegó el mensaje
+
+
 class ChatRequest(BaseModel):
     text: str = Field(default="", max_length=4000)
     foto: Photo | None = None
@@ -35,6 +38,7 @@ class ChatRequest(BaseModel):
     lon: float | None = Field(default=None, ge=-82, le=-66)
     session_token: str | None = None
     answers: list[str] = Field(default_factory=list, max_length=3)
+    via: Via = Field(default="texto", description="En voz, la respuesta empieza con una frase inmediata y sigue corta, para escucharse")
 
     @model_validator(mode="after")
     def _text_or_photo(self) -> "ChatRequest":

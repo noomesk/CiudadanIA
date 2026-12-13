@@ -33,7 +33,7 @@ class LLMClient(Protocol):
 
     async def read_photo(self, photo: Photo) -> PhotoReading: ...
 
-    def compose_stream(self, card: RouteCard, relato: str) -> AsyncIterator[str]: ...
+    def compose_stream(self, card: RouteCard, relato: str, voice: bool = False, said: str = "") -> AsyncIterator[str]: ...
 
 
 def _user_text(relato: str, answers: list[str]) -> str:
@@ -49,8 +49,12 @@ def extract_system_prompt(data_dir: Path) -> str:
     return (PROMPTS / "extract.md").read_text(encoding="utf-8").replace("{clasificador}", clasificador)
 
 
-def compose_system_prompt() -> str:
-    return (PROMPTS / "compose.md").read_text(encoding="utf-8")
+def compose_system_prompt(voice: bool = False) -> str:
+    text = (PROMPTS / "compose.md").read_text(encoding="utf-8")
+    if not voice:
+        return text
+    rules = text.split("Estructura (", 1)[0]  # mismas reglas; la estructura es la de voz
+    return rules + (PROMPTS / "compose_voz.md").read_text(encoding="utf-8")
 
 
 # ---------------------------------------------------------------- Anthropic
@@ -113,15 +117,18 @@ class AnthropicLLM:
             raise LLMError(f"foto sin lectura (stop_reason={resp.stop_reason})")
         return resp.parsed_output
 
-    async def compose_stream(self, card: RouteCard, relato: str) -> AsyncIterator[str]:
+    async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
+                             said: str = "") -> AsyncIterator[str]:
         a = self._anthropic
         payload = card.model_dump(exclude={"aviso"}, exclude_none=True)
         content = f"<relato>\n{relato}\n</relato>\n<tarjeta>\n{json.dumps(payload, ensure_ascii=False)}\n</tarjeta>"
+        if voice:
+            content += f"\n<ya_dicho>\n{said}\n</ya_dicho>"
         try:
             async with self.client.messages.stream(
                 model=self.model_smart,
-                max_tokens=4000,
-                system=[{"type": "text", "text": compose_system_prompt(), "cache_control": {"type": "ephemeral"}}],
+                max_tokens=600 if voice else 4000,
+                system=[{"type": "text", "text": compose_system_prompt(voice), "cache_control": {"type": "ephemeral"}}],
                 messages=[{"role": "user", "content": content}],
                 output_config={"effort": self.compose_effort},
             ) as stream:
@@ -167,9 +174,13 @@ class MockLLM:
     async def read_photo(self, photo: Photo) -> PhotoReading:
         return PhotoReading(tipo_documento="documento", asunto_general="un asunto por aclarar")
 
-    async def compose_stream(self, card: RouteCard, relato: str) -> AsyncIterator[str]:
+    async def compose_stream(self, card: RouteCard, relato: str, voice: bool = False,
+                             said: str = "") -> AsyncIterator[str]:
         from app.pipeline.compose import template_text
 
+        if voice:
+            yield "En la pantalla tiene todo el detalle.\n"
+            return
         for line in template_text(card).splitlines(keepends=True):
             yield line
 

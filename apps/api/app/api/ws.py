@@ -43,6 +43,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
         return
     await ws.accept()
     token: str | None = None
+    session_mode = "text"
     location: dict = {}
     audio_q: asyncio.Queue[bytes | None] | None = None
     stt_task: asyncio.Task | None = None
@@ -71,7 +72,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
             else:
                 await _send(ws, TranscriptPartial(text=ev.text))
         if final_text:
-            await run_pipeline(final_text, "voice")
+            await run_pipeline(final_text, "voice", via="voz_tiempo_real")
 
     try:
         while True:
@@ -84,6 +85,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
 
             if isinstance(msg, StartSession):
                 token = await sessions.ensure(msg.session_token)
+                session_mode = msg.mode
                 await _send(ws, SessionMsg(session_token=token))
                 continue
             if token is None:
@@ -93,7 +95,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
             if isinstance(msg, LocationMsg):
                 location = msg.model_dump(exclude={"type"}, exclude_none=True)
             elif isinstance(msg, TextMsg):
-                await run_pipeline(msg.text, "text", foto=msg.foto, answers=msg.answers)
+                await run_pipeline(msg.text, session_mode, foto=msg.foto, answers=msg.answers, via=msg.via)
             elif isinstance(msg, DeleteSession):
                 await sessions.delete(token)
                 token, location = None, {}

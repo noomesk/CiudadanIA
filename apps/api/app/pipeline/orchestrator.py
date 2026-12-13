@@ -60,6 +60,12 @@ class PipelineInput:
     session_token: str | None = None
     channel: str = "sse"
     mode: str = "text"
+    via: str = "texto"
+
+    @property
+    def voice(self) -> bool:
+        """La persona escucha la respuesta: empieza con una frase inmediata y sigue corta."""
+        return self.mode == "voice" or self.via != "texto"
 
 
 @dataclass
@@ -313,7 +319,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     # 7 · Redacción + 8 · verificación por frase, dentro del tiempo que quede
     yield WRITING
     left = max(1.0, s.turn_budget_s - (time.perf_counter() - t0))
-    async for piece in _stream_verified(compose.run(deps.llm, card, relato, left), card, stats):
+    async for piece in _stream_verified(compose.run(deps.llm, card, relato, left, voice=inp.voice), card, stats):
         yield TokenMsg(text=piece)
     mark("compose", t)
 
