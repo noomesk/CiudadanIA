@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import type { RouteCard } from "../api/protocol";
 import { BottomNav } from "../components/BottomNav";
 import { Icon } from "../components/Icon";
+import { NormaDesplegable } from "../components/NormaDesplegable";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import { useReadAloud } from "../hooks/useSpeech";
 import type { Ubicacion } from "../hooks/usePrefs";
@@ -169,8 +170,8 @@ export function ResultScreen({ card: rawCard, text, streaming, relato, onRestart
           {card.normas.length > 0 && (
             <div className="mt-5">
               <p className="flex items-center gap-2 text-sm font-medium"><Icon name="scale" className="size-4" strokeWidth={1.8} /> Se basa en</p>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {card.normas.map((n) => <li key={n} className="rounded-full bg-mist px-3.5 py-1.5 text-sm">{n}</li>)}
+              <ul className="mt-2 grid gap-2">
+                {card.normas.map((n) => <li key={n}><NormaDesplegable cita={n} /></li>)}
               </ul>
             </div>
           )}
