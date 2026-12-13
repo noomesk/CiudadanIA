@@ -28,8 +28,19 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart }: 
   const rama = RAMAS.find((r) => r.id === card.submateria_id.slice(0, 3)) ?? RAMAS.find((r) => r.rama === card.rama);
   const exp = card.explicacion;
   const cert = CERTEZA[card.certeza];
-  const titulo = exp?.titulo ?? `Lo que cuentas se relaciona con ${card.submateria.toLowerCase()}.`;
-  const texto = exp?.texto ?? (rama ? `Hace parte de los temas de ${rama.rama.toLowerCase()}: ${rama.que_cubre.charAt(0).toLowerCase()}${rama.que_cubre.slice(1)}` : "");
+  // FUERA_DE_ALCANCE: no es un tema que se oriente aquí. mas_cercano: mostrar con cautela (contrato §7.1).
+  const fuera = card.submateria_id === "FUERA_DE_ALCANCE";
+  const cercano = !fuera && card.tipo === "mas_cercano";
+  const sub = card.submateria.toLowerCase();
+  const titulo = exp?.titulo
+    ?? (fuera ? "No encontramos una ruta clara para tu caso."
+      : cercano ? `Lo más parecido a tu caso es ${sub}.`
+      : `Lo que cuentas se relaciona con ${sub}.`);
+  const deRama = rama ? `Hace parte de los temas de ${rama.rama.toLowerCase()}: ${rama.que_cubre.charAt(0).toLowerCase()}${rama.que_cubre.slice(1)}` : "";
+  const texto = exp?.texto
+    ?? (fuera ? `${card.remitir_a_persona?.motivo ?? ""} Te mostramos dónde te orientan gratis.`.trim()
+      : cercano ? `Es lo más parecido que encontramos: confírmalo con quien te atienda. ${deRama}`.trim()
+      : deRama);
   const leer = [titulo, texto, exp?.lo_que_puedes_solicitar ? `Lo que puedes solicitar: ${exp.lo_que_puedes_solicitar}` : ""].filter(Boolean).join(" ");
 
   return (
@@ -44,7 +55,10 @@ export function SituacionScreen({ card, onNext, onNotMine, onBack, onRestart }: 
           <Pill tone={cert.tone} className="ml-auto">{cert.label}</Pill>
         </div>
         <h1 className="mt-4 text-[clamp(1.9rem,5vw,3.4rem)] font-normal leading-[1.02] tracking-[-0.035em]">
-          {exp ? titulo : <>Lo que cuentas se relaciona con <span className="serif-em text-lime">{card.submateria.toLowerCase()}</span>.</>}
+          {exp ? titulo
+            : fuera ? <>No encontramos una <span className="serif-em text-lime">ruta clara</span> para tu caso.</>
+            : cercano ? <>Lo más parecido a tu caso es <span className="serif-em text-lime">{sub}</span>.</>
+            : <>Lo que cuentas se relaciona con <span className="serif-em text-lime">{sub}</span>.</>}
         </h1>
         {texto && <p className="mt-4 max-w-2xl text-lg text-white/75">{texto}</p>}
         {exp?.lo_que_puedes_solicitar && (

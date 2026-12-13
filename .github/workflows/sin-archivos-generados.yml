@@ -1,0 +1,24 @@
+# Falla si el repo vuelve a rastrear archivos generados (node_modules, dist, cachés).
+# .gitignore no basta: un archivo que ya estaba en staging se sube igual.
+name: Sin archivos generados
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar node_modules, dist y cachés en el repo
+        run: |
+          encontrados=$(git ls-files | grep -E '(^|/)(node_modules|dist|dev-dist|\.vite|__pycache__)/|\.tsbuildinfo$' || true)
+          if [ -n "$encontrados" ]; then
+            echo "::error::Hay archivos generados en el repo. Quítalos con: git rm -r --cached <ruta>"
+            echo "$encontrados" | head -20
+            echo "Total: $(echo "$encontrados" | wc -l)"
+            exit 1
+          fi
+          echo "Sin archivos generados."

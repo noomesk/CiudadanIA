@@ -1,0 +1,75 @@
+"""VoiceStudio (OmniVoice) en el PC del equipo: texto -> audio con su API compatible con OpenAI.
+
+El PC publica VoiceStudio por un túnel (scripts/voz_pc). La API nunca manda audio de la persona: solo el texto de
+la respuesta que se va a leer. Los errores se informan por tipo, nunca con la URL ni la llave.
+"""
+from __future__ import annotations
+
+import time
+
+import httpx
+
+from app.config import get_settings
+from app.observability import meter
+
+MEDIA = {"mp3": "audio/mpeg", "opus": "audio/ogg", "aac": "audio/aac", "wav": "audio/wav"}
+ESTADO_CACHE_S = 30.0
+_estado: tuple[float, bool, int | None] | None = None
+
+
+class VozNoDisponible(Exception):
+    """El PC está apagado, el túnel caído o VoiceStudio respondió con error."""
+
+
+def configurada() -> bool:
+    s = get_settings()
+    return bool(s.voz_url and s.voz_api_key)
+
+
+def _headers() -> dict[str, str]:
+    # ngrok gratuito muestra una página de aviso a los navegadores; este encabezado la salta.
+    return {"Authorization": f"Bearer {get_settings().voz_api_key}", "ngrok-skip-browser-warning": "1"}
+
+
+def cuerpo(texto: str) -> dict:
+    s = get_settings()
+    body = {"model": s.voz_modelo, "input": texto, "voice": s.voz_voz, "response_format": s.voz_formato,
+            "speed": s.voz_velocidad, "language": s.voz_idioma}
+    if s.voz_instrucciones:
+        body["instructions"] = s.voz_instrucciones
+    return body
+
+
+async def sintetizar(texto: str) -> tuple[bytes, str]:
+    """(audio, tipo MIME). Lanza VozNoDisponible si no se pudo."""
+    s = get_settings()
+    if not configurada():
+        raise VozNoDisponible("sin configurar")
+    try:
+        async with httpx.AsyncClient(timeout=s.voz_timeout_s) as client:
+            r = await client.post(f"{s.voz_url.rstrip('/')}/v1/audio/speech", json=cuerpo(texto), headers=_headers())
+    except httpx.HTTPError as exc:
+        raise VozNoDisponible(type(exc).__name__) from None
+    if r.status_code != 200 or not r.content:
+        raise VozNoDisponible(f"HTTP {r.status_code}")
+    meter.call("voicestudio")
+    return r.content, MEDIA[s.voz_formato]
+
+
+async def estado() -> tuple[bool, int | None]:
+    """(disponible, ms). Consulta liviana (/system/info, sin generar audio), guardada 30 s."""
+    global _estado
+    if not configurada():
+        return False, None
+    if _estado and time.monotonic() - _estado[0] < ESTADO_CACHE_S:
+        return _estado[1], _estado[2]
+    t = time.perf_counter()
+    try:
+        async with httpx.AsyncClient(timeout=5) as client:
+            r = await client.get(f"{get_settings().voz_url.rstrip('/')}/system/info", headers=_headers())
+        ok = r.status_code == 200
+    except httpx.HTTPError:
+        ok = False
+    ms = round((time.perf_counter() - t) * 1000)
+    _estado = (time.monotonic(), ok, ms)
+    return ok, ms

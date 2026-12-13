@@ -1,0 +1,105 @@
+﻿<#
+Arranca la voz de la app en este PC: VoiceStudio (OmniVoice) en Docker con la GPU y el túnel de ngrok.
+
+Lo corre la tarea programada "CiudadanIA - voz" al iniciar sesión (ver instalar.ps1); también se puede correr a mano.
+Es idempotente: si algo ya está arriba, lo deja como está.
+
+1. Abre Docker Desktop si el motor no responde y espera a que esté listo.
+2. Descarga la imagen si falta y crea el contenedor "voicestudio" (GPU, solo en 127.0.0.1:3900, reinicio automático,
+   modelos en el volumen omnivoice-data para no bajarlos otra vez).
+3. Abre ngrok hacia 127.0.0.1:3900 con el dominio fijo de la cuenta y escribe la URL pública en el registro.
+4. Calienta el modelo con una frase corta (la primera vez baja ~2,4 GB de pesos).
+
+La clave (VOICESTUDIO_API_KEY) se lee del archivo .env indicado en config.json; nunca se escribe en el registro.
+Registro: %LOCALAPPDATA%\CiudadanIA\voz\voz.log
+#>
+$ErrorActionPreference = "Continue"  # los errores de docker/ngrok se revisan con $LASTEXITCODE
+$Base = Join-Path $env:LOCALAPPDATA "CiudadanIA\voz"
+New-Item -ItemType Directory -Force -Path $Base | Out-Null
+$Log = Join-Path $Base "voz.log"
+function Write-Voz([string]$msg) { "$(Get-Date -Format s)  $msg" | Add-Content -Path $Log -Encoding utf8 }
+
+$cfgFile = Join-Path $PSScriptRoot "config.json"
+if (-not (Test-Path $cfgFile)) { $cfgFile = Join-Path $Base "config.json" }
+$Cfg = Get-Content $cfgFile -Raw | ConvertFrom-Json
+$Imagen = $Cfg.imagen
+$Puerto = [int]$Cfg.puerto
+$Nombre = "voicestudio"
+
+$Clave = (Get-Content $Cfg.env_file | Where-Object { $_ -match '^VOICESTUDIO_API_KEY=' } | Select-Object -First 1) -replace '^VOICESTUDIO_API_KEY=', ''
+if (-not $Clave) { Write-Voz "ERROR: falta VOICESTUDIO_API_KEY en $($Cfg.env_file)"; exit 1 }
+
+Write-Voz "Inicio"
+
+# 1. Docker
+function Test-Docker { docker info --format '{{.ServerVersion}}' 2>$null | Out-Null; return $LASTEXITCODE -eq 0 }
+if (-not (Test-Docker)) {
+    $dd = Join-Path $env:ProgramFiles "Docker\Docker\Docker Desktop.exe"
+    if (Test-Path $dd) { Write-Voz "Abriendo Docker Desktop"; Start-Process $dd }
+    $limite = (Get-Date).AddMinutes(5)
+    while (-not (Test-Docker)) {
+        if ((Get-Date) -gt $limite) { Write-Voz "ERROR: Docker no respondió en 5 minutos"; exit 1 }
+        Start-Sleep -Seconds 5
+    }
+}
+Write-Voz "Docker listo"
+
+# 2. Imagen y contenedor
+docker image inspect $Imagen 2>$null | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    Write-Voz "Descargando $Imagen (varios GB, solo la primera vez)"
+    docker pull --quiet $Imagen 2>&1 | ForEach-Object { Write-Voz "  $_" }
+    if ($LASTEXITCODE -ne 0) { Write-Voz "ERROR: no se pudo descargar la imagen"; exit 1 }
+}
+$estado = docker inspect -f '{{.State.Status}}' $Nombre 2>$null
+if ($LASTEXITCODE -ne 0) {
+    Write-Voz "Creando el contenedor $Nombre"
+    $env:OMNIVOICE_API_KEY = $Clave  # se pasa por nombre: la clave no queda en la línea de comandos
+    docker run -d --name $Nombre --gpus all --restart unless-stopped `
+        -p "127.0.0.1:${Puerto}:3900" `
+        -e OMNIVOICE_API_KEY `
+        -e OMNIVOICE_DATA_DIR=/app/omnivoice_data `
+        -e OMNIVOICE_ANALYTICS_DISABLED=1 `
+        -v omnivoice-data:/app/omnivoice_data `
+        $Imagen | Out-Null
+    Remove-Item Env:OMNIVOICE_API_KEY
+    if ($LASTEXITCODE -ne 0) { Write-Voz "ERROR: no se pudo crear el contenedor"; exit 1 }
+} elseif ($estado -ne "running") {
+    Write-Voz "Encendiendo el contenedor ($estado)"
+    docker start $Nombre | Out-Null
+}
+$limite = (Get-Date).AddMinutes(5)
+while ($true) {
+    try { Invoke-RestMethod -Uri "http://127.0.0.1:$Puerto/system/info" -Headers @{ Authorization = "Bearer $Clave" } -TimeoutSec 5 | Out-Null; break } catch {}
+    if ((Get-Date) -gt $limite) { Write-Voz "ERROR: VoiceStudio no respondió en 5 minutos (docker logs $Nombre)"; exit 1 }
+    Start-Sleep -Seconds 5
+}
+Write-Voz "VoiceStudio responde en 127.0.0.1:$Puerto"
+
+# 3. Túnel
+function Get-Url {
+    try { (Invoke-RestMethod -Uri "http://127.0.0.1:4040/api/tunnels" -TimeoutSec 3).tunnels |
+          Where-Object { $_.config.addr -match ":$Puerto$" } | Select-Object -First 1 -ExpandProperty public_url } catch { $null }
+}
+$url = Get-Url
+if (-not $url) {
+    $args_ngrok = @("http", "127.0.0.1:$Puerto", "--log", (Join-Path $Base "ngrok.log"))
+    if ($Cfg.dominio) { $args_ngrok += "--url=$($Cfg.dominio)" }
+    Start-Process -FilePath "ngrok" -ArgumentList $args_ngrok -WindowStyle Hidden
+    $limite = (Get-Date).AddMinutes(1)
+    while (-not ($url = Get-Url)) {
+        if ((Get-Date) -gt $limite) { Write-Voz "ERROR: ngrok no abrió el túnel (ver ngrok.log)"; exit 1 }
+        Start-Sleep -Seconds 2
+    }
+}
+Write-Voz "Túnel: $url"
+Set-Content -Path (Join-Path $Base "url.txt") -Value $url -Encoding utf8
+
+# 4. Calentar el modelo (la primera vez descarga los pesos; puede tardar varios minutos)
+try {
+    $cuerpo = @{ model = "omnivoice"; input = "Hola."; response_format = "mp3" } | ConvertTo-Json
+    Invoke-WebRequest -Uri "http://127.0.0.1:$Puerto/v1/audio/speech" -Method Post -ContentType "application/json" `
+        -Headers @{ Authorization = "Bearer $Clave" } -Body $cuerpo -TimeoutSec 900 -OutFile (Join-Path $Base "calentar.mp3")
+    Write-Voz "Modelo listo"
+} catch { Write-Voz "Aviso: el calentamiento falló: $($_.Exception.Message)" }
+Write-Voz "Listo"

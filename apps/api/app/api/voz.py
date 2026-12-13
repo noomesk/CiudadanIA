@@ -1,0 +1,68 @@
+"""POST /v1/voz · lee en voz alta el texto de una respuesta (VoiceStudio en el PC del equipo).
+
+GET /v1/voz/estado dice si está disponible, para que el front muestre o no el botón "Escuchar".
+La voz es opcional: si el PC está apagado, la app sigue igual (el front puede usar la voz del navegador).
+"""
+from __future__ import annotations
+
+from fastapi import APIRouter, Request
+from fastapi.responses import JSONResponse, Response
+from pydantic import BaseModel, Field, field_validator
+
+from app.api.security import client_ip, sessions
+from app.config import get_settings
+from app.integrations import voicestudio
+
+router = APIRouter(prefix="/v1", tags=["voz"])
+NO_DISPONIBLE = "La lectura en voz alta no está disponible en este momento."
+MUCHAS = "Pediste muchos audios seguidos. Espera un minuto e inténtalo de nuevo."
+
+
+class VozRequest(BaseModel):
+    texto: str = Field(min_length=1, description="Texto de la respuesta que se va a leer (no el relato de la persona)")
+    session_token: str | None = Field(default=None, max_length=200, description="El de la sesión del chat, si hay")
+
+    @field_validator("texto")
+    @classmethod
+    def _largo(cls, v: str) -> str:
+        v = v.strip()
+        limite = get_settings().voz_max_caracteres
+        if not v:
+            raise ValueError("Falta el texto")
+        if len(v) > limite:
+            raise ValueError(f"El texto pasa de {limite} caracteres: pártalo en trozos")
+        return v
+
+
+class VozEstado(BaseModel):
+    disponible: bool
+    ms: int | None = None
+    max_caracteres: int
+    formato: str
+
+
+@router.post(
+    "/voz",
+    response_class=Response,
+    responses={200: {"content": {"audio/mpeg": {}}, "description": "Audio de la respuesta"},
+               429: {"description": "Demasiados audios seguidos"},
+               503: {"description": "La voz no está disponible (PC apagado o sin configurar)"}},
+)
+async def voz(req: VozRequest, request: Request) -> Response:
+    s = get_settings()
+    quien = f"voz:{client_ip(request) or req.session_token or 'anon'}"  # por IP: cambiar de sesión no lo salta
+    if not await sessions.under(quien, s.voz_por_minuto):
+        return JSONResponse({"detail": MUCHAS}, status_code=429)
+    try:
+        audio, media = await voicestudio.sintetizar(req.texto)
+    except voicestudio.VozNoDisponible:
+        return JSONResponse({"detail": NO_DISPONIBLE}, status_code=503)
+    return Response(content=audio, media_type=media, headers={"Cache-Control": "no-store"})
+
+
+@router.get("/voz/estado", response_model=VozEstado)
+async def voz_estado() -> VozEstado:
+    """Si la lectura en voz alta está disponible ahora (consulta guardada 30 s). Nunca devuelve la URL."""
+    ok, ms = await voicestudio.estado()
+    s = get_settings()
+    return VozEstado(disponible=ok, ms=ms, max_caracteres=s.voz_max_caracteres, formato=s.voz_formato)

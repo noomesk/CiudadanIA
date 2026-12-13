@@ -3,6 +3,7 @@ import { BottomNav } from "../components/BottomNav";
 import { DoorArt } from "../components/DoorArt";
 import { ArrowRow, Button, Eyebrow } from "../components/ui";
 import { openChat } from "../lib/router";
+import { vozSoportada } from "../hooks/useSpeech";
 
 type Props = { onGuided: (ramaId?: string) => void };
 
@@ -17,7 +18,8 @@ const STEPS = [
 
 export function HomeScreen({ onGuided }: Props) {
   // El relato se cuenta en el asistente (/chat): con voz por defecto; con teclado desde ahí mismo.
-  const hablar = () => openChat({ voz: true });
+  const hablar = () => openChat({ voz: vozSoportada });
+  const micIcon = vozSoportada ? ("mic" as const) : undefined;
 
   return (
     <div className="pb-32">
@@ -43,7 +45,7 @@ export function HomeScreen({ onGuided }: Props) {
             Cuéntanos qué te pasó y te decimos a qué autoridad acudir, qué norma te respalda y qué llevar.
           </p>
           <div className="relative mt-8 flex flex-wrap gap-3">
-            <Button icon="mic" trailing="arrow" onClick={hablar} className="min-h-14 px-7 text-base">Contar mi caso</Button>
+            <Button icon={micIcon} trailing="arrow" onClick={hablar} className="min-h-14 px-7 text-base">Contar mi caso</Button>
             <Button variant="secondary" onClick={() => onGuided()} className="min-h-14 px-7 text-base">Elegir mi tema</Button>
           </div>
         </div>
@@ -152,7 +154,7 @@ export function HomeScreen({ onGuided }: Props) {
         <p className="mt-6 max-w-lg text-lg text-white/85">
           Si tu vida o la de alguien corre peligro, te mostramos primero las líneas de emergencia.
         </p>
-        <Button variant="light" icon="mic" trailing="arrow" onClick={hablar} className="mt-8 min-h-14 px-8 text-base">Contar mi caso</Button>
+        <Button variant="light" icon={micIcon} trailing="arrow" onClick={hablar} className="mt-8 min-h-14 px-8 text-base">Contar mi caso</Button>
       </section>
 
       <BottomNav
@@ -161,7 +163,7 @@ export function HomeScreen({ onGuided }: Props) {
           { key: "tema", label: "Elegir tema", onClick: () => onGuided() },
         ]}
         active="caso"
-        action={{ icon: "mic", label: "Hablar con el asistente", onClick: hablar }}
+        action={vozSoportada ? { icon: "mic", label: "Hablar con el asistente", onClick: hablar } : undefined}
       />
     </div>
   );
