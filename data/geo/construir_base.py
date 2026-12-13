@@ -39,10 +39,14 @@ dane = {}
 for x in csv.DictReader(open(os.path.join(RAIZ, "directorio_puertas.csv"), encoding="utf-8")):
     dane[(norm(x["departamento"]), norm(x["municipio"]))] = x["codigo_dane"]
     dane.setdefault(("*", norm(x["municipio"])), []).append(x["codigo_dane"]) if False else None
+f_div = os.path.join(AQUI, "fuentes", "divipola_centroides.csv")
+if os.path.exists(f_div):
+    for x in csv.DictReader(open(f_div, encoding="utf-8")):
+        dane.setdefault((norm(x["departamento"]), norm(x["municipio"])), x["codigo_dane"].zfill(5))
 mun_unico = collections.defaultdict(set)
 for (d, m), c in dane.items(): mun_unico[m].add(c)
 ALIAS_D = {"BOGOTA D C": "BOGOTA D C", "BOGOTA": "BOGOTA D C", "SAN ANDRES": "ARCHIPIELAGO DE SAN ANDRES PROVIDENCIA Y SANTA CATALINA", "VALLE": "VALLE DEL CAUCA", "NORTE SANTANDER": "NORTE DE SANTANDER"}
-ALIAS_M = {"CHIBOLO": "CHIVOLO", "MOMPOS": "MOMPOX", "CALI": "SANTIAGO DE CALI", "CUCUTA": "SAN JOSE DE CUCUTA", "SANTAFE DE ANTIOQUIA": "SANTA FE DE ANTIOQUIA",
+ALIAS_M = {"SAN ENSTANISLAO": "SAN ESTANISLAO", "CHIBOLO": "CHIVOLO", "MOMPOS": "MOMPOX", "CALI": "SANTIAGO DE CALI", "CUCUTA": "SAN JOSE DE CUCUTA", "SANTAFE DE ANTIOQUIA": "SANTA FE DE ANTIOQUIA",
            "DON MATIAS": "DONMATIAS", "SAN JUAN DE RIO SECO": "SAN JUAN DE RIOSECO", "LEGUIZAMO": "PUERTO LEGUIZAMO", "SAN PEDRO": "SAN PEDRO DE LOS MILAGROS",
            "SAN VICENTE": "SAN VICENTE FERRER", "CERRO SAN ANTONIO": "CERRO DE SAN ANTONIO", "SAN ANDRES SOTAVENTO": "SAN ANDRES DE SOTAVENTO", "SINCE": "SAN LUIS DE SINCE", "PALMITO": "SAN ANTONIO DE PALMITO", "TOLU VIEJO": "SAN JOSE DE TOLUVIEJO"}
 def cod_dane(dep, mun):
@@ -57,6 +61,18 @@ def cod_dane(dep, mun):
     if len(cand) == 1: return cand[0]
     if m.startswith("BOGOTA"): return "11001"
     return ""
+def cod_dane_sin_municipio(dep, nombre, tel):
+    """LegalApp deja el municipio vacío en algunas sedes. Se infiere solo cuando hay una señal clara."""
+    d = ALIAS_D.get(norm(dep), norm(dep)); t = re.sub(r"\D", "", tel or "")
+    if (d, d) in dane: return dane[(d, d)], dep.strip()  # Arauca (Arauca), Boyacá (Boyacá)
+    if d == "BOLIVAR":  # hay municipios Bolívar en Cauca, Valle y Santander, y Ciudad Bolívar en Antioquia: se decide por el indicativo
+        if "CAUCA" in norm(nombre) or t.startswith("572827"): return "19100", "BOLÍVAR"
+        if t.startswith("57222") or t.startswith("572229") or (len(t) == 7 and t[:3] in ("222", "229")) or re.search(r"NARANJAL|PRIMAVERA|LA TULIA", norm(nombre)):
+            return "76100", "BOLÍVAR"  # Bolívar (Valle) y sus corregimientos
+        if t.startswith("574"): return "05101", "CIUDAD BOLÍVAR"
+        if t.startswith("577"): return "68101", "BOLÍVAR"
+        if t.startswith("575"): return "13001", "CARTAGENA DE INDIAS"
+    return "", ""
 filas = []
 la = list(csv.DictReader(open(os.path.join(RAIZ, "legalapp_instituciones.csv"), encoding="utf-8")))
 pc = collections.Counter((x["latitud"], x["longitud"]) for x in la if x["latitud"])
@@ -64,11 +80,15 @@ for x in la:
     if x["tipo_institucion"] in ("CONCILIADOR EN EQUIDAD",): continue
     c, capa = codigo(x["tipo_institucion"])
     if not c: continue
+    cd_forzado = ""
+    if not x["municipio"].strip():
+        cd_forzado, mn = cod_dane_sin_municipio(x["departamento"], x["nombre"], x["telefono"])
+        if cd_forzado: x["municipio"] = mn
     try: lat, lon = float(x["latitud"]), float(x["longitud"])
     except ValueError: lat = lon = None
     centroide = bool(lat is not None and pc[(x["latitud"], x["longitud"])] >= 3)
     filas.append(dict(id=f"LA{x['id']}", fuente_registro="LegalApp (MinJusticia)", codigo_entidad=c, capa=capa, tipo_institucion=x["tipo_institucion"].strip(),
-        nombre=x["nombre"].strip(), departamento=x["departamento"].strip(), municipio=x["municipio"].strip(), codigo_dane=cod_dane(x["departamento"], x["municipio"]),
+        nombre=x["nombre"].strip(), departamento=x["departamento"].strip(), municipio=x["municipio"].strip(), codigo_dane=cd_forzado or cod_dane(x["departamento"], x["municipio"]),
         localidad=x["localidad"].strip(), direccion=x["direccion"].strip(), telefono=x["telefono"].strip(), correo=x["correo"].strip(), web=(x["web"] or x["portal_web"]).strip(),
         horario=x["horario"].strip(), lat_legalapp=x["latitud"] if lat is not None and lat != 0 else "", lon_legalapp=x["longitud"] if lat is not None and lat != 0 else "",
         legalapp_es_centroide="sí" if centroide else ("sin dato" if not lat else "no")))

@@ -7,7 +7,8 @@ import glob
 r = [x for f in sorted(glob.glob(os.path.join(S, "matriz_puntos_*.csv"))) for x in csv.DictReader(open(f, encoding="utf-8"))]
 res = json.load(open(os.path.join(S, "resumen.json"), encoding="utf-8"))
 PRIMER_NIVEL = ["COM", "INS", "PER", "CJ", "CC", "CJU", "ICBF", "ITR", "DEF", "FIS", "MED", "UV", "REG", "JFA", "JCM", "ALC", "POL"]
-REAL = {"sede_oficial", "geocodificado_direccion", "legalapp_sede", "geocodificado_nombre"}
+APROX = {"centro_poblado", "cabecera_municipal", "centroide_municipio", "sin_coordenada"}  # no llevan a la sede
+REAL = {x["precision"] for x in r} - APROX
 fallas = []
 def chequeo(nombre, ok, detalle=""):
     fallas.append((nombre, ok, detalle))
@@ -18,7 +19,7 @@ con = [x for x in r if x["lat"]]
 fuera = [x for x in con if not (-4.3 <= float(x["lat"]) <= 13.5 and -82 <= float(x["lon"]) <= -66.8)]
 chequeo("Todos los puntos dentro de Colombia", not fuera, f"{len(fuera)} fuera")
 val = collections.Counter(x["validacion"] for x in r)
-chequeo("Puntos reales validados dentro de su municipio", all(x["validacion"] in ("en_municipio", "cerca_del_centro", "sin_validar") for x in con if x["precision"] in REAL),
+chequeo("Puntos reales validados dentro de su municipio", all(x["validacion"] in ("en_municipio", "cerca_del_centro", "sin_validar", "inferido_en_municipio") for x in con if x["precision"] in REAL),
         ", ".join(f"{k}: {v}" for k, v in val.most_common()))
 pers = [x for x in r if "CONCILIADOR" in x["tipo_institucion"].upper()]
 chequeo("Sin conciliadores en equidad (personas naturales)", not pers, f"{len(pers)} filas")
@@ -53,9 +54,18 @@ for cod in PRIMER_NIVEL:
     re_ = sum(x["precision"] in REAL for x in xs)
     L.append(f"| {cod} | {xs[0]['entidad']} | {len(xs):,} | {re_:,} | {round(100 * re_ / len(xs))} % |".replace(",", "."))
 L += ["", "## Alertas para revisar", "",
-      f"- {res['alertas_municipio']} sedes de LegalApp cuyo nombre apunta a otro municipio (columna `alerta`): quedan en el centro del municipio registrado.",
+      f"- {sum(1 for x in r if x['alerta'])} sedes con alerta en la columna `alerta`: " + "; ".join(f"{k} ({v})" for k, v in collections.Counter(x['alerta'].split(' (')[0].split(':')[0] for x in r if x['alerta']).most_common()) + ".",
       f"- {res['sede_compartida']} sedes comparten punto con otras 5 o más (palacios de justicia, casas de justicia, alcaldías): columna `sede_compartida`.",
       f"- {sum(res['descartes_por_validacion'].values())} puntos descartados por caer fuera de su municipio o lejos de él (" + ", ".join(f"{k}: {v}" for k, v in res['descartes_por_validacion'].items()) + ").",
       "- `muestra_revision.csv`: 40 puntos al azar para que una persona los abra en Google Maps y marque si coinciden.", ""]
+cob = res["cobertura"]
+L += ["## Cobertura por municipio", "",
+      f"Se revisan los {str(cob['municipios'])[0]}.{str(cob['municipios'])[1:]} municipios y áreas no municipalizadas del DANE contra las 7 puertas que todo municipio debe tener: alcaldía, personería, comisaría de familia, inspección de policía, Policía Nacional, juzgado civil o promiscuo municipal y Registraduría. El detalle está en `cobertura_municipios.csv` (una fila por municipio) y en `alertas_cobertura.csv` (una fila por puerta que falta o que solo tiene ubicación aproximada).", "",
+      "| Estado del municipio | Municipios |", "|---|---|"] + [f"| {k} | {v} |" for k, v in sorted(cob["por_estado"].items(), key=lambda kv: -kv[1])]
+L += ["", "| Puerta | Municipios sin sede en las fuentes | Municipios con sede solo aproximada |", "|---|---|---|"]
+for e in ["Alcaldía", "Personería", "Comisaría de familia", "Inspección de policía", "Policía Nacional", "Juzgado civil o promiscuo municipal", "Registraduría"]:
+    L.append(f"| {e} | {cob['faltantes_por_entidad'].get(e, 0)} | {cob['aproximadas_por_entidad'].get(e, 0)} |")
+L += ["", "Un municipio sin sede en las fuentes no quiere decir que la entidad no exista allí: quiere decir que ni LegalApp ni las fuentes oficiales ni OpenStreetMap la traen. Esos casos se confirman con la entidad antes de recomendar la puerta.",
+      "Las áreas no municipalizadas (Amazonas, Guainía, Vaupés) no tienen alcaldía ni personería propias: las atiende el departamento.", ""]
 open(os.path.join(S, "VALIDACION.md"), "w", encoding="utf-8").write("\n".join(L))
 print("\n".join(L))

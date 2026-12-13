@@ -1,0 +1,415 @@
+{
+ "cobertura": {
+  "municipios": 1122,
+  "por_estado": {
+   "completo": 496,
+   "completo, con ubicaciones aproximadas": 462,
+   "con faltantes": 146,
+   "área no municipalizada": 18
+  },
+  "faltantes_por_entidad": {
+   "Policía Nacional": 79,
+   "Comisaría de familia": 9,
+   "Juzgado civil o promiscuo municipal": 90,
+   "Inspección de policía": 84,
+   "Alcaldía": 4,
+   "Personería": 5,
+   "Registraduría": 1
+  },
+  "aproximadas_por_entidad": {
+   "Juzgado civil o promiscuo municipal": 323,
+   "Registraduría": 332,
+   "Policía Nacional": 137,
+   "Comisaría de familia": 36,
+   "Inspección de policía": 24,
+   "Alcaldía": 7,
+   "Personería": 8
+  }
+ },
+ "afinado": {
+  "osm_unico_municipio": 68,
+  "osm_nombre": 9,
+  "sede_nueva_osm": 23,
+  "cabecera_municipal": 6394,
+  "misma_direccion": 1340,
+  "centro_poblado": 121,
+  "palacio_municipal": 431
+ },
+ "control_geocodificacion_vs_oficial": {
+  "sedes_comparadas": 2831,
+  "mediana_km": 0.081,
+  "p75_km": 0.254,
+  "p90_km": 0.94,
+  "a_menos_de_300m": 2203,
+  "a_menos_de_1km": 2558
+ },
+ "alertas_municipio": 1454,
+ "total": 23069,
+ "con_coordenada": 23062,
+ "por_precision": {
+  "legalapp_sede": 104,
+  "sede_oficial": 7497,
+  "geocodificado_direccion": 8025,
+  "cabecera_municipal": 5714,
+  "palacio_municipal": 405,
+  "misma_direccion": 879,
+  "centro_poblado": 119,
+  "centroide_municipio": 1,
+  "osm_unico_municipio": 54,
+  "geocodificado_nombre": 235,
+  "osm_nombre": 29,
+  "sin_coordenada": 7
+ },
+ "puntos_oficiales_leidos": 10646,
+ "emparejados_con_base": 5499,
+ "oficiales_nuevos": 4727,
+ "duplicados_quitados": 420,
+ "sedes_fusionadas": 3228,
+ "dane_asignado_por_poligono": 1718,
+ "geocodificados_leidos": 11532,
+ "municipios_con_poligono": 1121,
+ "municipios_con_centroide": 1122,
+ "descartes_por_validacion": {
+  "legalapp_sede:fuera": 341,
+  "sede_oficial:fuera": 62,
+  "sede_oficial:a": 2,
+  "cabecera_municipal:fuera": 1
+ },
+ "sede_compartida": 3642,
+ "por_entidad": {
+  "ALC": {
+   "sede_oficial": 1136,
+   "geocodificado_direccion": 34,
+   "misma_direccion": 16,
+   "cabecera_municipal": 8,
+   "geocodificado_nombre": 5,
+   "sin_coordenada": 2,
+   "osm_nombre": 5,
+   "osm_unico_municipio": 4
+  },
+  "ANT": {
+   "cabecera_municipal": 8,
+   "geocodificado_direccion": 14,
+   "sede_oficial": 1
+  },
+  "CADE": {
+   "sede_oficial": 32
+  },
+  "CAR": {
+   "cabecera_municipal": 23,
+   "geocodificado_direccion": 10
+  },
+  "CC": {
+   "geocodificado_direccion": 320,
+   "cabecera_municipal": 395,
+   "palacio_municipal": 10,
+   "legalapp_sede": 9,
+   "misma_direccion": 7,
+   "sede_oficial": 10
+  },
+  "CIOM": {
+   "sede_oficial": 21
+  },
+  "CJ": {
+   "geocodificado_direccion": 73,
+   "cabecera_municipal": 173,
+   "osm_unico_municipio": 3,
+   "palacio_municipal": 4,
+   "geocodificado_nombre": 9,
+   "misma_direccion": 16,
+   "legalapp_sede": 8,
+   "sede_oficial": 25,
+   "osm_nombre": 1,
+   "centro_poblado": 1
+  },
+  "CJU": {
+   "cabecera_municipal": 28,
+   "geocodificado_direccion": 109,
+   "legalapp_sede": 21,
+   "misma_direccion": 1,
+   "centro_poblado": 2
+  },
+  "COLP": {
+   "geocodificado_direccion": 59,
+   "cabecera_municipal": 85,
+   "palacio_municipal": 6,
+   "legalapp_sede": 2,
+   "sede_oficial": 1
+  },
+  "COM": {
+   "sede_oficial": 1145,
+   "geocodificado_direccion": 56,
+   "misma_direccion": 16,
+   "centro_poblado": 1,
+   "cabecera_municipal": 45,
+   "sin_coordenada": 1,
+   "palacio_municipal": 7,
+   "geocodificado_nombre": 1,
+   "legalapp_sede": 1
+  },
+  "CSJ": {
+   "palacio_municipal": 22,
+   "geocodificado_direccion": 11,
+   "cabecera_municipal": 4
+  },
+  "DEF": {
+   "geocodificado_direccion": 107,
+   "cabecera_municipal": 50,
+   "sede_oficial": 2,
+   "misma_direccion": 3
+  },
+  "FIS": {
+   "sede_oficial": 1423,
+   "cabecera_municipal": 66,
+   "geocodificado_direccion": 50,
+   "misma_direccion": 17,
+   "palacio_municipal": 2,
+   "centro_poblado": 1
+  },
+  "ICBF": {
+   "cabecera_municipal": 634,
+   "sede_oficial": 211,
+   "geocodificado_direccion": 76,
+   "geocodificado_nombre": 6,
+   "legalapp_sede": 8,
+   "centro_poblado": 1,
+   "misma_direccion": 3
+  },
+  "INPEC": {
+   "sede_oficial": 181,
+   "cabecera_municipal": 33,
+   "geocodificado_nombre": 2,
+   "geocodificado_direccion": 11,
+   "misma_direccion": 2,
+   "legalapp_sede": 1
+  },
+  "INS": {
+   "geocodificado_direccion": 784,
+   "misma_direccion": 308,
+   "cabecera_municipal": 163,
+   "legalapp_sede": 8,
+   "sede_oficial": 76,
+   "geocodificado_nombre": 7,
+   "centro_poblado": 8,
+   "palacio_municipal": 23,
+   "sin_coordenada": 1
+  },
+  "ITR": {
+   "geocodificado_direccion": 95,
+   "cabecera_municipal": 51,
+   "misma_direccion": 2,
+   "sede_oficial": 2,
+   "palacio_municipal": 13,
+   "legalapp_sede": 1
+  },
+  "JAD": {
+   "cabecera_municipal": 67,
+   "geocodificado_direccion": 264,
+   "misma_direccion": 7,
+   "palacio_municipal": 5,
+   "geocodificado_nombre": 2
+  },
+  "JCM": {
+   "cabecera_municipal": 687,
+   "palacio_municipal": 181,
+   "osm_unico_municipio": 31,
+   "geocodificado_direccion": 1281,
+   "misma_direccion": 38,
+   "sin_coordenada": 1,
+   "legalapp_sede": 4,
+   "geocodificado_nombre": 7
+  },
+  "JEP": {
+   "cabecera_municipal": 73,
+   "geocodificado_direccion": 76,
+   "palacio_municipal": 1,
+   "sede_oficial": 1,
+   "misma_direccion": 3,
+   "geocodificado_nombre": 2
+  },
+  "JEPAZ": {
+   "geocodificado_direccion": 1
+  },
+  "JFA": {
+   "geocodificado_direccion": 174,
+   "osm_unico_municipio": 4,
+   "cabecera_municipal": 155,
+   "misma_direccion": 6,
+   "palacio_municipal": 11,
+   "geocodificado_nombre": 2
+  },
+  "JLA": {
+   "cabecera_municipal": 105,
+   "geocodificado_direccion": 105,
+   "palacio_municipal": 1,
+   "misma_direccion": 4,
+   "geocodificado_nombre": 2
+  },
+  "JPA": {
+   "cabecera_municipal": 50,
+   "geocodificado_direccion": 88,
+   "palacio_municipal": 2,
+   "misma_direccion": 8,
+   "geocodificado_nombre": 2
+  },
+  "JPC": {
+   "cabecera_municipal": 39,
+   "geocodificado_direccion": 49,
+   "misma_direccion": 2,
+   "palacio_municipal": 5,
+   "osm_unico_municipio": 1,
+   "sede_oficial": 1
+  },
+  "JPE": {
+   "cabecera_municipal": 319,
+   "geocodificado_direccion": 665,
+   "misma_direccion": 20,
+   "palacio_municipal": 15,
+   "osm_unico_municipio": 1,
+   "geocodificado_nombre": 7
+  },
+  "JRT": {
+   "geocodificado_direccion": 38,
+   "cabecera_municipal": 15,
+   "palacio_municipal": 2,
+   "misma_direccion": 1
+  },
+  "JUD": {
+   "sede_oficial": 223,
+   "osm_nombre": 1
+  },
+  "MED": {
+   "cabecera_municipal": 125,
+   "geocodificado_direccion": 144,
+   "sede_oficial": 2,
+   "osm_unico_municipio": 2,
+   "misma_direccion": 5,
+   "palacio_municipal": 1,
+   "geocodificado_nombre": 2
+  },
+  "MIG": {
+   "geocodificado_direccion": 6,
+   "cabecera_municipal": 20,
+   "sede_oficial": 1
+  },
+  "MJD": {
+   "sede_oficial": 1
+  },
+  "NOT": {
+   "geocodificado_direccion": 384,
+   "sede_oficial": 144,
+   "cabecera_municipal": 428,
+   "palacio_municipal": 4,
+   "legalapp_sede": 6,
+   "misma_direccion": 1,
+   "osm_nombre": 7,
+   "geocodificado_nombre": 2,
+   "centro_poblado": 1
+  },
+  "ORIP": {
+   "geocodificado_direccion": 122,
+   "cabecera_municipal": 410,
+   "palacio_municipal": 6,
+   "legalapp_sede": 15,
+   "centro_poblado": 1
+  },
+  "PER": {
+   "sede_oficial": 1084,
+   "misma_direccion": 17,
+   "geocodificado_direccion": 33,
+   "sin_coordenada": 1,
+   "cabecera_municipal": 9,
+   "palacio_municipal": 3
+  },
+  "POL": {
+   "legalapp_sede": 9,
+   "sede_oficial": 1728,
+   "cabecera_municipal": 370,
+   "geocodificado_direccion": 294,
+   "centro_poblado": 100,
+   "centroide_municipio": 1,
+   "misma_direccion": 11,
+   "geocodificado_nombre": 165,
+   "osm_nombre": 12,
+   "palacio_municipal": 2,
+   "osm_unico_municipio": 2
+  },
+  "PRO": {
+   "geocodificado_direccion": 650,
+   "cabecera_municipal": 296,
+   "misma_direccion": 29,
+   "palacio_municipal": 2,
+   "sede_oficial": 2,
+   "osm_nombre": 1
+  },
+  "REG": {
+   "geocodificado_direccion": 795,
+   "cabecera_municipal": 411,
+   "misma_direccion": 12,
+   "palacio_municipal": 27,
+   "centro_poblado": 3,
+   "sede_oficial": 3,
+   "geocodificado_nombre": 1,
+   "osm_unico_municipio": 1
+  },
+  "SED": {
+   "geocodificado_direccion": 57,
+   "cabecera_municipal": 32,
+   "misma_direccion": 2,
+   "geocodificado_nombre": 1
+  },
+  "SFC": {
+   "cabecera_municipal": 1,
+   "geocodificado_direccion": 4,
+   "sede_oficial": 1
+  },
+  "SIC": {
+   "sede_oficial": 1,
+   "misma_direccion": 1
+  },
+  "SNS": {
+   "sede_oficial": 2
+  },
+  "SSM": {
+   "geocodificado_direccion": 675,
+   "misma_direccion": 318,
+   "cabecera_municipal": 28,
+   "palacio_municipal": 24,
+   "sin_coordenada": 1,
+   "legalapp_sede": 5,
+   "geocodificado_nombre": 1
+  },
+  "SSO": {
+   "cabecera_municipal": 2
+  },
+  "SSP": {
+   "geocodificado_direccion": 14,
+   "cabecera_municipal": 6,
+   "sede_oficial": 1
+  },
+  "TTO": {
+   "palacio_municipal": 26,
+   "cabecera_municipal": 105,
+   "geocodificado_direccion": 103,
+   "misma_direccion": 3,
+   "geocodificado_nombre": 9,
+   "osm_unico_municipio": 5,
+   "osm_nombre": 2,
+   "legalapp_sede": 6
+  },
+  "UNP": {
+   "sede_oficial": 27,
+   "cabecera_municipal": 1
+  },
+  "URT": {
+   "cabecera_municipal": 8,
+   "geocodificado_direccion": 37,
+   "sede_oficial": 1
+  },
+  "UV": {
+   "cabecera_municipal": 186,
+   "geocodificado_direccion": 157,
+   "sede_oficial": 8
+  }
+ }
+}
