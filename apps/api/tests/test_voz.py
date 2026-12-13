@@ -1,4 +1,6 @@
 """POST /v1/voz y GET /v1/voz/estado: lectura en voz alta con VoiceStudio en el PC del equipo (sin red real)."""
+import json
+
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -83,3 +85,29 @@ def test_estado_sin_url_y_guardado(client, pc):
 def test_la_voz_no_afecta_la_salud_de_la_api(client, pc):
     pc["status"] = 502
     assert "voz" not in client.get("/v1/servicios").json()["servicios"]
+
+
+def test_voz_colombiana_por_region(client, pc, monkeypatch):
+    monkeypatch.setattr(get_settings(), "voz_por_minuto", 100)
+    monkeypatch.setattr(get_settings(), "voz_voces", {"neutro": "co-bogota", "paisa": "co-paisa", "costeno": ""})
+    voces = []
+    for habla in ("paisa", "costeno", None):
+        body = {"texto": "Hola"} | ({"habla": habla} if habla else {})
+        assert client.post("/v1/voz", json=body).status_code == 200
+        voces.append(httpx.Response(200, content=pc["requests"][-1].content).json()["voice"])
+    assert voces == ["co-paisa", "co-bogota", "co-bogota"]  # sin voz propia o sin región: la neutra colombiana
+    assert client.post("/v1/voz", json={"texto": "Hola", "habla": "madrileño"}).status_code == 422
+    estado = client.get("/v1/voz/estado").json()
+    assert estado["regiones"] == ["neutro", "paisa"] and "co-" not in str(estado)  # nunca los perfiles
+
+
+def test_route_card_trae_la_habla_para_elegir_la_voz(client):
+    with client.websocket_connect("/v1/ws", headers={"origin": "http://localhost:5173"}) as ws:
+        ws.send_text(json.dumps({"type": "start_session"}))
+        assert json.loads(ws.receive_text())["type"] == "session"
+        ws.send_text(json.dumps({"type": "text", "text": "Parce, el arrendador no me devuelve el depósito, qué pues"}))
+        msgs = []
+        while not msgs or msgs[-1]["type"] != "done":
+            msgs.append(json.loads(ws.receive_text()))
+    card = next(m for m in msgs if m["type"] == "route_card")
+    assert card["habla"] == "paisa" and "habla" not in card["card"]  # va en el mensaje, no en la tarjeta

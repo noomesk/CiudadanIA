@@ -31,23 +31,34 @@ def _headers() -> dict[str, str]:
     return {"Authorization": f"Bearer {get_settings().voz_api_key}", "ngrok-skip-browser-warning": "1"}
 
 
-def cuerpo(texto: str) -> dict:
+def voz_para(habla: str | None) -> str:
+    """Perfil de VoiceStudio para la región (VOZ_VOCES); si no hay, la voz "neutro" y luego VOZ_VOZ."""
     s = get_settings()
-    body = {"model": s.voz_modelo, "input": texto, "voice": s.voz_voz, "response_format": s.voz_formato,
+    return s.voz_voces.get(habla or "neutro") or s.voz_voces.get("neutro") or s.voz_voz
+
+
+def regiones() -> list[str]:
+    """Regiones con voz propia configurada (solo los nombres de `habla`, nunca los perfiles)."""
+    return sorted(h for h, perfil in get_settings().voz_voces.items() if perfil)
+
+
+def cuerpo(texto: str, habla: str | None = None) -> dict:
+    s = get_settings()
+    body = {"model": s.voz_modelo, "input": texto, "voice": voz_para(habla), "response_format": s.voz_formato,
             "speed": s.voz_velocidad, "language": s.voz_idioma}
     if s.voz_instrucciones:
         body["instructions"] = s.voz_instrucciones
     return body
 
 
-async def sintetizar(texto: str) -> tuple[bytes, str]:
+async def sintetizar(texto: str, habla: str | None = None) -> tuple[bytes, str]:
     """(audio, tipo MIME). Lanza VozNoDisponible si no se pudo."""
     s = get_settings()
     if not configurada():
         raise VozNoDisponible("sin configurar")
     try:
         async with httpx.AsyncClient(timeout=s.voz_timeout_s) as client:
-            r = await client.post(f"{s.voz_url.rstrip('/')}/v1/audio/speech", json=cuerpo(texto), headers=_headers())
+            r = await client.post(f"{s.voz_url.rstrip('/')}/v1/audio/speech", json=cuerpo(texto, habla), headers=_headers())
     except httpx.HTTPError as exc:
         raise VozNoDisponible(type(exc).__name__) from None
     if r.status_code != 200 or not r.content:

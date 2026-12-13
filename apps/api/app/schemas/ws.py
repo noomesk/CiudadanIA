@@ -11,8 +11,9 @@ from typing import Annotated, Literal, Union
 from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
 from app.schemas.models import Photo, RouteCard, Via
+from app.utils.habla import Habla
 
-CONTRACT_VERSION = "1.5.0"
+CONTRACT_VERSION = "1.6.0"
 
 
 # ---------------------------------------------------------------- Cliente -> servidor
@@ -118,6 +119,8 @@ class RouteCardMsg(BaseModel):
     """La tarjeta con la puerta, los requisitos y la sede. Como mucho una por turno."""
     type: Literal["route_card"] = "route_card"
     card: RouteCard
+    habla: Habla = Field(default="neutro", description="Región aproximada por la forma de hablar. Mándela en "
+                         "POST /v1/voz para leer con una voz de esa región. No se guarda")
 
 
 ErrorCode = Literal[

@@ -1164,6 +1164,23 @@
           "card": {
             "$ref": "#/components/schemas/RouteCard"
           },
+          "habla": {
+            "default": "neutro",
+            "description": "Región aproximada por la forma de hablar. Mándela en POST /v1/voz para leer con una voz de esa región. No se guarda",
+            "enum": [
+              "neutro",
+              "rolo",
+              "cundiboyacense",
+              "paisa",
+              "costeno",
+              "santandereano",
+              "valluno",
+              "pastuso",
+              "llanero"
+            ],
+            "title": "Habla",
+            "type": "string"
+          },
           "type": {
             "const": "route_card",
             "default": "route_card",
@@ -1173,7 +1190,8 @@
         },
         "required": [
           "type",
-          "card"
+          "card",
+          "habla"
         ],
         "title": "RouteCardMsg",
         "type": "object"
@@ -1352,7 +1370,7 @@
             "type": "string"
           },
           "version": {
-            "default": "1.5.0",
+            "default": "1.6.0",
             "description": "Versión del contrato de la API",
             "title": "Version",
             "type": "string"
@@ -1746,6 +1764,14 @@
               }
             ],
             "title": "Ms"
+          },
+          "regiones": {
+            "description": "Regiones (`habla`) con voz propia; las demás usan la neutra",
+            "items": {
+              "type": "string"
+            },
+            "title": "Regiones",
+            "type": "array"
           }
         },
         "required": [
@@ -1758,6 +1784,29 @@
       },
       "VozRequest": {
         "properties": {
+          "habla": {
+            "anyOf": [
+              {
+                "enum": [
+                  "neutro",
+                  "rolo",
+                  "cundiboyacense",
+                  "paisa",
+                  "costeno",
+                  "santandereano",
+                  "valluno",
+                  "pastuso",
+                  "llanero"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "La `habla` del último `route_card`: elige la voz colombiana de esa región. Sin ella, o sin voz para esa región, se usa la neutra",
+            "title": "Habla"
+          },
           "session_token": {
             "anyOf": [
               {
@@ -1789,7 +1838,7 @@
   "info": {
     "description": "Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
     "title": "CiudadanIA · ¿A qué puerta toco?",
-    "version": "1.5.0"
+    "version": "1.6.0"
   },
   "openapi": "3.1.0",
   "paths": {

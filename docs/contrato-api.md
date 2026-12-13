@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.5.0
+# Contrato de la API · versión 1.6.0
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -204,7 +204,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 `200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
 
 ```
-data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.5.0"}
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.6.0"}
 
 data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
 
@@ -395,36 +395,98 @@ Los campos de `Office` están en §7.4.
 
 ### 4.8 Voz: `GET /v1/voz/estado` y `POST /v1/voz`
 
-Lectura en voz alta de la respuesta con una voz neural (VoiceStudio/OmniVoice en un PC del equipo con GPU, detrás de un túnel). **Es opcional**: si el PC está apagado, `estado.disponible` es `false` y `POST /v1/voz` responde 503; la app sigue igual (puede usar la voz del navegador, `speechSynthesis`). La voz no cuenta en `/v1/servicios` ni en `/health/deep`.
+Lectura en voz alta de la respuesta **en español** con una voz neural generada en un PC del equipo con GPU (VoiceStudio/OmniVoice, detrás de un túnel). **Es opcional**: si el PC está apagado, `POST /v1/voz` responde 503 y la app sigue igual con la voz del navegador (`speechSynthesis`). La voz no cuenta en `/v1/servicios` ni en `/health/deep`.
 
-`GET /v1/voz/estado` (consulta guardada 30 s; nunca devuelve la URL del PC):
+**Voz por región.** Cada `route_card` trae `habla`: la región aproximada por la forma de hablar de la persona (`neutro`, `rolo`, `cundiboyacense`, `paisa`, `costeno`, `santandereano`, `valluno`, `pastuso`, `llanero`). Mándela en `POST /v1/voz` y el servidor elige la voz de esa región; si esa región no tiene voz propia, usa la colombiana neutra. El front no decide voces: se configuran en el servidor (`VOZ_VOCES`). **Hoy (13-dic-2026)** todas usan la voz por defecto del motor, en español con acento de España; las voces colombianas se activan en el servidor cuando estén grabadas, sin cambios en el front. Mande `habla` desde ya.
+
+`GET /v1/voz/estado` (consulta guardada 30 s; nunca devuelve la URL del PC ni los perfiles de voz):
 
 ```json
-{"disponible": true, "ms": 180, "max_caracteres": 1500, "formato": "mp3"}
+{"disponible": true, "ms": 180, "max_caracteres": 1500, "formato": "mp3", "regiones": ["neutro"]}
 ```
 
-`POST /v1/voz` con `{"texto": "…", "session_token": "…"}` devuelve el audio (`audio/mpeg` con el formato por defecto) en el cuerpo:
+`POST /v1/voz` con `{"texto": "…", "habla": "paisa", "session_token": "…"}` (solo `texto` es obligatorio) devuelve el audio en el cuerpo (`audio/mpeg`):
 
 | Código | Cuándo | Qué hacer |
 |---|---|---|
-| 200 | Audio listo | Reproducirlo (`new Audio(URL.createObjectURL(blob))`) |
-| 422 | Texto vacío o de más de `max_caracteres` | Partir la respuesta por párrafos y pedir uno a la vez |
-| 429 | Más de 10 audios por minuto desde la misma IP | Esperar; mientras, usar la voz del navegador |
-| 503 | PC apagado, túnel caído o sin configurar | Usar la voz del navegador |
+| 200 | Audio listo | Reproducirlo |
+| 422 | Texto vacío, de más de `max_caracteres` o `habla` desconocida | Partir la respuesta por párrafos; mandar `habla` tal como llegó |
+| 429 | Más de 10 audios por minuto desde la misma IP, o 40 entre todas | Leer con la voz del navegador |
+| 503 | PC apagado, túnel caído o sin configurar | Leer con la voz del navegador |
 
 - Mande **solo el texto de la respuesta** (lo que dice la app), nunca el relato de la persona: el texto viaja al PC del equipo.
-- La primera lectura después de un rato sin uso tarda unos segundos más (el modelo se carga en la GPU).
+- **Tiempos:** 2 a 3 s para una respuesta corta. Justo después de reiniciar el PC, el primer audio puede tardar hasta ~60 s (el servidor espera hasta 120 s). El front no debe esperar tanto: **si en 15 s no llegó, lea con la voz del navegador**.
+- Si la persona toca "Detener" o empieza otra lectura, cancele el `fetch` y pause el audio.
+- En modo de ejemplo (`VITE_USE_MOCK=true`) no llame a la API: use la voz del navegador.
+- Safari solo deja reproducir audio creado dentro del clic: cree el `Audio` al tocar el botón y asígnele el `src` cuando llegue.
+
+**Cambio sugerido en el front** (`apps/web/src/hooks/useSpeech.ts`, `useReadAloud`): misma interfaz (`supported`, `speaking`, `speak`, `cancel`) con `speak(texto, habla?)`. `speechSynthesis` queda como respaldo, tal como está hoy (`leerNativo` es el cuerpo actual de `speak`):
 
 ```ts
-async function escuchar(texto: string) {
-  const r = await fetch(`${API}/v1/voz`, { method: "POST", headers: { "Content-Type": "application/json" },
-                                          body: JSON.stringify({ texto }) });
-  if (!r.ok) return speechSynthesis.speak(new SpeechSynthesisUtterance(texto));  // respaldo del navegador
-  new Audio(URL.createObjectURL(await r.blob())).play();
+import { API_URL, USE_MOCK } from "../api/protocol";
+
+const ESPERA_MAX_MS = 15_000;   // si el audio no llega en 15 s, lee la voz del navegador
+
+export function useReadAloud() {
+  const nativo = typeof window !== "undefined" && "speechSynthesis" in window;
+  const neural = !USE_MOCK && typeof Audio !== "undefined";
+  const [speaking, setSpeaking] = useState(false);
+  const turno = useRef<AbortController | null>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
+
+  const parar = useCallback(() => {
+    turno.current?.abort();
+    turno.current = null;
+    const a = audio.current;
+    audio.current = null;
+    if (a) { a.pause(); if (a.src.startsWith("blob:")) URL.revokeObjectURL(a.src); }
+    if (nativo) window.speechSynthesis.cancel();
+  }, [nativo]);
+
+  const leerNativo = useCallback((text: string) => {
+    if (!nativo) return setSpeaking(false);
+    // … el código actual de speak: SpeechSynthesisUtterance es-CO, voz local, onend/onerror → setSpeaking(false)
+  }, [nativo]);
+
+  const speak = useCallback(async (text: string, habla?: string) => {
+    parar();
+    setSpeaking(true);
+    if (!neural) return leerNativo(text);
+    const c = new AbortController();
+    turno.current = c;
+    const a = new Audio();                 // dentro del clic (Safari)
+    audio.current = a;
+    const reloj = setTimeout(() => c.abort(), ESPERA_MAX_MS);
+    try {
+      const r = await fetch(`${API_URL}/v1/voz`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ texto: text.slice(0, 1500), habla }),
+        signal: c.signal,
+      });
+      if (!r.ok) throw new Error(String(r.status));            // 422, 429 o 503
+      a.src = URL.createObjectURL(await r.blob());
+      clearTimeout(reloj);
+      a.onended = () => { if (audio.current === a) { parar(); setSpeaking(false); } };
+      a.onerror = a.onended;
+      await a.play();
+    } catch {
+      clearTimeout(reloj);
+      if (turno.current !== c) return;                         // lo detuvo la persona u otra lectura
+      parar();
+      leerNativo(text);                                        // respaldo: voz del navegador
+    }
+  }, [neural, parar, leerNativo]);
+
+  const cancel = useCallback(() => { parar(); setSpeaking(false); }, [parar]);
+  useEffect(() => parar, [parar]);
+  return { supported: nativo || neural, speaking, speak, cancel };
 }
 ```
 
-La voz, la velocidad y el estilo se ajustan en el servidor (variables `VOZ_VOZ`, `VOZ_VELOCIDAD`, `VOZ_INSTRUCCIONES`), sin cambiar el front.
+Donde se llama: `voice.speak(speechSummary(card), habla)` en `chat/ruta.tsx` y `voice.speak(leer, habla)` en `chat/SituacionScreen.tsx`, con la `habla` del `route_card` que se está mostrando (sin ella, la voz neutra).
+
+La voz por región, la velocidad y las etiquetas de estilo se ajustan en el servidor (`VOZ_VOCES`, `VOZ_VELOCIDAD`, `VOZ_INSTRUCCIONES`), sin cambiar el front.
 
 ## 5. Mensajes del servidor
 
@@ -434,7 +496,7 @@ Todos llegan como JSON con `type`, por SSE (`data: …`) o por WebSocket (un men
 |---|---|---|---|
 | `session` | `session_token`, `version` | Primer evento de cada turno SSE; respuesta a `start_session` en WS | Guardar el token (reemplaza el anterior). Si `version` cambia de mayor, avisar en consola |
 | `status` | `stage`, `text` | En menos de 300 ms y luego mientras se espera | Mostrar `text` como avance (o leerlo en voz). No es un error |
-| `route_card` | `card` (§7) | Como mucho una vez por turno, antes de cualquier `token` | Pintar la tarjeta de inmediato |
+| `route_card` | `card` (§7), `habla` | Como mucho una vez por turno, antes de cualquier `token` | Pintar la tarjeta de inmediato. Guardar `habla` (en memoria, junto a la tarjeta) para pedir la voz de esa región en `POST /v1/voz` (§4.8) |
 | `token` | `text` | Después de la tarjeta, varios | Concatenar en orden; es la explicación en lenguaje sencillo (con saltos de línea `\n`) |
 | `clarifying_question` | `questions` (1 a 3) | Falta un dato para decidir | Mostrar las preguntas; con las respuestas, reenviar el mismo relato con `answers` |
 | `error` | `code`, `message`, `fallback` | Algo no se pudo hacer (§8.2) | Mostrar `message` tal cual; si `fallback` es `guided_mode`, ofrecer el modo guiado |
@@ -763,7 +825,7 @@ Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
 Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
 
 ```
-0,6 s  session      {"session_token":"kvJO…","version":"1.5.0"}
+0,6 s  session      {"session_token":"kvJO…","version":"1.6.0"}
 0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
        status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
 2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
@@ -849,6 +911,7 @@ session → error {"code":"rate_limited","message":"Recibimos muchas consultas s
   - tener **siempre** la opción de escribir a la vista, sobre todo en temas sensibles;
   - ocultar el micrófono y el modo conversación si el navegador no soporta `SpeechRecognition`.
 - **La lectura en voz alta** (`speechSynthesis`): con una voz local del teléfono (`voice.localService === true`) el texto no sale del dispositivo; las voces "Google …" de Chrome se generan en servidores de Google. Prefiera una voz local en español y use la de Google solo si no hay otra.
+- **La voz colombiana** (`POST /v1/voz`): el texto de la respuesta (no el relato) viaja al PC del equipo, que genera el audio y no lo guarda; tampoco nuestra API. `habla` es una aproximación por palabras de la persona: no la muestre ni la guarde en el navegador más allá de la conversación.
 - La foto se lee y se descarta; nunca se guarda.
 - **Ubicación:** pídala solo cuando haga falta (al tocar "Cómo llegar" o "Ver sede") y **no la guarde** en `localStorage` ni en cookies. Use el municipio (`codigo_dane`) cuando baste.
 - **No envíe datos personales en otros campos** (por ejemplo, no ponga el nombre de la persona en `answers`).
@@ -888,6 +951,9 @@ Revisión del 13-dic-2026 de `apps/web/src/api/protocol.ts` y los clientes de `m
 | `ws.ts` | Sin reconexión ni reconexión preventiva a los ~280 s (§4.5.5) |
 | `sse.ts` | No detecta el fin del stream sin `done` ni cancela a los 60 s (§8.3) |
 | Voz | Aviso junto al micrófono sobre quién transcribe la voz y opción de escribir siempre visible (§10) |
+| Lectura en voz alta | `useReadAloud` (`hooks/useSpeech.ts`) solo usa `speechSynthesis`: pedir primero el audio a `POST /v1/voz` y usar el del navegador si no llega en 15 s o responde 422/429/503 (§4.8, código listo para copiar) |
+| `route_card` | Falta `habla`: guardarla junto a la tarjeta y pasarla a `speak(texto, habla)` (§4.8) |
+| `protocol.ts` | Dice versión 1.4.0; el contrato va en 1.6.0 (`npm run gen:api` trae `habla`, `VozRequest` y `VozEstado`) |
 | Campos solo del front | `tipo_ruta` y `explicacion` de `RouteCard` no los envía la API: el front debe deducirlos o dejarlos opcionales |
 
 La forma más rápida: `VITE_API_URL=https://ciudadania-api.vercel.app npm run gen:api` y usar los tipos de `src/api/schema.d.ts` en lugar del espejo manual.
@@ -919,6 +985,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.6.0 | Voz colombiana por región: `route_card` trae `habla`; `POST /v1/voz` acepta `habla` y elige la voz de esa región (si no hay, la colombiana neutra); `GET /v1/voz/estado` trae `regiones`. Solo se agregan campos opcionales |
 | 1.5.0 | Lectura en voz alta: `GET /v1/voz/estado` y `POST /v1/voz` (§4.8). Opcional: sin el PC de la voz, responde 503 y la app sigue igual |
 | 1.4.0 (teléfonos) | Sin campos nuevos: `telefono` de la sede y de los centros de conciliación sale siempre con los números en el formato vigente (antes, el texto de la fuente con indicativos viejos), igual en los datos del repo y en Postgres. Las líneas nacionales sin indicativo ya no toman el del departamento |
 | 1.4.0 | Acciones de contacto. La sede (`Office`) trae `telefonos` (hasta 3, listos para marcar con el plan de la CRC: `texto`, `marcar`, `ext`, `tipo`, `tel_url` y `whatsapp_url` en celulares), `correo_url`, `como_llegar` (rutas en carro, transporte público, a pie, bicicleta y Waze, con `precision` y `nota`; sin el origen de la persona) y `vcard`. Los centros de conciliación traen `telefonos` y `correo_url`; las líneas de emergencia, `tel_url`. Solo se agregan campos: `telefono`, `correo` y `mapa_url` siguen igual |
