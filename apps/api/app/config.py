@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     model_fast: str = "claude-haiku-5-5"
     model_smart: str = "claude-sonnet-5-5"  # spec 03 R6
+    # Arma los casos nuevos en segundo plano: no suma tiempo de respuesta. Sonnet fue más rápido y más preciso
+    # que Haiku con la misma evidencia (enlazó normas de SIDN y eligió mejor la rama).
+    model_case: str = "claude-sonnet-5-5"
     # Esfuerzo de la redacción. "low": primera palabra en ~0,5 s en vez de ~5 s (medido 12-dic).
     compose_effort: str = "low"
     llm_timeout_s: float = 30.0

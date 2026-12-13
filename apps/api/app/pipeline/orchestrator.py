@@ -23,7 +23,7 @@ from app.observability import usage
 from app.integrations import croma
 from app.integrations.croma import Procedure
 from app.pipeline import (
-    clarify, compose, contrast, extract, locate, photo, refine, retrieve, route, triage, verify_log,
+    clarify, compose, contrast, enrich, extract, locate, photo, refine, retrieve, route, triage, verify_log,
 )
 from app.rag.retriever import Doc, LexicalRetriever, Retriever, get_retriever
 from app.rules.engine import default_rules, rescue
@@ -106,8 +106,12 @@ async def gather_evidence(deps: Deps, ext: Extraction, relato: str) -> Evidence:
             for p in ev.procedures:
                 refine.save_in_background(p)
             ev.tipo = "nueva_verificada"
+        # La base crece: si ningún caso guardado respondió, se arma uno con fuentes oficiales para la próxima vez.
+        if not any(p.caso for p in ev.procedures):
+            enrich.in_background(ev.ext, deps.llm, deps.store, [p for p in ev.procedures if p.caso is None])
         if ext.submateria_id == "FUERA_DE_ALCANCE":
-            ev.case = next((p for p in ev.procedures if refine.verified(p)), None)
+            # Un caso enriquecido (varias puertas, normas de SIDN) gana sobre una ficha suelta de SUIT.
+            ev.case = next((p for p in sorted(ev.procedures, key=lambda p: p.caso is None) if refine.verified(p)), None)
         if ev.case is None:
             ev.tipo = "mas_cercano"
     return ev
@@ -134,13 +138,13 @@ def assemble_card(decision: RouteDecision, ev: Evidence, office) -> RouteCard:
         f"LegalApp (MinJusticia) tiene la guía «{d.title}». Autoridades que menciona: {d.autoridad}."
         for d in guides if d.autoridad] + [
         f"En el registro nacional de trámites (SUIT) aparece «{p.nombre}», de {p.entidad}. Puede servirle."
-        for p in procedures]
+        for p in procedures if p.caso is None]
     seen = {d.id for d in found.docs}
     found = replace(found, docs=found.docs + [d for d in guides if d.id not in seen])
     if decision.tramite:
         found.sources = [s for s in found.sources if s.ref != retrieve.SUIT_REF] + [decision.tramite]
     suit = [Source(titulo=f"Trámite oficial · {p.nombre} ({p.entidad})", ref=f"Croma/SUIT {p.id}", url=p.url)
-            for p in procedures]
+            for p in procedures if p.caso is None]
     return RouteCard(
         tipo=ev.tipo, submateria_id=decision.submateria_id, submateria=decision.submateria, rama=decision.rama,
         certeza=decision.certeza, paso_previo=decision.paso_previo,

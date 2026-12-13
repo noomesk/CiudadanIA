@@ -19,7 +19,8 @@ from app.db import postgres
 from app.integrations.croma import Procedure, is_official
 from app.observability import usage
 from app.rag.embeddings import VoyageEmbeddings
-from app.schemas.models import Door, Extraction, RouteDecision
+from app.schemas.caso import Caso
+from app.schemas.models import Door, Extraction, RouteDecision, Source
 
 log = logging.getLogger(__name__)
 _ERRORS = (psycopg.Error, PoolTimeout, httpx.HTTPError, KeyError, ValueError)
@@ -32,20 +33,40 @@ def enabled() -> bool:
 
 
 def verified(p: Procedure) -> bool:
+    if p.caso is not None:  # ya pasó la verificación de enrich al guardarse
+        return is_official(p.url)
     return bool(p.entidad and p.nombre and p.orden == "NACIONAL" and p.estado == "PUBLICADO" and is_official(p.url))
 
 
-def _embed(text: str, kind: str, timeout: float) -> str:
+def embed(text: str, kind: str, timeout: float) -> str:
     return postgres.vector_literal(VoyageEmbeddings().embed([text], kind, timeout=timeout)[0])
 
 
+def from_case(case_id: str, version: int, caso: Caso) -> Procedure:
+    """Un caso enriquecido se presenta como un trámite para que Jev confirme si sirve."""
+    first = caso.autoridades[0]
+    caso = caso.model_copy(update={"id_caso": case_id, "version": version})
+    return Procedure(id=case_id, nombre=caso.tema, entidad=first.nombre, url=first.evidencia_url, caso=caso,
+                     proposito=" ".join(filter(None, [first.para_que_sirve, caso.criterio_remision]))[:500])
+
+
+def _row(row: dict) -> Procedure | None:
+    try:
+        if str(row["id"]).startswith("caso:"):
+            return from_case(row["id"], row["version"], Caso(**row["datos"]))
+        return Procedure(**row["datos"])
+    except (ValueError, TypeError, IndexError) as exc:
+        log.warning("Entrada %s ilegible: %s", row.get("id"), type(exc).__name__)
+        return None
+
+
 def _find(query: str) -> list[Procedure]:
-    return [Procedure(**d) for d in postgres.similar_cases(_embed(query, "query", 2))]
+    return [p for row in postgres.similar_cases(embed(query, "query", 2)) if (p := _row(row))]
 
 
 def _save(p: Procedure) -> None:
-    postgres.save_case(f"suit:{p.id}", p.model_dump_json(), "croma:suit/procedures-search",
-                       _embed(f"{p.nombre}\n{p.proposito}", "document", 10))
+    postgres.save_case(f"suit:{p.id}", p.model_dump_json(exclude={"caso"}), "croma:suit/procedures-search",
+                       embed(f"{p.nombre}\n{p.proposito}", "document", 10))
 
 
 async def find(ext: Extraction) -> list[Procedure]:
@@ -83,10 +104,31 @@ def _readable(name: str) -> str:
     return " ".join(w if w in small else w.capitalize() for w in name.lower().split()) if name.isupper() and " " in name else name
 
 
+def apply_case(decision: RouteDecision, caso: Caso) -> RouteDecision:
+    """Un caso enriquecido: sus autoridades verificadas son las puertas y sus normas, las de SIDN."""
+    first, rest = caso.autoridades[0], caso.autoridades[1:]
+    # Solo lo comprobado por código. El criterio de remisión y los requisitos los redactó el modelo:
+    # quedan guardados para la curaduría (spec 06), no se muestran.
+    notas = [f"{_readable(a.nombre)}: {a.para_que_sirve}" for a in caso.autoridades]
+    return decision.model_copy(update={
+        "submateria": caso.tema, "rama": caso.rama or "Trámite oficial", "certeza": "media",
+        "primera_puerta": [Door(codigo="CASO", nombre=_readable(first.nombre))],
+        "otras_puertas": [Door(codigo="CASO", nombre=_readable(a.nombre)) for a in rest] + decision.primera_puerta + decision.otras_puertas,
+        "normas": [a.norma_aplicable for a in caso.autoridades if a.norma_aplicable],
+        "notas": notas, "remitir_a_persona": None,
+        "estado_validacion": f"verificado_auto (fuentes oficiales vía Croma, versión {caso.version})",
+        "reglas_aplicadas": ["caso_enriquecido"],
+        "tramite": Source(titulo=f"Entrada verificada · {caso.tema}", ref=f"casos_verificados {caso.id_caso} v{caso.version}",
+                          url=first.evidencia_url),
+    })
+
+
 def apply(decision: RouteDecision, case: Procedure | None) -> RouteDecision:
     """Fuera de la taxonomía, la puerta es la entidad dueña del trámite oficial."""
     if case is None or decision.submateria_id != "FUERA_DE_ALCANCE":
         return decision
+    if case.caso is not None:
+        return apply_case(decision, case.caso)
     return decision.model_copy(update={
         "submateria": case.nombre.rstrip(". "), "rama": "Trámite oficial", "certeza": "media",
         "primera_puerta": [Door(codigo="SUIT", nombre=_readable(case.entidad))],

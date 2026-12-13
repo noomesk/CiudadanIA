@@ -42,10 +42,26 @@ def search_documents(vector: str | None, words: list[str], k: int) -> list[dict]
 
 
 def similar_cases(vector: str, k: int = 5) -> list[dict]:
+    """Filas `{id, version, datos}`: trámites de SUIT (`suit:`) y casos enriquecidos (`caso:`)."""
     with get_pool().connection() as conn:
-        rows = conn.execute("select datos from casos_verificados where estado = 'verificado_auto' "
+        return conn.execute("select id, version, datos from casos_verificados where estado = 'verificado_auto' "
                             "order by embedding <=> %s::vector limit %s", (vector, k)).fetchall()
-    return [r["datos"] for r in rows]
+
+
+def nearest_case(vector: str) -> tuple[str, float] | None:
+    """El caso enriquecido más parecido y su similitud coseno (0 a 1)."""
+    with get_pool().connection() as conn:
+        row = conn.execute("select id, 1 - (embedding <=> %s::vector) as sim from casos_verificados "
+                           "where id like 'caso:%%' and estado = 'verificado_auto' "
+                           "order by embedding <=> %s::vector limit 1", (vector, vector)).fetchone()
+    return (row["id"], float(row["sim"])) if row else None
+
+
+def log_enrichment(row: dict) -> None:
+    cols = ("clave", "rama", "resultado", "caso_id", "herramientas", "autoridades", "normas", "descartadas", "ms")
+    with get_pool().connection() as conn:
+        conn.execute(f"insert into enriquecimientos ({', '.join(cols)}) values ({', '.join(['%s'] * len(cols))})",
+                     tuple(row.get(c) for c in cols))
 
 
 def save_case(case_id: str, datos: str, herramienta: str, vector: str) -> None:
