@@ -4,6 +4,7 @@
 !apps/api/uv.lock
 !apps/api/app
 !data/json
+!data/entidades/*.json
 !data/geo/salida/matriz_puntos_*.csv
 !data/guia_respuesta.md
 !data/prompt_clasificador.md

@@ -13,6 +13,7 @@ apps/api/.env*
 !data
 data/*
 !data/json
+!data/entidades
 !data/guia_respuesta.md
 !data/prompt_clasificador.md
 !data/geo

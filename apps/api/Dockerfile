@@ -17,6 +17,7 @@ WORKDIR /srv/apps/api
 RUN useradd --system --uid 10001 app && mkdir -p /srv/var && chown app /srv/var
 COPY --from=deps /srv/apps/api/.venv ./.venv
 COPY data/json /srv/data/json
+COPY data/entidades/*.json /srv/data/entidades/
 COPY data/geo/salida/matriz_puntos_*.csv /srv/data/geo/salida/
 COPY data/guia_respuesta.md data/prompt_clasificador.md /srv/data/
 COPY apps/api/app ./app
