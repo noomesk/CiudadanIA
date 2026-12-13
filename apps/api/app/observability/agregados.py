@@ -44,6 +44,12 @@ class Filtros:
     etapa: str | None = None
     tipo: str | None = None  # solo interacciones
 
+    @property
+    def sensible(self) -> bool:
+        """Pide solo casos de protección o emergencia (por cualquier filtro): se publica con k = 10 y sin días."""
+        return bool(self.proteccion) or self.regla in ("proteccion", "proteccion_urgente") \
+            or self.submateria == "EMERGENCIA" or self.materia == "EMERGENCIA"
+
     def aplicados(self) -> dict[str, Any]:
         d = asdict(self)
         return {k: (v.isoformat() if isinstance(v, date) else v) for k, v in d.items() if v is not None}
@@ -53,19 +59,28 @@ def valor(n: int, k: int) -> Conteo:
     return n if n == 0 or n >= k else f"<{k}"
 
 
-def _suprimir(items: list[tuple[Any, int]], k: int) -> tuple[list[tuple[Any, int]], list[tuple[Any, int]]]:
-    """(publicados, suprimidos). Los suprimidos suman k o más, o son todos."""
+def _suprimir(items: list[tuple[Any, int]], k: int, umbral: Callable[[Any], int] | None = None,
+              ) -> tuple[list[tuple[Any, int]], list[tuple[Any, int]]]:
+    """(publicados, suprimidos). Los suprimidos suman k o más, o son todos. `umbral(celda)` sube k para las celdas
+    sensibles (protección y emergencia: 10)."""
+    umbral = umbral or (lambda c: k)
     items = [(c, n) for c, n in items if n > 0]
-    pub = sorted([x for x in items if x[1] >= k], key=lambda x: x[1])
-    sup = [x for x in items if x[1] < k]
-    while sup and sum(n for _, n in sup) < k and pub:
+    pub = sorted([x for x in items if x[1] >= umbral(x[0])], key=lambda x: x[1])
+    sup = [x for x in items if x[1] < umbral(x[0])]
+    # "otros" debe llegar al umbral más alto de lo que junta: una celda de protección sola no se despeja restando
+    while sup and sum(n for _, n in sup) < max(umbral(c) for c, _ in sup) and pub:
         sup.append(pub.pop(0))
     return pub, sup
 
 
-def lista(conteos: Counter, k: int, campo: str, fila: Callable[[Any], dict[str, Any]]) -> list[dict[str, Any]]:
+SENSIBLES = {"EMERGENCIA", "proteccion", "proteccion_urgente"}  # celdas de protección: k más alto
+
+
+def lista(conteos: Counter, k: int, campo: str, fila: Callable[[Any], dict[str, Any]],
+          k_prot: int | None = None) -> list[dict[str, Any]]:
     """Filas ordenadas de mayor a menor; las pequeñas van juntas en "otros"."""
-    pub, sup = _suprimir(list(conteos.items()), k)
+    umbral = (lambda c: k_prot if c in SENSIBLES else k) if k_prot else None
+    pub, sup = _suprimir(list(conteos.items()), k, umbral)
     out = [{**fila(c), campo: n} for c, n in sorted(pub, key=lambda x: (-x[1], str(x[0])))]
     if sup:  # la fila "otros" tiene las mismas claves que las demás, con "otros" en la primera
         primera = next(iter(fila(sup[0][0])))
@@ -196,7 +211,7 @@ def resumen(rows: list[dict[str, Any]], k: int, k_prot: int) -> dict[str, Any]:
         "con_municipio": valor(_suma(rows, lambda r: bool(r.get("codigo_dane"))), k),
         "por_canal": lista(_contar(rows, lambda r: [r.get("canal") or "texto"]), k, "consultas",
                            lambda c: {"canal": c}),
-        "por_regla_primer_nivel": lista(reglas, k, "consultas", lambda c: {"regla": c}),
+        "por_regla_primer_nivel": lista(reglas, k, "consultas", lambda c: {"regla": c}, k_prot),
         "por_etapa": lista(_contar(rows, lambda r: [r.get("etapa") or "ninguna"]), k, "consultas",
                            lambda c: {"etapa": c}),
     }
@@ -235,13 +250,13 @@ def entidades(rows: list[dict[str, Any]], k: int) -> dict[str, Any]:
     }
 
 
-def materias(rows: list[dict[str, Any]], k: int) -> dict[str, Any]:
+def materias(rows: list[dict[str, Any]], k: int, k_prot: int | None = None) -> dict[str, Any]:
     return {
         "materias": lista(_contar(rows, lambda r: [r.get("materia") or ""]), k, "consultas",
-                          lambda c: {"materia": c, "nombre": nombre_materia(c)}),
+                          lambda c: {"materia": c, "nombre": nombre_materia(c)}, k_prot),
         "submaterias": lista(_contar(rows, lambda r: [r["submateria_id"]]), k, "consultas",
                              lambda c: {"submateria": c, "nombre": nombre_submateria(c),
-                                        "materia": _materia(c)}),
+                                        "materia": _materia(c)}, k_prot),
     }
 
 

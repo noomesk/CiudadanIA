@@ -1314,7 +1314,7 @@
             "type": "string"
           },
           "k_minimo": {
-            "description": "Ningún conteo menor se publica (5; 10 con proteccion=true)",
+            "description": "Ningún conteo menor se publica (5; 10 si se piden solo casos de protección: proteccion=true, regla=proteccion*, EMERGENCIA)",
             "title": "K Minimo",
             "type": "integer"
           },
@@ -2128,7 +2128,7 @@
       "SerieDatos": {
         "properties": {
           "periodo": {
-            "description": "Con proteccion=true, nunca por día",
+            "description": "Con un filtro de protección, nunca por día",
             "enum": [
               "dia",
               "semana",
@@ -4451,7 +4451,7 @@
     },
     "/v1/publico/metricas/series": {
       "get": {
-        "description": "Consultas por día, semana (desde el lunes) o mes. Con proteccion=true, como mínimo por semana.",
+        "description": "Consultas por día, semana (desde el lunes) o mes. Con un filtro de protección, como mínimo por semana.",
         "operationId": "series_v1_publico_metricas_series_get",
         "parameters": [
           {

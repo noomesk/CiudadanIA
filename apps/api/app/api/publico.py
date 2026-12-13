@@ -46,7 +46,7 @@ class Meta(BaseModel):
     desde: date
     hasta: date
     filtros: dict[str, Any] = Field(description="Filtros aplicados (los que se mandaron)")
-    k_minimo: int = Field(description="Ningún conteo menor se publica (5; 10 con proteccion=true)")
+    k_minimo: int = Field(description="Ningún conteo menor se publica (5; 10 si se piden solo casos de protección: proteccion=true, regla=proteccion*, EMERGENCIA)")
     generado: datetime
     fuente: str = Field(description="local o clickhouse")
     nota: str = NOTA
@@ -76,7 +76,7 @@ class Resumen(BaseModel):
 
 
 class SerieDatos(BaseModel):
-    periodo: Literal["dia", "semana", "mes"] = Field(description="Con proteccion=true, nunca por día")
+    periodo: Literal["dia", "semana", "mes"] = Field(description="Con un filtro de protección, nunca por día")
     puntos: list[Fila] = Field(description="[{inicio: AAAA-MM-DD, consultas}]; la semana empieza el lunes")
 
 
@@ -174,7 +174,7 @@ def _k(f: Filtros) -> tuple[int, int]:
     s = get_settings()
     k = max(5, s.metricas_k_min)
     kp = max(k, s.metricas_k_proteccion)
-    return (kp if f.proteccion else k), kp
+    return (kp if f.sensible else k), kp
 
 
 async def _responder(clave: tuple, f: Filtros, calcular, interacciones: bool = False) -> JSONResponse:
@@ -214,8 +214,8 @@ async def resumen(f: Dep):
 
 @router.get("/series", response_model=Serie, dependencies=[Depends(limite_ip)], responses=RESPUESTAS)
 async def series(f: Dep, periodo: Annotated[Literal["dia", "semana", "mes"], Query()] = "dia"):
-    """Consultas por día, semana (desde el lunes) o mes. Con proteccion=true, como mínimo por semana."""
-    if f.proteccion and periodo == "dia":
+    """Consultas por día, semana (desde el lunes) o mes. Con un filtro de protección, como mínimo por semana."""
+    if f.sensible and periodo == "dia":
         periodo = "semana"
     return await _responder(("series", f, periodo), f, lambda rows, k, kp: {
         "periodo": periodo, "puntos": agregados.series(rows, f, periodo, k)})
@@ -230,7 +230,7 @@ async def entidades(f: Dep):
 @router.get("/materias", response_model=Materias, dependencies=[Depends(limite_ip)], responses=RESPUESTAS)
 async def materias(f: Dep):
     """Rama del derecho (familia, laboral, penal…) y submateria de la taxonomía."""
-    return await _responder(("materias", f), f, lambda rows, k, kp: agregados.materias(rows, k))
+    return await _responder(("materias", f), f, lambda rows, k, kp: agregados.materias(rows, k, kp))
 
 
 @router.get("/municipios", response_model=Municipios, dependencies=[Depends(limite_ip)], responses=RESPUESTAS)

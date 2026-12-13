@@ -79,6 +79,14 @@ def test_small_cells_cannot_be_recovered_by_subtracting_from_the_total():
             assert sum(1 for k, v in conteos.items() if k not in {f["id"] for f in publicados}) >= 2
 
 
+def test_protection_cells_need_k10_inside_any_list():
+    filas = agregados.lista(Counter({"FAM01": 30, "EMERGENCIA": 7, "LAB01": 6}), 5, "n", lambda c: {"id": c}, 10)
+    assert filas == [{"id": "FAM01", "n": 30}, {"id": "otros", "otros": True, "n": 13}]
+    m = agregados.materias([normalizar(_turno(submateria_id="EMERGENCIA")) for _ in range(7)]
+                           + [normalizar(_turno()) for _ in range(6)], 5, 10)
+    assert "EMERGENCIA" not in json.dumps(m["submaterias"]) and "EMERGENCIA" not in json.dumps(m["materias"])
+
+
 def test_series_hide_small_periods_with_secondary_suppression():
     puntos = agregados.serie({"2026-12-01": 10, "2026-12-02": 2, "2026-12-03": 0, "2026-12-04": 6}, 5, "n")
     vals = {p["inicio"]: p["n"] for p in puntos}
@@ -206,12 +214,16 @@ def test_public_endpoints_aggregate_and_suppress(archivos, client):
 
 
 def test_protection_uses_k10_and_never_daily(archivos, client):
-    archivos.escribir([_turno(submateria_id="EMERGENCIA", triage_triggered=True, triage_reasons=["violencia_sexual"])
+    archivos.escribir([_turno(submateria_id="EMERGENCIA", triage_triggered=True, triage_reasons=["violencia_sexual"],
+                              rules_applied=["triage", "primer_nivel:proteccion_urgente"])
                        for _ in range(8)])
     body = client.get("/v1/publico/metricas/series", params={"proteccion": "true", "periodo": "dia"}).json()
     assert body["meta"]["k_minimo"] == 10 and body["datos"]["periodo"] == "semana"
     resumen = client.get("/v1/publico/metricas/resumen").json()["datos"]
     assert resumen["proteccion_o_emergencia"] == "<10"
+    for otro in ({"regla": "proteccion_urgente"}, {"submateria": "EMERGENCIA"}, {"materia": "EMERGENCIA"}):
+        body = client.get("/v1/publico/metricas/resumen", params=otro).json()
+        assert body["meta"]["k_minimo"] == 10 and body["datos"]["consultas"] == "<10", otro
     assert "violencia_sexual" not in json.dumps(resumen)
 
 
