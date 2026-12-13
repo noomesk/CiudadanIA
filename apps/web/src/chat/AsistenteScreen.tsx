@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import taxonomia from "../mocks/taxonomia-guiada.json";
 import type { RouteCard } from "../api/protocol";
 import { Icon, type IconName } from "../components/Icon";
@@ -56,6 +56,10 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
   const [menu, setMenu] = useState(false);
   const [info, setInfo] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [foto, setFoto] = useState(false);
+  const fotoUrls = useRef<string[]>([]);
+  const galeriaRef = useRef<HTMLInputElement>(null);
+  const camaraRef = useRef<HTMLInputElement>(null);
   const [autoSpeak, setAutoSpeak] = useState(false);
   const [thinkStep, setThinkStep] = useState(0);
   const relatoRef = useRef("");
@@ -221,11 +225,27 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
     setDraft("");
     onVoice.current(t, false);
   };
+  // La foto se muestra solo en este dispositivo (URL local); no se envía ni se guarda.
+  const onFoto = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    setFoto(false);
+    if (!file || !file.type.startsWith("image/")) return;
+    const url = URL.createObjectURL(file);
+    fotoUrls.current.push(url);
+    setMsgs((m) => [...m, { id: idRef.current++, who: "tu", node: <img src={url} alt="Foto que adjuntaste" onLoad={() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" })} className="mt-1 max-h-60 rounded-xl object-cover" /> }]);
+    say("asistente", "Recibí la foto. Por ahora no leo fotos: cuéntame con tus palabras qué dice o qué muestra, sin nombres ni números de documento.",
+      "Recibí la foto. Por ahora no leo fotos: cuéntame con tus palabras qué dice o qué muestra.");
+  };
+  useEffect(() => () => fotoUrls.current.forEach((u) => URL.revokeObjectURL(u)), []);
+
   const doReset = () => {
     setConfirmReset(false);
     voice.cancel();
     mic.stop();
     reset();
+    fotoUrls.current.forEach((u) => URL.revokeObjectURL(u));
+    fotoUrls.current = [];
     setMsgs([greeting]);
     setChips([]);
     setPhase("contar");
@@ -250,7 +270,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
       {card && isEmergencia(card) && <div className="mx-auto w-full max-w-[900px] px-4 pt-3 sm:px-8"><UrgenciaBanner card={card} compact /></div>}
 
       {/* Esfera + conversación */}
-      <div ref={listRef} className="mx-auto flex w-full max-w-[900px] flex-1 flex-col overflow-y-auto px-4 pb-4 sm:px-8" aria-live="polite">
+      <div ref={listRef} className="mx-auto flex w-full max-w-[900px] chat-scroll flex-1 flex-col overflow-y-auto px-4 pb-4 sm:px-8" aria-live="polite">
         <div className={`transition-all duration-500 ${msgs.length > 1 ? "pt-4" : "pt-10 sm:pt-16"}`}>
           <Orb state={orbState} size={msgs.length > 1 ? "sm" : "lg"} />
           <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.2em] text-white/60">
@@ -304,7 +324,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
             <textarea id="chat-input" ref={inputRef} value={draft} onChange={(e) => setDraft(e.target.value)} rows={2} maxLength={4000}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submitDraft(); } }}
               placeholder={phase === "contar" ? "Ej.: el dueño del apartamento no me quiere devolver el depósito…" : "Escribe tu respuesta"}
-              className="max-h-40 min-h-12 flex-1 resize-none bg-transparent px-3 py-2 text-white outline-none placeholder:text-white/40" />
+              className="chat-scroll max-h-40 min-h-12 flex-1 resize-none bg-transparent px-3 py-2 text-white outline-none placeholder:text-white/40" />
             <button type="submit" disabled={!draft.trim()} className="grid size-12 shrink-0 place-items-center rounded-full bg-lime text-night disabled:opacity-35" aria-label="Enviar">
               <Icon name="arrow" className="size-5" strokeWidth={1.8} />
             </button>
@@ -313,7 +333,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         </form>
       )}
 
-      {/* Barra inferior: reiniciar · escribir · micrófono · más · cerrar */}
+      {/* Barra inferior: reiniciar · escribir · micrófono · foto · más (cerrar está arriba, en ← ENTIAPP) */}
       <nav aria-label="Controles del asistente" className="mx-auto flex w-full max-w-[560px] items-center justify-between px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <BarBtn label="Empezar de nuevo" icon="refresh" onClick={() => setConfirmReset(true)} />
         <BarBtn label={mode === "texto" ? "Volver a la voz" : "Escribir"} text="Aa" on={mode === "texto"} onClick={() => setMode((m) => (m === "texto" ? "voz" : "texto"))} />
@@ -322,9 +342,19 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
           {mic.listening && <span className="absolute inset-0 rounded-full bg-flame animate-pulse-ring" aria-hidden="true" />}
           <Icon name={mic.listening ? "stop" : "mic"} className="relative size-7" strokeWidth={1.8} />
         </button>
+        <BarBtn label="Subir o tomar una foto" icon="camera" on={foto} onClick={() => setFoto(true)} />
         <BarBtn label="Más opciones" text="•••" on={menu} onClick={() => setMenu((v) => !v)} />
-        <BarBtn label="Cerrar y borrar la conversación" icon="close" onClick={onClose} />
       </nav>
+      <input ref={galeriaRef} type="file" accept="image/*" className="hidden" onChange={onFoto} />
+      <input ref={camaraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onFoto} />
+
+      {foto && (
+        <Sheet onClose={() => setFoto(false)} title="Adjuntar una foto">
+          <p className="mb-2 text-sm text-white/65">Por ejemplo, una carta, una orden médica o un contrato. La foto se queda en tu celular: no la enviamos ni la guardamos.</p>
+          <MenuItem icon="camera" onClick={() => camaraRef.current?.click()}>Tomar foto</MenuItem>
+          <MenuItem icon="image" onClick={() => galeriaRef.current?.click()}>Subir foto de la galería</MenuItem>
+        </Sheet>
+      )}
 
       {/* Menú ••• */}
       {menu && (
@@ -332,6 +362,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
           <MenuItem icon="grid" onClick={() => { setMenu(false); onTemas(); }}>No sé cómo contarlo: ver los temas</MenuItem>
           <MenuItem icon="type" onClick={onToggleA11y}>{a11y ? "Letra normal" : "Letra más grande"}</MenuItem>
           <MenuItem icon="speaker" onClick={() => setAutoSpeak((v) => !v)}>{autoSpeak ? "No leer las respuestas en voz alta" : "Leer las respuestas en voz alta"}</MenuItem>
+          <MenuItem icon="close" onClick={() => { setMenu(false); onClose(); }}>Cerrar y borrar la conversación</MenuItem>
         </Sheet>
       )}
 
