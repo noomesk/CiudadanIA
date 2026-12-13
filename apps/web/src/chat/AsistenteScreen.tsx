@@ -512,7 +512,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         )}
 
         {phase === "listo" && card && (
-          <button onClick={onListo} className="group mt-3 flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-7 text-base font-medium text-night transition hover:bg-lime sm:self-center">
+          <button onClick={onListo} className="group mt-3 flex min-h-14 items-center justify-center gap-1.5 rounded-full bg-white px-4 text-[0.95rem] min-[400px]:text-base sm:gap-2 sm:px-7 font-medium text-night transition hover:bg-lime sm:self-center">
             {visto === "puertas" ? "Volver a mis opciones" : visto === "situacion" ? "Volver a mi situación" : isEmergencia(card) ? "Ver mis opciones" : "Ver mi situación y qué puedo hacer"}
             <Icon name="arrow" className="size-5 transition-transform group-hover:translate-x-1" strokeWidth={1.8} />
           </button>
