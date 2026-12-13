@@ -1,0 +1,3545 @@
+[
+ {
+  "id": "LAB01",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Despido, liquidación y sueldo",
+  "frase_ciudadana": "Me echaron y no me pagaron la liquidación",
+  "senales": [
+   "me echaron y no me pagaron",
+   "no me han dado la liquidación",
+   "no me pagan el sueldo",
+   "no me pagaron la prima",
+   "no me pagaron las vacaciones",
+   "renuncié y no me liquidan",
+   "me sacaron del trabajo sin pagarme"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB05",
+    "si": "la despidieron estando embarazada, enferma, con discapacidad o con fuero sindical"
+   },
+   {
+    "id": "LAB02",
+    "si": "lo central es maltrato, humillación o presión para que renuncie"
+   },
+   {
+    "id": "SSO04",
+    "si": "lo que no le pagan son incapacidades"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el pago de salario, prestaciones y liquidación.",
+   "texto": "El Código Sustantivo del Trabajo regula el salario, las prestaciones y la liquidación al terminar un contrato. La ley prevé una conciliación voluntaria ante el inspector de trabajo y que el juez laboral decida si no hay acuerdo.",
+   "lo_que_puedes_solicitar": "solicitar el pago de salarios, prestaciones o liquidación que reclamas",
+   "norma": "Código Sustantivo del Trabajo; Ley 2452 de 2025 arts. 19 y 317",
+   "norma_fuente": "Función Pública 199983; SIDN N70612",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "LAB01_P1",
+   "texto": "¿Han pasado ya más de 3 años desde que debían pagarte?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "LAB01_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "LAB01_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "LAB01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "LAB01_V1",
+    "nombre": "Reclamar el pago",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu empleador",
+      "que_haces": "Pide por escrito el pago que reclamas",
+      "por_que_aqui": "un reclamo escrito al empleador interrumpe una sola vez el plazo de prescripción",
+      "para_que": "dejar constancia de lo que pides y proteger el plazo",
+      "norma": "Ley 2452 de 2025 art. 319; CST art. 489",
+      "norma_fuente": "SIDN N70612; Función Pública 199983",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "ITR",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de trabajo (Ministerio del Trabajo)",
+      "que_haces": "Pide una conciliación con tu empleador",
+      "por_que_aqui": "el inspector puede citar a tu empleador a una conciliación gratuita y voluntaria",
+      "para_que": "buscar un acuerdo de pago sin ir a juicio",
+      "norma": "Ley 2452 de 2025 art. 19; Ley 2220 de 2022 art. 67 par. 1",
+      "norma_fuente": "SIDN N70612; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CC",
+      "alternativa": true,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación laboral",
+      "por_que_aqui": "los centros de conciliación también tramitan conciliaciones laborales voluntarias",
+      "para_que": "firmar un acuerdo con tu empleador ante un conciliador",
+      "norma": "Ley 2220 de 2022 art. 67 par. 1",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría gratis sobre tu caso",
+      "por_que_aqui": "los consultorios asesoran gratis y llevan procesos laborales de hasta 20 salarios mínimos",
+      "para_que": "saber qué reclamar y cómo preparar la demanda",
+      "norma": "Ley 2113 de 2021 art. 9 num. 3",
+      "norma_fuente": "taxonomia_submaterias.csv LAB01 req_norma_requisito",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la demanda laboral",
+      "por_que_aqui": "el juez laboral decide los reclamos entre trabajador y empleador",
+      "para_que": "que un juez decida sobre lo que reclamas",
+      "norma": "Ley 2452 de 2025 arts. 13, 39 y 61",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "contrato o pruebas de que trabajaste (desprendibles, mensajes, correos, carné, nombres de testigos)",
+      "carta de despido o renuncia",
+      "liquidación o pagos recibidos si los hay",
+      "reclamo escrito con fecha de recibido"
+     ],
+     "ten_en_cuenta": [
+      "La conciliación es voluntaria: no es requisito para demandar (Ley 2452 de 2025 art. 19).",
+      "Plazo general: 3 años desde que cada pago se hizo exigible; un reclamo escrito al empleador lo interrumpe una sola vez.",
+      "Hasta 40 salarios mínimos puedes demandar sin abogado; por encima, necesitas abogado.",
+      "Si tu empleador es una entidad pública, antes de demandar presenta una reclamación escrita (no es causal de inadmisión)."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, puedes demandar ante el juez laboral; si no puedes pagar abogado, pide amparo de pobreza y el juez te nombra uno."
+    }
+   },
+   {
+    "id": "LAB01_V2",
+    "nombre": "Revisar el plazo con asesoría",
+    "tipo_ruta": "persona",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Lleva tu caso para revisar el plazo",
+      "por_que_aqui": "el plazo general para reclamar pagos laborales es de 3 años y conviene revisarlo con alguien",
+      "para_que": "saber si aún puedes reclamar y por qué vía",
+      "norma": "Ley 2452 de 2025 arts. 317 y 319; CST arts. 488 y 489",
+      "norma_fuente": "SIDN N70612; Función Pública 199983",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide orientación gratis sobre tu reclamo",
+      "por_que_aqui": "la personería es una de las ayudas gratuitas para reclamos laborales",
+      "para_que": "recibir orientación sobre el plazo y los pasos",
+      "norma": "Ley 2452 de 2025 art. 317",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "contrato o pruebas de que trabajaste (desprendibles, mensajes, correos, carné, nombres de testigos)",
+      "carta de despido o renuncia",
+      "liquidación o pagos recibidos si los hay",
+      "reclamo escrito con fecha de recibido"
+     ],
+     "ten_en_cuenta": [
+      "La demanda interrumpe la prescripción si el auto que la admite se notifica a tiempo (Ley 2452 de 2025 art. 318).",
+      "La prescripción no es causal de inadmisión: la discute el demandado en el proceso."
+     ],
+     "si_no_te_resuelven": "Si te confirman que el plazo sigue vivo, sigue la ruta de reclamar el pago (LAB01_V1)."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Pasaron cerca de 3 años desde el hecho (prescripción): LAB01_V2",
+   "Despido estando embarazada, enferma o con fuero: LAB05",
+   "Ya hay un proceso o un abogado: N-LAB-R06"
+  ],
+  "enfoques": [
+   "MIG"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv LAB01",
+   "SIDN N70612",
+   "SIDN N53253",
+   "Función Pública 199983",
+   "conciliar=no: la conciliación es opcional (no requisito); el esquema no tiene valor 'opcional'",
+   "paso_previo de la taxonomía (pedir por escrito al empleador) va como paso 1 con código EMP"
+  ]
+ },
+ {
+  "id": "LAB02",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Acoso laboral",
+  "frase_ciudadana": "Mi jefe me humilla y me presiona para que renuncie",
+  "senales": [
+   "mi jefe me humilla",
+   "me gritan delante de todos",
+   "me cargan de trabajo para que renuncie",
+   "me hacen la vida imposible en el trabajo",
+   "me ridiculizan en la oficina",
+   "me amenazan con echarme",
+   "me aíslan en el trabajo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN03",
+    "si": "hay contacto sexual o agresión física"
+   },
+   {
+    "id": "CON01",
+    "si": "el trato se da por su color, origen, orientación o discapacidad"
+   },
+   {
+    "id": "LAB01",
+    "si": "lo que reclama es el pago tras el despido"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en lo que la ley llama acoso laboral.",
+   "texto": "La Ley 1010 de 2006 define el acoso laboral y prevé un procedimiento interno en la empresa, una queja ante el inspector de trabajo, la personería o la Defensoría, que pueden ordenar medidas preventivas, y la acción ante el juez.",
+   "lo_que_puedes_solicitar": "solicitar medidas preventivas y correctivas frente a la conducta que describes",
+   "norma": "Ley 1010 de 2006 arts. 9 y 12",
+   "norma_fuente": "Función Pública 18843",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "LAB02_P1",
+   "texto": "¿Trabajas para una entidad pública (eres servidor público)?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "LAB02_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "LAB02_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "LAB02_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "LAB02_V1",
+    "nombre": "Queja interna, inspector y juez",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CCV",
+      "alternativa": false,
+      "nombre_ciudadano": "Comité de convivencia laboral de tu empresa",
+      "que_haces": "Pon una queja escrita ante el comité",
+      "por_que_aqui": "la ley pide a las empresas un procedimiento interno para el acoso laboral",
+      "para_que": "que se revise la situación y se busquen correctivos",
+      "norma": "Ley 1010 de 2006 art. 9",
+      "norma_fuente": "Función Pública 18843",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "ITR",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de trabajo (Ministerio del Trabajo)",
+      "que_haces": "Pon la queja con pruebas ante el inspector",
+      "por_que_aqui": "la ley permite al inspector de trabajo ordenar medidas preventivas por acoso laboral",
+      "para_que": "solicitar medidas preventivas para que la conducta cese",
+      "norma": "Ley 1010 de 2006 art. 9",
+      "norma_fuente": "Función Pública 18843",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pon la queja con pruebas en la personería",
+      "por_que_aqui": "la ley también le permite al personero recibir la queja y ordenar medidas preventivas",
+      "para_que": "solicitar medidas preventivas sin costo",
+      "norma": "Ley 1010 de 2006 art. 9",
+      "norma_fuente": "Función Pública 18843",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pon la queja con pruebas en la Defensoría",
+      "por_que_aqui": "la ley incluye a la Defensoría entre quienes reciben quejas por acoso laboral",
+      "para_que": "solicitar medidas preventivas y orientación",
+      "norma": "Ley 1010 de 2006 art. 9",
+      "norma_fuente": "Función Pública 18843",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la acción por acoso laboral",
+      "por_que_aqui": "el juez laboral conoce las acciones por acoso laboral entre particulares",
+      "para_que": "que un juez decida y adopte las medidas que la ley prevé",
+      "norma": "Ley 1010 de 2006 art. 12; Ley 2452 de 2025 art. 39",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "relato corto de los hechos con fechas",
+      "pruebas (correos, mensajes, audios, documentos, nombres de testigos)",
+      "copia de la queja radicada si ya la hiciste",
+      "contrato o prueba de que trabajas o trabajaste ahí"
+     ],
+     "ten_en_cuenta": [
+      "La queja necesita alguna prueba sumaria de los hechos (Ley 1010 art. 9).",
+      "Las acciones por acoso laboral caducan en 3 años desde el hecho (Ley 1010 art. 18, mod. Ley 2209 de 2022).",
+      "Si te despiden dentro de los 6 meses siguientes a tu queja, ese despido no produce efectos si la autoridad comprueba los hechos (Ley 1010 art. 11)."
+     ],
+     "si_no_te_resuelven": "Si la conducta sigue, puedes acudir al juez laboral; la queja ante el comité o el inspector no necesita abogado."
+    }
+   },
+   {
+    "id": "LAB02_V2",
+    "nombre": "Vía disciplinaria (servidor público)",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CCV",
+      "alternativa": false,
+      "nombre_ciudadano": "Comité de convivencia laboral de tu entidad",
+      "que_haces": "Pon una queja escrita ante el comité",
+      "por_que_aqui": "la ley pide a las entidades un procedimiento interno para el acoso laboral",
+      "para_que": "que se revise la situación y se busquen correctivos",
+      "norma": "Ley 1010 de 2006 art. 9",
+      "norma_fuente": "Función Pública 18843",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PRO",
+      "alternativa": false,
+      "nombre_ciudadano": "Procuraduría",
+      "que_haces": "Pon una queja disciplinaria",
+      "por_que_aqui": "si eres servidor público, el acoso laboral se tramita por la vía disciplinaria",
+      "para_que": "solicitar que se investigue disciplinariamente la conducta",
+      "norma": "Ley 1010 de 2006 art. 12",
+      "norma_fuente": "Función Pública 18843",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pon la queja disciplinaria en la personería",
+      "por_que_aqui": "la personería también recibe quejas disciplinarias contra servidores públicos",
+      "para_que": "solicitar que se investigue la conducta",
+      "norma": "Ley 1010 de 2006 art. 12",
+      "norma_fuente": "Función Pública 18843",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "relato corto de los hechos con fechas",
+      "pruebas (correos, mensajes, audios, nombres de testigos)",
+      "acto de nombramiento o prueba de tu vínculo con la entidad"
+     ],
+     "ten_en_cuenta": [
+      "Si eres servidor público la queja va por la vía disciplinaria, no al juez laboral (Ley 1010 art. 12).",
+      "Las acciones por acoso laboral caducan en 3 años desde el hecho (Ley 1010 art. 18)."
+     ],
+     "si_no_te_resuelven": "Si no hay respuesta, pide acompañamiento en la Defensoría del Pueblo o en un consultorio jurídico."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Hay agresión física o sexual: PEN03 (regla N-LAB-R04)",
+   "Trato por color, origen, orientación o discapacidad: también CON01"
+  ],
+  "enfoques": [
+   "MUJ",
+   "LGB",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv LAB02",
+   "Función Pública 18843",
+   "SIDN N70612"
+  ]
+ },
+ {
+  "id": "LAB03",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Contrato y afiliación del trabajador",
+  "frase_ciudadana": "Trabajo sin contrato y no me afilian a salud ni pensión",
+  "senales": [
+   "trabajo sin contrato",
+   "no me afilian a salud",
+   "no me pagan pensión",
+   "no me pagan horas extra",
+   "me tienen sin seguridad social",
+   "trabajo los domingos y no me los pagan",
+   "me pagan menos del mínimo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB01",
+    "si": "ya terminó el trabajo y lo que reclama es la liquidación"
+   },
+   {
+    "id": "SSO02",
+    "si": "no tiene EPS pero no trabaja con un empleador"
+   },
+   {
+    "id": "LAB04",
+    "si": "tuvo un accidente en el trabajo sin ARL"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el contrato de trabajo y la afiliación a seguridad social.",
+   "texto": "El Código Sustantivo del Trabajo regula el contrato, la jornada y el pago de horas extra, y la Ley 100 de 1993 prevé la afiliación del trabajador a salud y pensión. Se puede conciliar ante el inspector o acudir al juez laboral.",
+   "lo_que_puedes_solicitar": "solicitar contrato, afiliación o el pago de horas extra que reclamas",
+   "norma": "Código Sustantivo del Trabajo; Ley 2452 de 2025 art. 19",
+   "norma_fuente": "Función Pública 199983; SIDN N70612",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "LAB03_V1",
+    "nombre": "Reclamar contrato y afiliación",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu empleador",
+      "que_haces": "Pide por escrito contrato, afiliación o pago",
+      "por_que_aqui": "un reclamo escrito al empleador interrumpe una sola vez el plazo de prescripción",
+      "para_que": "dejar constancia de lo que pides y proteger el plazo",
+      "norma": "Ley 2452 de 2025 art. 319; CST art. 489",
+      "norma_fuente": "SIDN N70612; Función Pública 199983",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "ITR",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de trabajo (Ministerio del Trabajo)",
+      "que_haces": "Pide una conciliación con tu empleador",
+      "por_que_aqui": "el inspector puede citar a tu empleador a una conciliación gratuita y voluntaria",
+      "para_que": "buscar un acuerdo de pago sin ir a juicio",
+      "norma": "Ley 2452 de 2025 art. 19; Ley 2220 de 2022 art. 67 par. 1",
+      "norma_fuente": "SIDN N70612; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CC",
+      "alternativa": true,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación laboral",
+      "por_que_aqui": "los centros de conciliación también tramitan conciliaciones laborales voluntarias",
+      "para_que": "firmar un acuerdo con tu empleador ante un conciliador",
+      "norma": "Ley 2220 de 2022 art. 67 par. 1",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría gratis sobre tu caso",
+      "por_que_aqui": "los consultorios asesoran gratis y llevan procesos laborales de hasta 20 salarios mínimos",
+      "para_que": "saber qué reclamar y cómo preparar la demanda",
+      "norma": "Ley 2113 de 2021 art. 9 num. 3",
+      "norma_fuente": "taxonomia_submaterias.csv LAB01 req_norma_requisito",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la demanda laboral",
+      "por_que_aqui": "el juez laboral decide los reclamos entre trabajador y empleador",
+      "para_que": "que un juez decida sobre lo que reclamas",
+      "norma": "Ley 2452 de 2025 arts. 13, 39 y 61",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "pruebas de que trabajas o trabajaste (mensajes, horarios, desprendibles, testigos)",
+      "contrato si lo hay",
+      "certificado que muestre que no te afiliaron (si lo tienes)",
+      "reclamo escrito con fecha"
+     ],
+     "ten_en_cuenta": [
+      "La conciliación es voluntaria: no es requisito para demandar (Ley 2452 de 2025 art. 19).",
+      "Plazo general: 3 años desde que cada pago se hizo exigible; un reclamo escrito al empleador lo interrumpe una sola vez.",
+      "Puedes consultar en línea si estás afiliado a salud o pensión y llevar ese certificado."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, puedes demandar ante el juez laboral; si no puedes pagar abogado, pide amparo de pobreza y el juez te nombra uno."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Ya hay un proceso o un abogado: N-LAB-R06"
+  ],
+  "enfoques": [
+   "MIG"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv LAB03",
+   "SIDN N70612",
+   "Función Pública 199983",
+   "Ley 100 de 1993 citada en texto como contexto de la taxonomía (norma_base), no leída: por eso la norma de la explicación es CST y Ley 2452"
+  ]
+ },
+ {
+  "id": "LAB04",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Accidente o enfermedad de trabajo",
+  "frase_ciudadana": "Me accidenté trabajando y la ARL no me responde",
+  "senales": [
+   "me accidenté trabajando",
+   "la ARL no me responde",
+   "me enfermé por el trabajo",
+   "me caí en la obra",
+   "la ARL dice que no es laboral",
+   "no estoy de acuerdo con la calificación de origen"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO05",
+    "si": "lo único que discute es el porcentaje de pérdida de capacidad, no el accidente"
+   },
+   {
+    "id": "SSO04",
+    "si": "solo le falta el pago de la incapacidad"
+   },
+   {
+    "id": "PEN07",
+    "si": "fue un accidente de tránsito fuera del trabajo con heridos"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "el accidente acaba de pasar y hay heridos"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con lo que la ley llama riesgos laborales.",
+   "texto": "El sistema de riesgos laborales prevé que la ARL atienda y pague las prestaciones por accidente o enfermedad de origen laboral. Si no estás de acuerdo con la calificación de origen, la ley da 10 días para decirlo por escrito.",
+   "lo_que_puedes_solicitar": "solicitar atención, prestaciones o la revisión de la calificación de origen",
+   "norma": "Decreto Ley 019 de 2012 art. 142; Ley 2452 de 2025 art. 317",
+   "norma_fuente": "Función Pública 45322; SIDN N70612",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "LAB04_P1",
+   "texto": "¿Ya te calificaron el origen o el porcentaje y no estás de acuerdo?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "LAB04_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "LAB04_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "LAB04_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "LAB04_V1",
+    "nombre": "Reclamar a la ARL",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ARL",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu ARL",
+      "que_haces": "Reclama por escrito las prestaciones del accidente",
+      "por_que_aqui": "la ARL atiende y paga las prestaciones por accidente o enfermedad laboral",
+      "para_que": "solicitar atención, incapacidades o la calificación del origen",
+      "norma": "Ley 1562 de 2012; Decreto 1072 de 2015",
+      "norma_fuente": "taxonomia_submaterias.csv LAB04 norma_base",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "ITR",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de trabajo (Ministerio del Trabajo)",
+      "que_haces": "Pide orientación y conciliación",
+      "por_que_aqui": "el inspector puede citar a tu empleador a una conciliación gratuita y voluntaria",
+      "para_que": "buscar un acuerdo de pago sin ir a juicio",
+      "norma": "Ley 2452 de 2025 art. 19; Ley 2220 de 2022 art. 67 par. 1",
+      "norma_fuente": "SIDN N70612; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría gratis sobre tu caso",
+      "por_que_aqui": "los consultorios asesoran gratis y llevan procesos laborales de hasta 20 salarios mínimos",
+      "para_que": "saber qué reclamar y cómo preparar la demanda",
+      "norma": "Ley 2113 de 2021 art. 9 num. 3",
+      "norma_fuente": "taxonomia_submaterias.csv LAB01 req_norma_requisito",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la demanda laboral",
+      "por_que_aqui": "el juez laboral decide los reclamos entre trabajador y empleador",
+      "para_que": "que un juez decida sobre las prestaciones reclamadas",
+      "norma": "Ley 2452 de 2025 arts. 19 y 317",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "vigilancia": [
+     "SFC"
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "reporte del accidente (FURAT) o pruebas de cómo pasó",
+      "historia clínica",
+      "incapacidades",
+      "copia del reclamo a la ARL"
+     ],
+     "ten_en_cuenta": [
+      "Si te califican el origen o el porcentaje y no estás de acuerdo, dilo por escrito dentro de los 10 días siguientes.",
+      "Prestaciones ante el juez laboral: 3 años (Ley 2452 de 2025 art. 317).",
+      "La ARL es vigilada por la Superintendencia Financiera."
+     ],
+     "si_no_te_resuelven": "Si la ARL no responde, puedes demandar ante el juez laboral; si hay urgencia en la atención en salud, tutela (CON02)."
+    }
+   },
+   {
+    "id": "LAB04_V2",
+    "nombre": "Discutir la calificación",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ARL",
+      "alternativa": false,
+      "nombre_ciudadano": "La ARL, EPS o fondo que te calificó",
+      "que_haces": "Di por escrito que no estás de acuerdo",
+      "por_que_aqui": "la ley da 10 días desde la notificación para mostrar inconformidad",
+      "para_que": "que tu caso pase a la junta regional de calificación",
+      "norma": "Decreto Ley 019 de 2012 art. 142",
+      "norma_fuente": "Función Pública 45322",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCI",
+      "alternativa": false,
+      "nombre_ciudadano": "Junta regional de calificación de invalidez",
+      "que_haces": "Sigue tu caso y apela si no estás de acuerdo",
+      "por_que_aqui": "la junta regional revisa la calificación y su dictamen se apela ante la nacional",
+      "para_que": "solicitar una nueva revisión del origen o del porcentaje",
+      "norma": "Decreto Ley 019 de 2012 art. 142; Decreto 1352 de 2013 art. 43",
+      "norma_fuente": "Función Pública 45322; Función Pública 68355",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría gratis sobre tu caso",
+      "por_que_aqui": "los consultorios asesoran gratis y llevan procesos laborales de hasta 20 salarios mínimos",
+      "para_que": "saber qué reclamar y cómo preparar la demanda",
+      "norma": "Ley 2113 de 2021 art. 9 num. 3",
+      "norma_fuente": "taxonomia_submaterias.csv LAB01 req_norma_requisito",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Demanda el dictamen ante el juez laboral",
+      "por_que_aqui": "contra lo que decidan las juntas proceden acciones ante el juez",
+      "para_que": "que un juez revise el dictamen de la junta",
+      "norma": "Decreto Ley 019 de 2012 art. 142",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "dictamen de calificación con su notificación",
+      "historia clínica",
+      "escrito de inconformidad radicado"
+     ],
+     "ten_en_cuenta": [
+      "10 días desde la notificación para decir que no estás de acuerdo; si los dejas pasar, la calificación queda en firme.",
+      "Contra el dictamen de la junta regional: 10 días para apelar; si apelas como trabajador no pagas honorarios (Decreto 1352 de 2013 art. 43).",
+      "No esperes a que la entidad envíe tu caso por su cuenta: presenta siempre tu inconformidad por escrito."
+     ],
+     "si_no_te_resuelven": "Si la junta nacional decide en tu contra, puedes acudir al juez laboral con asesoría."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Incapacidad larga o pérdida de capacidad: LAB04_V2 con asesoría",
+   "Accidente reciente con heridos: 123 primero (N-LAB-R05)"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv LAB04 (estado nueva, verificar_con_abogada sí)",
+   "Función Pública 45322",
+   "Función Pública 68355",
+   "SIDN N70612",
+   "Ley 1562 de 2012 y Decreto 1072 de 2015 no leídos: norma_verificada false"
+  ]
+ },
+ {
+  "id": "LAB05",
+  "tipo": "normal",
+  "rama": "LAB",
+  "nombre": "Estabilidad reforzada",
+  "frase_ciudadana": "Me echaron estando embarazada",
+  "senales": [
+   "me echaron embarazada",
+   "me echaron por estar enferma",
+   "me despidieron estando incapacitado",
+   "me echaron por estar en el sindicato",
+   "me sacaron cuando iba a pensionarme",
+   "me echaron por mi discapacidad"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB01",
+    "si": "no había embarazo, enfermedad, discapacidad ni fuero y solo reclama la liquidación"
+   },
+   {
+    "id": "LAB02",
+    "si": "sigue trabajando y lo que hay es maltrato"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en lo que la ley llama estabilidad laboral reforzada.",
+   "texto": "La ley protege a ciertas personas frente al despido, como trabajadoras embarazadas o en lactancia y personas con discapacidad o problemas de salud: su despido requiere autorización previa. Se puede pedir el reintegro ante el juez laboral.",
+   "lo_que_puedes_solicitar": "solicitar el reintegro o la protección que la ley prevé",
+   "norma": "CST arts. 239 a 241; Ley 361 de 1997 art. 26; Ley 2452 de 2025 art. 300",
+   "norma_fuente": "Función Pública 199983; Función Pública 343; SIDN N70612",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "LAB05_P1",
+   "texto": "¿Quedaste sin atención en salud o sin ingresos para lo básico?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "LAB05_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "LAB05_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "LAB05_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "LAB05_V1",
+    "nombre": "Pedir el reintegro",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ITR",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de trabajo (Ministerio del Trabajo)",
+      "que_haces": "Pregunta si hubo autorización y pide conciliar",
+      "por_que_aqui": "el despido de trabajadoras embarazadas o personas con discapacidad requiere autorización previa del inspector",
+      "para_que": "aclarar si hubo autorización y buscar un acuerdo",
+      "norma": "CST arts. 239 y 240; Ley 361 de 1997 art. 26",
+      "norma_fuente": "Función Pública 199983; Función Pública 343",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría gratis sobre tu caso",
+      "por_que_aqui": "los consultorios asesoran gratis y llevan procesos laborales de hasta 20 salarios mínimos",
+      "para_que": "saber qué reclamar y cómo preparar la demanda",
+      "norma": "Ley 2113 de 2021 art. 9 num. 3",
+      "norma_fuente": "taxonomia_submaterias.csv LAB01 req_norma_requisito",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide orientación gratis sobre tu caso",
+      "por_que_aqui": "la Defensoría es una de las ayudas gratuitas para estos casos",
+      "para_que": "recibir orientación antes de demandar",
+      "norma": "Ley 2452 de 2025 art. 300",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la demanda de fuero para pedir reintegro",
+      "por_que_aqui": "el proceso especial de fuero ante el juez laboral resuelve los pedidos de reintegro",
+      "para_que": "que un juez decida sobre tu reintegro",
+      "norma": "Ley 2452 de 2025 arts. 298 y 300",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "carta de despido o terminación",
+      "prueba del embarazo, la enfermedad, la discapacidad o el fuero",
+      "prueba de que el empleador lo sabía (correos, mensajes)",
+      "contrato"
+     ],
+     "ten_en_cuenta": [
+      "Reintegro por embarazo, discapacidad, salud, prepensión o acoso: 2 años desde que terminó el contrato (Ley 2452 de 2025 art. 300). Fuero sindical: 1 año (art. 298).",
+      "El despido por embarazo o lactancia necesita autorización previa del inspector de trabajo (CST arts. 239 y 240).",
+      "El despido por discapacidad necesita autorización de la oficina de trabajo (Ley 361 de 1997 art. 26).",
+      "Si solo pides indemnización y no reintegro, va por el proceso ordinario (3 años)."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, demanda de fuero ante el juez laboral; si la situación se vuelve urgente, tutela (LAB05_V2)."
+    }
+   },
+   {
+    "id": "LAB05_V2",
+    "nombre": "Tutela como medio transitorio",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal (tutela)",
+      "que_haces": "Presenta una tutela",
+      "por_que_aqui": "la tutela procede como medio transitorio para evitar un perjuicio irremediable",
+      "para_que": "solicitar protección inmediata mientras se decide el caso",
+      "norma": "Decreto 2591 de 1991 arts. 6 y 8",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide ayuda para redactar la tutela",
+      "por_que_aqui": "el personero puede ayudarte a presentar la tutela",
+      "para_que": "presentar la tutela sin abogado",
+      "norma": "Decreto 2591 de 1991 arts. 10 y 14",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la demanda de fuero dentro de 4 meses",
+      "por_que_aqui": "si la tutela se concede como transitoria, la demanda debe presentarse dentro de 4 meses",
+      "para_que": "que el juez laboral decida de fondo el reintegro",
+      "norma": "Decreto 2591 de 1991 art. 8; Ley 2452 de 2025 art. 300",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "carta de despido o terminación",
+      "prueba del embarazo, la enfermedad, la discapacidad o el fuero",
+      "prueba de que el empleador lo sabía (correos, mensajes)",
+      "contrato"
+     ],
+     "ten_en_cuenta": [
+      "Reintegro por embarazo, discapacidad, salud, prepensión o acoso: 2 años desde que terminó el contrato (Ley 2452 de 2025 art. 300). Fuero sindical: 1 año (art. 298).",
+      "La tutela no necesita abogado (Decreto 2591 art. 14).",
+      "Si te dan la tutela como transitoria, la demanda ordinaria va dentro de 4 meses desde el fallo (Decreto 2591 art. 8)."
+     ],
+     "si_no_te_resuelven": "Si niegan la tutela, puedes impugnarla dentro de 3 días y seguir con la demanda de fuero."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Siempre conviene asesoría: consultorio jurídico (remitir_a_persona true)",
+   "Sin salud ni ingresos: tutela (LAB05_V2)"
+  ],
+  "enfoques": [
+   "MUJ",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv LAB05 (estado nueva, verificar_con_abogada sí)",
+   "Función Pública 199983",
+   "Función Pública 343",
+   "SIDN N70612",
+   "Función Pública 5304"
+  ]
+ },
+ {
+  "id": "SSO01",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Servicios de salud negados o demorados",
+  "frase_ciudadana": "La EPS no me autoriza un medicamento",
+  "senales": [
+   "la EPS no me autoriza",
+   "no me dan la cita",
+   "no hay agenda",
+   "me niegan la cirugía",
+   "no me entregan el medicamento",
+   "la EPS no autoriza el traslado",
+   "no me dan las terapias"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO02",
+    "si": "no tiene EPS o lo desafiliaron"
+   },
+   {
+    "id": "SSO06",
+    "si": "lo que hubo fue un error en la atención y quiere reclamar"
+   },
+   {
+    "id": "SSO04",
+    "si": "lo que no le pagan es una incapacidad"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "hay riesgo para la vida en este momento: urgencias y tutela de inmediato"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el acceso a servicios de salud.",
+   "texto": "La ley prevé que la Superintendencia de Salud decida como juez cuando una EPS niega un servicio del plan de beneficios. Si hay riesgo para la vida o la salud, la tutela protege el derecho de forma inmediata.",
+   "lo_que_puedes_solicitar": "solicitar que se autorice y preste el servicio de salud ordenado",
+   "norma": "Ley 1122 de 2007 art. 41 (mod. Ley 1949 de 2019 art. 6); Decreto 2591 de 1991",
+   "norma_fuente": "Función Pública 90185; Función Pública 5304",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "SSO01_P1",
+   "texto": "¿Hay riesgo para la vida o la salud si esperas?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "SSO01_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "SSO01_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "SSO01_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "SSO01_V1",
+    "nombre": "Petición y Supersalud",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EPS",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu EPS",
+      "que_haces": "Pide por escrito el servicio negado",
+      "por_que_aqui": "la petición escrita deja constancia y la EPS debe responder en 15 días hábiles",
+      "para_que": "tener la respuesta o negación por escrito",
+      "norma": "Ley 1755 de 2015 art. 14",
+      "norma_fuente": "Función Pública 41249",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SNS",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia Nacional de Salud",
+      "que_haces": "Presenta la demanda ante la Supersalud",
+      "por_que_aqui": "la Supersalud decide como juez cuando la EPS niega servicios del plan de beneficios",
+      "para_que": "que se ordene a la EPS prestar el servicio",
+      "norma": "Ley 1122 de 2007 art. 41 (mod. Ley 1949 de 2019 art. 6)",
+      "norma_fuente": "Función Pública 90185",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide ayuda con tu reclamo",
+      "por_que_aqui": "la personería orienta gratis y puede presentar tutelas por ti",
+      "para_que": "recibir ayuda para reclamar sin abogado",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal (tutela)",
+      "que_haces": "Presenta una tutela si no te resuelven",
+      "por_que_aqui": "la tutela protege derechos fundamentales cuando la otra vía no es eficaz",
+      "para_que": "solicitar que el juez ordene el servicio",
+      "norma": "Decreto 2591 de 1991 arts. 6 y 8",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "orden o fórmula médica",
+      "negación o respuesta de la EPS (o radicado de tu petición)",
+      "historia clínica o resumen si lo tienes"
+     ],
+     "ten_en_cuenta": [
+      "La demanda ante la Supersalud no necesita abogado y se presenta sin formalidades.",
+      "La Supersalud decide en 20 días cuando la EPS niega un servicio que pone en riesgo tu salud; su decisión se apela en 3 días.",
+      "No hay un plazo fijo en la ley para presentar la demanda ante la Supersalud."
+     ],
+     "si_no_te_resuelven": "Si no te resuelven, puedes presentar una tutela; la personería y la Defensoría ayudan gratis."
+    }
+   },
+   {
+    "id": "SSO01_V2",
+    "nombre": "Tutela inmediata",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal (tutela)",
+      "que_haces": "Presenta una tutela hoy mismo",
+      "por_que_aqui": "la tutela procede aunque exista otra vía cuando hay riesgo para la vida o la salud",
+      "para_que": "solicitar que el juez ordene el servicio de forma inmediata",
+      "norma": "Decreto 2591 de 1991 arts. 6, 8 y 14",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide que te ayuden a presentar la tutela",
+      "por_que_aqui": "el personero puede presentar o ayudarte a presentar la tutela",
+      "para_que": "presentar la tutela rápido y sin abogado",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide que te ayuden a presentar la tutela",
+      "por_que_aqui": "el defensor del pueblo puede presentar la tutela por ti",
+      "para_que": "presentar la tutela rápido y sin abogado",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "orden o fórmula médica",
+      "negación o respuesta de la EPS (o radicado de tu petición)",
+      "historia clínica o resumen si lo tienes"
+     ],
+     "ten_en_cuenta": [
+      "La tutela no necesita abogado y en urgencia puede ser verbal (Decreto 2591 arts. 10 y 14).",
+      "El juez falla en 10 días; el fallo se impugna dentro de 3 días."
+     ],
+     "si_no_te_resuelven": "Si niegan la tutela, impúgnala dentro de 3 días; también puedes acudir a la Supersalud."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Riesgo para la vida: tutela de inmediato (SSO01_V2) y 123 si es emergencia (N-SSO-R01)"
+  ],
+  "enfoques": [
+   "NNA",
+   "MAY",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv SSO01",
+   "Función Pública 90185",
+   "Función Pública 5304",
+   "Función Pública 41249"
+  ]
+ },
+ {
+  "id": "SSO02",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Afiliación y Sisbén",
+  "frase_ciudadana": "Me desafiliaron de la EPS y no sé qué hacer",
+  "senales": [
+   "no tengo EPS",
+   "me desafiliaron",
+   "me sacaron del Sisbén",
+   "el puntaje del Sisbén está mal",
+   "me aparece en otra EPS",
+   "no me quieren afiliar",
+   "me bajaron de grupo en el Sisbén"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO01",
+    "si": "sí tiene EPS pero le niegan un servicio"
+   },
+   {
+    "id": "LAB03",
+    "si": "el empleador no lo afilia"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la afiliación a salud o la clasificación del Sisbén.",
+   "texto": "La ley prevé que todos los residentes estén afiliados al sistema de salud. La afiliación de quien no tiene EPS la gestiona la secretaría de salud, y la revisión de la encuesta del Sisbén se pide a la oficina del Sisbén.",
+   "lo_que_puedes_solicitar": "solicitar tu afiliación a una EPS o la revisión de tu encuesta Sisbén",
+   "norma": "Ley 100 de 1993; Ley 1438 de 2011; Ley 1755 de 2015 art. 14",
+   "norma_fuente": "Función Pública 41355; Función Pública 41249",
+   "norma_verificada": false
+  },
+  "pregunta": {
+   "id": "SSO02_P1",
+   "texto": "¿Tu problema es el puntaje o la encuesta del Sisbén?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí, el Sisbén",
+     "variante": "SSO02_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No, la afiliación a la EPS",
+     "variante": "SSO02_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "SSO02_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "SSO02_V1",
+    "nombre": "Lograr la afiliación",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "SSM",
+      "alternativa": false,
+      "nombre_ciudadano": "Secretaría de salud de tu municipio",
+      "que_haces": "Pide por escrito que te afilien a una EPS",
+      "por_que_aqui": "la secretaría de salud gestiona la afiliación de quien no tiene EPS",
+      "para_que": "quedar afiliado y recibir atención",
+      "norma": "Ley 100 de 1993; Ley 1438 de 2011",
+      "norma_fuente": "Función Pública 41355",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide acompañamiento si no te responden",
+      "por_que_aqui": "la personería orienta gratis y puede presentar tutelas por ti",
+      "para_que": "recibir ayuda para exigir la respuesta",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide acompañamiento si no te responden",
+      "por_que_aqui": "la Defensoría puede presentar tutelas por ti",
+      "para_que": "recibir ayuda para exigir la respuesta",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal (tutela)",
+      "que_haces": "Presenta una tutela si te dejan sin atención",
+      "por_que_aqui": "la tutela protege derechos fundamentales cuando no hay otro medio eficaz",
+      "para_que": "solicitar que se ordene tu afiliación o atención",
+      "norma": "Decreto 2591 de 1991 arts. 6 y 8",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "vigilancia": [
+     "SNS"
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula (o registro civil del menor)",
+      "petición radicada y respuesta",
+      "certificado de afiliación o desafiliación si lo tienes"
+     ],
+     "ten_en_cuenta": [
+      "La entidad tiene 15 días hábiles para responder la petición (Ley 1755 de 2015 art. 14).",
+      "La Supersalud solo decide como juez en multiafiliación y libre elección de EPS (Ley 1122 art. 41).",
+      "Si nunca le pediste a la entidad lo que necesitas, el juez puede negar la tutela: pide primero por escrito, salvo urgencia."
+     ],
+     "si_no_te_resuelven": "Si te dejaron sin atención y hay urgencia, ve directo a la tutela."
+    }
+   },
+   {
+    "id": "SSO02_V2",
+    "nombre": "Revisar la encuesta del Sisbén",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "SIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Oficina del Sisbén de tu municipio",
+      "que_haces": "Pide por escrito la revisión de tu encuesta",
+      "por_que_aqui": "la oficina del Sisbén administra la encuesta y debe responder tu petición en 15 días hábiles",
+      "para_que": "solicitar que revisen tu encuesta o tu clasificación",
+      "norma": "Ley 1755 de 2015 art. 14",
+      "norma_fuente": "Función Pública 41249",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide acompañamiento si no te responden",
+      "por_que_aqui": "la personería orienta gratis en trámites ante la alcaldía",
+      "para_que": "recibir ayuda para exigir la respuesta",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal (tutela)",
+      "que_haces": "Presenta una tutela si no te responden",
+      "por_que_aqui": "la tutela protege el derecho de petición y otros derechos fundamentales",
+      "para_que": "solicitar que se ordene responder tu petición",
+      "norma": "Decreto 2591 de 1991 arts. 6 y 8",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "certificado del Sisbén o pantallazo de la consulta",
+      "petición radicada y respuesta"
+     ],
+     "ten_en_cuenta": [
+      "Las reglas propias del Sisbén para revisar el puntaje no están confirmadas: confírmalas con la oficina o con un consultorio jurídico.",
+      "La oficina tiene 15 días hábiles para responder (Ley 1755 de 2015 art. 14)."
+     ],
+     "si_no_te_resuelven": "Si no te responden en 15 días hábiles, puedes presentar una tutela por derecho de petición."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Sin atención y con urgencia: tutela directa (N-SSO-R01)"
+  ],
+  "enfoques": [
+   "NNA",
+   "MIG",
+   "VCA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv SSO02 (estado propuesta, verificar_con_abogada sí)",
+   "Función Pública 41249",
+   "Función Pública 5304",
+   "Función Pública 41355 (Ley 1438 de 2011: solo se consultó la ficha, no el artículo): norma_verificada false",
+   "falta_codigo: no hay código para la EPS receptora en la afiliación de oficio; se usa SSM"
+  ]
+ },
+ {
+  "id": "SSO03",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Pensión",
+  "frase_ciudadana": "Me negaron la pensión y Colpensiones no responde",
+  "senales": [
+   "me negaron la pensión",
+   "Colpensiones no responde",
+   "pensión de sobreviviente",
+   "me faltan semanas",
+   "el fondo no me contesta",
+   "no me reconocen la pensión de mi esposo",
+   "quiero pensionarme y no sé cómo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO05",
+    "si": "lo que discute es el porcentaje de invalidez"
+   },
+   {
+    "id": "LAB03",
+    "si": "el problema es que el empleador no cotizó y sigue trabajando ahí"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el reconocimiento de una pensión.",
+   "texto": "Quien reconoce la pensión es Colpensiones o el fondo privado. La ley prevé presentarles primero una petición o reclamación escrita y, si la niegan, acudir al juez laboral, sin conciliación obligatoria.",
+   "lo_que_puedes_solicitar": "solicitar el reconocimiento y pago de la pensión",
+   "norma": "Ley 2452 de 2025 arts. 11 y 19; Ley 1755 de 2015 art. 14",
+   "norma_fuente": "SIDN N70612; Función Pública 41249",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "SSO03_P1",
+   "texto": "¿Tu pensión es con Colpensiones o con un fondo privado?",
+   "opciones": [
+    {
+     "valor": "colpensiones",
+     "etiqueta": "Colpensiones",
+     "variante": "SSO03_V1"
+    },
+    {
+     "valor": "fondo_privado",
+     "etiqueta": "Fondo privado",
+     "variante": "SSO03_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "SSO03_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "SSO03_V1",
+    "nombre": "Reclamar a Colpensiones",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "COLP",
+      "alternativa": false,
+      "nombre_ciudadano": "Colpensiones",
+      "que_haces": "Presenta la reclamación escrita de tu pensión",
+      "por_que_aqui": "Colpensiones reconoce la pensión y con una entidad pública se reclama antes de demandar",
+      "para_que": "obtener una respuesta o la constancia de que no respondió en un mes",
+      "norma": "Ley 2452 de 2025 art. 11",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría gratis sobre tu caso",
+      "por_que_aqui": "los consultorios asesoran gratis y llevan procesos laborales de hasta 20 salarios mínimos",
+      "para_que": "saber qué reclamar y cómo preparar la demanda",
+      "norma": "Ley 2113 de 2021 art. 9 num. 3",
+      "norma_fuente": "taxonomia_submaterias.csv LAB01 req_norma_requisito",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide orientación gratis sobre tu pensión",
+      "por_que_aqui": "la personería es una de las ayudas gratuitas para reclamos de pensión",
+      "para_que": "recibir orientación sobre los pasos",
+      "norma": "Ley 2452 de 2025 art. 11",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la demanda de pensión",
+      "por_que_aqui": "contra entidades de seguridad social decide el juez laboral",
+      "para_que": "que un juez decida sobre el reconocimiento de tu pensión",
+      "norma": "Ley 2452 de 2025 arts. 12 y 39",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "historia laboral o reporte de semanas",
+      "resolución que niega o petición radicada",
+      "registro civil de defunción y prueba de parentesco o convivencia si es pensión de sobreviviente",
+      "dictamen de invalidez si es pensión de invalidez"
+     ],
+     "ten_en_cuenta": [
+      "La reclamación se agota con la respuesta o al mes sin respuesta, y no es causal de inadmisión (Ley 2452 art. 11).",
+      "Las mesadas prescriben en 3 años; un reclamo escrito interrumpe el plazo una vez.",
+      "Para recurrir la resolución de Colpensiones: 10 días desde la notificación (CPACA art. 76)."
+     ],
+     "si_no_te_resuelven": "Si la niegan, puedes demandar ante el juez laboral; conviene asesoría del consultorio jurídico."
+    }
+   },
+   {
+    "id": "SSO03_V2",
+    "nombre": "Reclamar al fondo privado",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "COLP",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu fondo privado de pensiones",
+      "que_haces": "Pide por escrito el reconocimiento de tu pensión",
+      "por_que_aqui": "el fondo privado reconoce la pensión y debe responder en 15 días hábiles",
+      "para_que": "obtener una respuesta escrita del fondo",
+      "norma": "Ley 1755 de 2015 art. 14",
+      "norma_fuente": "Función Pública 41249",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SFC",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensor del consumidor financiero o Superfinanciera",
+      "que_haces": "Pon una queja si el fondo no responde",
+      "por_que_aqui": "los fondos privados de pensiones son vigilados por la Superintendencia Financiera",
+      "para_que": "que se revise la atención del fondo",
+      "norma": "Ley 100 de 1993",
+      "norma_fuente": "taxonomia_submaterias.csv SSO03 nota",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría gratis sobre tu caso",
+      "por_que_aqui": "los consultorios asesoran gratis y llevan procesos laborales de hasta 20 salarios mínimos",
+      "para_que": "saber qué reclamar y cómo preparar la demanda",
+      "norma": "Ley 2113 de 2021 art. 9 num. 3",
+      "norma_fuente": "taxonomia_submaterias.csv LAB01 req_norma_requisito",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la demanda de pensión",
+      "por_que_aqui": "contra entidades de seguridad social decide el juez laboral",
+      "para_que": "que un juez decida sobre el reconocimiento de tu pensión",
+      "norma": "Ley 2452 de 2025 arts. 12 y 39",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "vigilancia": [
+     "SFC"
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "historia laboral o reporte de semanas",
+      "resolución que niega o petición radicada",
+      "registro civil de defunción y prueba de parentesco o convivencia si es pensión de sobreviviente",
+      "dictamen de invalidez si es pensión de invalidez"
+     ],
+     "ten_en_cuenta": [
+      "El fondo tiene 15 días hábiles para responder (Ley 1755 de 2015 art. 14).",
+      "El paso ante el defensor del consumidor financiero no está confirmado como requisito: confírmalo con un consultorio jurídico.",
+      "No hay conciliación obligatoria (Ley 2452 art. 19)."
+     ],
+     "si_no_te_resuelven": "Si el fondo niega la pensión, puedes demandar ante el juez laboral."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Siempre conviene asesoría: consultorio jurídico (remitir_a_persona true)"
+  ],
+  "enfoques": [
+   "MAY",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv SSO03 (estado nueva, verificar_con_abogada sí)",
+   "SIDN N70612",
+   "Función Pública 41249",
+   "COLP agrupa Colpensiones y fondos privados en un solo código"
+  ]
+ },
+ {
+  "id": "SSO04",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Incapacidades",
+  "frase_ciudadana": "No me pagan las incapacidades",
+  "senales": [
+   "no me pagan la incapacidad",
+   "la EPS no reconoce la incapacidad",
+   "el patrón no me paga los días incapacitado",
+   "me descontaron los días de incapacidad",
+   "la incapacidad no me la quieren pagar",
+   "soy independiente y no me pagan la incapacidad"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB04",
+    "si": "la incapacidad viene de un accidente de trabajo y la ARL no responde"
+   },
+   {
+    "id": "LAB05",
+    "si": "lo echaron estando incapacitado"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el pago de incapacidades.",
+   "texto": "La ley prevé que quien paga los aportes cobre la incapacidad a la EPS, que la revisa y liquida en 15 días hábiles y paga en los 5 siguientes. La Supersalud vigila a las EPS, pero el pago lo decide el juez laboral.",
+   "lo_que_puedes_solicitar": "solicitar el pago de la incapacidad reconocida",
+   "norma": "Decreto 780 de 2016 art. 2.2.3.4.3 (Decreto 1427 de 2022); Ley 2452 de 2025 art. 317",
+   "norma_fuente": "Función Pública 191146; SIDN N70612",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "SSO04_P1",
+   "texto": "¿Trabajas con un empleador o eres independiente?",
+   "opciones": [
+    {
+     "valor": "empleador",
+     "etiqueta": "Con empleador",
+     "variante": "SSO04_V1"
+    },
+    {
+     "valor": "independiente",
+     "etiqueta": "Independiente",
+     "variante": "SSO04_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "SSO04_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "SSO04_V1",
+    "nombre": "Reclamar al empleador",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu empleador",
+      "que_haces": "Pide por escrito el pago de la incapacidad",
+      "por_que_aqui": "el empleador que paga tus aportes es quien cobra la incapacidad a la EPS",
+      "para_que": "dejar constancia del reclamo y del certificado entregado",
+      "norma": "Decreto 780 de 2016 art. 2.2.3.4.1 (Decreto 1427 de 2022)",
+      "norma_fuente": "Función Pública 191146",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "ITR",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de trabajo (Ministerio del Trabajo)",
+      "que_haces": "Pide una conciliación con tu empleador",
+      "por_que_aqui": "el inspector puede citar a tu empleador a una conciliación gratuita y voluntaria",
+      "para_que": "buscar un acuerdo de pago sin ir a juicio",
+      "norma": "Ley 2452 de 2025 art. 19",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría gratis sobre tu caso",
+      "por_que_aqui": "los consultorios asesoran gratis y llevan procesos laborales de hasta 20 salarios mínimos",
+      "para_que": "saber qué reclamar y cómo preparar la demanda",
+      "norma": "Ley 2113 de 2021 art. 9 num. 3",
+      "norma_fuente": "taxonomia_submaterias.csv LAB01 req_norma_requisito",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la demanda por el pago",
+      "por_que_aqui": "para obligar al pago de la incapacidad la vía es el juez laboral",
+      "para_que": "que un juez decida sobre el pago",
+      "norma": "Ley 2452 de 2025 arts. 19 y 317",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "vigilancia": [
+     "SNS"
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "certificados de incapacidad",
+      "desprendibles de nómina",
+      "reclamo radicado y respuesta"
+     ],
+     "ten_en_cuenta": [
+      "Si la incapacidad es de origen laboral, la paga la ARL, no la EPS.",
+      "Plazo general para demandar: 3 años desde que debían pagarte (Ley 2452 art. 317).",
+      "La Supersalud recibe quejas contra la EPS, pero no decide como juez el pago de incapacidades."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, demanda ante el juez laboral."
+    }
+   },
+   {
+    "id": "SSO04_V2",
+    "nombre": "Reclamar a la EPS (independiente)",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EPS",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu EPS",
+      "que_haces": "Cobra la incapacidad con el certificado",
+      "por_que_aqui": "la EPS revisa y liquida en 15 días hábiles y paga en los 5 siguientes",
+      "para_que": "obtener el pago o una respuesta escrita",
+      "norma": "Decreto 780 de 2016 art. 2.2.3.4.3 (Decreto 1427 de 2022)",
+      "norma_fuente": "Función Pública 191146",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SNS",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia Nacional de Salud",
+      "que_haces": "Pon una queja contra la EPS",
+      "por_que_aqui": "la Supersalud vigila a las EPS, aunque no decide como juez el pago",
+      "para_que": "que se vigile el trámite de tu incapacidad",
+      "norma": "Ley 1122 de 2007 art. 41 (mod. Ley 1949 de 2019 art. 6)",
+      "norma_fuente": "Función Pública 90185",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide orientación gratis",
+      "por_que_aqui": "la personería es una de las ayudas gratuitas para estos reclamos",
+      "para_que": "recibir orientación sobre los pasos",
+      "norma": "Ley 2452 de 2025 art. 317",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Presenta la demanda por el pago",
+      "por_que_aqui": "para obligar al pago de la incapacidad la vía es el juez laboral",
+      "para_que": "que un juez decida sobre el pago",
+      "norma": "Ley 2452 de 2025 arts. 19 y 317",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "vigilancia": [
+     "SNS"
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "certificados de incapacidad",
+      "planillas de aportes pagados",
+      "petición radicada y respuesta de la EPS"
+     ],
+     "ten_en_cuenta": [
+      "Si la EPS no paga a tiempo, paga intereses de mora (Decreto 780 art. 2.2.3.4.3).",
+      "El trámite ante la EPS es gratuito y sin intermediarios.",
+      "La Supersalud no decide como juez el pago de incapacidades (Ley 1122 art. 41 mod. Ley 1949 art. 6)."
+     ],
+     "si_no_te_resuelven": "Si la EPS no paga, demanda ante el juez laboral."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Incapacidad de origen laboral: LAB04 (ARL)"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv SSO04 (estado nueva, verificar_con_abogada sí)",
+   "Función Pública 191146",
+   "Función Pública 90185",
+   "SIDN N70612",
+   "Supersalud como vigilancia, no como juez del pago (Ley 1949 de 2019 art. 6)"
+  ]
+ },
+ {
+  "id": "SSO05",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Calificación de invalidez",
+  "frase_ciudadana": "No estoy de acuerdo con mi porcentaje de pérdida de capacidad",
+  "senales": [
+   "no estoy de acuerdo con el porcentaje",
+   "me calificaron muy bajo",
+   "la junta de calificación",
+   "pérdida de capacidad laboral",
+   "el dictamen de invalidez",
+   "quiero apelar la calificación"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB04",
+    "si": "todavía no hay calificación y reclama las prestaciones del accidente"
+   },
+   {
+    "id": "SSO03",
+    "si": "ya tiene el dictamen y lo que reclama es la pensión de invalidez"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la calificación de pérdida de capacidad laboral.",
+   "texto": "La primera calificación la hace la EPS, la ARL, Colpensiones o la aseguradora. La ley da 10 días para manifestar inconformidad; el caso pasa a la junta regional y su dictamen se apela ante la junta nacional.",
+   "lo_que_puedes_solicitar": "solicitar la revisión de tu calificación ante las juntas",
+   "norma": "Decreto Ley 019 de 2012 art. 142; Decreto 1352 de 2013 art. 43",
+   "norma_fuente": "Función Pública 45322; Función Pública 68355",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "SSO05_V1",
+    "nombre": "Discutir la calificación",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ENT",
+      "alternativa": false,
+      "nombre_ciudadano": "La entidad que te calificó (EPS, ARL, Colpensiones o aseguradora)",
+      "que_haces": "Di por escrito que no estás de acuerdo",
+      "por_que_aqui": "la ley da 10 días desde la notificación para mostrar inconformidad",
+      "para_que": "que tu caso pase a la junta regional en 5 días",
+      "norma": "Decreto Ley 019 de 2012 art. 142",
+      "norma_fuente": "Función Pública 45322",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCI",
+      "alternativa": false,
+      "nombre_ciudadano": "Junta regional de calificación de invalidez",
+      "que_haces": "Sigue tu caso y apela ante la junta nacional",
+      "por_que_aqui": "la junta regional decide la inconformidad; su dictamen se apela ante la nacional en 10 días",
+      "para_que": "solicitar una nueva revisión del porcentaje",
+      "norma": "Decreto Ley 019 de 2012 art. 142; Decreto 1352 de 2013 art. 43",
+      "norma_fuente": "Función Pública 45322; Función Pública 68355",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría gratis por los plazos cortos",
+      "por_que_aqui": "el trámite ante las juntas no necesita abogado, pero los plazos son cortos",
+      "para_que": "no perder los 10 días para inconformarte o apelar",
+      "norma": "Decreto 196 de 1971 art. 35",
+      "norma_fuente": "Función Pública 92330",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JLA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado laboral",
+      "que_haces": "Demanda el dictamen ante el juez laboral",
+      "por_que_aqui": "contra lo que decidan las juntas proceden acciones ante el juez",
+      "para_que": "que un juez revise el dictamen",
+      "norma": "Decreto Ley 019 de 2012 art. 142",
+      "norma_fuente": "SIDN N70612",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "dictamen de calificación",
+      "historia clínica y exámenes",
+      "escrito de inconformidad radicado"
+     ],
+     "ten_en_cuenta": [
+      "10 días desde la notificación para manifestar inconformidad; si los dejas pasar, la calificación queda en firme.",
+      "Contra el dictamen de la junta regional: 10 días para apelar; como trabajador no pagas honorarios.",
+      "No vayas directo al juez a discutir el porcentaje sin pasar por las juntas."
+     ],
+     "si_no_te_resuelven": "Si la junta nacional decide en tu contra, puedes acudir al juez laboral con asesoría."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Plazos cortos para apelar: consultorio jurídico (remitir_a_persona true)"
+  ],
+  "enfoques": [
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv SSO05 (estado nueva, verificar_con_abogada sí)",
+   "Función Pública 45322",
+   "Función Pública 68355",
+   "Función Pública 92330",
+   "ENT = entidad calificadora (no hay código propio)"
+  ]
+ },
+ {
+  "id": "SSO06",
+  "tipo": "normal",
+  "rama": "SSO",
+  "nombre": "Daño en la atención en salud",
+  "frase_ciudadana": "Operaron mal a mi papá y quiero reclamar",
+  "senales": [
+   "operaron mal",
+   "un error médico",
+   "le dejaron algo adentro",
+   "por mala atención se murió",
+   "quedó peor después de la cirugía",
+   "quiero demandar al hospital",
+   "negligencia en la clínica"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO01",
+    "si": "lo que necesita es que le presten un servicio negado ahora"
+   },
+   {
+    "id": "SSO05",
+    "si": "discute un porcentaje de pérdida de capacidad"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la responsabilidad por daños en la atención en salud.",
+   "texto": "La ley prevé que quien considere que sufrió un daño en la atención en salud pueda reclamar una indemnización. Antes de demandar se exige intentar la conciliación: ante la Procuraduría si el hospital es público o ante un centro de conciliación si es privado.",
+   "lo_que_puedes_solicitar": "solicitar la reparación de los daños que describes",
+   "norma": "Ley 2220 de 2022 arts. 68, 88 y 92; Ley 1437 de 2011 art. 164 num. 2 lit. i",
+   "norma_fuente": "SIDN N53253; Función Pública 41249",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "SSO06_P1",
+   "texto": "¿La atención fue en un hospital público o en una clínica privada?",
+   "opciones": [
+    {
+     "valor": "publico",
+     "etiqueta": "Hospital público",
+     "variante": "SSO06_V1"
+    },
+    {
+     "valor": "privado",
+     "etiqueta": "Clínica privada",
+     "variante": "SSO06_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "SSO06_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "SSO06_V1",
+    "nombre": "Hospital público",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría y un abogado para tu caso",
+      "por_que_aqui": "la conciliación y la demanda contra un hospital público requieren abogado",
+      "para_que": "contar con quien te represente gratis",
+      "norma": "Ley 2220 de 2022 art. 88",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PRO",
+      "alternativa": false,
+      "nombre_ciudadano": "Procuraduría",
+      "que_haces": "Solicita la conciliación con el hospital",
+      "por_que_aqui": "con entidades públicas la conciliación ante la Procuraduría es requisito antes de demandar",
+      "para_que": "intentar un acuerdo y obtener la constancia para demandar",
+      "norma": "Ley 2220 de 2022 arts. 88, 92 y 94",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "si"
+     },
+     {
+      "orden": 3,
+      "puerta": "JAD",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado administrativo",
+      "que_haces": "Presenta la demanda de reparación",
+      "por_que_aqui": "el juez administrativo decide las reclamaciones por daños contra entidades públicas",
+      "para_que": "que un juez decida sobre la reparación",
+      "norma": "Ley 1437 de 2011 arts. 160, 162 y 164 num. 2 lit. i",
+      "norma_fuente": "Función Pública 41249",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "si"
+     }
+    ],
+    "vigilancia": [
+     "SNS"
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "historia clínica completa",
+      "fórmulas, exámenes e incapacidades",
+      "facturas de gastos",
+      "registro civil que pruebe el parentesco si reclamas por un familiar",
+      "constancia de conciliación de la Procuraduría"
+     ],
+     "ten_en_cuenta": [
+      "Plazo: 2 años desde el día siguiente al hecho; la solicitud de conciliación lo suspende hasta la constancia o 3 meses (Ley 2220 art. 96).",
+      "Sin la constancia de conciliación, la demanda se rechaza de plano (Ley 2220 art. 92).",
+      "Pide primero copia de la historia clínica."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo en la Procuraduría, con la constancia puedes demandar ante el juez administrativo."
+    }
+   },
+   {
+    "id": "SSO06_V2",
+    "nombre": "Clínica privada",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría sobre tu caso",
+      "por_que_aqui": "en lo civil necesitas abogado salvo en mínima cuantía",
+      "para_que": "saber cómo reclamar y quién te representa",
+      "norma": "Decreto 196 de 1971 art. 28 num. 2",
+      "norma_fuente": "taxonomia_submaterias.csv SSO06 req_abogado",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Solicita la conciliación con la clínica",
+      "por_que_aqui": "la conciliación es requisito antes de un proceso civil declarativo",
+      "para_que": "intentar un acuerdo y obtener la constancia para demandar",
+      "norma": "Ley 2220 de 2022 art. 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 3,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil",
+      "que_haces": "Presenta la demanda de responsabilidad civil",
+      "por_que_aqui": "el juez civil decide las reclamaciones por daños entre particulares",
+      "para_que": "que un juez decida sobre la reparación",
+      "norma": "Ley 2220 de 2022 art. 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "vigilancia": [
+     "SNS"
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "historia clínica completa",
+      "fórmulas, exámenes e incapacidades",
+      "facturas de gastos",
+      "registro civil que pruebe el parentesco si reclamas por un familiar",
+      "constancia de no acuerdo del centro de conciliación"
+     ],
+     "ten_en_cuenta": [
+      "El plazo civil de prescripción no está confirmado en la taxonomía: confírmalo con un consultorio jurídico.",
+      "Pide primero copia de la historia clínica."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo en la conciliación, con la constancia puedes demandar ante el juez civil."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Siempre: remitir a consultorio jurídico (remitir_a_persona true)"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv SSO06 (estado nueva, verificar_con_abogada sí)",
+   "SIDN N53253",
+   "Función Pública 41249",
+   "paso_previo (copia de historia clínica) va en checklist porque no hay norma leída que lo respalde como paso",
+   "JCM usado como juzgado civil; si la cuantía es mayor el juez civil es del circuito (falta_codigo: juzgado civil del circuito)"
+  ]
+ },
+ {
+  "id": "SPD01",
+  "tipo": "normal",
+  "rama": "SPD",
+  "nombre": "Factura alta",
+  "frase_ciudadana": "Me llegó la factura del agua muy cara",
+  "senales": [
+   "la factura llegó muy cara",
+   "me cobraron de más en la luz",
+   "el recibo del agua vino altísimo",
+   "me cobran una revisión que no hicieron",
+   "el gas llegó carísimo",
+   "me facturaron un consumo que no es"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SPD02",
+    "si": "ya le cortaron el servicio o falla seguido"
+   },
+   {
+    "id": "COM03",
+    "si": "es del celular, internet o televisión"
+   },
+   {
+    "id": "SPD03",
+    "si": "lo que reclama es el estrato"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con un reclamo por facturación de servicios públicos.",
+   "texto": "La Ley 142 de 1994 prevé que el usuario reclame la factura ante la empresa y, si no está de acuerdo con la respuesta, presente reposición y apelación; la apelación la decide la Superintendencia de Servicios Públicos.",
+   "lo_que_puedes_solicitar": "solicitar la revisión y corrección del cobro de la factura",
+   "norma": "Ley 142 de 1994 arts. 152 a 159",
+   "norma_fuente": "Función Pública 2752",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "SPD01_P1",
+   "texto": "¿La factura que reclamas tiene más de 5 meses?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "SPD01_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "SPD01_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "SPD01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "SPD01_V1",
+    "nombre": "Reclamo, recursos y Superservicios",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "La empresa de servicios públicos",
+      "que_haces": "Presenta el reclamo por la factura",
+      "por_que_aqui": "la ley exige reclamar primero a la empresa, dentro de 5 meses de la factura",
+      "para_que": "que revisen y corrijan el cobro",
+      "norma": "Ley 142 de 1994 arts. 152 y 154",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "La empresa de servicios públicos",
+      "que_haces": "Presenta reposición y en subsidio apelación",
+      "por_que_aqui": "si la respuesta no te convence, la apelación pedida con la reposición va a la Superservicios",
+      "para_que": "que la decisión de la empresa se revise",
+      "norma": "Ley 142 de 1994 arts. 154 y 159",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "SSP",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Servicios Públicos",
+      "que_haces": "Sigue tu apelación ante la Superservicios",
+      "por_que_aqui": "la Superservicios decide la apelación contra la decisión de la empresa",
+      "para_que": "que se revise lo que decidió la empresa",
+      "norma": "Ley 142 de 1994 art. 159",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide acompañamiento gratis en tu reclamo",
+      "por_que_aqui": "los recursos se presentan sin abogado y la personería orienta gratis",
+      "para_que": "recibir ayuda para redactar el reclamo o los recursos",
+      "norma": "Ley 142 de 1994 art. 154; Decreto 196 de 1971 art. 35",
+      "norma_fuente": "Función Pública 2752; Función Pública 92330",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "la factura reclamada y las de meses anteriores",
+      "radicado del reclamo y respuesta",
+      "fotos del medidor si las tienes",
+      "comprobante de pago de lo que no discutes"
+     ],
+     "ten_en_cuenta": [
+      "No proceden reclamos contra facturas de más de 5 meses (Ley 142 art. 154).",
+      "Reposición y apelación: 5 días desde que conoces la decisión de la empresa.",
+      "La empresa debe responder en 15 días hábiles; si no, se entiende a tu favor (silencio positivo, art. 158).",
+      "Para reclamar solo pagas lo que no discutes o el promedio de los últimos 5 periodos (art. 155)."
+     ],
+     "si_no_te_resuelven": "Si la Superservicios no te da la razón o no responde, pide orientación en la personería; la vía judicial es el juez civil o promiscuo municipal."
+    }
+   },
+   {
+    "id": "SPD01_V2",
+    "nombre": "Factura antigua: orientación",
+    "tipo_ruta": "persona",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide acompañamiento gratis en tu reclamo",
+      "por_que_aqui": "los recursos se presentan sin abogado y la personería orienta gratis",
+      "para_que": "recibir ayuda para redactar el reclamo o los recursos",
+      "norma": "Ley 142 de 1994 art. 154; Decreto 196 de 1971 art. 35",
+      "norma_fuente": "Función Pública 2752; Función Pública 92330",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide asesoría sobre la factura antigua",
+      "por_que_aqui": "la ley no admite reclamos contra facturas de más de 5 meses",
+      "para_que": "saber si hay otra vía para tu caso",
+      "norma": "Ley 142 de 1994 art. 154",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "la factura reclamada y las de meses anteriores",
+      "radicado del reclamo y respuesta",
+      "fotos del medidor si las tienes",
+      "comprobante de pago de lo que no discutes"
+     ],
+     "ten_en_cuenta": [
+      "No proceden reclamos contra facturas de más de 5 meses (Ley 142 art. 154).",
+      "Si no reclamas una factura a tiempo, después no podrás discutirla cuando reclames por un corte."
+     ],
+     "si_no_te_resuelven": "Reclama a tiempo las facturas nuevas que no compartas (SPD01_V1)."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Corte inminente con persona que depende del servicio: SPD02_V2 (N-SPD-R01)"
+  ],
+  "enfoques": [
+   "MAY",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv SPD01",
+   "Función Pública 2752",
+   "Función Pública 92330",
+   "EMP = empresa de servicios públicos (el paso previo obligatorio va antes de la SSP, que la taxonomía pone como primera puerta)"
+  ]
+ },
+ {
+  "id": "SPD02",
+  "tipo": "normal",
+  "rama": "SPD",
+  "nombre": "Corte o mala calidad",
+  "frase_ciudadana": "Me cortaron el agua y no me la reconectan",
+  "senales": [
+   "me cortaron el agua",
+   "me cortaron la luz",
+   "la luz se va a cada rato",
+   "el agua llega sucia",
+   "no me reconectan el servicio",
+   "me suspendieron el gas",
+   "se me dañaron los aparatos por un bajón de luz"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SPD01",
+    "si": "lo único que discute es el valor de la factura"
+   },
+   {
+    "id": "COM03",
+    "si": "es internet, celular o televisión"
+   },
+   {
+    "id": "CON03",
+    "si": "la falla afecta a todo el barrio y es un problema colectivo"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la suspensión o la falla en la prestación del servicio.",
+   "texto": "La Ley 142 de 1994 prevé que ante una falla del servicio el usuario pueda pedir descuentos o indemnización, y limita la suspensión por falta de pago. Se reclama primero a la empresa y luego ante la Superservicios.",
+   "lo_que_puedes_solicitar": "solicitar la reconexión, el descuento o la reparación por la falla",
+   "norma": "Ley 142 de 1994 arts. 137, 140 y 152 a 159",
+   "norma_fuente": "Función Pública 2752",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "SPD02_P1",
+   "texto": "¿El corte pone en riesgo la vida o la salud de alguien en la casa?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "SPD02_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "SPD02_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "SPD02_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "SPD02_V1",
+    "nombre": "Reclamo, recursos y Superservicios",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "La empresa de servicios públicos",
+      "que_haces": "Reclama pidiendo reconexión o descuento por la falla",
+      "por_que_aqui": "ante fallas del servicio la ley prevé descuentos o indemnización",
+      "para_que": "que reconecten el servicio o descuenten la falla",
+      "norma": "Ley 142 de 1994 arts. 137 y 152",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "La empresa de servicios públicos",
+      "que_haces": "Presenta reposición y en subsidio apelación",
+      "por_que_aqui": "si la respuesta no te convence, la apelación pedida con la reposición va a la Superservicios",
+      "para_que": "que la decisión de la empresa se revise",
+      "norma": "Ley 142 de 1994 arts. 154 y 159",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "SSP",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Servicios Públicos",
+      "que_haces": "Sigue tu apelación ante la Superservicios",
+      "por_que_aqui": "la Superservicios decide la apelación contra la decisión de la empresa",
+      "para_que": "que se revise lo que decidió la empresa",
+      "norma": "Ley 142 de 1994 art. 159",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide acompañamiento gratis en tu reclamo",
+      "por_que_aqui": "los recursos se presentan sin abogado y la personería orienta gratis",
+      "para_que": "recibir ayuda para redactar el reclamo o los recursos",
+      "norma": "Ley 142 de 1994 art. 154; Decreto 196 de 1971 art. 35",
+      "norma_fuente": "Función Pública 2752; Función Pública 92330",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "facturas",
+      "radicado del reclamo",
+      "fotos, videos o lista de fechas y horas de los cortes o fallas",
+      "comprobante de pago si te cortaron por falta de pago"
+     ],
+     "ten_en_cuenta": [
+      "Recursos: 5 días desde que conoces la respuesta de la empresa (Ley 142 art. 154).",
+      "La empresa responde en 15 días hábiles; si no, silencio positivo (art. 158).",
+      "Por falta de pago solo pueden suspender después del término de la empresa, que nunca pasa de 3 periodos de facturación (art. 140)."
+     ],
+     "si_no_te_resuelven": "Si no te resuelven y el corte empieza a afectar la salud de alguien, puedes presentar una tutela (SPD02_V2)."
+    }
+   },
+   {
+    "id": "SPD02_V2",
+    "nombre": "Tutela y reclamo al tiempo",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal (tutela)",
+      "que_haces": "Presenta una tutela por el corte",
+      "por_que_aqui": "la tutela procede cuando un corte pone en riesgo la vida o la salud",
+      "para_que": "solicitar que se ordene restablecer el servicio",
+      "norma": "Decreto 2591 de 1991 arts. 6 y 8",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "La empresa de servicios públicos",
+      "que_haces": "Reclama por escrito la reconexión",
+      "por_que_aqui": "la empresa debe responder los reclamos de los usuarios",
+      "para_que": "dejar constancia y pedir la reconexión",
+      "norma": "Ley 142 de 1994 arts. 152 y 158",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide ayuda para redactar la tutela",
+      "por_que_aqui": "el personero puede presentar o ayudarte a presentar la tutela",
+      "para_que": "presentar la tutela rápido y sin abogado",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "facturas",
+      "radicado del reclamo",
+      "prueba de la persona en riesgo (historia clínica, edad de los niños)"
+     ],
+     "ten_en_cuenta": [
+      "La tutela no necesita abogado (Decreto 2591 art. 14).",
+      "El juez falla en 10 días."
+     ],
+     "si_no_te_resuelven": "Si niegan la tutela, impúgnala dentro de 3 días y sigue el reclamo ante la empresa y la Superservicios."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Afecta la vida o la salud (niños, enfermos): SPD02_V2"
+  ],
+  "enfoques": [
+   "NNA",
+   "MAY",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv SPD02 (estado propuesta, verificar_con_abogada sí)",
+   "Función Pública 2752",
+   "Función Pública 5304"
+  ]
+ },
+ {
+  "id": "SPD03",
+  "tipo": "normal",
+  "rama": "SPD",
+  "nombre": "Estrato y conexión",
+  "frase_ciudadana": "Me subieron el estrato y no estoy de acuerdo",
+  "senales": [
+   "me subieron el estrato",
+   "el estrato está mal",
+   "no me quieren conectar el servicio",
+   "no me ponen el contador",
+   "la casa nueva no tiene luz y no la conectan",
+   "me cambiaron de estrato sin avisar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SPD01",
+    "si": "discute el valor cobrado y no el estrato"
+   },
+   {
+    "id": "SPD02",
+    "si": "ya tenía el servicio y se lo cortaron"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la estratificación o la conexión de servicios públicos.",
+   "texto": "La Ley 142 de 1994 prevé que la revisión del estrato se pida a la alcaldía y la resuelva el comité de estratificación en 2 meses. La conexión se pide a la empresa por escrito.",
+   "lo_que_puedes_solicitar": "solicitar la revisión del estrato o la conexión del servicio",
+   "norma": "Ley 142 de 1994 arts. 104 y 152",
+   "norma_fuente": "Función Pública 2752",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "SPD03_P1",
+   "texto": "¿Tu reclamo es por el estrato?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí, el estrato",
+     "variante": "SPD03_V1"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No, la conexión",
+     "variante": "SPD03_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "SPD03_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "SPD03_V1",
+    "nombre": "Revisión del estrato",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ALC",
+      "alternativa": false,
+      "nombre_ciudadano": "Alcaldía (comité de estratificación)",
+      "que_haces": "Pide por escrito la revisión del estrato",
+      "por_que_aqui": "el comité de estratificación del municipio resuelve la revisión en 2 meses",
+      "para_que": "que revisen el estrato de tu vivienda",
+      "norma": "Ley 142 de 1994 art. 104 (mod. Ley 689 de 2001 art. 17)",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SSP",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Servicios Públicos",
+      "que_haces": "Recurre la decisión del comité",
+      "por_que_aqui": "la ley asigna a la Superservicios resolver el recurso contra la decisión del comité",
+      "para_que": "que se revise la decisión sobre tu estrato",
+      "norma": "Ley 142 de 1994 art. 104",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide acompañamiento gratis en tu reclamo",
+      "por_que_aqui": "los recursos se presentan sin abogado y la personería orienta gratis",
+      "para_que": "recibir ayuda para redactar el reclamo o los recursos",
+      "norma": "Ley 142 de 1994 art. 154; Decreto 196 de 1971 art. 35",
+      "norma_fuente": "Función Pública 2752; Función Pública 92330",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "factura donde aparece el estrato",
+      "recibo o certificado de la dirección",
+      "radicado de tu solicitud"
+     ],
+     "ten_en_cuenta": [
+      "El estrato no lo cambia la empresa: lo revisa el comité de estratificación del municipio.",
+      "El plazo para acudir a la Superservicios no está confirmado: confírmalo con la entidad o un consultorio jurídico."
+     ],
+     "si_no_te_resuelven": "Si no te responden en 2 meses, pide acompañamiento en la personería."
+    }
+   },
+   {
+    "id": "SPD03_V2",
+    "nombre": "Conexión del servicio",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "La empresa de servicios públicos",
+      "que_haces": "Pide por escrito la conexión del servicio",
+      "por_que_aqui": "la empresa debe responder las peticiones de los usuarios",
+      "para_que": "obtener la conexión o una respuesta escrita",
+      "norma": "Ley 142 de 1994 art. 152",
+      "norma_fuente": "Función Pública 2752",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SSP",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Servicios Públicos",
+      "que_haces": "Pon una queja si te niegan la conexión",
+      "por_que_aqui": "la Superservicios vigila a las empresas de servicios públicos",
+      "para_que": "que se revise la negativa de la empresa",
+      "norma": "Ley 142 de 1994 art. 101 y siguientes",
+      "norma_fuente": "taxonomia_submaterias.csv SPD03 (art. 101 no confirmado)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide acompañamiento gratis en tu reclamo",
+      "por_que_aqui": "los recursos se presentan sin abogado y la personería orienta gratis",
+      "para_que": "recibir ayuda para redactar el reclamo o los recursos",
+      "norma": "Ley 142 de 1994 art. 154; Decreto 196 de 1971 art. 35",
+      "norma_fuente": "Función Pública 2752; Función Pública 92330",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "recibo o certificado de la dirección",
+      "radicado de la petición y respuesta de la empresa"
+     ],
+     "ten_en_cuenta": [
+      "Las reglas exactas de conexión (art. 101 y siguientes) no están confirmadas: confírmalas con un consultorio jurídico."
+     ],
+     "si_no_te_resuelven": "Si no te responden, pide acompañamiento en la personería."
+    }
+   }
+  ],
+  "remitir_si": [],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv SPD03 (estado nueva, verificar_con_abogada sí)",
+   "Función Pública 2752"
+  ]
+ },
+ {
+  "id": "CON01",
+  "tipo": "normal",
+  "rama": "CON",
+  "nombre": "Discriminación",
+  "frase_ciudadana": "Me discriminaron por mi color de piel",
+  "senales": [
+   "no me dejaron entrar por ser venezolano",
+   "me discriminaron por mi color",
+   "por ser gay no me atendieron",
+   "me trataron mal por mi discapacidad",
+   "me negaron el servicio por ser indígena",
+   "me sacaron del local por ser trans"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "LAB02",
+    "si": "pasa en el trabajo y es hostigamiento continuado"
+   },
+   {
+    "id": "PEN04",
+    "si": "son insultos o publicaciones que dañan su honra"
+   },
+   {
+    "id": "PEN02",
+    "si": "hubo golpes"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en lo que la ley llama actos de discriminación.",
+   "texto": "La Ley 1482 de 2011 protege a las personas frente a actos que impidan u obstaculicen sus derechos por razón de su raza, nacionalidad, sexo u orientación sexual. Se puede denunciar ante la Fiscalía y, si hay que detener la situación, presentar tutela.",
+   "lo_que_puedes_solicitar": "solicitar que se investigue lo que pasó y que se proteja tu derecho",
+   "norma": "Ley 1482 de 2011 arts. 1 y 3; Decreto 2591 de 1991",
+   "norma_fuente": "SIDN N5313; Función Pública 5304",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "CON01_P1",
+   "texto": "¿La situación sigue pasando y necesitas que se detenga ya?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "CON01_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "CON01_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "CON01_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "CON01_V1",
+    "nombre": "Denuncia",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta una denuncia por lo que pasó",
+      "por_que_aqui": "la Ley 1482 de 2011 describe los actos de discriminación y la Fiscalía los investiga",
+      "para_que": "solicitar que se investigue lo que pasó",
+      "norma": "Ley 1482 de 2011 art. 3",
+      "norma_fuente": "SIDN N5313",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide orientación y acompañamiento",
+      "por_que_aqui": "la personería orienta gratis y puede presentar tutelas por ti",
+      "para_que": "recibir acompañamiento en el proceso",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide orientación y acompañamiento",
+      "por_que_aqui": "la Defensoría orienta gratis y puede presentar tutelas por ti",
+      "para_que": "recibir acompañamiento en el proceso",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "relato con fecha y lugar",
+      "pruebas (videos, mensajes, publicaciones, nombres de testigos)"
+     ],
+     "ten_en_cuenta": [
+      "Requisitos y plazos de la denuncia: confírmalos con la Fiscalía o un consultorio jurídico.",
+      "Si pasa en el trabajo, también puedes acudir a la inspección de trabajo (LAB02)."
+     ],
+     "si_no_te_resuelven": "Si la situación se repite o necesitas que se detenga, puedes presentar una tutela (CON01_V2)."
+    }
+   },
+   {
+    "id": "CON01_V2",
+    "nombre": "Denuncia y tutela al tiempo",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta una denuncia por lo que pasó",
+      "por_que_aqui": "la Ley 1482 de 2011 describe los actos de discriminación y la Fiscalía los investiga",
+      "para_que": "solicitar que se investigue lo que pasó",
+      "norma": "Ley 1482 de 2011 art. 3",
+      "norma_fuente": "SIDN N5313",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal (tutela)",
+      "que_haces": "Presenta una tutela para detener la situación",
+      "por_que_aqui": "la tutela protege derechos fundamentales como la igualdad de forma inmediata",
+      "para_que": "solicitar que el juez ordene detener la situación",
+      "norma": "Decreto 2591 de 1991 arts. 6, 8 y 14",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide ayuda para redactar la tutela",
+      "por_que_aqui": "el personero puede presentar o ayudarte a presentar la tutela",
+      "para_que": "presentar la tutela sin abogado",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "relato con fecha y lugar",
+      "pruebas (videos, mensajes, publicaciones, nombres de testigos)"
+     ],
+     "ten_en_cuenta": [
+      "La tutela debe presentarse pronto (inmediatez) y no necesita abogado.",
+      "En la tutela declara que no has presentado otra por los mismos hechos (Decreto 2591 art. 37)."
+     ],
+     "si_no_te_resuelven": "Si niegan la tutela, impúgnala dentro de 3 días; la denuncia sigue su curso."
+    }
+   }
+  ],
+  "remitir_si": [
+   "En el trabajo: también LAB02 (N-CON-R03)",
+   "Dentro de un territorio étnico: preguntar por la autoridad propia (N-CON-R02)"
+  ],
+  "enfoques": [
+   "ETN",
+   "LGB",
+   "MIG",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv CON01",
+   "SIDN N5313 (Ley 1482 de 2011 arts. 1 y 3 leídos con Croma el 12-dic)",
+   "Función Pública 5304"
+  ]
+ },
+ {
+  "id": "CON02",
+  "tipo": "normal",
+  "rama": "CON",
+  "nombre": "Derecho fundamental en riesgo",
+  "frase_ciudadana": "Nadie me responde y necesito que protejan mi derecho ya",
+  "senales": [
+   "me están vulnerando un derecho",
+   "es urgente y nadie responde",
+   "necesito poner una tutela",
+   "no me contestan el derecho de petición",
+   "quiero que retiren una publicación",
+   "me van a dejar sin lo básico"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO01",
+    "si": "es un servicio de salud negado por la EPS"
+   },
+   {
+    "id": "CON03",
+    "si": "afecta a todo el barrio y no a una persona"
+   },
+   {
+    "id": "CON01",
+    "si": "el trato se da por su color, origen u orientación"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "hay riesgo inmediato para la vida o la integridad"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la protección de derechos fundamentales mediante tutela.",
+   "texto": "La Constitución prevé la tutela para proteger derechos fundamentales cuando no hay otro medio de defensa, cuando ese medio no es eficaz o para evitar un perjuicio irremediable. El juez decide en 10 días.",
+   "lo_que_puedes_solicitar": "solicitar al juez una orden que proteja tu derecho",
+   "norma": "Constitución art. 86; Decreto 2591 de 1991 arts. 6, 8 y 29",
+   "norma_fuente": "taxonomia_submaterias.csv CON02; Función Pública 5304",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "CON02_V1",
+    "nombre": "Tutela con ayuda",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide ayuda para redactar la tutela",
+      "por_que_aqui": "el personero puede presentar o ayudarte a presentar la tutela",
+      "para_que": "presentar la tutela bien hecha y sin abogado",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide ayuda para redactar la tutela",
+      "por_que_aqui": "el defensor del pueblo puede presentar la tutela por ti",
+      "para_que": "presentar la tutela sin abogado",
+      "norma": "Decreto 2591 de 1991 art. 10",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico de una universidad",
+      "que_haces": "Pide ayuda para redactar la tutela",
+      "por_que_aqui": "los consultorios jurídicos ayudan gratis a preparar tutelas",
+      "para_que": "presentar la tutela sin abogado",
+      "norma": "Decreto 2591 de 1991 art. 14",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la tutela",
+      "por_que_aqui": "el juez decide la tutela en 10 días y el fallo se impugna en 3",
+      "para_que": "que el juez ordene proteger tu derecho",
+      "norma": "Constitución art. 86; Decreto 2591 de 1991 arts. 29 y 31",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "relato corto de los hechos",
+      "pruebas (documentos, respuestas, historia clínica, fotos)",
+      "datos de quién vulnera el derecho"
+     ],
+     "ten_en_cuenta": [
+      "La tutela no necesita abogado y en urgencia puede ser verbal (Decreto 2591 arts. 10 y 14).",
+      "Preséntala en un tiempo razonable desde el hecho.",
+      "Si la presentas en un juzgado que no es el de reparto, no te la rechazan: la envían al que corresponde."
+     ],
+     "si_no_te_resuelven": "Si niegan la tutela, impúgnala dentro de los 3 días siguientes."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Riesgo inmediato para la vida: 123 y tutela (N-CON-R01)"
+  ],
+  "enfoques": [
+   "NNA",
+   "MAY",
+   "DIS",
+   "MIG",
+   "VCA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv CON02 (estado nueva, verificar_con_abogada sí)",
+   "Función Pública 5304",
+   "Función Pública 161266"
+  ]
+ },
+ {
+  "id": "CON03",
+  "tipo": "normal",
+  "rama": "CON",
+  "nombre": "Derechos colectivos del barrio",
+  "frase_ciudadana": "Están contaminando el barrio y nadie hace nada",
+  "senales": [
+   "están contaminando el barrio",
+   "el parque está abandonado",
+   "el caño huele horrible",
+   "riesgo para todos",
+   "botan basura en la quebrada",
+   "el puente peatonal se va a caer",
+   "la fábrica echa humo a todo el barrio"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "es ruido de un vecino puntual"
+   },
+   {
+    "id": "CON02",
+    "si": "el daño es solo a una persona"
+   },
+   {
+    "id": "SPD02",
+    "si": "es una falla del servicio en su casa"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en lo que la ley llama derechos colectivos.",
+   "texto": "La Ley 472 de 1998 prevé la acción popular para proteger derechos colectivos, como el ambiente sano o el espacio público. Antes de presentarla se pide a la autoridad que adopte medidas y se esperan 15 días.",
+   "lo_que_puedes_solicitar": "solicitar medidas que protejan el derecho colectivo del barrio",
+   "norma": "Ley 472 de 1998 arts. 10 a 13; Ley 1437 de 2011 arts. 144 y 161 num. 4",
+   "norma_fuente": "Función Pública 188; Función Pública 41249",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "CON03_P1",
+   "texto": "¿Hay un peligro inminente de un daño que no se pueda reparar?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "CON03_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "CON03_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "CON03_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "CON03_V1",
+    "nombre": "Solicitud previa y acción popular",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ENT",
+      "alternativa": false,
+      "nombre_ciudadano": "La autoridad responsable (alcaldía o entidad a cargo)",
+      "que_haces": "Pide por escrito que tome medidas",
+      "por_que_aqui": "la ley exige pedir primero a la autoridad que proteja el derecho colectivo",
+      "para_que": "que actúe en 15 días o tener la constancia para demandar",
+      "norma": "Ley 1437 de 2011 art. 144 inc. 3 y art. 161 num. 4",
+      "norma_fuente": "Función Pública 41249",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide ayuda para presentar la acción popular",
+      "por_que_aqui": "la acción popular no necesita abogado y la personería orienta gratis",
+      "para_que": "presentar la acción popular bien hecha",
+      "norma": "Ley 472 de 1998 art. 13",
+      "norma_fuente": "Función Pública 188",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide ayuda para presentar la acción popular",
+      "por_que_aqui": "la ley vincula a la Defensoría cuando quien demanda no tiene abogado",
+      "para_que": "recibir acompañamiento en la acción popular",
+      "norma": "Ley 472 de 1998 art. 13",
+      "norma_fuente": "Función Pública 188",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JAD",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado administrativo",
+      "que_haces": "Presenta la acción popular",
+      "por_que_aqui": "el juez administrativo conoce las acciones populares contra autoridades",
+      "para_que": "que el juez ordene medidas para proteger el derecho colectivo",
+      "norma": "Ley 472 de 1998 art. 18; Ley 1437 de 2011 art. 144",
+      "norma_fuente": "Función Pública 188; Función Pública 41249",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "solicitud previa radicada",
+      "fotos, videos y pruebas del problema",
+      "nombre de la entidad o persona responsable",
+      "dirección del lugar"
+     ],
+     "ten_en_cuenta": [
+      "Sin la solicitud previa la acción popular puede rechazarse (CPACA arts. 144 y 161 num. 4).",
+      "La acción popular procede mientras subsista la amenaza (Ley 472 art. 11).",
+      "No tienes que haber presentado recursos ante la administración (Ley 472 art. 10)."
+     ],
+     "si_no_te_resuelven": "Si la autoridad no actúa en 15 días o se niega, presenta la acción popular ante el juez."
+    }
+   },
+   {
+    "id": "CON03_V2",
+    "nombre": "Acción popular directa",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide ayuda urgente con la acción popular",
+      "por_que_aqui": "la acción popular no necesita abogado y la personería orienta gratis",
+      "para_que": "presentar la acción popular explicando el peligro inminente",
+      "norma": "Ley 472 de 1998 art. 13",
+      "norma_fuente": "Función Pública 188",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide ayuda urgente con la acción popular",
+      "por_que_aqui": "la ley vincula a la Defensoría cuando quien demanda no tiene abogado",
+      "para_que": "recibir acompañamiento en la acción popular",
+      "norma": "Ley 472 de 1998 art. 13",
+      "norma_fuente": "Función Pública 188",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JAD",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado administrativo",
+      "que_haces": "Presenta la acción popular explicando el peligro",
+      "por_que_aqui": "ante peligro inminente de daño irreparable se puede omitir la solicitud previa",
+      "para_que": "que el juez ordene medidas para evitar el daño",
+      "norma": "Ley 1437 de 2011 art. 144 inc. 3",
+      "norma_fuente": "Función Pública 41249",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "fotos, videos y pruebas del peligro",
+      "nombre de la entidad o persona responsable",
+      "dirección del lugar"
+     ],
+     "ten_en_cuenta": [
+      "Explica en la demanda por qué el peligro es inminente: eso permite saltarse la solicitud previa (CPACA art. 144 inc. 3).",
+      "La acción de grupo (20 o más personas con daño) sí necesita abogado (Ley 472 art. 49)."
+     ],
+     "si_no_te_resuelven": "Si el juez no admite la acción, pide acompañamiento en la Defensoría o un consultorio jurídico."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Interés solo personal: CON02",
+   "Dentro de un territorio étnico: preguntar por la autoridad propia (N-CON-R02)"
+  ],
+  "enfoques": [
+   "ETN"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv CON03 (estado nueva, verificar_con_abogada sí)",
+   "Función Pública 188",
+   "Función Pública 41249",
+   "ENT = autoridad responsable (no hay código genérico de entidad pública distinto de ALC)"
+  ]
+ }
+]

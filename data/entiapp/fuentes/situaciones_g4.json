@@ -1,0 +1,3941 @@
+[
+ {
+  "id": "PEN01",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Robo y engaño para sacar plata",
+  "frase_ciudadana": "Me robaron el celular y no sé qué hacer",
+  "senales": [
+   "me robaron",
+   "me atracaron",
+   "me raparon el celular",
+   "me tumbaron la plata",
+   "me cosquillaron la billetera",
+   "pagué y nunca llegó",
+   "me engañaron para que consignara"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM05",
+    "si": "la plata salió de una cuenta o tarjeta bancaria sin autorización"
+   },
+   {
+    "id": "PEN02",
+    "si": "además hubo golpes, heridas o amenazas contra la persona"
+   },
+   {
+    "id": "CIV04",
+    "si": "es una compra entre particulares que salió mal, sin engaño desde el inicio"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "el hecho está pasando o la persona que se llevó las cosas sigue cerca"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en lo que la ley penal llama hurto.",
+   "texto": "La ley penal llama hurto a apoderarse de una cosa ajena y prevé otra figura cuando se obtiene un provecho por medio de engaño. La Fiscalía conoce estos casos. En algunos la ley pide querella dentro de 6 meses y conciliación previa.",
+   "lo_que_puedes_solicitar": "Denunciar o presentar querella para que la Fiscalía investigue los hechos.",
+   "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5) y art. 522",
+   "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "PEN01_P1",
+   "texto": "¿Usaron violencia o amenazas para quitarte las cosas?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "PEN01_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "PEN01_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "PEN01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "PEN01_V1",
+    "nombre": "Querella y conciliación (sin violencia)",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la querella dentro de 6 meses",
+      "por_que_aqui": "la ley le asigna investigar; estos casos piden querella de la persona afectada",
+      "para_que": "que se investiguen los hechos",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": true,
+      "nombre_ciudadano": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+      "que_haces": "También puedes denunciar en el CAI Virtual",
+      "por_que_aqui": "la Policía recibe denuncias y las envía a la Fiscalía",
+      "para_que": "dejar constancia rápida de los hechos",
+      "norma": "Ley 906 de 2004 art. 69",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Asiste a la audiencia de conciliación",
+      "por_que_aqui": "la ley pide conciliar antes de seguir en los casos querellables",
+      "para_que": "buscar un acuerdo o que siga el proceso",
+      "norma": "Ley 906 de 2004 art. 522",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Relato con fecha, hora y lugar",
+      "Facturas o pruebas de los bienes",
+      "Capturas, mensajes o comprobantes de transferencia si hubo engaño",
+      "Datos de testigos o cámaras si los hay"
+     ],
+     "ten_en_cuenta": [
+      "La querella se presenta dentro de 6 meses desde el hecho",
+      "Si no vas a la conciliación, se entiende que desistes",
+      "Si el valor supera 150 salarios mínimos, va como denuncia directa, sin conciliación",
+      "No necesitas abogado; la personería y el consultorio jurídico orientan gratis"
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo en la conciliación, el proceso sigue en la Fiscalía."
+    }
+   },
+   {
+    "id": "PEN01_V2",
+    "nombre": "Denuncia directa (con violencia o amenaza)",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia",
+      "por_que_aqui": "la ley le asigna investigar de oficio el hurto con violencia",
+      "para_que": "que se investiguen los hechos",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": true,
+      "nombre_ciudadano": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+      "que_haces": "También puedes denunciar en el CAI Virtual",
+      "por_que_aqui": "la Policía recibe denuncias y las envía a la Fiscalía",
+      "para_que": "dejar constancia rápida de los hechos",
+      "norma": "Ley 906 de 2004 art. 69",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Relato con fecha, hora y lugar",
+      "Facturas o pruebas de los bienes",
+      "Capturas, mensajes o comprobantes de transferencia si hubo engaño",
+      "Datos de testigos o cámaras si los hay"
+     ],
+     "ten_en_cuenta": [
+      "No necesitas conciliar ni presentar querella",
+      "Pide copia o número de la denuncia con fecha y hora",
+      "No necesitas abogado; la personería y el consultorio jurídico orientan gratis"
+     ],
+     "si_no_te_resuelven": "Con el número de la denuncia puedes pedir información del caso en la Fiscalía."
+    }
+   }
+  ],
+  "remitir_si": [
+   "si hay golpes o heridas: PEN02 también",
+   "si la plata salió de una cuenta o tarjeta: COM05"
+  ],
+  "enfoques": [
+   "MAY"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv PEN01",
+   "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)"
+  ]
+ },
+ {
+  "id": "PEN02",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Amenazas y lesiones",
+  "frase_ciudadana": "Un man me amenazó y me pegó en la calle",
+  "senales": [
+   "me amenazaron",
+   "me pegaron en la calle",
+   "me cascaron",
+   "me dijo que me iba a matar",
+   "me rompieron la cara",
+   "me mandan mensajes amenazantes",
+   "me chuzaron"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "quien agrede o amenaza es la pareja, expareja o alguien de la familia"
+   },
+   {
+    "id": "POL06",
+    "si": "es una pelea en la cuadra sin heridas ni amenazas concretas"
+   },
+   {
+    "id": "PEN03",
+    "si": "hay contacto o violencia de tipo sexual"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "hay peligro inmediato o amenaza de muerte"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en las figuras penales de amenazas o lesiones.",
+   "texto": "La ley penal prevé la figura de amenazas y la de lesiones personales, y la Fiscalía las conoce. Las amenazas se investigan de oficio; las lesiones con incapacidad de hasta 60 días piden querella dentro de 6 meses y conciliación.",
+   "lo_que_puedes_solicitar": "Denunciar las amenazas o presentar querella por las lesiones ante la Fiscalía.",
+   "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5) y art. 522",
+   "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "PEN02_P1",
+   "texto": "¿Lo que pasó fue sobre todo una amenaza, o hubo golpes con lesiones?",
+   "opciones": [
+    {
+     "valor": "amenaza",
+     "etiqueta": "Amenaza",
+     "variante": "PEN02_V1"
+    },
+    {
+     "valor": "lesiones",
+     "etiqueta": "Golpes con lesiones",
+     "variante": "PEN02_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "PEN02_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "PEN02_V1",
+    "nombre": "Denuncia por amenazas",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia por las amenazas",
+      "por_que_aqui": "la ley le asigna investigar de oficio las amenazas",
+      "para_que": "que se investiguen los hechos y pedir protección",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": true,
+      "nombre_ciudadano": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+      "que_haces": "También puedes denunciar en el CAI Virtual",
+      "por_que_aqui": "la Policía recibe denuncias y las envía a la Fiscalía",
+      "para_que": "dejar constancia rápida de los hechos",
+      "norma": "Ley 906 de 2004 art. 69",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Relato con fecha, hora y lugar",
+      "Historia clínica o atención de urgencias",
+      "Dictamen de Medicina Legal si ya lo tienes",
+      "Mensajes, audios o capturas de las amenazas",
+      "Datos de testigos"
+     ],
+     "ten_en_cuenta": [
+      "Las amenazas no piden querella ni conciliación",
+      "Si hay peligro, llama primero a la Línea 123",
+      "Orientación gratuita: personería, Defensoría del Pueblo, consultorio jurídico"
+     ],
+     "si_no_te_resuelven": "Puedes pedir orientación en la Defensoría del Pueblo o la personería."
+    }
+   },
+   {
+    "id": "PEN02_V2",
+    "nombre": "Querella por lesiones y conciliación",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la querella dentro de 6 meses",
+      "por_que_aqui": "la ley le asigna investigar; las lesiones leves piden querella",
+      "para_que": "que se investiguen las lesiones",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Asiste a la audiencia de conciliación",
+      "por_que_aqui": "la ley pide conciliar antes de seguir en los casos querellables",
+      "para_que": "buscar un acuerdo o que siga el proceso",
+      "norma": "Ley 906 de 2004 art. 522",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Relato con fecha, hora y lugar",
+      "Historia clínica o atención de urgencias",
+      "Dictamen de Medicina Legal si ya lo tienes",
+      "Mensajes, audios o capturas de las amenazas",
+      "Datos de testigos"
+     ],
+     "ten_en_cuenta": [
+      "La querella se presenta dentro de 6 meses; no esperes el dictamen de Medicina Legal",
+      "Si no vas a la conciliación, se entiende que desistes",
+      "Si la incapacidad pasa de 60 días o hay secuelas, se investiga de oficio"
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo en la conciliación, el proceso sigue en la Fiscalía."
+    }
+   }
+  ],
+  "remitir_si": [
+   "amenaza de muerte: Línea 123 y protección",
+   "si la persona agresora es de la familia: FAM03"
+  ],
+  "enfoques": [
+   "MUJ",
+   "LGB"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv PEN02",
+   "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+   "Corte Constitucional T-357/26 (citada en la taxonomía)"
+  ]
+ },
+ {
+  "id": "PEN03",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Violencia sexual",
+  "frase_ciudadana": "Me obligaron a algo sexual y no sé a dónde ir",
+  "senales": [
+   "me tocaron sin permiso",
+   "me obligaron a tener relaciones",
+   "me violaron",
+   "le hicieron algo sexual a mi hija",
+   "un señor le muestra cosas sexuales al niño",
+   "me drogaron y no recuerdo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "hay violencia en la familia sin contenido sexual"
+   },
+   {
+    "id": "ADM08",
+    "si": "es matoneo escolar sin contenido sexual"
+   },
+   {
+    "id": "PEN02",
+    "si": "hubo golpes o amenazas sin contenido sexual"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123",
+    "155",
+    "141"
+   ],
+   "si": "siempre: primero la salud; 141 si es una niña, niño o adolescente; 123 si hay peligro"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en lo que la ley llama violencia sexual.",
+   "texto": "La ley prevé atención en salud urgente y gratuita para quien vivió violencia sexual, aunque no haya denunciado. La Fiscalía investiga de oficio: no se exige querella ni conciliación. También se pueden pedir medidas de protección.",
+   "lo_que_puedes_solicitar": "Atención en salud inmediata, denunciar y pedir medidas de protección.",
+   "norma": "Ley 1719 de 2014 arts. 13 y 23; Ley 906 de 2004 art. 74",
+   "norma_fuente": "Función Pública 57716; Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "PEN03_P1",
+   "texto": "¿La persona afectada es menor de 18 años?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "PEN03_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "PEN03_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "PEN03_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "PEN03_V1",
+    "nombre": "Salud, denuncia y protección (adulta o adulto)",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "IPS",
+      "alternativa": false,
+      "nombre_ciudadano": "Urgencias de un hospital o centro de salud",
+      "que_haces": "Ve a urgencias de cualquier hospital",
+      "por_que_aqui": "la ley ordena atención en salud urgente y gratuita",
+      "para_que": "recibir atención, exámenes y tratamiento",
+      "norma": "Ley 1719 de 2014 art. 23",
+      "norma_fuente": "Función Pública 57716",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia cuando puedas",
+      "por_que_aqui": "la ley le asigna investigar de oficio, sin querella",
+      "para_que": "que se investiguen los hechos",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "COM",
+      "alternativa": true,
+      "nombre_ciudadano": "Comisaría de familia",
+      "que_haces": "También puedes pedir medidas de protección",
+      "por_que_aqui": "la ley prevé medidas de protección para mujeres en violencia",
+      "para_que": "pedir protección frente a la persona agresora",
+      "norma": "Ley 1257 de 2008",
+      "norma_fuente": "taxonomía PEN03 norma_base",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula si la tienes (no es indispensable)",
+      "Lo que recuerdes del hecho",
+      "Historia clínica si hubo atención médica"
+     ],
+     "ten_en_cuenta": [
+      "Ve a salud aunque haya pasado tiempo y aunque no hayas denunciado",
+      "No tienes que llevar pruebas para denunciar",
+      "Estos casos no se concilian",
+      "Puedes pedir ir con acompañamiento y no ser confrontada con el agresor",
+      "Línea 155 orienta a mujeres"
+     ],
+     "si_no_te_resuelven": "La Defensoría del Pueblo y la personería orientan gratis."
+    }
+   },
+   {
+    "id": "PEN03_V2",
+    "nombre": "Salud, ICBF y denuncia (niña, niño o adolescente)",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "IPS",
+      "alternativa": false,
+      "nombre_ciudadano": "Urgencias de un hospital o centro de salud",
+      "que_haces": "Lleva a la niña o niño a urgencias",
+      "por_que_aqui": "la ley ordena atención urgente aunque no esté afiliado a salud",
+      "para_que": "recibir atención, exámenes y tratamiento",
+      "norma": "Ley 1146 de 2007 art. 9",
+      "norma_fuente": "Función Pública 25669",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "ICBF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría de familia (ICBF)",
+      "que_haces": "Avisa a la defensoría de familia",
+      "por_que_aqui": "la ley le asigna restablecer los derechos de niñas y niños",
+      "para_que": "medidas de protección para la niña o niño",
+      "norma": "Ley 1098 de 2006",
+      "norma_fuente": "taxonomía PEN03 norma_base",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia",
+      "por_que_aqui": "la ley le asigna investigar de oficio; con menores nunca se pide querella",
+      "para_que": "que se investiguen los hechos",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "COM",
+      "alternativa": true,
+      "nombre_ciudadano": "Comisaría de familia",
+      "que_haces": "También puedes acudir a la comisaría",
+      "por_que_aqui": "atiende a niñas y niños en riesgo dentro de la familia",
+      "para_que": "pedir protección",
+      "norma": "Ley 1098 de 2006",
+      "norma_fuente": "taxonomía PEN03 otras_puertas",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Registro civil o tarjeta de identidad si la tienes",
+      "Lo que sepas del hecho",
+      "Historia clínica si hubo atención"
+     ],
+     "ten_en_cuenta": [
+      "Cualquier persona puede denunciar",
+      "Si la víctima era menor de 18 años la acción penal no prescribe",
+      "La atención en salud no depende de la afiliación",
+      "Línea 141 del ICBF"
+     ],
+     "si_no_te_resuelven": "La Defensoría del Pueblo, la personería y el ICBF orientan gratis."
+    }
+   }
+  ],
+  "remitir_si": [
+   "siempre: atención en salud y acompañamiento",
+   "si hay una niña o niño: ICBF y Línea 141"
+  ],
+  "enfoques": [
+   "MUJ",
+   "NNA",
+   "LGB"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv PEN03",
+   "Función Pública 57716",
+   "Función Pública 25669",
+   "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)"
+  ]
+ },
+ {
+  "id": "PEN04",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Injuria y calumnia",
+  "frase_ciudadana": "Están diciendo mentiras de mí en el barrio y en redes",
+  "senales": [
+   "me están difamando",
+   "dicen mentiras de mí",
+   "me sacaron en Facebook diciendo que soy ladrón",
+   "me están quemando en redes",
+   "me echaron el agua sucia",
+   "regaron un chisme sobre mí"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CON02",
+    "si": "lo único que se busca es que retiren la publicación de internet"
+   },
+   {
+    "id": "PEN02",
+    "si": "además de lo que dicen, hay amenazas"
+   },
+   {
+    "id": "PEN05",
+    "si": "crearon un perfil falso con tu nombre o fotos"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en las figuras penales de injuria o calumnia.",
+   "texto": "La ley penal protege la honra frente a afirmaciones deshonrosas (injuria) o a que se atribuya falsamente una conducta penal (calumnia). La persona afectada presenta querella dentro de 6 meses y pasa por conciliación. Para retirar una publicación existe otra vía.",
+   "lo_que_puedes_solicitar": "Presentar querella y conciliar, o pedir rectificación de una publicación.",
+   "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5) y art. 522; Decreto 2591 de 1991",
+   "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "PEN04_P1",
+   "texto": "¿Lo que más buscas es que retiren o corrijan una publicación?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí, que la retiren",
+     "variante": "PEN04_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No, quiero que se investigue",
+     "variante": "PEN04_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "PEN04_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "PEN04_V1",
+    "nombre": "Conciliación y querella",
+    "tipo_ruta": "alternativas",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide la conciliación con quien lo dijo",
+      "por_que_aqui": "la ley permite conciliar estos casos en un centro de conciliación",
+      "para_que": "buscar una retractación o un acuerdo",
+      "norma": "Ley 906 de 2004 art. 522",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "También puedes conciliar con un conciliador en equidad",
+      "por_que_aqui": "la ley lo reconoce para conciliar en estos casos",
+      "para_que": "buscar un acuerdo sin costo",
+      "norma": "Ley 906 de 2004 art. 522",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": true,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "O presenta la querella y concilia ante el fiscal",
+      "por_que_aqui": "la ley le asigna recibir la querella y conciliar",
+      "para_que": "que se investigue si no hay acuerdo",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Si no hay acuerdo, sigue la querella",
+      "por_que_aqui": "la ley le asigna investigar cuando la conciliación fracasa",
+      "para_que": "que continúe la investigación",
+      "norma": "Ley 906 de 2004 art. 522",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Capturas con fecha, enlace y nombre del perfil, o datos de testigos",
+      "Datos de quien lo dijo (nombre o perfil)"
+     ],
+     "ten_en_cuenta": [
+      "Solo la persona afectada o su representante puede querellar",
+      "La querella va dentro de 6 meses desde la publicación o el hecho",
+      "Si no vas a la conciliación, se entiende que desistes",
+      "Pruebas sin fecha pueden no servir"
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, el proceso sigue en la Fiscalía."
+    }
+   },
+   {
+    "id": "PEN04_V2",
+    "nombre": "Rectificación y tutela",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Si no rectifican, presenta una tutela",
+      "por_que_aqui": "la ley permite tutela frente a particulares cuando se pidió rectificación",
+      "para_que": "pedir que se retire o corrija la publicación",
+      "norma": "Decreto 2591 de 1991 art. 42 num. 7",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide ayuda gratis para redactar la tutela",
+      "por_que_aqui": "los consultorios jurídicos orientan gratis",
+      "para_que": "redactar la solicitud y la tutela",
+      "norma": "Decreto 2591 de 1991 art. 42 num. 7",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "La publicación con fecha y enlace",
+      "Copia de tu solicitud escrita de rectificación"
+     ],
+     "ten_en_cuenta": [
+      "Primero pide por escrito a quien publicó que rectifique y guarda copia",
+      "La tutela no necesita abogado",
+      "Puedes además presentar querella dentro de 6 meses"
+     ],
+     "si_no_te_resuelven": "Si la tutela no prospera, puedes seguir la vía de la querella (PEN04_V1)."
+    }
+   }
+  ],
+  "remitir_si": [
+   "si solo se busca retirar la publicación: rectificación y tutela"
+  ],
+  "enfoques": [
+   "LGB",
+   "MUJ"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv PEN04",
+   "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+   "Función Pública 5304",
+   "reglas_desempate.csv me están difamando"
+  ]
+ },
+ {
+  "id": "PEN05",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Acceso a cuentas y suplantación",
+  "frase_ciudadana": "Me hackearon el WhatsApp y piden plata en mi nombre",
+  "senales": [
+   "me hackearon la cuenta",
+   "me robaron el Facebook",
+   "abrieron un crédito a mi nombre",
+   "me suplantan en redes",
+   "me reportaron por una deuda que no es mía",
+   "se metieron a mi correo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM05",
+    "si": "sacaron plata de tu cuenta o tarjeta bancaria"
+   },
+   {
+    "id": "PEN04",
+    "si": "lo que hay es gente diciendo mentiras de ti"
+   },
+   {
+    "id": "PEN01",
+    "si": "te engañaron para que pagaras por algo que no existía"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en figuras penales sobre datos informáticos.",
+   "texto": "La Ley 1273 de 2009 protege la información y los datos: prevé figuras como el acceso no autorizado a cuentas y el uso de datos personales ajenos. La Fiscalía las investiga. Si usaron tu identidad para créditos, también se puede pedir corregir el reporte.",
+   "lo_que_puedes_solicitar": "Denunciar y pedir la corrección del reporte o crédito a tu nombre.",
+   "norma": "Ley 1273 de 2009 art. 1 (Código Penal arts. 269A a 269J)",
+   "norma_fuente": "Función Pública 34492",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "PEN05_P1",
+   "texto": "¿Usaron tu identidad para sacar créditos o pedir plata?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "PEN05_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "PEN05_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "PEN05_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "PEN05_V1",
+    "nombre": "Denuncia por acceso a cuentas o datos",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia",
+      "por_que_aqui": "la ley le asigna investigar de oficio el acceso no autorizado y el uso de datos",
+      "para_que": "que se investiguen los hechos",
+      "norma": "Ley 1273 de 2009 art. 1",
+      "norma_fuente": "Función Pública 34492",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": true,
+      "nombre_ciudadano": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+      "que_haces": "También puedes denunciar en el CAI Virtual",
+      "por_que_aqui": "la Policía recibe denuncias de casos informáticos en línea",
+      "para_que": "dejar constancia y recibir orientación",
+      "norma": "Ley 906 de 2004 art. 69",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Capturas de perfiles o mensajes con enlace y fecha",
+      "Correos de alerta de acceso"
+     ],
+     "ten_en_cuenta": [
+      "Denuncia cuanto antes",
+      "Aporta enlaces o datos que identifiquen la cuenta"
+     ],
+     "si_no_te_resuelven": "El consultorio jurídico y la personería orientan gratis."
+    }
+   },
+   {
+    "id": "PEN05_V2",
+    "nombre": "Denuncia y corrección del reporte",
+    "tipo_ruta": "paralelo",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia antes de 6 meses",
+      "por_que_aqui": "la ley le asigna investigar; si hubo engaño puede pedirse querella",
+      "para_que": "que se investiguen los hechos",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "BAN",
+      "alternativa": false,
+      "nombre_ciudadano": "La entidad que dio el crédito o hizo el reporte",
+      "que_haces": "Pide por escrito corregir el reporte",
+      "por_que_aqui": "la ley obliga a marcar el registro con tu sola petición y soportes",
+      "para_que": "corregir el crédito o reporte a tu nombre",
+      "norma": "Ley 1266 de 2008 art. 16 num. 7 (adic. Ley 2157 de 2021 art. 7)",
+      "norma_fuente": "Función Pública 34488",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "vigilancia": [
+     "SFC",
+     "SIC"
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Capturas y mensajes con enlace y fecha",
+      "Extractos o certificado del crédito que no pediste",
+      "Reporte de la central de riesgo"
+     ],
+     "ten_en_cuenta": [
+      "La denuncia penal y la corrección del reporte son dos trámites distintos",
+      "La entidad debe cotejar tu petición de corrección en 10 días",
+      "Si te citan a conciliación, asiste: si no, se entiende que desistes"
+     ],
+     "si_no_te_resuelven": "Si la entidad no corrige, puedes acudir a la Superfinanciera o a la SIC."
+    }
+   }
+  ],
+  "remitir_si": [
+   "si sacaron plata de una cuenta bancaria: COM05"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv PEN05",
+   "Función Pública 34492",
+   "Función Pública 34488",
+   "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)"
+  ]
+ },
+ {
+  "id": "PEN06",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Me investigan o me capturaron",
+  "frase_ciudadana": "Capturaron a mi hijo y no tenemos abogado",
+  "senales": [
+   "capturaron a mi hijo",
+   "me citó la Fiscalía",
+   "me llegó una citación como indiciado",
+   "me van a imputar",
+   "tengo audiencia y no tengo abogado",
+   "se llevaron a mi esposo detenido"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN01",
+    "si": "la persona es quien sufrió el hurto y quiere denunciar"
+   },
+   {
+    "id": "CON02",
+    "si": "la persona ya está presa y reclama por sus condiciones de reclusión"
+   },
+   {
+    "id": "ADM05",
+    "si": "quiere quejarse del trato de un policía en la captura"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el derecho de defensa en un proceso penal.",
+   "texto": "En un proceso penal la defensa técnica la hace un abogado. Si no puedes pagarlo, el Sistema Nacional de Defensoría Pública, a cargo de la Defensoría del Pueblo, asigna un defensor público gratuito.",
+   "lo_que_puedes_solicitar": "Solicitar un defensor público gratuito.",
+   "norma": "Ley 941 de 2005 arts. 2 y 43",
+   "norma_fuente": "Función Pública 15617",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "PEN06_V1",
+    "nombre": "Pedir defensor público",
+    "tipo_ruta": "persona",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide un defensor público gratuito",
+      "por_que_aqui": "la ley le asigna prestar defensa pública a quien no puede pagar abogado",
+      "para_que": "tener un abogado en el proceso sin costo",
+      "norma": "Ley 941 de 2005 art. 2",
+      "norma_fuente": "Función Pública 15617",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "si"
+     },
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "También puedes pedirlo en la personería",
+      "por_que_aqui": "la personería orienta y ayuda a pedir defensor público",
+      "para_que": "conseguir defensor y orientación",
+      "norma": "Ley 941 de 2005",
+      "norma_fuente": "taxonomía PEN06 req_requisito_previo",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "si"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "O busca un consultorio jurídico",
+      "por_que_aqui": "sus estudiantes pueden actuar ante jueces municipales dentro del sistema",
+      "para_que": "recibir defensa gratuita en casos municipales",
+      "norma": "Ley 941 de 2005",
+      "norma_fuente": "taxonomía PEN06 req_abogado",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "La citación, orden o boleta de captura",
+      "Número del proceso (radicado) si lo tienes",
+      "Datos de contacto"
+     ],
+     "ten_en_cuenta": [
+      "Atiende la fecha y hora de la citación",
+      "Si tienes recursos, puedes elegir un abogado de confianza",
+      "Revisa si la citación es como indiciado, testigo o víctima"
+     ],
+     "si_no_te_resuelven": "Si el defensor no te atiende, pide orientación en la personería."
+    }
+   }
+  ],
+  "remitir_si": [
+   "siempre: remitir a defensor público"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv PEN06",
+   "Función Pública 15617"
+  ]
+ },
+ {
+  "id": "PEN07",
+  "tipo": "normal",
+  "rama": "PEN",
+  "nombre": "Choque con heridos",
+  "frase_ciudadana": "Me atropelló una moto y quedé herido",
+  "senales": [
+   "me atropellaron",
+   "choque con heridos",
+   "me tumbó una moto",
+   "me estrellaron y quedé en el hospital",
+   "el carro se voló el semáforo y me pegó",
+   "murió mi papá en un accidente"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV05",
+    "si": "en el choque solo hubo daños a los vehículos, sin heridos"
+   },
+   {
+    "id": "LAB04",
+    "si": "el accidente ocurrió trabajando"
+   },
+   {
+    "id": "ADM02",
+    "si": "lo que llegó es un comparendo por el accidente"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "hay personas heridas en el lugar"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con lesiones u homicidio culposo en accidente de tránsito.",
+   "texto": "La ley penal llama culposas a las lesiones o muertes causadas sin intención, por ejemplo en un accidente. Las lesiones culposas piden querella dentro de 6 meses y conciliación; si una persona murió, la Fiscalía investiga de oficio.",
+   "lo_que_puedes_solicitar": "Presentar querella o denuncia y conciliar la reparación de los perjuicios.",
+   "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5) y art. 522",
+   "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "PEN07_P1",
+   "texto": "¿Alguna persona murió por el accidente?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "PEN07_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "PEN07_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "PEN07_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "PEN07_V1",
+    "nombre": "Querella por lesiones y conciliación",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la querella dentro de 6 meses",
+      "por_que_aqui": "la ley le asigna investigar; las lesiones culposas piden querella",
+      "para_que": "que se investiguen los hechos",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Asiste a la audiencia de conciliación",
+      "por_que_aqui": "la ley pide conciliar antes de seguir en los casos querellables",
+      "para_que": "acordar la reparación de los perjuicios",
+      "norma": "Ley 906 de 2004 art. 522",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CC",
+      "alternativa": true,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "También puedes conciliar en un centro de conciliación",
+      "por_que_aqui": "la ley permite conciliar en centros de conciliación",
+      "para_que": "acordar la reparación con el conductor o su aseguradora",
+      "norma": "Ley 906 de 2004 art. 522",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Informe policial de accidente de tránsito (croquis)",
+      "Historia clínica",
+      "Dictamen de Medicina Legal",
+      "Datos del vehículo, del conductor y del SOAT",
+      "Fotos del lugar"
+     ],
+     "ten_en_cuenta": [
+      "La querella va dentro de 6 meses desde el accidente",
+      "Si faltas a la conciliación, se entiende que desistes",
+      "La atención con el SOAT se reclama en el hospital: es un trámite aparte"
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, el proceso sigue en la Fiscalía."
+    }
+   },
+   {
+    "id": "PEN07_V2",
+    "nombre": "Denuncia por muerte en accidente",
+    "tipo_ruta": "una",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia",
+      "por_que_aqui": "la ley le asigna investigar de oficio cuando una persona murió",
+      "para_que": "que se investiguen los hechos",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Informe policial de accidente de tránsito (croquis)",
+      "Historia clínica",
+      "Dictamen de Medicina Legal",
+      "Datos del vehículo, del conductor y del SOAT",
+      "Fotos del lugar"
+     ],
+     "ten_en_cuenta": [
+      "No se exige querella ni conciliación previa",
+      "Los gastos funerarios con el SOAT son un trámite aparte",
+      "El consultorio jurídico orienta gratis"
+     ],
+     "si_no_te_resuelven": "El consultorio jurídico o la personería orientan sobre la reparación."
+    }
+   }
+  ],
+  "remitir_si": [
+   "muerte o heridas de larga recuperación: acompañamiento de una persona",
+   "solo daños materiales: CIV05"
+  ],
+  "enfoques": [
+   "NNA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv PEN07",
+   "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)"
+  ]
+ },
+ {
+  "id": "POL01",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Ruido, mascotas y basuras",
+  "frase_ciudadana": "El vecino pone música a todo volumen toda la noche",
+  "senales": [
+   "el vecino pone música a todo volumen",
+   "no dejan dormir con la bulla",
+   "el perro del vecino ladra toda la noche",
+   "dejan la popó del perro en la entrada",
+   "tiran la basura en la esquina",
+   "rumba hasta la madrugada",
+   "el bafle a todo timbal"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV07",
+    "si": "es un problema de administración o cuotas del conjunto"
+   },
+   {
+    "id": "POL05",
+    "si": "el animal está siendo maltratado o es de una raza que ataca"
+   },
+   {
+    "id": "CIV05",
+    "si": "el vecino te causó un daño, como una humedad"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "el ruido o la pelea está pasando en este momento"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con comportamientos contrarios a la convivencia.",
+   "texto": "El Código Nacional de Policía y Convivencia regula, entre otros, el ruido que afecta a los vecinos, la tenencia de mascotas y el manejo de basuras. La inspección de policía conoce la queja (querella) y en la audiencia puede invitar a conciliar.",
+   "lo_que_puedes_solicitar": "Poner una querella para que la inspección ordene corregir el comportamiento.",
+   "norma": "Ley 1801 de 2016 art. 33 (mod. Ley 2450 de 2025 art. 18) y arts. 116 a 124",
+   "norma_fuente": "SIDN N7211",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "POL01_P1",
+   "texto": "¿Pasa dentro de tu mismo edificio o conjunto?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "POL01_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "POL01_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "POL01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "POL01_V1",
+    "nombre": "Querella en la inspección",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "INS",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "Pon la querella por el ruido o la basura",
+      "por_que_aqui": "la ley le asigna conocer comportamientos contrarios a la convivencia",
+      "para_que": "que ordene corregir el comportamiento",
+      "norma": "Ley 1801 de 2016 arts. 33 y 223",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "También puedes pedir mediación comunitaria",
+      "por_que_aqui": "el conciliador en equidad ayuda a resolver conflictos vecinales",
+      "para_que": "llegar a un acuerdo con el vecino",
+      "norma": "Ley 2220 de 2022",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": true,
+      "nombre_ciudadano": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+      "que_haces": "Si está pasando ahora, llama a la 123",
+      "por_que_aqui": "la Policía puede atender en el momento el ruido que afecta la convivencia",
+      "para_que": "que se detenga el ruido en el momento",
+      "norma": "Ley 1801 de 2016 art. 33",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Tu documento de identidad",
+      "Dirección del lugar del problema",
+      "Fechas y horas en que pasa",
+      "Fotos, videos o grabaciones",
+      "Nombres de testigos o vecinos afectados"
+     ],
+     "ten_en_cuenta": [
+      "La mediación no es requisito: puedes ir directo a la inspección",
+      "El inspector debe citar a audiencia a los 5 días si no pudo hacerla de inmediato",
+      "Lo ambiental, sanitario o de espacio público no se concilia",
+      "Anota fechas y horas"
+     ],
+     "si_no_te_resuelven": "La personería o la casa de justicia orientan gratis si la inspección no actúa."
+    }
+   },
+   {
+    "id": "POL01_V2",
+    "nombre": "Comité de convivencia o inspección",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CCV",
+      "alternativa": false,
+      "nombre_ciudadano": "Comité de convivencia (empresa o conjunto)",
+      "que_haces": "Puedes llevar el caso al comité de convivencia",
+      "por_que_aqui": "en edificios y conjuntos el comité ayuda a resolver conflictos entre vecinos",
+      "para_que": "buscar un arreglo dentro del conjunto",
+      "norma": "Ley 1801 de 2016 arts. 33 y 116 a 124",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "INS",
+      "alternativa": true,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "O pon directamente la querella",
+      "por_que_aqui": "la ley le asigna conocer comportamientos contrarios a la convivencia",
+      "para_que": "que ordene corregir el comportamiento",
+      "norma": "Ley 1801 de 2016 arts. 33 y 223",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": true,
+      "nombre_ciudadano": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+      "que_haces": "Si está pasando ahora, llama a la 123",
+      "por_que_aqui": "la Policía puede atender en el momento el ruido que afecta la convivencia",
+      "para_que": "que se detenga el ruido en el momento",
+      "norma": "Ley 1801 de 2016 art. 33",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Tu documento de identidad",
+      "Dirección del lugar del problema",
+      "Fechas y horas en que pasa",
+      "Fotos, videos o grabaciones",
+      "Nombres de testigos o vecinos afectados"
+     ],
+     "ten_en_cuenta": [
+      "Ir al comité de convivencia no es obligatorio",
+      "Anota fechas y horas"
+     ],
+     "si_no_te_resuelven": "Si el comité no lo resuelve, pon la querella en la inspección de policía."
+    }
+   }
+  ],
+  "remitir_si": [
+   "el animal es maltratado: POL05",
+   "hay golpes o amenazas: PEN02"
+  ],
+  "enfoques": [
+   "MAY",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv POL01",
+   "SIDN N7211",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "POL02",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Perturbación de la posesión",
+  "frase_ciudadana": "El vecino se metió a mi lote y corrió la cerca",
+  "senales": [
+   "el vecino se metió en mi lote",
+   "me corrió la cerca",
+   "me tapó el camino",
+   "invadieron el lote",
+   "me cerraron el paso a la finca",
+   "se metieron unos a vivir en el terreno"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV06",
+    "si": "la discusión es quién es el dueño o hay que hacer escrituras"
+   },
+   {
+    "id": "AGR02",
+    "si": "es un baldío rural sin títulos"
+   },
+   {
+    "id": "POL04",
+    "si": "el problema es una construcción del vecino que afecta tu casa"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en la perturbación de la posesión.",
+   "texto": "El Código de Policía protege de forma provisional la posesión o tenencia de un inmueble frente a ocupaciones o daños. El amparo solo mantiene las cosas como estaban; quién es el dueño lo decide un juez. Por ocupación, la acción caduca a los 4 meses.",
+   "lo_que_puedes_solicitar": "Pedir el amparo de la posesión ante la inspección de policía.",
+   "norma": "Ley 1801 de 2016 arts. 77, 79 y 80",
+   "norma_fuente": "SIDN N7211",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "POL02_P1",
+   "texto": "¿Han pasado más de 4 meses desde que empezó la ocupación o el daño?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "POL02_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "POL02_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "POL02_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "POL02_V1",
+    "nombre": "Amparo policivo",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "INS",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "Pon la querella de amparo a la posesión",
+      "por_que_aqui": "la ley le asigna proteger la posesión y tenencia de inmuebles",
+      "para_que": "que se restituya o proteja el inmueble",
+      "norma": "Ley 1801 de 2016 arts. 77 y 79",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "También puedes intentar un acuerdo comunitario",
+      "por_que_aqui": "el conciliador en equidad ayuda en conflictos de linderos y paso",
+      "para_que": "acordar con el vecino sin trámite largo",
+      "norma": "Ley 2220 de 2022",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Prueba de la posesión o tenencia (escritura, contrato, recibos, testigos)",
+      "Dirección del inmueble y folio de matrícula si lo tienes",
+      "Fecha en que empezó la perturbación",
+      "Datos de quien perturba",
+      "Fotos de los daños"
+     ],
+     "ten_en_cuenta": [
+      "Actúa rápido: por ocupación la acción caduca a los 4 meses",
+      "Si avisas a la Policía dentro de 48 horas, puede impedir la ocupación",
+      "El inspector debe comunicar la querella al propietario inscrito",
+      "No necesitas abogado"
+     ],
+     "si_no_te_resuelven": "Si no se resuelve, la discusión de fondo va ante el juez civil del lugar del inmueble."
+    }
+   },
+   {
+    "id": "POL02_V2",
+    "nombre": "Conciliación y juez civil",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide la conciliación antes de demandar",
+      "por_que_aqui": "la ley pide conciliar antes del proceso civil declarativo",
+      "para_que": "intentar un acuerdo sobre el inmueble",
+      "norma": "Ley 2220 de 2022",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "También puedes conciliar con un conciliador en equidad",
+      "por_que_aqui": "la ley lo reconoce como conciliador gratuito",
+      "para_que": "intentar un acuerdo sin costo",
+      "norma": "Ley 2220 de 2022",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Si no hay acuerdo, demanda ante el juez civil",
+      "por_que_aqui": "la ley le asigna decidir sobre posesión y propiedad",
+      "para_que": "que decida de fondo sobre el inmueble",
+      "norma": "Ley 1801 de 2016 art. 80",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "si"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide ayuda gratis para la demanda",
+      "por_que_aqui": "los consultorios jurídicos asesoran gratis a quien no puede pagar",
+      "para_que": "preparar la demanda con apoyo",
+      "norma": "Ley 1801 de 2016 art. 80",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Prueba de la posesión o tenencia (escritura, contrato, recibos, testigos)",
+      "Dirección del inmueble y folio de matrícula si lo tienes",
+      "Fecha en que empezó la perturbación",
+      "Datos de quien perturba",
+      "Fotos de los daños"
+     ],
+     "ten_en_cuenta": [
+      "Pasados 4 meses de la ocupación, la acción de policía caduca",
+      "La demanda necesita abogado"
+     ],
+     "si_no_te_resuelven": "El consultorio jurídico puede asesorarte en el proceso civil."
+    }
+   }
+  ],
+  "remitir_si": [
+   "si se discute quién es el dueño: juez civil"
+  ],
+  "enfoques": [
+   "ETN",
+   "VCA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv POL02",
+   "SIDN N7211",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "POL03",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Espacio público y obras",
+  "frase_ciudadana": "Invadieron el andén y no deja pasar a nadie",
+  "senales": [
+   "invadieron el andén",
+   "cerraron el parque",
+   "hay un hueco enorme en la calle",
+   "un negocio se tomó la acera",
+   "la obra de la alcaldía no avanza",
+   "parquean motos en el andén"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM06",
+    "si": "la obra o el hueco causó un daño a una persona o a su casa"
+   },
+   {
+    "id": "POL04",
+    "si": "es una construcción privada de un vecino"
+   },
+   {
+    "id": "AMB01",
+    "si": "hay un daño ambiental, como tala o contaminación"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el cuidado e integridad del espacio público.",
+   "texto": "El Código de Policía señala comportamientos contrarios al espacio público, como ocuparlo sin permiso o hacer obras en andenes y parques sin autorización. La alcaldía y la inspección de policía conocen estas quejas. Este tema no se concilia.",
+   "lo_que_puedes_solicitar": "Pedir a la alcaldía o la inspección que actúe sobre el espacio público.",
+   "norma": "Ley 1801 de 2016 art. 140",
+   "norma_fuente": "SIDN N7211",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "POL03_V1",
+    "nombre": "Petición a la alcaldía o queja en la inspección",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ALC",
+      "alternativa": false,
+      "nombre_ciudadano": "Alcaldía (secretaría que corresponda)",
+      "que_haces": "Radica una petición escrita a la alcaldía",
+      "por_que_aqui": "la ley obliga a la entidad a responder en 15 días hábiles",
+      "para_que": "que la alcaldía actúe y te responda",
+      "norma": "Ley 1755 de 2015 (CPACA art. 14)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "INS",
+      "alternativa": true,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "O pon la queja por ocupación del espacio público",
+      "por_que_aqui": "la ley le asigna conocer comportamientos contra el espacio público",
+      "para_que": "que se ordene restituir el espacio",
+      "norma": "Ley 1801 de 2016 art. 140",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Si no responden, pide apoyo a la personería",
+      "por_que_aqui": "la personería ayuda a ejercer el derecho de petición",
+      "para_que": "que la entidad responda",
+      "norma": "Ley 1755 de 2015 (CPACA art. 23)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Dirección exacta",
+      "Fotos o videos",
+      "Fecha en que lo viste",
+      "Datos de la obra o de quien ocupa el espacio si los sabes"
+     ],
+     "ten_en_cuenta": [
+      "No hay caducidad para quejarte por espacio público",
+      "Este tema no se concilia",
+      "Guarda el número de radicado"
+     ],
+     "si_no_te_resuelven": "Si la alcaldía no actúa, la personería puede orientarte sobre otras vías."
+    }
+   }
+  ],
+  "remitir_si": [
+   "si hubo daño a una persona o su casa por la obra: ADM06"
+  ],
+  "enfoques": [
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv POL03",
+   "SIDN N7211",
+   "Función Pública 41249 (CPACA con Ley 1755 de 2015)"
+  ]
+ },
+ {
+  "id": "POL04",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Construcciones del vecino",
+  "frase_ciudadana": "El vecino construye un piso más sin licencia",
+  "senales": [
+   "el vecino construye sin licencia",
+   "la obra me tapó la luz",
+   "la obra del lado me agrietó la pared",
+   "están echando plancha sin permiso",
+   "el vecino levantó un muro en el patio",
+   "la construcción me llena de polvo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL03",
+    "si": "la obra es pública o está en el andén o el parque"
+   },
+   {
+    "id": "CIV05",
+    "si": "solo quieres que te paguen un daño ya hecho"
+   },
+   {
+    "id": "POL02",
+    "si": "el vecino se metió en tu terreno"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el control urbanístico de las construcciones.",
+   "texto": "El Código de Policía regula las obras que se hacen sin licencia o que afectan a los vecinos. La inspección puede ordenar suspender la obra, demoler o reparar daños. El cobro de los daños a tu casa va ante el juez civil.",
+   "lo_que_puedes_solicitar": "Pedir que se revise la obra y, si hay daños, su reparación.",
+   "norma": "Ley 1801 de 2016 art. 135",
+   "norma_fuente": "SIDN N7211",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "POL04_P1",
+   "texto": "¿La obra ya causó daños en tu casa?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "POL04_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "POL04_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "POL04_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "POL04_V1",
+    "nombre": "Querella por la obra",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "INS",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "Pon la querella por la obra del vecino",
+      "por_que_aqui": "la ley le asigna el control de comportamientos urbanísticos",
+      "para_que": "que revise la licencia y suspenda la obra si corresponde",
+      "norma": "Ley 1801 de 2016 art. 135",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "ALC",
+      "alternativa": true,
+      "nombre_ciudadano": "Alcaldía (secretaría que corresponda)",
+      "que_haces": "También puedes informar a la alcaldía",
+      "por_que_aqui": "la alcaldía vigila las licencias de construcción",
+      "para_que": "que verifique si la obra tiene licencia",
+      "norma": "Ley 1801 de 2016 art. 135",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Dirección de la obra",
+      "Fotos y fechas",
+      "Lo que sepas de la licencia de construcción"
+     ],
+     "ten_en_cuenta": [
+      "Los asuntos urbanísticos no se concilian",
+      "No necesitas abogado"
+     ],
+     "si_no_te_resuelven": "La personería orienta gratis si la inspección no actúa."
+    }
+   },
+   {
+    "id": "POL04_V2",
+    "nombre": "Querella por la obra y reclamo de daños",
+    "tipo_ruta": "paralelo",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "INS",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "Pon la querella por la obra del vecino",
+      "por_que_aqui": "la ley le asigna el control urbanístico y puede ordenar reparar daños",
+      "para_que": "suspender la obra o reparar daños",
+      "norma": "Ley 1801 de 2016 art. 135",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide conciliación para que paguen los daños",
+      "por_que_aqui": "la ley pide conciliar antes de demandar daños ante el juez civil",
+      "para_que": "acordar la reparación de tu casa",
+      "norma": "Ley 2220 de 2022",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Si no hay acuerdo, demanda los daños",
+      "por_que_aqui": "la ley le asigna decidir sobre la indemnización de daños",
+      "para_que": "que se ordene pagar los daños",
+      "norma": "Ley 1801 de 2016 art. 135",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": false,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Dirección de la obra",
+      "Fotos y fechas",
+      "Daños que te causa",
+      "Lo que sepas de la licencia"
+     ],
+     "ten_en_cuenta": [
+      "La querella policiva y el cobro de daños son trámites distintos",
+      "Ver CIV05 para el cobro de daños"
+     ],
+     "si_no_te_resuelven": "El consultorio jurídico orienta gratis para la demanda."
+    }
+   }
+  ],
+  "remitir_si": [
+   "daños a tu casa: CIV05 para el cobro"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv POL04",
+   "SIDN N7211",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "POL05",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Animales",
+  "frase_ciudadana": "El vecino le pega al perro y lo tiene amarrado sin comida",
+  "senales": [
+   "maltratan a un animal",
+   "le pegan al perro",
+   "tienen al perro amarrado sin agua",
+   "perro peligroso sin bozal",
+   "envenenaron a los gatos",
+   "abandonaron un caballo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "el problema es el ruido o la suciedad de la mascota"
+   },
+   {
+    "id": "PEN02",
+    "si": "un perro mordió a una persona y hubo lesiones"
+   },
+   {
+    "id": "AMB01",
+    "si": "se trata de fauna silvestre o tráfico de animales"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "el animal está en peligro en este momento"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la protección de los animales en la ley.",
+   "texto": "La ley reconoce a los animales como seres sintientes y prevé sanciones policivas y penales por maltrato. La Policía y las autoridades policivas pueden retirar de inmediato a un animal maltratado; la denuncia debe atenderse en máximo 24 horas.",
+   "lo_que_puedes_solicitar": "Pedir que retiren y protejan al animal y que se sancione el maltrato.",
+   "norma": "Ley 1774 de 2016 arts. 1 y 8",
+   "norma_fuente": "SIDN N7932",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "POL05_P1",
+   "texto": "¿El animal está siendo maltratado o está en peligro?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "POL05_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "POL05_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "POL05_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "POL05_V1",
+    "nombre": "Queja por tenencia de animales",
+    "tipo_ruta": "una",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "INS",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "Pon la queja por la tenencia del animal",
+      "por_que_aqui": "la ley le asigna conocer comportamientos con animales y mascotas",
+      "para_que": "que se ordene corregir la tenencia",
+      "norma": "Ley 1801 de 2016 arts. 116 a 134",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Dirección",
+      "Fotos o videos",
+      "Descripción del animal y de lo que pasa",
+      "Datos del dueño o tenedor si los sabes"
+     ],
+     "ten_en_cuenta": [
+      "Ponla apenas ocurra",
+      "No necesitas abogado"
+     ],
+     "si_no_te_resuelven": "La personería orienta gratis."
+    }
+   },
+   {
+    "id": "POL05_V2",
+    "nombre": "Rescate y denuncia por maltrato",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": false,
+      "nombre_ciudadano": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+      "que_haces": "Llama a la 123 o ve al CAI",
+      "por_que_aqui": "la ley permite retirar de inmediato a un animal maltratado",
+      "para_que": "que retiren y protejan al animal",
+      "norma": "Ley 1774 de 2016 art. 8",
+      "norma_fuente": "SIDN N7932",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia por maltrato",
+      "por_que_aqui": "la ley tipifica como punibles algunas conductas de maltrato animal",
+      "para_que": "que se investigue el maltrato",
+      "norma": "Ley 1774 de 2016 art. 1",
+      "norma_fuente": "SIDN N7932",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "INS",
+      "alternativa": true,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "También puedes poner la queja policiva",
+      "por_que_aqui": "la ley prevé un procedimiento policivo por maltrato",
+      "para_que": "que se impongan medidas policivas",
+      "norma": "Ley 1774 de 2016 art. 1",
+      "norma_fuente": "SIDN N7932",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Dirección",
+      "Fotos o videos del maltrato",
+      "Descripción del animal",
+      "Datos del dueño si los sabes"
+     ],
+     "ten_en_cuenta": [
+      "La denuncia debe atenderse en máximo 24 horas",
+      "Confirma con la autoridad si el caso va por vía penal"
+     ],
+     "si_no_te_resuelven": "La personería orienta gratis si no atienden la denuncia."
+    }
+   }
+  ],
+  "remitir_si": [
+   "mordedura con lesiones a una persona: PEN02"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv POL05",
+   "SIDN N7932",
+   "SIDN N7211"
+  ]
+ },
+ {
+  "id": "POL06",
+  "tipo": "normal",
+  "rama": "POL",
+  "nombre": "Riñas y seguridad del barrio",
+  "frase_ciudadana": "Todas las noches hay peleas en la esquina",
+  "senales": [
+   "peleas en la cuadra",
+   "consumen vicio en el parque",
+   "una gallera de peleas",
+   "se agarran a piedra",
+   "los muchachos sacan cuchillo",
+   "problemas de convivencia en el barrio"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN02",
+    "si": "a una persona concreta la golpearon o amenazaron"
+   },
+   {
+    "id": "POL01",
+    "si": "el problema es ruido o basura"
+   },
+   {
+    "id": "FAM03",
+    "si": "la pelea es dentro de la familia"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "la riña está pasando o hay armas"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con comportamientos que ponen en riesgo la integridad.",
+   "texto": "El Código de Policía señala como contrarios a la convivencia reñir, agredir o amenazar a otras personas y portar armas en lugares públicos. La Policía y la inspección de policía conocen estos casos. Si hubo lesiones, también existe la vía penal.",
+   "lo_que_puedes_solicitar": "Pedir la intervención de la Policía o la inspección y, si hubo lesiones, denunciar.",
+   "norma": "Ley 1801 de 2016 art. 27",
+   "norma_fuente": "SIDN N7211",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "POL06_P1",
+   "texto": "¿Alguna persona resultó herida?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "POL06_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "POL06_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "POL06_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "POL06_V1",
+    "nombre": "Policía o inspección",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": false,
+      "nombre_ciudadano": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+      "que_haces": "Informa a la Policía o llama a la 123",
+      "por_que_aqui": "la ley le asigna atender comportamientos que ponen en riesgo la vida",
+      "para_que": "que intervengan y apliquen medidas",
+      "norma": "Ley 1801 de 2016 art. 27",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "INS",
+      "alternativa": true,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "O pon la queja en la inspección",
+      "por_que_aqui": "la ley le asigna conocer comportamientos contrarios a la convivencia",
+      "para_que": "que se impongan medidas correctivas",
+      "norma": "Ley 1801 de 2016 arts. 27 y 223",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "También puedes pedir mediación comunitaria",
+      "por_que_aqui": "el conciliador en equidad ayuda en conflictos del barrio",
+      "para_que": "llegar a acuerdos de convivencia",
+      "norma": "Ley 2220 de 2022",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Tu documento de identidad",
+      "Lugar, fecha y hora",
+      "Datos de los involucrados",
+      "Testigos o videos"
+     ],
+     "ten_en_cuenta": [
+      "Ponla apenas ocurra",
+      "No necesitas abogado para la queja de policía"
+     ],
+     "si_no_te_resuelven": "La personería o la Defensoría del Pueblo orientan gratis."
+    }
+   },
+   {
+    "id": "POL06_V2",
+    "nombre": "Policía y vía penal por lesiones",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": false,
+      "nombre_ciudadano": "Policía Nacional (Línea 123, CAI, CAI Virtual)",
+      "que_haces": "Llama a la 123 si hay peligro",
+      "por_que_aqui": "la ley le asigna atender comportamientos que ponen en riesgo la vida",
+      "para_que": "que intervengan y protejan a las personas",
+      "norma": "Ley 1801 de 2016 art. 27",
+      "norma_fuente": "SIDN N7211",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia o querella por las lesiones",
+      "por_que_aqui": "la ley le asigna investigar las lesiones personales",
+      "para_que": "que se investiguen las lesiones",
+      "norma": "Ley 906 de 2004 art. 74 (mod. Ley 1826 de 2017 art. 5)",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Tu documento de identidad",
+      "Lugar, fecha y hora",
+      "Datos de los involucrados",
+      "Dictamen médico si hubo lesiones"
+     ],
+     "ten_en_cuenta": [
+      "Si hubo lesiones, el plazo para denunciar depende del caso: confírmalo con la autoridad",
+      "Lesiones de hasta 60 días de incapacidad piden querella y conciliación (ver PEN02)"
+     ],
+     "si_no_te_resuelven": "La personería o un consultorio jurídico orientan gratis."
+    }
+   }
+  ],
+  "remitir_si": [
+   "si hubo lesiones: ruta de PEN02"
+  ],
+  "enfoques": [
+   "NNA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv POL06",
+   "SIDN N7211",
+   "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)"
+  ]
+ },
+ {
+  "id": "ADM01",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Entidad que no responde o negó algo",
+  "frase_ciudadana": "Mandé un derecho de petición y no me responden",
+  "senales": [
+   "no me responden el derecho de petición",
+   "la alcaldía no contesta",
+   "me negaron la solicitud",
+   "radiqué hace meses y nada",
+   "me respondieron cualquier cosa",
+   "la entidad me dijo que no",
+   "no me dan copia de mis documentos"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM07",
+    "si": "lo negado es un subsidio o programa social"
+   },
+   {
+    "id": "SSO01",
+    "si": "es la EPS la que no responde o niega un servicio de salud"
+   },
+   {
+    "id": "SPD02",
+    "si": "es la empresa de agua, luz o gas"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el derecho de petición ante una entidad pública.",
+   "texto": "La ley obliga a las entidades a responder las peticiones: 15 días hábiles en general, 10 para documentos y 30 para consultas. Contra una decisión que niega algo se pueden presentar recursos dentro de 10 días. Sin respuesta a tiempo, existe la tutela.",
+   "lo_que_puedes_solicitar": "Exigir respuesta, presentar recursos o pedir tutela si no responden.",
+   "norma": "Ley 1755 de 2015 (CPACA arts. 13 y 14); CPACA art. 76",
+   "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "ADM01_P1",
+   "texto": "¿La entidad ya te respondió negando lo que pediste?",
+   "opciones": [
+    {
+     "valor": "nego",
+     "etiqueta": "Sí, me lo negó",
+     "variante": "ADM01_V2"
+    },
+    {
+     "valor": "no_responde",
+     "etiqueta": "No me ha respondido",
+     "variante": "ADM01_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "ADM01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "ADM01_V1",
+    "nombre": "Sin respuesta: apoyo y tutela",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide apoyo con la petición o la tutela",
+      "por_que_aqui": "la personería ayuda gratis a ejercer el derecho de petición",
+      "para_que": "que la entidad responda",
+      "norma": "Ley 1755 de 2015 (CPACA art. 23)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Si pasaron 15 días hábiles, presenta tutela",
+      "por_que_aqui": "la ley permite tutela cuando no responden a tiempo",
+      "para_que": "que el juez ordene responder",
+      "norma": "Decreto 2591 de 1991 art. 14; Ley 1755 de 2015 (CPACA art. 14)",
+      "norma_fuente": "Función Pública 5304; Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "También te ayudan a redactarla en un consultorio jurídico",
+      "por_que_aqui": "los consultorios jurídicos asesoran gratis",
+      "para_que": "redactar la tutela",
+      "norma": "Decreto 2591 de 1991 art. 14",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Petición radicada con fecha",
+      "Prueba de que pasó el término sin respuesta"
+     ],
+     "ten_en_cuenta": [
+      "Respuesta: 15 días hábiles; 10 para documentos; 30 para consultas",
+      "La entidad puede ampliar el plazo hasta el doble si te avisa antes",
+      "La tutela no necesita abogado"
+     ],
+     "si_no_te_resuelven": "Si la tutela se concede y no cumplen, informa al mismo juez."
+    }
+   },
+   {
+    "id": "ADM01_V2",
+    "nombre": "Decisión negativa: recursos, conciliación y juez",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ENT",
+      "alternativa": false,
+      "nombre_ciudadano": "La entidad que tomó la decisión",
+      "que_haces": "Presenta los recursos dentro de 10 días",
+      "por_que_aqui": "la ley permite pedir a la misma entidad que revise su decisión",
+      "para_que": "que revoquen o cambien la decisión",
+      "norma": "CPACA art. 76",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide orientación gratuita",
+      "por_que_aqui": "la personería orienta gratis frente a decisiones de entidades",
+      "para_que": "saber si conviene seguir al juez",
+      "norma": "CPACA art. 161",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "PRO",
+      "alternativa": false,
+      "nombre_ciudadano": "Procuraduría",
+      "que_haces": "Solicita conciliación antes de demandar",
+      "por_que_aqui": "la ley pide conciliar ante la Procuraduría antes de demandar a una entidad",
+      "para_que": "intentar un acuerdo con la entidad",
+      "norma": "Ley 2220 de 2022 art. 92",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "si"
+     },
+     {
+      "orden": 4,
+      "puerta": "JAD",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado administrativo",
+      "que_haces": "Si no hay acuerdo, demanda la decisión",
+      "por_que_aqui": "la ley le asigna decidir sobre la validez de decisiones de entidades",
+      "para_que": "que se anule la decisión y se restablezca el derecho",
+      "norma": "CPACA art. 164 num. 2 lit. d",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Petición radicada",
+      "Decisión de la entidad con su notificación",
+      "Recursos y su respuesta",
+      "Constancia de conciliación de la Procuraduría (solo para demandar)"
+     ],
+     "ten_en_cuenta": [
+      "Recursos: 10 días desde la notificación",
+      "Demanda: 4 meses desde la notificación",
+      "La conciliación y la demanda necesitan abogado",
+      "Los asuntos tributarios no se concilian"
+     ],
+     "si_no_te_resuelven": "El consultorio jurídico o la Defensoría del Pueblo pueden apoyarte con abogado."
+    }
+   }
+  ],
+  "remitir_si": [
+   "sin respuesta: tutela, sin conciliar"
+  ],
+  "enfoques": [
+   "MAY",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv ADM01",
+   "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+   "SIDN N53253",
+   "Función Pública 5304"
+  ]
+ },
+ {
+  "id": "ADM02",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Comparendos, multas e impuestos",
+  "frase_ciudadana": "Me llegó una fotomulta de un carro que ya vendí",
+  "senales": [
+   "me llegó una fotomulta",
+   "me pusieron un comparendo injusto",
+   "me cobran un impuesto que no debo",
+   "me cobran el predial dos veces",
+   "me sacaron un parte de tránsito",
+   "me embargaron por una multa"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN07",
+    "si": "el comparendo es por un choque donde hubo heridos"
+   },
+   {
+    "id": "ADM01",
+    "si": "la entidad no responde una petición de otro tema"
+   },
+   {
+    "id": "COM04",
+    "si": "el cobro es de un banco o una empresa privada"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el trámite de comparendos o cobros de impuestos.",
+   "texto": "Si no aceptas un comparendo de tránsito, la ley prevé una audiencia pública ante el organismo de tránsito, donde puedes pedir pruebas. Los cobros de impuestos se discuten con petición o recurso ante la secretaría de hacienda.",
+   "lo_que_puedes_solicitar": "Pedir la audiencia y las pruebas, o presentar petición o recurso por el impuesto.",
+   "norma": "Ley 769 de 2002 art. 136",
+   "norma_fuente": "SIDN N469",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "ADM02_P1",
+   "texto": "¿Es un comparendo de tránsito o un cobro de impuestos?",
+   "opciones": [
+    {
+     "valor": "transito",
+     "etiqueta": "Comparendo de tránsito",
+     "variante": "ADM02_V1"
+    },
+    {
+     "valor": "impuesto",
+     "etiqueta": "Impuesto",
+     "variante": "ADM02_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "ADM02_V3"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "ADM02_V1",
+    "nombre": "Audiencia de tránsito",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "TTO",
+      "alternativa": false,
+      "nombre_ciudadano": "Secretaría u organismo de tránsito",
+      "que_haces": "Preséntate a la audiencia y pide pruebas",
+      "por_que_aqui": "la ley le asigna la audiencia pública si rechazas el comparendo",
+      "para_que": "que decreten pruebas y decidan si sancionan",
+      "norma": "Ley 769 de 2002 art. 136",
+      "norma_fuente": "SIDN N469",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JAD",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado administrativo",
+      "que_haces": "Si te sancionan, puedes demandar la sanción",
+      "por_que_aqui": "la ley le asigna revisar decisiones de entidades públicas",
+      "para_que": "que se anule la sanción",
+      "norma": "CPACA art. 164 num. 2 lit. d",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Comparendo o fotomulta",
+      "Pruebas (fotos, documentos del vehículo, prueba de quién conducía)"
+     ],
+     "ten_en_cuenta": [
+      "Si no te presentas sin justa causa, el proceso sigue sin ti",
+      "Si aceptas, hay descuentos por pago pronto con curso",
+      "Término exacto para la audiencia: confírmalo con la entidad",
+      "Demanda contra la sanción: 4 meses"
+     ],
+     "si_no_te_resuelven": "La personería o un consultorio jurídico orientan gratis."
+    }
+   },
+   {
+    "id": "ADM02_V2",
+    "nombre": "Petición o recurso ante hacienda",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ALC",
+      "alternativa": false,
+      "nombre_ciudadano": "Alcaldía (secretaría que corresponda)",
+      "que_haces": "Presenta petición o recurso a la secretaría de hacienda",
+      "por_que_aqui": "la ley obliga a la entidad a responder las peticiones",
+      "para_que": "que revisen o corrijan el cobro",
+      "norma": "Ley 1755 de 2015 (CPACA art. 14)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JAD",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado administrativo",
+      "que_haces": "Si lo niegan, puedes demandar el cobro",
+      "por_que_aqui": "la ley le asigna revisar decisiones de entidades públicas",
+      "para_que": "que se anule el cobro",
+      "norma": "CPACA art. 164 num. 2 lit. d",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Factura o liquidación del impuesto",
+      "Pagos que hiciste"
+     ],
+     "ten_en_cuenta": [
+      "Recurso tributario y su plazo: confírmalo con la entidad",
+      "Los asuntos tributarios no se concilian",
+      "La demanda necesita abogado"
+     ],
+     "si_no_te_resuelven": "La personería o un consultorio jurídico orientan gratis."
+    }
+   },
+   {
+    "id": "ADM02_V3",
+    "nombre": "Orientación sobre el cobro",
+    "tipo_ruta": "persona",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Lleva el documento y pide orientación",
+      "por_que_aqui": "la personería orienta gratis frente a cobros de entidades",
+      "para_que": "saber qué es el cobro y cómo responder",
+      "norma": "Ley 1755 de 2015 (CPACA art. 23)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "También puedes ir a un consultorio jurídico",
+      "por_que_aqui": "los consultorios jurídicos asesoran gratis",
+      "para_que": "revisar el cobro contigo",
+      "norma": "Decreto 196 de 1971 art. 35",
+      "norma_fuente": "Función Pública 92330",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "El documento de cobro que recibiste"
+     ],
+     "ten_en_cuenta": [
+      "Ve pronto: algunos plazos son cortos"
+     ],
+     "si_no_te_resuelven": "Con la orientación sigue la ruta de tránsito o de impuestos."
+    }
+   }
+  ],
+  "remitir_si": [
+   "plazos cortos para pedir la audiencia: acompañamiento"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv ADM02",
+   "SIDN N469",
+   "Función Pública 41249 (CPACA con Ley 1755 de 2015)"
+  ]
+ },
+ {
+  "id": "ADM03",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Identidad y registro civil",
+  "frase_ciudadana": "Mi registro civil tiene el apellido mal escrito",
+  "senales": [
+   "mi registro civil tiene un error",
+   "me escribieron mal el apellido",
+   "la cédula tiene la fecha mal",
+   "no tengo registro civil",
+   "en el registro aparece otro papá",
+   "no me sale en la registraduría"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM06",
+    "si": "lo que se busca es reconocer o impugnar la paternidad"
+   },
+   {
+    "id": "ADM04",
+    "si": "la persona es migrante y necesita su documento migratorio"
+   },
+   {
+    "id": "ADM01",
+    "si": "la registraduría no responde una petición"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la corrección del registro civil.",
+   "texto": "La ley permite corregir el registro civil. Los errores de escritura se corrigen ante la registraduría o notaría donde está el registro; otros, por escritura pública. Si el cambio altera el estado civil, se necesita escritura o decisión de un juez.",
+   "lo_que_puedes_solicitar": "Pedir la corrección del registro civil.",
+   "norma": "Decreto 1260 de 1970 arts. 89, 90, 91 y 95 (mod. Decreto 999 de 1988)",
+   "norma_fuente": "Función Pública 8256",
+   "norma_verificada": false
+  },
+  "pregunta": {
+   "id": "ADM03_P1",
+   "texto": "¿El error es de escritura (una letra, un número) o cambia datos como quiénes son tus padres?",
+   "opciones": [
+    {
+     "valor": "escritura",
+     "etiqueta": "De escritura",
+     "variante": "ADM03_V1"
+    },
+    {
+     "valor": "fondo",
+     "etiqueta": "Cambia datos de fondo",
+     "variante": "ADM03_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "ADM03_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "ADM03_V1",
+    "nombre": "Corrección en registraduría o notaría",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "REG",
+      "alternativa": false,
+      "nombre_ciudadano": "Registraduría",
+      "que_haces": "Pide por escrito la corrección",
+      "por_que_aqui": "la ley le asigna corregir errores de escritura en el registro que lleva",
+      "para_que": "que corrijan el registro",
+      "norma": "Decreto 1260 de 1970 art. 91 (mod. Decreto 999 de 1988)",
+      "norma_fuente": "Función Pública 8256",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "NOT",
+      "alternativa": true,
+      "nombre_ciudadano": "Notaría",
+      "que_haces": "O pídela en la notaría donde está el registro",
+      "por_que_aqui": "la ley le asigna corregir los registros que lleva",
+      "para_que": "que corrijan el registro",
+      "norma": "Decreto 1260 de 1970 art. 91 (mod. Decreto 999 de 1988)",
+      "norma_fuente": "Función Pública 8256",
+      "norma_verificada": false,
+      "costo": "tarifa",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Registro civil con el error",
+      "Documento que prueba el dato correcto"
+     ],
+     "ten_en_cuenta": [
+      "Solo la persona del registro, su representante o herederos pueden pedirla",
+      "Sin plazo especial",
+      "Errores en la cédula: confírmalo con la entidad"
+     ],
+     "si_no_te_resuelven": "Si te dicen que el cambio es de fondo, sigue la ruta de escritura o juez."
+    }
+   },
+   {
+    "id": "ADM03_V2",
+    "nombre": "Escritura pública o juez",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "NOT",
+      "alternativa": false,
+      "nombre_ciudadano": "Notaría",
+      "que_haces": "Pregunta por la corrección por escritura pública",
+      "por_que_aqui": "la ley permite corregir por escritura pública otros errores",
+      "para_que": "corregir el registro sin juicio cuando la ley lo permite",
+      "norma": "Decreto 1260 de 1970 arts. 91 y 95",
+      "norma_fuente": "Función Pública 8256",
+      "norma_verificada": false,
+      "costo": "tarifa",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Si altera el estado civil, va ante el juez",
+      "por_que_aqui": "la ley reserva al juez los cambios que alteran el estado civil",
+      "para_que": "que el juez ordene la corrección",
+      "norma": "Decreto 1260 de 1970 art. 95",
+      "norma_fuente": "Función Pública 8256",
+      "norma_verificada": false,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Registro civil",
+      "Documentos que prueban el dato correcto"
+     ],
+     "ten_en_cuenta": [
+      "Las correcciones ajustan el registro a la realidad, no cambian el estado civil",
+      "Para el proceso ante el juez confirma si necesitas abogado"
+     ],
+     "si_no_te_resuelven": "La personería o la Defensoría del Pueblo orientan gratis."
+    }
+   }
+  ],
+  "remitir_si": [
+   "si se discute la paternidad: FAM06"
+  ],
+  "enfoques": [
+   "MIG",
+   "ETN"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv ADM03",
+   "Función Pública 8256"
+  ]
+ },
+ {
+  "id": "ADM04",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Migrantes",
+  "frase_ciudadana": "Soy venezolano y no tengo papeles para trabajar",
+  "senales": [
+   "soy venezolano y no tengo papeles",
+   "el PPT se me venció",
+   "quiero la nacionalidad para mi hijo",
+   "no me dan el permiso",
+   "estoy irregular",
+   "mi hijo nació aquí y no lo registran"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM03",
+    "si": "la persona es colombiana con un error en su registro"
+   },
+   {
+    "id": "LAB01",
+    "si": "el problema es que no le pagan el trabajo"
+   },
+   {
+    "id": "SSO01",
+    "si": "le niegan un servicio de salud"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la regularización migratoria de personas venezolanas.",
+   "texto": "El Decreto 216 de 2021 creó el Estatuto Temporal de Protección para migrantes venezolanos y el Permiso por Protección Temporal, que expide Migración Colombia. Qué vía aplica hoy lo confirma Migración Colombia. Las demás entidades atienden sin importar el estatus.",
+   "lo_que_puedes_solicitar": "Consultar a Migración Colombia qué permiso o trámite aplica hoy.",
+   "norma": "Decreto 216 de 2021 arts. 1 y 10",
+   "norma_fuente": "SIDN N51369",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "ADM04_P1",
+   "texto": "¿Es para registrar a un hijo o hija nacido en Colombia?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "ADM04_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No, es para mí",
+     "variante": "ADM04_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "ADM04_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "ADM04_V1",
+    "nombre": "Consulta migratoria con acompañamiento",
+    "tipo_ruta": "persona",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "MIG",
+      "alternativa": false,
+      "nombre_ciudadano": "Migración Colombia",
+      "que_haces": "Consulta qué permiso o trámite aplica hoy",
+      "por_que_aqui": "la ley le asigna expedir el Permiso por Protección Temporal",
+      "para_que": "saber qué documento puedes tramitar",
+      "norma": "Decreto 216 de 2021 art. 10",
+      "norma_fuente": "SIDN N51369",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "También puedes pedir orientación gratis",
+      "por_que_aqui": "la Defensoría del Pueblo orienta a personas migrantes",
+      "para_que": "recibir acompañamiento en el trámite",
+      "norma": "Decreto 216 de 2021",
+      "norma_fuente": "taxonomía ADM04 otras_puertas",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Si no responden, pide apoyo para una petición",
+      "por_que_aqui": "la personería ayuda a ejercer el derecho de petición",
+      "para_que": "que Migración responda tu solicitud",
+      "norma": "Ley 1755 de 2015 (CPACA arts. 13, 14 y 23)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Documento de identidad que tengas (pasaporte, cédula venezolana, PPT o constancia de registro)"
+     ],
+     "ten_en_cuenta": [
+      "El registro del PPT para adultos ya cerró: Migración confirma qué vía aplica hoy",
+      "La petición se responde en 15 días hábiles",
+      "Comisaría, Fiscalía y EPS atienden sin importar el estatus"
+     ],
+     "si_no_te_resuelven": "El consultorio jurídico o la Defensoría del Pueblo orientan gratis."
+    }
+   },
+   {
+    "id": "ADM04_V2",
+    "nombre": "Registro civil del hijo o hija",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "REG",
+      "alternativa": false,
+      "nombre_ciudadano": "Registraduría",
+      "que_haces": "Pide el registro civil de nacimiento",
+      "por_que_aqui": "la registraduría inscribe los nacimientos ocurridos en Colombia",
+      "para_que": "que el niño o niña tenga registro civil",
+      "norma": "Decreto 1260 de 1970",
+      "norma_fuente": "taxonomía ADM04 otras_puertas",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Si te lo niegan, pide orientación gratis",
+      "por_que_aqui": "la Defensoría del Pueblo orienta a familias migrantes",
+      "para_que": "recibir acompañamiento en el trámite",
+      "norma": "Decreto 216 de 2021",
+      "norma_fuente": "taxonomía ADM04 otras_puertas",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Documento de identidad que tengas",
+      "Certificado de nacido vivo del hospital"
+     ],
+     "ten_en_cuenta": [
+      "Reglas de nacionalidad del hijo: confírmalo con la autoridad o un consultorio jurídico"
+     ],
+     "si_no_te_resuelven": "La personería o un consultorio jurídico orientan gratis."
+    }
+   }
+  ],
+  "remitir_si": [
+   "el PPT de adultos cerró: Migración confirma la vía actual"
+  ],
+  "enfoques": [
+   "MIG",
+   "NNA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv ADM04",
+   "SIDN N51369",
+   "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+   "falta_verificar: Decreto 1209 de 2024 (taxonomía, no leído)"
+  ]
+ },
+ {
+  "id": "ADM05",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Queja contra un servidor público",
+  "frase_ciudadana": "Un funcionario de la alcaldía me trató mal y no me atendió",
+  "senales": [
+   "un funcionario me trató mal",
+   "un policía me quitó la mercancía",
+   "me pidieron plata para hacer el trámite",
+   "el funcionario no me quiso atender",
+   "quiero poner una queja contra un empleado público",
+   "el inspector se perdió el expediente"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM01",
+    "si": "lo que buscas es que respondan tu solicitud, no quejarte de la persona"
+   },
+   {
+    "id": "PEN06",
+    "si": "es una captura y necesitas defensor"
+   },
+   {
+    "id": "CON01",
+    "si": "el trato fue por tu origen, género u orientación"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la queja disciplinaria contra un servidor público.",
+   "texto": "El Código General Disciplinario permite que cualquier persona presente una queja contra un servidor público. La personería conoce de forma preferente los casos de la administración municipal o distrital, y la Procuraduría puede asumir cualquier caso.",
+   "lo_que_puedes_solicitar": "Presentar una queja para que se investigue disciplinariamente al servidor.",
+   "norma": "Ley 1952 de 2019 arts. 3 y 86",
+   "norma_fuente": "SIDN N7856",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "ADM05_P1",
+   "texto": "¿El servidor te pidió plata o hizo algo que quieras denunciar en la Fiscalía?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "ADM05_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "ADM05_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "ADM05_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "ADM05_V1",
+    "nombre": "Queja disciplinaria",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Presenta la queja en la personería",
+      "por_que_aqui": "la ley le da poder disciplinario preferente frente a la administración local",
+      "para_que": "que se investigue disciplinariamente al servidor",
+      "norma": "Ley 1952 de 2019 arts. 3 y 86",
+      "norma_fuente": "SIDN N7856",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "PRO",
+      "alternativa": true,
+      "nombre_ciudadano": "Procuraduría",
+      "que_haces": "O preséntala en la Procuraduría",
+      "por_que_aqui": "la ley le da el poder disciplinario preferente en todo el país",
+      "para_que": "que se investigue disciplinariamente al servidor",
+      "norma": "Ley 1952 de 2019 art. 3",
+      "norma_fuente": "SIDN N7856",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Relato con fecha, lugar y nombre o cargo del servidor si lo sabes",
+      "Pruebas (fotos, videos, mensajes, testigos)"
+     ],
+     "ten_en_cuenta": [
+      "No se tramitan quejas anónimas sin datos mínimos",
+      "No necesitas abogado",
+      "Plazos: confírmalo con la autoridad"
+     ],
+     "si_no_te_resuelven": "Si la personería no actúa, puedes acudir a la Procuraduría."
+    }
+   },
+   {
+    "id": "ADM05_V2",
+    "nombre": "Queja disciplinaria y denuncia",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Presenta la queja disciplinaria",
+      "por_que_aqui": "la ley le da poder disciplinario preferente frente a la administración local",
+      "para_que": "que se investigue disciplinariamente al servidor",
+      "norma": "Ley 1952 de 2019 arts. 3 y 86",
+      "norma_fuente": "SIDN N7856",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "PRO",
+      "alternativa": true,
+      "nombre_ciudadano": "Procuraduría",
+      "que_haces": "O preséntala en la Procuraduría",
+      "por_que_aqui": "la ley le da el poder disciplinario preferente en todo el país",
+      "para_que": "que se investigue disciplinariamente al servidor",
+      "norma": "Ley 1952 de 2019 art. 3",
+      "norma_fuente": "SIDN N7856",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Si quieres, presenta también la denuncia",
+      "por_que_aqui": "la Fiscalía evalúa si los hechos tienen relevancia penal",
+      "para_que": "que se investiguen los hechos por la vía penal",
+      "norma": "Ley 906 de 2004 art. 69",
+      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Relato con fecha, lugar y nombre o cargo del servidor",
+      "Pruebas (mensajes, audios, testigos)"
+     ],
+     "ten_en_cuenta": [
+      "La queja disciplinaria y la denuncia penal son dos trámites distintos",
+      "No necesitas abogado"
+     ],
+     "si_no_te_resuelven": "La Defensoría del Pueblo orienta gratis."
+    }
+   }
+  ],
+  "remitir_si": [
+   "si hay una captura en curso: PEN06"
+  ],
+  "enfoques": [
+   "MIG",
+   "LGB",
+   "ETN"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv ADM05",
+   "SIDN N7856",
+   "Función Pública 92330"
+  ]
+ },
+ {
+  "id": "ADM06",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Daño causado por el Estado",
+  "frase_ciudadana": "La obra de la alcaldía me agrietó la casa",
+  "senales": [
+   "una obra pública me dañó la casa",
+   "el hueco de la calle me tumbó de la moto",
+   "un error de la entidad me causó un perjuicio",
+   "el árbol del parque cayó sobre mi carro",
+   "en el hospital público me dejaron una secuela",
+   "la inundación fue por el canal sin limpiar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL03",
+    "si": "solo quieres que arreglen el hueco o despejen el espacio, sin reclamar un daño"
+   },
+   {
+    "id": "POL04",
+    "si": "la obra es de un vecino particular"
+   },
+   {
+    "id": "SSO01",
+    "si": "lo que necesitas ahora es el servicio de salud"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la reparación directa por daños atribuidos al Estado.",
+   "texto": "La ley prevé el medio de control de reparación directa para pedir que una entidad repare un daño. Antes de demandar se intenta la conciliación ante la Procuraduría, con abogado. El plazo general es de 2 años desde el hecho.",
+   "lo_que_puedes_solicitar": "Pedir que la entidad repare el daño, primero por conciliación.",
+   "norma": "Ley 1437 de 2011 arts. 140 y 164 num. 2 lit. i; Ley 2220 de 2022 art. 92",
+   "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015); SIDN N53253",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "ADM06_V1",
+    "nombre": "Conciliación y reparación directa",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PRO",
+      "alternativa": false,
+      "nombre_ciudadano": "Procuraduría",
+      "que_haces": "Solicita la conciliación con la entidad, con abogado",
+      "por_que_aqui": "la ley pide conciliar ante la Procuraduría antes de demandar",
+      "para_que": "intentar que la entidad repare el daño",
+      "norma": "Ley 2220 de 2022 arts. 88 y 92",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "si"
+     },
+     {
+      "orden": 2,
+      "puerta": "JAD",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado administrativo",
+      "que_haces": "Si no hay acuerdo, demanda la reparación",
+      "por_que_aqui": "la ley le asigna decidir la reparación directa contra entidades",
+      "para_que": "que se ordene reparar el daño",
+      "norma": "Ley 1437 de 2011 arts. 140 y 164 num. 2 lit. i",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Fotos y pruebas del daño",
+      "Facturas o cotizaciones de reparación",
+      "Documentos de propiedad si es un inmueble",
+      "Reclamos que hayas hecho a la entidad"
+     ],
+     "ten_en_cuenta": [
+      "Plazo: 2 años desde el día siguiente al hecho",
+      "La solicitud de conciliación suspende el plazo hasta 3 meses",
+      "Necesitas abogado: el consultorio jurídico o la personería pueden ayudarte gratis"
+     ],
+     "si_no_te_resuelven": "Con la constancia de la Procuraduría se puede demandar ante el juez administrativo."
+    }
+   }
+  ],
+  "remitir_si": [
+   "siempre: plazo de 2 años, remitir a consultorio jurídico"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv ADM06",
+   "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "ADM07",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Subsidios y programas sociales",
+  "frase_ciudadana": "Me sacaron de Renta Ciudadana sin explicación",
+  "senales": [
+   "me sacaron de Renta Ciudadana",
+   "no me llega Colombia Mayor",
+   "me quitaron el subsidio",
+   "no me pagan el bono",
+   "me bajaron el puntaje del Sisbén y perdí el apoyo",
+   "me suspendieron el programa"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "ADM01",
+    "si": "es otra solicitud a una entidad, no un programa social"
+   },
+   {
+    "id": "SSO03",
+    "si": "es una pensión, no un subsidio"
+   },
+   {
+    "id": "VIC02",
+    "si": "es la ayuda o indemnización para víctimas del conflicto"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el derecho de petición ante un programa social.",
+   "texto": "La ley obliga a la entidad que maneja el programa a responder la petición en 15 días hábiles. Si te retiraron con una decisión escrita, se puede presentar recurso dentro de 10 días. Si no responden o se afecta el mínimo vital, existe la tutela.",
+   "lo_que_puedes_solicitar": "Pedir explicación y revisión, presentar recurso o pedir tutela.",
+   "norma": "Ley 1755 de 2015 (CPACA art. 14); CPACA art. 76; Decreto 2591 de 1991",
+   "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015); Función Pública 5304",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "ADM07_P1",
+   "texto": "¿Te retiraron con una carta o decisión escrita?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "ADM07_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "ADM07_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "ADM07_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "ADM07_V1",
+    "nombre": "Petición y tutela",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ALC",
+      "alternativa": false,
+      "nombre_ciudadano": "Alcaldía (secretaría que corresponda)",
+      "que_haces": "Radica un derecho de petición",
+      "por_que_aqui": "la ley obliga a la entidad a responder en 15 días hábiles",
+      "para_que": "que expliquen y revisen tu caso",
+      "norma": "Ley 1755 de 2015 (CPACA art. 14)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Si no responden a tiempo, presenta tutela",
+      "por_que_aqui": "la ley permite tutela cuando no responden o se afecta el mínimo vital",
+      "para_que": "que el juez ordene responder o proteger tu derecho",
+      "norma": "Decreto 2591 de 1991 arts. 6, 8 y 14",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Te ayudan a redactarla en la personería",
+      "por_que_aqui": "la personería ayuda gratis a ejercer derechos",
+      "para_que": "redactar la tutela",
+      "norma": "Ley 1755 de 2015 (CPACA art. 23)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "Petición radicada y respuesta",
+      "Certificado del Sisbén",
+      "Prueba de que estabas en el programa"
+     ],
+     "ten_en_cuenta": [
+      "Si nunca le pediste a la entidad, el juez puede negar la tutela",
+      "Si hay urgencia, ve directo a la tutela",
+      "Reglas de cada programa: confírmalo con la entidad"
+     ],
+     "si_no_te_resuelven": "La personería o la Defensoría del Pueblo orientan gratis."
+    }
+   },
+   {
+    "id": "ADM07_V2",
+    "nombre": "Recurso y tutela",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ALC",
+      "alternativa": false,
+      "nombre_ciudadano": "Alcaldía (secretaría que corresponda)",
+      "que_haces": "Presenta el recurso dentro de 10 días",
+      "por_que_aqui": "la ley permite pedir que la entidad revise su decisión",
+      "para_que": "que revoquen la decisión de retirarte",
+      "norma": "CPACA art. 76",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Si se afecta tu mínimo vital, presenta tutela",
+      "por_que_aqui": "la ley permite tutela transitoria ante riesgo para lo mínimo para vivir",
+      "para_que": "que el juez proteja tu derecho",
+      "norma": "Decreto 2591 de 1991 arts. 6, 8 y 14",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Te ayudan a redactarla en la personería",
+      "por_que_aqui": "la personería ayuda gratis a ejercer derechos",
+      "para_que": "redactar el recurso o la tutela",
+      "norma": "Ley 1755 de 2015 (CPACA art. 23)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "La decisión escrita",
+      "Certificado del Sisbén",
+      "Prueba de que estabas en el programa"
+     ],
+     "ten_en_cuenta": [
+      "Recurso: 10 días desde la notificación",
+      "No es obligatorio agotar recursos para la tutela"
+     ],
+     "si_no_te_resuelven": "La personería o la Defensoría del Pueblo orientan gratis."
+    }
+   }
+  ],
+  "remitir_si": [
+   "riesgo para el mínimo vital: tutela directa"
+  ],
+  "enfoques": [
+   "MAY",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv ADM07",
+   "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+   "Función Pública 5304",
+   "taxonomía ADM01 (mismas normas, req_verificado sí)"
+  ]
+ },
+ {
+  "id": "ADM08",
+  "tipo": "normal",
+  "rama": "ADM",
+  "nombre": "Colegio y matoneo",
+  "frase_ciudadana": "A mi hijo le hacen matoneo en el colegio y nadie hace nada",
+  "senales": [
+   "a mi hijo le hacen matoneo",
+   "le hacen bullying a la niña",
+   "el rector no hace nada",
+   "no me dan cupo en el colegio",
+   "le pegan en el recreo",
+   "lo molestan por redes los compañeros"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN03",
+    "si": "hay contacto o violencia de tipo sexual"
+   },
+   {
+    "id": "FAM03",
+    "si": "la violencia contra el niño viene de la familia"
+   },
+   {
+    "id": "ADM01",
+    "si": "solo es un trámite del colegio sin respuesta, sin matoneo"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "141",
+    "123"
+   ],
+   "si": "el niño o la niña está en riesgo o hubo agresión física o sexual"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la convivencia escolar y la protección de menores.",
+   "texto": "La Ley 1620 de 2013 creó la ruta de atención para el acoso y la violencia escolar: el comité escolar de convivencia conoce primero y, en situaciones de alto riesgo, el rector traslada el caso al ICBF, la comisaría, la personería o la Policía.",
+   "lo_que_puedes_solicitar": "Activar la ruta escolar y, si hay riesgo, la protección del ICBF.",
+   "norma": "Ley 1620 de 2013 art. 31",
+   "norma_fuente": "SIDN N6201",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "ADM08_P1",
+   "texto": "¿Hubo golpes, amenazas o algo de tipo sexual contra el niño o la niña?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "ADM08_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "ADM08_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "ADM08_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "ADM08_V1",
+    "nombre": "Ruta escolar, secretaría y tutela",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CCV",
+      "alternativa": false,
+      "nombre_ciudadano": "Comité escolar de convivencia del colegio",
+      "que_haces": "Presenta queja escrita al comité escolar de convivencia",
+      "por_que_aqui": "la ley le asigna atender primero el acoso escolar",
+      "para_que": "que activen la ruta de atención",
+      "norma": "Ley 1620 de 2013 art. 31",
+      "norma_fuente": "SIDN N6201",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SED",
+      "alternativa": false,
+      "nombre_ciudadano": "Secretaría de educación",
+      "que_haces": "Si el colegio no actúa, queja a la secretaría",
+      "por_que_aqui": "la ley obliga a responder la petición en 15 días hábiles",
+      "para_que": "que la secretaría intervenga ante el colegio",
+      "norma": "Ley 1755 de 2015 (CPACA art. 14)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Si no responden, presenta tutela",
+      "por_que_aqui": "la ley permite tutela para proteger derechos de niñas y niños",
+      "para_que": "que el juez ordene proteger al menor",
+      "norma": "Decreto 2591 de 1991 arts. 8, 10 y 14",
+      "norma_fuente": "Función Pública 5304",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Te ayudan con la tutela en la personería",
+      "por_que_aqui": "la personería ayuda gratis a ejercer derechos",
+      "para_que": "redactar la tutela",
+      "norma": "Ley 1755 de 2015 (CPACA art. 23)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Tu cédula",
+      "Registro civil o tarjeta de identidad del menor",
+      "Relato con fechas",
+      "Pruebas (mensajes, fotos, valoraciones)",
+      "Queja radicada y respuesta"
+     ],
+     "ten_en_cuenta": [
+      "Si hay urgencia, ve directo a la tutela",
+      "Prueba que el menor está a tu cargo (registro civil)",
+      "Ruta escolar y reglas del ICBF: confírmalo con la entidad"
+     ],
+     "si_no_te_resuelven": "La personería, la comisaría o el ICBF orientan gratis."
+    }
+   },
+   {
+    "id": "ADM08_V2",
+    "nombre": "Protección del ICBF o la comisaría",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ICBF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría de familia (ICBF)",
+      "que_haces": "Avisa a la defensoría de familia",
+      "por_que_aqui": "la ley prevé trasladar al ICBF los casos de alto riesgo escolar",
+      "para_que": "medidas de protección para la niña o niño",
+      "norma": "Ley 1620 de 2013 art. 31",
+      "norma_fuente": "SIDN N6201",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "COM",
+      "alternativa": true,
+      "nombre_ciudadano": "Comisaría de familia",
+      "que_haces": "O acude a la comisaría de familia",
+      "por_que_aqui": "la ley prevé trasladar a la comisaría los casos de alto riesgo escolar",
+      "para_que": "medidas de protección para la niña o niño",
+      "norma": "Ley 1620 de 2013 art. 31",
+      "norma_fuente": "SIDN N6201",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SED",
+      "alternativa": false,
+      "nombre_ciudadano": "Secretaría de educación",
+      "que_haces": "Informa a la secretaría de educación",
+      "por_que_aqui": "la secretaría vigila que el colegio aplique la ruta",
+      "para_que": "que el colegio actúe",
+      "norma": "Ley 1755 de 2015 (CPACA art. 14)",
+      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Tu cédula",
+      "Registro civil o tarjeta de identidad del menor",
+      "Valoraciones médicas o psicológicas",
+      "Relato con fechas"
+     ],
+     "ten_en_cuenta": [
+      "Puedes acudir de inmediato sin esperar al colegio",
+      "Si hubo lesiones o algo sexual, sigue también PEN02 o PEN03",
+      "Línea 141 del ICBF"
+     ],
+     "si_no_te_resuelven": "Si no actúan, puedes presentar tutela con apoyo de la personería."
+    }
+   }
+  ],
+  "remitir_si": [
+   "lesiones o violencia sexual: PEN02, PEN03"
+  ],
+  "enfoques": [
+   "NNA",
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv ADM08",
+   "SIDN N6201",
+   "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
+   "Función Pública 5304",
+   "falta_codigo: comité escolar de convivencia (se usa CCV)"
+  ]
+ }
+]

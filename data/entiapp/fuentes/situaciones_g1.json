@@ -1,0 +1,2848 @@
+[
+ {
+  "id": "FAM01",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Cuota de alimentos",
+  "frase_ciudadana": "El papá de mi hijo no me da la cuota",
+  "senales": [
+   "no me da la cuota",
+   "no pasa plata para el niño",
+   "no responde por los hijos",
+   "quiero que le suban la cuota",
+   "fijar la cuota",
+   "no le da nada a la niña",
+   "dejó de pagar lo que acordamos"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "hay golpes, amenazas o humillaciones en la familia"
+   },
+   {
+    "id": "FAM02",
+    "si": "lo principal es con quién vive el niño o las visitas"
+   },
+   {
+    "id": "FAM07",
+    "si": "el papá no ha reconocido al niño"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la obligación de alimentos de los hijos.",
+   "texto": "La ley prevé que los padres aporten lo necesario para el sustento de sus hijos. Antes de ir al juez se intenta conciliar la cuota ante una defensoría de familia o un centro de conciliación.",
+   "lo_que_puedes_solicitar": "solicitar que se fije, se aumente o se cumpla una cuota de alimentos.",
+   "norma": "Ley 1098 de 2006 arts. 24 y 111; Ley 2220 de 2022 art. 69",
+   "norma_fuente": "SIDN N2676; SIDN N53253",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "FAM01_P1",
+   "texto": "¿Ya hay una cuota fijada en un acta de conciliación o en una sentencia?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "FAM01_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "FAM01_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "FAM01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "FAM01_V1",
+    "nombre": "Fijar o revisar la cuota",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ICBF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría de familia del ICBF",
+      "que_haces": "Pide una audiencia de conciliación de la cuota",
+      "por_que_aqui": "la ley le asigna al defensor de familia conciliar los alimentos de niños y niñas",
+      "para_que": "acordar la cuota; si no hay acuerdo, se fija una provisional",
+      "norma": "Ley 1098 de 2006 art. 111",
+      "norma_fuente": "SIDN N2676",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": true,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una conciliación de la cuota",
+      "por_que_aqui": "la ley permite conciliar los alimentos en un centro de conciliación antes del juez",
+      "para_que": "dejar la cuota en un acta que se puede exigir",
+      "norma": "Ley 2220 de 2022 art. 69",
+      "norma_fuente": "SIDN N53253; Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JFA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de familia",
+      "que_haces": "Presenta la demanda de alimentos con la constancia",
+      "por_que_aqui": "la ley le asigna al juez de familia decidir los alimentos cuando no hubo acuerdo",
+      "para_que": "que un juez fije la cuota",
+      "norma": "Ley 2220 de 2022 art. 69",
+      "norma_fuente": "SIDN N53253; Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "tu documento de identidad",
+      "registro civil de nacimiento del niño o niña",
+      "dirección o correo del otro padre si lo sabes",
+      "soportes de los gastos del niño",
+      "lo que sepas de los ingresos del otro padre"
+     ],
+     "ten_en_cuenta": [
+      "Si hubo violencia en la familia, no tienes que conciliar: puedes ir directo al juez y decirlo en la demanda.",
+      "Si en 3 meses desde tu solicitud no se hace la audiencia, puedes ir al juez solo con la solicitud.",
+      "La comisaría de familia concilia alimentos solo donde no hay defensor de familia.",
+      "Ante el defensor o el comisario no necesitas abogado. Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, pide la constancia y ve al juez de familia (o al municipal donde no hay)."
+    }
+   },
+   {
+    "id": "FAM01_V2",
+    "nombre": "Exigir una cuota ya fijada",
+    "tipo_ruta": "una",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ICBF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría de familia del ICBF",
+      "que_haces": "Pide que se cobre la cuota del acta",
+      "por_que_aqui": "el defensor de familia puede promover el proceso de alimentos en nombre del niño",
+      "para_que": "solicitar el cobro de lo que no se ha pagado, incluso con embargo",
+      "norma": "Ley 1098 de 2006 art. 111",
+      "norma_fuente": "SIDN N2676",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "tu documento de identidad",
+      "registro civil de nacimiento del niño o niña",
+      "dirección o correo del otro padre si lo sabes",
+      "soportes de los gastos del niño",
+      "lo que sepas de los ingresos del otro padre",
+      "primera copia del acta de conciliación o sentencia con la cuota",
+      "relación de la deuda mes a mes"
+     ],
+     "ten_en_cuenta": [
+      "Lleva la primera copia del acta o la sentencia y la relación de lo no pagado mes a mes.",
+      "Si pides embargo u otra medida cautelar puedes ir directo al juez.",
+      "Si hay incumplimiento, además se puede denunciar; la Fiscalía lo evalúa.",
+      "Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Si la defensoría no actúa, pide ayuda en un consultorio jurídico para la demanda ejecutiva ante el juez de familia."
+    }
+   }
+  ],
+  "remitir_si": [
+   "hay violencia en la familia: FAM03 primero",
+   "no se conoce el paradero del otro padre: N-FAM-R06"
+  ],
+  "enfoques": [
+   "NNA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM01",
+   "SIDN N2676",
+   "SIDN N53253",
+   "Función Pública 188766",
+   "SUIT T700 y T3421 (taxonomia.json croma)"
+  ]
+ },
+ {
+  "id": "FAM02",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Custodia y visitas",
+  "frase_ciudadana": "No me dejan ver a mi hijo",
+  "senales": [
+   "no me dejan ver a mis hijos",
+   "quién se queda con los niños",
+   "horario de visitas",
+   "se llevó al niño",
+   "quiero la custodia",
+   "no me devuelve a la niña"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "hay golpes o amenazas entre la pareja o hacia el niño"
+   },
+   {
+    "id": "FAM08",
+    "si": "el niño está en riesgo o abandonado"
+   },
+   {
+    "id": "FAM01",
+    "si": "lo que falta es la plata para el niño"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la custodia y el régimen de visitas.",
+   "texto": "La custodia define con quién vive el niño y las visitas cómo comparte con el otro padre. La ley prevé intentar conciliarlas antes de ir al juez de familia.",
+   "lo_que_puedes_solicitar": "solicitar que se acuerde o se fije la custodia y un horario de visitas.",
+   "norma": "Ley 1098 de 2006; Ley 2220 de 2022 art. 69 num. 1",
+   "norma_fuente": "SIDN N2676; SIDN N53253",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "FAM02_V1",
+    "nombre": "Acordar custodia y visitas",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ICBF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría de familia del ICBF",
+      "que_haces": "Pide conciliar custodia y visitas",
+      "por_que_aqui": "la ley le asigna al defensor de familia conciliar custodia y visitas de niños",
+      "para_que": "acordar con quién vive el niño y cómo son las visitas",
+      "norma": "Ley 2220 de 2022 art. 69 num. 1",
+      "norma_fuente": "SIDN N53253; Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": true,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide conciliar custodia y visitas",
+      "por_que_aqui": "la ley permite conciliar estos asuntos de familia en un centro de conciliación",
+      "para_que": "dejar el acuerdo en un acta que se puede exigir",
+      "norma": "Ley 2220 de 2022 art. 69 num. 1",
+      "norma_fuente": "SIDN N53253; Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JFA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de familia",
+      "que_haces": "Presenta la demanda con la constancia de no acuerdo",
+      "por_que_aqui": "la ley le asigna al juez de familia decidir la custodia si no hubo acuerdo",
+      "para_que": "que un juez defina custodia y visitas",
+      "norma": "Ley 2220 de 2022 art. 69 num. 1",
+      "norma_fuente": "SIDN N53253; Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "tu documento de identidad",
+      "registro civil de nacimiento del niño o niña",
+      "dirección o correo del otro padre",
+      "lo que muestre con quién vive y quién lo cuida hoy"
+     ],
+     "ten_en_cuenta": [
+      "Si no hay acuerdo ante el defensor o el comisario, este fija de forma provisional custodia, visitas y alimentos.",
+      "Si hubo violencia en la familia, no tienes que conciliar ni encontrarte con la otra persona.",
+      "Si en 3 meses desde tu solicitud no hay audiencia, puedes ir al juez solo con la solicitud.",
+      "Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, pide la constancia y ve al juez de familia (o al municipal donde no hay)."
+    }
+   }
+  ],
+  "remitir_si": [
+   "hay violencia o el niño está en riesgo: FAM03 o FAM08 primero"
+  ],
+  "enfoques": [
+   "NNA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM02",
+   "SIDN N53253",
+   "Función Pública 188766",
+   "SIDN N2676"
+  ]
+ },
+ {
+  "id": "FAM03",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Violencia en la familia",
+  "frase_ciudadana": "Mi pareja me pega y me amenaza",
+  "senales": [
+   "me pega",
+   "me amenaza",
+   "me humilla",
+   "me grita y no me deja salir",
+   "un familiar me maltrata",
+   "me empuja",
+   "me rompe las cosas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN02",
+    "si": "quien agrede no es de la familia ni del hogar"
+   },
+   {
+    "id": "PEN03",
+    "si": "hay violencia sexual"
+   },
+   {
+    "id": "FAM08",
+    "si": "el niño está en riesgo por fuera del hogar"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123",
+    "155",
+    "141"
+   ],
+   "si": "hay peligro para la vida ahora o la persona afectada es un niño, niña o adolescente"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en lo que la ley llama violencia intrafamiliar.",
+   "texto": "La ley prevé que la comisaría de familia pueda dictar medidas de protección y que la Fiscalía investigue estos hechos sin necesidad de querella. Sobre la violencia no se ofrece conciliación.",
+   "lo_que_puedes_solicitar": "solicitar una medida de protección y presentar una denuncia.",
+   "norma": "Ley 294 de 1996; Ley 1257 de 2008; Ley 1542 de 2012 art. 1",
+   "norma_fuente": "Función Pública 5387; SIDN N3889; SIDN N5819",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "FAM03_P1",
+   "texto": "¿Estás en peligro en este momento?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "FAM03_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "FAM03_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "FAM03_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "FAM03_V1",
+    "nombre": "Medida de protección y denuncia",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "COM",
+      "alternativa": false,
+      "nombre_ciudadano": "Comisaría de familia",
+      "que_haces": "Pide una medida de protección",
+      "por_que_aqui": "la ley le asigna a la comisaría de familia dictar medidas de protección",
+      "para_que": "solicitar que la persona se aleje y cese la conducta",
+      "norma": "Ley 294 de 1996 arts. 4 y 9",
+      "norma_fuente": "Función Pública 5387; SIDN N1569",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia por los hechos",
+      "por_que_aqui": "la ley prevé que la Fiscalía investigue la violencia intrafamiliar sin necesidad de querella",
+      "para_que": "que se investiguen los hechos que cuentas",
+      "norma": "Ley 1542 de 2012 art. 1",
+      "norma_fuente": "SIDN N5819",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "tu documento si lo tienes (no es obligatorio)",
+      "nombre y dirección de quien te agrede",
+      "relato de lo que pasó",
+      "las pruebas que tengas (fotos, mensajes, dictamen médico) o las que pides que se practiquen"
+     ],
+     "ten_en_cuenta": [
+      "No se te puede obligar a encontrarte con la otra persona: tú decides.",
+      "La comisaría puede dar una medida provisional en 4 horas hábiles y cita a audiencia entre 5 y 10 días.",
+      "La medida se pide dentro de los 30 días siguientes a los hechos; cada nuevo hecho cuenta de nuevo.",
+      "No necesitas abogado. En comunidades indígenas conoce la autoridad indígena."
+     ],
+     "si_no_te_resuelven": "Si no te atienden, acude a la personería o a la Defensoría del Pueblo; si no hay comisaría, al juez civil o promiscuo municipal."
+    }
+   },
+   {
+    "id": "FAM03_V2",
+    "nombre": "Peligro en este momento",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "POL",
+      "alternativa": false,
+      "nombre_ciudadano": "Policía, Línea 123",
+      "que_haces": "Llama a la Línea 123",
+      "por_que_aqui": "la Policía atiende de inmediato situaciones de riesgo en la familia",
+      "para_que": "recibir protección inmediata en el lugar",
+      "norma": "Ley 294 de 1996",
+      "norma_fuente": "Función Pública 5387; SIDN N1569",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "COM",
+      "alternativa": false,
+      "nombre_ciudadano": "Comisaría de familia",
+      "que_haces": "Pide una medida de protección",
+      "por_que_aqui": "la ley le asigna a la comisaría de familia dictar medidas de protección",
+      "para_que": "solicitar que la persona se aleje y cese la conducta",
+      "norma": "Ley 294 de 1996 arts. 4 y 9",
+      "norma_fuente": "Función Pública 5387; SIDN N1569",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia por los hechos",
+      "por_que_aqui": "la ley prevé que la Fiscalía investigue la violencia intrafamiliar sin necesidad de querella",
+      "para_que": "que se investiguen los hechos que cuentas",
+      "norma": "Ley 1542 de 2012 art. 1",
+      "norma_fuente": "SIDN N5819",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "tu documento si lo tienes (no es obligatorio)",
+      "nombre y dirección de quien te agrede",
+      "relato de lo que pasó",
+      "las pruebas que tengas (fotos, mensajes, dictamen médico) o las que pides que se practiquen"
+     ],
+     "ten_en_cuenta": [
+      "Mujeres: Línea 155. Niños, niñas y adolescentes: Línea 141.",
+      "Si actúa la Policía, pide copia de su acta.",
+      "No se te puede obligar a encontrarte con la otra persona: tú decides."
+     ],
+     "si_no_te_resuelven": "Si no te atienden, acude a la personería o a la Defensoría del Pueblo."
+    }
+   }
+  ],
+  "remitir_si": [
+   "siempre: si hay riesgo para la vida, 123 primero"
+  ],
+  "enfoques": [
+   "MUJ",
+   "NNA",
+   "MAY"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM03",
+   "Función Pública 5387",
+   "SIDN N1569",
+   "SIDN N3889",
+   "SIDN N5819"
+  ]
+ },
+ {
+  "id": "FAM04",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Separación y divorcio",
+  "frase_ciudadana": "Mi esposo y yo nos queremos divorciar",
+  "senales": [
+   "nos queremos divorciar",
+   "quiero el divorcio",
+   "nos vamos a separar",
+   "repartir lo del matrimonio",
+   "él no quiere firmar el divorcio",
+   "separación de bienes"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM05",
+    "si": "no se casaron: vivían en unión libre"
+   },
+   {
+    "id": "FAM03",
+    "si": "hay golpes o amenazas"
+   },
+   {
+    "id": "FAM01",
+    "si": "lo urgente es la cuota de los hijos"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el divorcio o la separación.",
+   "texto": "La ley prevé el divorcio de mutuo acuerdo ante notario, por medio de abogado. Sin acuerdo, basta con que uno de los cónyuges lo quiera y lo decide el juez de familia.",
+   "lo_que_puedes_solicitar": "solicitar el divorcio y acordar o pedir que se definan hijos y bienes.",
+   "norma": "Código Civil art. 154 num. 10 (Ley 2442 de 2024 art. 2); Decreto 4436 de 2005 art. 2",
+   "norma_fuente": "SIDN N71563; Función Pública 18346",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "FAM04_P1",
+   "texto": "¿Los dos están de acuerdo en divorciarse y en cómo quedan hijos y bienes?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "FAM04_V1"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "FAM04_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "FAM04_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "FAM04_V1",
+    "nombre": "Divorcio de mutuo acuerdo",
+    "tipo_ruta": "una",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "NOT",
+      "alternativa": false,
+      "nombre_ciudadano": "Notaría",
+      "que_haces": "Presenta con abogado la solicitud de divorcio",
+      "por_que_aqui": "la ley permite el divorcio de mutuo acuerdo ante notario, por medio de abogado",
+      "para_que": "terminar el matrimonio y dejar acordados hijos y bienes",
+      "norma": "Decreto 4436 de 2005 art. 2",
+      "norma_fuente": "Función Pública 18346",
+      "norma_verificada": true,
+      "costo": "tarifa",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documentos de identidad de ambos",
+      "registro civil de matrimonio",
+      "registros civiles de los hijos si los hay",
+      "acuerdo sobre hijos, alimentos y bienes si es de mutuo acuerdo",
+      "dirección física y electrónica del otro cónyuge"
+     ],
+     "ten_en_cuenta": [
+      "Lleven el acuerdo sobre hijos, alimentos y bienes.",
+      "En notaría la solicitud se presenta por medio de abogado. Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Si no logran acuerdo, el camino es la variante sin acuerdo ante el juez de familia."
+    }
+   },
+   {
+    "id": "FAM04_V2",
+    "nombre": "Divorcio sin acuerdo",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una conciliación sobre el divorcio y sus efectos",
+      "por_que_aqui": "la ley exige intentar conciliar los asuntos de familia antes de demandar",
+      "para_que": "lograr un acuerdo u obtener la constancia para ir al juez",
+      "norma": "Ley 2220 de 2022 art. 69 nums. 7 y 8",
+      "norma_fuente": "SIDN N53253; Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JFA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de familia",
+      "que_haces": "Presenta la demanda de divorcio con abogado",
+      "por_que_aqui": "el juez de familia decide el divorcio; basta la voluntad de uno de los cónyuges",
+      "para_que": "que un juez decrete el divorcio y defina sus efectos",
+      "norma": "Código Civil art. 154 num. 10 (Ley 2442 de 2024 art. 2); Ley 1564 de 2012 art. 22 num. 1",
+      "norma_fuente": "SIDN N71563; SIDN N5838",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documentos de identidad de ambos",
+      "registro civil de matrimonio",
+      "registros civiles de los hijos si los hay",
+      "acuerdo sobre hijos, alimentos y bienes si es de mutuo acuerdo",
+      "dirección física y electrónica del otro cónyuge"
+     ],
+     "ten_en_cuenta": [
+      "El divorcio se puede pedir en cualquier momento, sin plazo.",
+      "Si lo pides por la sola voluntad de uno, la demanda va con una propuesta sobre hijos, alimentos y bienes.",
+      "Si hubo violencia en la familia, no tienes que conciliar.",
+      "Ante el juez necesitas abogado. Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo en la conciliación, pide la constancia y presenta la demanda."
+    }
+   }
+  ],
+  "remitir_si": [
+   "hay violencia: FAM03",
+   "hijos sin acuerdo: FAM01 y FAM02"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM04",
+   "SIDN N71563",
+   "Función Pública 18346",
+   "SIDN N53253",
+   "SIDN N5838"
+  ]
+ },
+ {
+  "id": "FAM05",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Unión marital de hecho",
+  "frase_ciudadana": "Vivimos juntos años y nos separamos",
+  "senales": [
+   "vivimos en unión libre",
+   "nos separamos y no quiere repartir",
+   "quiero que reconozcan la unión",
+   "repartir lo que compramos",
+   "compañero permanente",
+   "no nos casamos"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM04",
+    "si": "hubo matrimonio civil o religioso"
+   },
+   {
+    "id": "FAM06",
+    "si": "la pareja murió y hay que repartir la herencia"
+   },
+   {
+    "id": "FAM03",
+    "si": "hay golpes o amenazas"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la unión marital de hecho.",
+   "texto": "La ley prevé que la unión y la sociedad patrimonial se declaren por escritura en notaría, por acta de conciliación o por sentencia. Sin acuerdo, antes del juez se intenta conciliar.",
+   "lo_que_puedes_solicitar": "solicitar que se declare la unión y se repartan los bienes.",
+   "norma": "Ley 54 de 1990 art. 4 (mod. Ley 979 de 2005 art. 2)",
+   "norma_fuente": "Función Pública 30898",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "FAM05_P1",
+   "texto": "¿Los dos están de acuerdo en declarar o terminar la unión y repartir los bienes?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "FAM05_V1"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "FAM05_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "FAM05_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "FAM05_V1",
+    "nombre": "Unión de mutuo acuerdo",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "NOT",
+      "alternativa": false,
+      "nombre_ciudadano": "Notaría",
+      "que_haces": "Firma la escritura que declara la unión",
+      "por_que_aqui": "la ley permite declarar la unión por escritura pública ante notario, de mutuo acuerdo",
+      "para_que": "dejar declarada la unión y, si quieren, disolver la sociedad",
+      "norma": "Ley 54 de 1990 art. 4 (mod. Ley 979 de 2005 art. 2)",
+      "norma_fuente": "Función Pública 30898",
+      "norma_verificada": true,
+      "costo": "tarifa",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": true,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Firma un acta de conciliación de la unión",
+      "por_que_aqui": "la ley permite declarar la unión con acta en un centro de conciliación",
+      "para_que": "dejar la unión y el reparto en un acta",
+      "norma": "Ley 54 de 1990 art. 4 (mod. Ley 979 de 2005 art. 2)",
+      "norma_fuente": "Función Pública 30898",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "tu documento de identidad",
+      "registros civiles de nacimiento de ambos y de los hijos si los hay",
+      "pruebas de la convivencia (testigos, fotos, documentos, afiliaciones)",
+      "dirección física y electrónica de tu compañero o, si murió, de sus herederos"
+     ],
+     "ten_en_cuenta": [
+      "Tienes 1 año desde la separación para pedir el reparto de bienes.",
+      "Lleven pruebas de la convivencia y los registros civiles."
+     ],
+     "si_no_te_resuelven": "Si no logran acuerdo, el camino es conciliar y luego ir al juez de familia."
+    }
+   },
+   {
+    "id": "FAM05_V2",
+    "nombre": "Unión sin acuerdo",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide conciliar la declaración y el reparto de bienes",
+      "por_que_aqui": "la ley exige intentar conciliar antes de demandar la unión o el reparto",
+      "para_que": "lograr acuerdo u obtener la constancia para el juez",
+      "norma": "Ley 2220 de 2022 art. 69 num. 3",
+      "norma_fuente": "SIDN N53253; Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JFA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de familia",
+      "que_haces": "Presenta la demanda con abogado",
+      "por_que_aqui": "la ley permite declarar la unión por sentencia del juez de familia",
+      "para_que": "que un juez declare la unión y ordene el reparto",
+      "norma": "Ley 54 de 1990 art. 4 (mod. Ley 979 de 2005 art. 2)",
+      "norma_fuente": "Función Pública 30898",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "tu documento de identidad",
+      "registros civiles de nacimiento de ambos y de los hijos si los hay",
+      "pruebas de la convivencia (testigos, fotos, documentos, afiliaciones)",
+      "dirección física y electrónica de tu compañero o, si murió, de sus herederos"
+     ],
+     "ten_en_cuenta": [
+      "Tienes 1 año desde la separación para pedir el reparto de bienes; pedir la conciliación suspende ese plazo una vez.",
+      "Si hubo violencia en la familia, no tienes que conciliar.",
+      "Ante el juez necesitas abogado. Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, pide la constancia y presenta la demanda ante el juez de familia."
+    }
+   }
+  ],
+  "remitir_si": [
+   "pasó más de 1 año desde la separación: N-FAM-R08",
+   "hay violencia: FAM03"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM05",
+   "Función Pública 30898",
+   "SIDN N53253",
+   "SIDN N1310 (Ley 54 de 1990 sin texto)"
+  ]
+ },
+ {
+  "id": "FAM06",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Herencias y sucesiones",
+  "frase_ciudadana": "Murió mi papá y hay que repartir la casa",
+  "senales": [
+   "murió y hay que repartir",
+   "la herencia",
+   "hacer la sucesión",
+   "los hermanos no se ponen de acuerdo",
+   "dejó una casa",
+   "no hay testamento"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM05",
+    "si": "se trata de reconocer una unión libre con la persona que murió"
+   },
+   {
+    "id": "SSO03",
+    "si": "lo que se reclama es una pensión"
+   },
+   {
+    "id": "CIV06",
+    "si": "el problema es quién es dueño de un inmueble sin herencia de por medio"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con una sucesión por causa de muerte.",
+   "texto": "La ley prevé que la sucesión se haga en notaría si todos los herederos están de acuerdo. Si no, la tramita un juez según el valor de los bienes.",
+   "lo_que_puedes_solicitar": "solicitar que se abra la sucesión y se repartan los bienes.",
+   "norma": "Ley 1564 de 2012 arts. 17 num. 2, 22 num. 9 y 487",
+   "norma_fuente": "SIDN N5838",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "FAM06_P1",
+   "texto": "¿Todos los herederos están de acuerdo en cómo repartir?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "FAM06_V1"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "FAM06_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "FAM06_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "FAM06_V1",
+    "nombre": "Sucesión de común acuerdo",
+    "tipo_ruta": "una",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "NOT",
+      "alternativa": false,
+      "nombre_ciudadano": "Notaría",
+      "que_haces": "Pide hacer la sucesión en notaría",
+      "por_que_aqui": "la ley permite la sucesión ante notario cuando todos los herederos están de acuerdo",
+      "para_que": "repartir los bienes por escritura sin ir a juicio",
+      "norma": "Ley 1564 de 2012 art. 487",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "tarifa",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "registro civil de defunción",
+      "registros civiles que prueben que eres heredero (nacimiento, matrimonio)",
+      "testamento si lo hay",
+      "lista de bienes y deudas con certificados de libertad o avalúo catastral",
+      "datos de los demás herederos"
+     ],
+     "ten_en_cuenta": [
+      "Lleven el registro civil de defunción y los que prueban que son herederos.",
+      "Sobre el abogado en la sucesión en notaría: confírmalo con la notaría o con un consultorio jurídico."
+     ],
+     "si_no_te_resuelven": "Si algún heredero no está de acuerdo, el camino es el juez."
+    }
+   },
+   {
+    "id": "FAM06_V2",
+    "nombre": "Sucesión sin acuerdo",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JFA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de familia",
+      "que_haces": "Pide abrir la sucesión ante el juez de familia",
+      "por_que_aqui": "la ley le asigna al juez de familia las sucesiones de mayor cuantía",
+      "para_que": "que un juez tramite la sucesión y el reparto",
+      "norma": "Ley 1564 de 2012 art. 22 num. 9",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "si"
+     },
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": true,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Pide abrir la sucesión ante el juez municipal",
+      "por_que_aqui": "la ley le asigna al juez municipal las sucesiones de menor y mínima cuantía",
+      "para_que": "que un juez tramite la sucesión y el reparto",
+      "norma": "Ley 1564 de 2012 arts. 17 num. 2 y 18 num. 4",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "registro civil de defunción",
+      "registros civiles que prueben que eres heredero (nacimiento, matrimonio)",
+      "testamento si lo hay",
+      "lista de bienes y deudas con certificados de libertad o avalúo catastral",
+      "datos de los demás herederos"
+     ],
+     "ten_en_cuenta": [
+      "El juez depende del valor de los bienes.",
+      "Hasta 40 salarios mínimos puedes actuar sin abogado; si es mayor, sí lo necesitas. Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería.",
+      "La ley no fija un plazo para abrir la sucesión."
+     ],
+     "si_no_te_resuelven": "Si no puedes pagar abogado, pide al juez amparo de pobreza."
+    }
+   }
+  ],
+  "remitir_si": [
+   "hay menores entre los herederos o deudas grandes: N-FAM-R08"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM06",
+   "SIDN N5838",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "FAM07",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Paternidad y filiación",
+  "frase_ciudadana": "El papá no quiere reconocer al niño",
+  "senales": [
+   "no quiere reconocer al niño",
+   "prueba de ADN",
+   "no es mi hijo",
+   "no lo quiere registrar",
+   "dice que no es el papá",
+   "quiero saber quién es el papá"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM01",
+    "si": "el papá ya reconoció al niño y lo que falta es la cuota"
+   },
+   {
+    "id": "ADM03",
+    "si": "el problema es solo el registro civil"
+   },
+   {
+    "id": "FAM02",
+    "si": "lo que se discute es con quién vive el niño"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la filiación, es decir, la paternidad o maternidad.",
+   "texto": "La filiación no se concilia. La ley prevé que el defensor de familia pueda promover la acción y que el juez de familia la decida, con prueba de ADN cuando haga falta.",
+   "lo_que_puedes_solicitar": "solicitar el reconocimiento de la paternidad o discutir una ya registrada.",
+   "norma": "Ley 75 de 1968 art. 13; Ley 1564 de 2012 art. 22 num. 2",
+   "norma_fuente": "SIDN N57822; SIDN N5838",
+   "norma_verificada": false
+  },
+  "pregunta": {
+   "id": "FAM07_P1",
+   "texto": "¿Quieres que se reconozca a un hijo o discutir una paternidad ya registrada?",
+   "opciones": [
+    {
+     "valor": "reconocer",
+     "etiqueta": "Que se reconozca",
+     "variante": "FAM07_V1"
+    },
+    {
+     "valor": "impugnar",
+     "etiqueta": "Discutir una ya registrada",
+     "variante": "FAM07_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "FAM07_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "FAM07_V1",
+    "nombre": "Lograr el reconocimiento",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ICBF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría de familia del ICBF",
+      "que_haces": "Pide que citen al presunto padre a reconocer",
+      "por_que_aqui": "el defensor de familia puede promover la acción de filiación y es citado al juicio",
+      "para_que": "un reconocimiento voluntario o que se presente la demanda",
+      "norma": "Ley 75 de 1968 art. 13",
+      "norma_fuente": "SIDN N57822",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JFA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de familia",
+      "que_haces": "Presenta la demanda de filiación",
+      "por_que_aqui": "el juez de familia decide la filiación si no hay reconocimiento voluntario",
+      "para_que": "que un juez declare la paternidad con prueba de ADN",
+      "norma": "Ley 1564 de 2012 art. 22 num. 2",
+      "norma_fuente": "SIDN N5838 (no confirmado en la taxonomía)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "tu documento de identidad",
+      "registro civil de nacimiento del niño o niña",
+      "datos y dirección del presunto padre o madre",
+      "pruebas de la relación (mensajes, testigos)"
+     ],
+     "ten_en_cuenta": [
+      "Para pedir que se declare quién es el padre no hay plazo.",
+      "Si además pides la cuota, para la cuota sí se intenta conciliar (FAM01).",
+      "Si no puedes pagar la prueba de ADN, pide al juez amparo de pobreza."
+     ],
+     "si_no_te_resuelven": "Si la defensoría no presenta la demanda, pide apoyo en un consultorio jurídico o en la Defensoría del Pueblo."
+    }
+   },
+   {
+    "id": "FAM07_V2",
+    "nombre": "Discutir una paternidad registrada",
+    "tipo_ruta": "persona",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JFA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de familia",
+      "que_haces": "Presenta la demanda de impugnación con abogado",
+      "por_que_aqui": "el juez de familia decide la impugnación de la paternidad o maternidad",
+      "para_que": "que un juez revise la paternidad registrada",
+      "norma": "Ley 1564 de 2012 art. 22 num. 2",
+      "norma_fuente": "SIDN N5838 (no confirmado en la taxonomía)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "si"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "tu documento de identidad",
+      "registro civil de nacimiento del niño o niña",
+      "datos y dirección del presunto padre o madre",
+      "pruebas de la relación (mensajes, testigos)"
+     ],
+     "ten_en_cuenta": [
+      "Quien quiere impugnar tiene 140 días desde que supo que no es el padre o la madre biológica.",
+      "El hijo puede impugnar en cualquier momento.",
+      "Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Busca un consultorio jurídico: este trámite se revisa con una persona."
+    }
+   }
+  ],
+  "remitir_si": [
+   "impugnar una paternidad ya registrada: remitir a consultorio jurídico"
+  ],
+  "enfoques": [
+   "NNA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM07",
+   "SIDN N57822",
+   "SIDN N5838",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "FAM08",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Niños en riesgo",
+  "frase_ciudadana": "A un niño del barrio lo tienen abandonado",
+  "senales": [
+   "un niño está abandonado",
+   "le pegan a un niño",
+   "un niño trabaja en la calle",
+   "lo dejan solo todo el día",
+   "no va al colegio",
+   "anda con gente peligrosa"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "el maltrato ocurre dentro de tu propio hogar y quieres una medida de protección"
+   },
+   {
+    "id": "FAM02",
+    "si": "lo que se discute es con quién vive el niño"
+   },
+   {
+    "id": "PEN03",
+    "si": "hay violencia sexual contra el niño"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "141",
+    "123"
+   ],
+   "si": "el niño está en peligro en este momento"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el restablecimiento de derechos de un niño.",
+   "texto": "La ley prevé que defensores y comisarios de familia verifiquen la situación del niño y tomen medidas para restablecer sus derechos. Cualquier persona puede avisar.",
+   "lo_que_puedes_solicitar": "solicitar que la autoridad verifique la situación y proteja al niño.",
+   "norma": "Ley 1098 de 2006 art. 96",
+   "norma_fuente": "SIDN N2676",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "FAM08_V1",
+    "nombre": "Avisar para proteger al niño",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ICBF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría de familia del ICBF",
+      "que_haces": "Avisa a la defensoría de familia o Línea 141",
+      "por_que_aqui": "la ley asigna a defensores y comisarios de familia restablecer los derechos de los niños",
+      "para_que": "que se verifique la situación y se proteja al niño",
+      "norma": "Ley 1098 de 2006 art. 96",
+      "norma_fuente": "SIDN N2676",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "COM",
+      "alternativa": true,
+      "nombre_ciudadano": "Comisaría de familia",
+      "que_haces": "Avisa a la comisaría de familia",
+      "por_que_aqui": "la ley asigna a defensores y comisarios de familia restablecer los derechos de los niños",
+      "para_que": "que se verifique la situación y se proteja al niño",
+      "norma": "Ley 1098 de 2006 art. 96",
+      "norma_fuente": "SIDN N2676",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "lo que sepas del niño (nombre, dónde está, con quién vive)",
+      "relato de la situación de riesgo",
+      "tu contacto si quieres que te informen"
+     ],
+     "ten_en_cuenta": [
+      "No hay plazo para avisar: hazlo de inmediato.",
+      "La autoridad verifica los derechos del niño de inmediato, o en máximo 10 días si el niño no está frente a ella.",
+      "No necesitas abogado. Si no hay defensor ni comisario, actúa el inspector de policía."
+     ],
+     "si_no_te_resuelven": "Si no actúan, acude a la personería."
+    }
+   }
+  ],
+  "remitir_si": [
+   "siempre que haya riesgo para el niño"
+  ],
+  "enfoques": [
+   "NNA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM08",
+   "SIDN N2676"
+  ]
+ },
+ {
+  "id": "FAM09",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Persona mayor en abandono o maltrato",
+  "frase_ciudadana": "Mi mamá mayor está abandonada por sus hijos",
+  "senales": [
+   "está abandonado",
+   "los hijos no responden por el abuelo",
+   "a mi mamá mayor la maltratan",
+   "le quitan la pensión",
+   "no le dan para la comida",
+   "lo tienen encerrado"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SSO03",
+    "si": "lo que se reclama es la pensión ante el fondo"
+   },
+   {
+    "id": "FAM10",
+    "si": "se necesita apoyo para firmar o hacer trámites"
+   },
+   {
+    "id": "FAM03",
+    "si": "la persona mayor es la pareja de quien agrede"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "hay riesgo para la vida o la salud de la persona mayor"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la protección de la persona mayor en la familia.",
+   "texto": "La ley prevé medidas de protección ante la comisaría de familia cuando hay maltrato en el hogar, y alimentos a cargo de los familiares obligados, que se intentan conciliar.",
+   "lo_que_puedes_solicitar": "solicitar una medida de protección o una cuota de alimentos para la persona mayor.",
+   "norma": "Ley 294 de 1996 arts. 2 y 4; Ley 1251 de 2008 art. 34A (Ley 1850 de 2017 art. 9)",
+   "norma_fuente": "Función Pública 5387; SIDN N8667",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "FAM09_P1",
+   "texto": "¿Lo que pasa es maltrato, o falta de apoyo económico de la familia?",
+   "opciones": [
+    {
+     "valor": "maltrato",
+     "etiqueta": "Maltrato",
+     "variante": "FAM09_V1"
+    },
+    {
+     "valor": "alimentos",
+     "etiqueta": "Falta de apoyo económico",
+     "variante": "FAM09_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "FAM09_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "FAM09_V1",
+    "nombre": "Medida de protección",
+    "tipo_ruta": "una",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "COM",
+      "alternativa": false,
+      "nombre_ciudadano": "Comisaría de familia",
+      "que_haces": "Pide una medida de protección para la persona mayor",
+      "por_que_aqui": "la ley incluye a padres, hijos y demás miembros del hogar en esta protección",
+      "para_que": "solicitar que cese el maltrato y se proteja a la persona mayor",
+      "norma": "Ley 294 de 1996 arts. 2 y 4",
+      "norma_fuente": "Función Pública 5387; SIDN N1569",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documento de la persona mayor si lo tienes",
+      "nombre y dirección de quien maltrata o abandona",
+      "relato de lo que pasa",
+      "pruebas que tengas (fotos, historia clínica)"
+     ],
+     "ten_en_cuenta": [
+      "Otra persona puede pedir la medida en nombre de la persona mayor.",
+      "La medida se pide dentro de los 30 días siguientes a los hechos; cada nuevo hecho cuenta de nuevo.",
+      "Si además falta la cuota, no tiene que conciliar con quien la maltrató."
+     ],
+     "si_no_te_resuelven": "Si no te atienden, acude a la personería."
+    }
+   },
+   {
+    "id": "FAM09_V2",
+    "nombre": "Alimentos para la persona mayor",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "COM",
+      "alternativa": false,
+      "nombre_ciudadano": "Comisaría de familia",
+      "que_haces": "Pide una conciliación de alimentos",
+      "por_que_aqui": "la ley asigna al comisario conciliar y fijar cuota provisional para personas mayores",
+      "para_que": "acordar una cuota; si no hay acuerdo, una provisional",
+      "norma": "Ley 1251 de 2008 art. 34A (Ley 1850 de 2017 art. 9)",
+      "norma_fuente": "SIDN N8667",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "ICBF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría de familia del ICBF",
+      "que_haces": "Pide que presenten la demanda de alimentos",
+      "por_que_aqui": "la ley prevé que el comisario remita el caso al defensor para demandar",
+      "para_que": "que se presente la demanda en nombre de la persona mayor",
+      "norma": "Ley 1251 de 2008 art. 34A (Ley 1850 de 2017 art. 9)",
+      "norma_fuente": "SIDN N8667",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JFA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de familia",
+      "que_haces": "El juez decide la cuota",
+      "por_que_aqui": "la ley le asigna al juez decidir los alimentos cuando no hubo acuerdo",
+      "para_que": "que un juez fije la cuota de alimentos",
+      "norma": "Ley 2220 de 2022 art. 69 num. 2",
+      "norma_fuente": "SIDN N53253; Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documento de la persona mayor si lo tienes",
+      "nombre y dirección de quien maltrata o abandona",
+      "relato de lo que pasa",
+      "pruebas que tengas (fotos, historia clínica)"
+     ],
+     "ten_en_cuenta": [
+      "Si en 3 meses desde la solicitud no hay audiencia, se puede ir al juez solo con la solicitud.",
+      "Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Si la comisaría no actúa, acude a la personería."
+    }
+   }
+  ],
+  "remitir_si": [
+   "riesgo para la vida o la salud: 123"
+  ],
+  "enfoques": [
+   "MAY"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM09",
+   "Función Pública 5387",
+   "SIDN N8667",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "FAM10",
+  "tipo": "normal",
+  "rama": "FAM",
+  "nombre": "Apoyos para persona con discapacidad",
+  "frase_ciudadana": "Mi hijo con discapacidad necesita ayuda para firmar",
+  "senales": [
+   "necesita ayuda para firmar",
+   "interdicción",
+   "cumplió 18 y tiene discapacidad",
+   "en el banco no lo dejan solo",
+   "quiero ser su apoyo",
+   "no puede hacer los trámites solo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM09",
+    "si": "hay maltrato o abandono de una persona mayor"
+   },
+   {
+    "id": "SSO01",
+    "si": "lo que se niega es un servicio de salud"
+   },
+   {
+    "id": "CON01",
+    "si": "hay un trato distinto por la discapacidad"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con los apoyos para personas con discapacidad.",
+   "texto": "La ley prevé que la persona con discapacidad decide por sí misma y puede firmar acuerdos de apoyo ante notario o conciliador. Si no puede expresar su voluntad, un juez puede fijar los apoyos.",
+   "lo_que_puedes_solicitar": "solicitar un acuerdo de apoyo o una adjudicación judicial de apoyos.",
+   "norma": "Ley 1996 de 2019 art. 16",
+   "norma_fuente": "SIDN N39898",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "FAM10_P1",
+   "texto": "¿La persona puede expresar lo que quiere, de alguna forma?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "FAM10_V1"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "FAM10_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "FAM10_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "FAM10_V1",
+    "nombre": "Acuerdo de apoyo",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "NOT",
+      "alternativa": false,
+      "nombre_ciudadano": "Notaría",
+      "que_haces": "Firma un acuerdo de apoyo por escritura pública",
+      "por_que_aqui": "la ley permite acuerdos de apoyo ante notario, que se entrevista a solas con la persona",
+      "para_que": "dejar definido quién apoya y en qué actos",
+      "norma": "Ley 1996 de 2019 art. 16",
+      "norma_fuente": "SIDN N39898",
+      "norma_verificada": true,
+      "costo": "tarifa",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": true,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Firma el acuerdo de apoyo ante un conciliador",
+      "por_que_aqui": "la ley permite firmar acuerdos de apoyo ante un conciliador de un centro de conciliación",
+      "para_que": "dejar definido quién apoya y en qué actos",
+      "norma": "Ley 1996 de 2019 art. 17",
+      "norma_fuente": "SIDN N39898 (artículo no leído)",
+      "norma_verificada": false,
+      "costo": "depende",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documento de identidad de la persona titular",
+      "documentos de las personas de apoyo",
+      "qué actos necesita apoyar (ejemplo: trámites bancarios, de salud)"
+     ],
+     "ten_en_cuenta": [
+      "La escritura del acuerdo paga la tarifa de actos sin cuantía.",
+      "Los centros de conciliación de consultorios jurídicos y entidades públicas son gratuitos.",
+      "La persona titular puede terminar el acuerdo cuando quiera."
+     ],
+     "si_no_te_resuelven": "Si no es posible el acuerdo, el camino es el juez de familia."
+    }
+   },
+   {
+    "id": "FAM10_V2",
+    "nombre": "Apoyo fijado por un juez",
+    "tipo_ruta": "persona",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JFA",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de familia",
+      "que_haces": "Pide la adjudicación judicial de apoyos",
+      "por_que_aqui": "si no hay acuerdo posible, el juez de familia puede fijar los apoyos",
+      "para_que": "que un juez defina quién apoya a la persona",
+      "norma": "Ley 1996 de 2019 (adjudicación judicial de apoyos)",
+      "norma_fuente": "SIDN N39898 (artículo no leído)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documento de identidad de la persona titular",
+      "documentos de las personas de apoyo",
+      "qué actos necesita apoyar (ejemplo: trámites bancarios, de salud)"
+     ],
+     "ten_en_cuenta": [
+      "Es un trámite ante el juez de familia del domicilio de la persona.",
+      "Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Busca un consultorio jurídico: este trámite se revisa con una persona."
+    }
+   }
+  ],
+  "remitir_si": [
+   "la persona no puede expresar su voluntad de ninguna forma"
+  ],
+  "enfoques": [
+   "DIS"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv FAM10",
+   "SIDN N39898",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "VIC01",
+  "tipo": "normal",
+  "rama": "VIC",
+  "nombre": "Registro como víctima",
+  "frase_ciudadana": "Me desplazaron y no sé cómo registrarme",
+  "senales": [
+   "me desplazaron",
+   "nunca declaré",
+   "registrarme como víctima",
+   "me tocó salir de la vereda",
+   "los armados",
+   "registro único de víctimas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC02",
+    "si": "ya está en el registro y reclama la ayuda o la reparación"
+   },
+   {
+    "id": "VIC04",
+    "si": "hay amenazas actuales"
+   },
+   {
+    "id": "AGR01",
+    "si": "lo que se busca es recuperar la tierra"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el Registro Único de Víctimas del conflicto.",
+   "texto": "La ley prevé que la persona rinda una declaración ante el Ministerio Público (personería, Defensoría del Pueblo o Procuraduría) y que la Unidad para las Víctimas decida la inclusión en el registro.",
+   "lo_que_puedes_solicitar": "solicitar la inclusión en el Registro Único de Víctimas.",
+   "norma": "Ley 1448 de 2011 art. 155 (mod. Ley 2343 de 2023 art. 3)",
+   "norma_fuente": "Función Pública 43043; SIDN N70637",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "VIC01_V1",
+    "nombre": "Declarar para el registro",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Rinde la declaración de lo que pasó",
+      "por_que_aqui": "la ley asigna al Ministerio Público recibir la declaración para el registro",
+      "para_que": "que tu declaración llegue a la Unidad para las Víctimas",
+      "norma": "Ley 1448 de 2011 art. 155 (mod. Ley 2343 de 2023 art. 3)",
+      "norma_fuente": "Función Pública 43043; SIDN N70637",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Rinde la declaración de lo que pasó",
+      "por_que_aqui": "la ley asigna al Ministerio Público recibir la declaración para el registro",
+      "para_que": "que tu declaración llegue a la Unidad para las Víctimas",
+      "norma": "Ley 1448 de 2011 art. 155 (mod. Ley 2343 de 2023 art. 3)",
+      "norma_fuente": "Función Pública 43043; SIDN N70637",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "PRO",
+      "alternativa": true,
+      "nombre_ciudadano": "Procuraduría",
+      "que_haces": "Rinde la declaración de lo que pasó",
+      "por_que_aqui": "la ley asigna al Ministerio Público recibir la declaración para el registro",
+      "para_que": "que tu declaración llegue a la Unidad para las Víctimas",
+      "norma": "Ley 1448 de 2011 art. 155 (mod. Ley 2343 de 2023 art. 3)",
+      "norma_fuente": "Función Pública 43043; SIDN N70637",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "UV",
+      "alternativa": false,
+      "nombre_ciudadano": "Unidad para las Víctimas",
+      "que_haces": "Espera la decisión sobre tu inclusión",
+      "por_que_aqui": "la Unidad decide la inclusión en el registro con base en la declaración",
+      "para_que": "quedar incluido y acceder a las medidas de la ley",
+      "norma": "Ley 1448 de 2011 art. 156",
+      "norma_fuente": "Función Pública 43043",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula (y la de tu núcleo familiar si lo incluyes)",
+      "relato de qué pasó, cuándo y dónde",
+      "documentos que tengas (denuncia, certificados), si los tienes."
+     ],
+     "ten_en_cuenta": [
+      "Si el hecho ocurrió después del 10 de junio de 2011, hay 3 años desde el hecho para declarar.",
+      "Si no pudiste declarar a tiempo por fuerza mayor, díselo al funcionario.",
+      "La Unidad decide en máximo 60 días hábiles. La declaración es gratuita y sin abogado."
+     ],
+     "si_no_te_resuelven": "Si la Unidad no decide, pide orientación en la personería o la Defensoría del Pueblo."
+    }
+   }
+  ],
+  "remitir_si": [
+   "hechos antiguos: N-VIC-R04",
+   "amenaza actual: N-VIC-R01"
+  ],
+  "enfoques": [
+   "VCA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv VIC01",
+   "Función Pública 43043",
+   "SIDN N70637",
+   "Función Pública 250056"
+  ]
+ },
+ {
+  "id": "VIC02",
+  "tipo": "normal",
+  "rama": "VIC",
+  "nombre": "Ayuda, reparación e indemnización",
+  "frase_ciudadana": "Estoy en el registro y no me han pagado",
+  "senales": [
+   "estoy en el RUV",
+   "no me han pagado la indemnización",
+   "ayuda humanitaria",
+   "la Unidad no me responde",
+   "reparación",
+   "inscrito como víctima"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC01",
+    "si": "todavía no ha declarado ni está en el registro"
+   },
+   {
+    "id": "ADM01",
+    "si": "la entidad que no responde no es la Unidad para las Víctimas"
+   },
+   {
+    "id": "AGR01",
+    "si": "lo que se busca es la tierra"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la asistencia y la reparación a víctimas del conflicto.",
+   "texto": "La ley prevé ayuda humanitaria desde el hecho y, para las demás medidas, estar en el registro y pedirlas a la Unidad para las Víctimas. Si no responde, se puede acudir a la tutela.",
+   "lo_que_puedes_solicitar": "solicitar ayuda humanitaria, asistencia o reparación a la Unidad para las Víctimas.",
+   "norma": "Ley 1448 de 2011 art. 47",
+   "norma_fuente": "Función Pública 43043",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "VIC02_P1",
+   "texto": "¿Ya estás incluido en el Registro Único de Víctimas?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "VIC02_V1"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "VIC02_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "VIC02_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "VIC02_V1",
+    "nombre": "Pedir a la Unidad estando en el registro",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "UV",
+      "alternativa": false,
+      "nombre_ciudadano": "Unidad para las Víctimas",
+      "que_haces": "Presenta una petición sobre tu ayuda o reparación",
+      "por_que_aqui": "la Unidad atiende las medidas de asistencia y reparación de las personas incluidas",
+      "para_que": "obtener respuesta sobre tu ayuda, indemnización o reparación",
+      "norma": "Ley 1448 de 2011 art. 47",
+      "norma_fuente": "Función Pública 43043",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juez (tutela)",
+      "que_haces": "Presenta una tutela si no te responden",
+      "por_que_aqui": "la Constitución permite pedir a un juez proteger derechos fundamentales",
+      "para_que": "que un juez ordene responder tu petición",
+      "norma": "Constitución Política art. 86",
+      "norma_fuente": "SIDN N29344",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "certificado o número de inclusión en el RUV",
+      "radicado de peticiones anteriores",
+      "datos de contacto actualizados."
+     ],
+     "ten_en_cuenta": [
+      "Guarda el radicado de cada petición.",
+      "Mantén actualizados tus datos de contacto.",
+      "No necesitas abogado."
+     ],
+     "si_no_te_resuelven": "Si no responden, presenta la tutela; la personería o la Defensoría del Pueblo te orientan gratis."
+    }
+   },
+   {
+    "id": "VIC02_V2",
+    "nombre": "Ayuda sin estar en el registro",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide orientación y la ayuda humanitaria de emergencia",
+      "por_que_aqui": "la ley prevé ayuda humanitaria desde el hecho, sin estar aún en el registro",
+      "para_que": "recibir ayuda inmediata y orientación para declarar",
+      "norma": "Ley 1448 de 2011 art. 47",
+      "norma_fuente": "Función Pública 43043",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "UV",
+      "alternativa": false,
+      "nombre_ciudadano": "Unidad para las Víctimas",
+      "que_haces": "Espera la decisión sobre tu inclusión",
+      "por_que_aqui": "la Unidad decide la inclusión en el registro con base en la declaración",
+      "para_que": "quedar incluido y acceder a las demás medidas",
+      "norma": "Ley 1448 de 2011 art. 156",
+      "norma_fuente": "Función Pública 43043",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "certificado o número de inclusión en el RUV",
+      "radicado de peticiones anteriores",
+      "datos de contacto actualizados."
+     ],
+     "ten_en_cuenta": [
+      "La ayuda humanitaria se da desde el hecho y debe entregarse en máximo 72 horas desde que las autoridades lo conocen.",
+      "Para la reparación primero debes estar incluido en el registro (VIC01)."
+     ],
+     "si_no_te_resuelven": "Si no responden, presenta la tutela; la Defensoría del Pueblo te orienta gratis."
+    }
+   }
+  ],
+  "remitir_si": [
+   "amenaza actual: N-VIC-R01"
+  ],
+  "enfoques": [
+   "VCA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv VIC02",
+   "Función Pública 43043",
+   "SIDN N29344"
+  ]
+ },
+ {
+  "id": "VIC03",
+  "tipo": "normal",
+  "rama": "VIC",
+  "nombre": "Desaparición",
+  "frase_ciudadana": "Mi familiar está desaparecido",
+  "senales": [
+   "está desaparecido",
+   "no volvió",
+   "se lo llevaron",
+   "no sabemos nada de él",
+   "búsqueda urgente",
+   "no contesta desde hace días"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "VIC01",
+    "si": "lo que se busca es el registro como víctima"
+   },
+   {
+    "id": "PEN06",
+    "si": "la persona fue capturada por la autoridad"
+   },
+   {
+    "id": "FAM08",
+    "si": "es un niño que se fue de la casa y está en riesgo"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "la persona acaba de desaparecer"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la búsqueda de una persona desaparecida.",
+   "texto": "La ley prevé el mecanismo de búsqueda urgente ante cualquier fiscal o juez, sin esperar horas. Si la desaparición se relaciona con el conflicto armado, también busca la Unidad de Búsqueda.",
+   "lo_que_puedes_solicitar": "solicitar la búsqueda urgente y presentar la denuncia.",
+   "norma": "Ley 589 de 2000 art. 13; Ley 971 de 2005 art. 3",
+   "norma_fuente": "Función Pública 14507; SIDN N725",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "VIC03_P1",
+   "texto": "¿La desaparición tiene relación con el conflicto armado?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "VIC03_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "VIC03_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "VIC03_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "VIC03_V1",
+    "nombre": "Búsqueda urgente",
+    "tipo_ruta": "una",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Pide la búsqueda urgente y presenta la denuncia",
+      "por_que_aqui": "la ley permite pedir a cualquier fiscal o juez la búsqueda urgente, sin esperar horas",
+      "para_que": "que se busque de inmediato a la persona",
+      "norma": "Ley 589 de 2000 art. 13; Ley 971 de 2005 art. 3",
+      "norma_fuente": "Función Pública 14507; SIDN N725",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Tu cédula",
+      "nombre completo, foto reciente, cédula o datos de la persona desaparecida",
+      "señas, ropa, último lugar y fecha en que la vieron",
+      "datos de contacto."
+     ],
+     "ten_en_cuenta": [
+      "Nadie puede exigirte que pasen horas para pedir la búsqueda.",
+      "La búsqueda urgente es gratuita y se tramita en máximo 24 horas.",
+      "Lleva foto reciente, señas y último lugar donde la vieron."
+     ],
+     "si_no_te_resuelven": "Si no te reciben, acude a la personería o a la Defensoría del Pueblo."
+    }
+   },
+   {
+    "id": "VIC03_V2",
+    "nombre": "Búsqueda por el conflicto",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Pide la búsqueda urgente y presenta la denuncia",
+      "por_que_aqui": "la ley permite pedir a cualquier fiscal o juez la búsqueda urgente, sin esperar horas",
+      "para_que": "que se busque de inmediato a la persona",
+      "norma": "Ley 589 de 2000 art. 13; Ley 971 de 2005 art. 3",
+      "norma_fuente": "Función Pública 14507; SIDN N725",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "UBPD",
+      "alternativa": false,
+      "nombre_ciudadano": "Unidad de Búsqueda de Personas dadas por Desaparecidas",
+      "que_haces": "Solicita la búsqueda a la Unidad de Búsqueda",
+      "por_que_aqui": "esta Unidad busca personas desaparecidas en el contexto y en razón del conflicto armado",
+      "para_que": "que se busque a la persona y, si falleció, se entreguen sus restos",
+      "norma": "Decreto Ley 589 de 2017 (objeto de la UBPD)",
+      "norma_fuente": "Función Pública 80614",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Tu cédula",
+      "nombre completo, foto reciente, cédula o datos de la persona desaparecida",
+      "señas, ropa, último lugar y fecha en que la vieron",
+      "datos de contacto."
+     ],
+     "ten_en_cuenta": [
+      "La denuncia y la búsqueda humanitaria van en paralelo.",
+      "Nadie puede exigirte que pasen horas para pedir la búsqueda.",
+      "No necesitas abogado."
+     ],
+     "si_no_te_resuelven": "Si no te reciben, acude a la personería o a la Defensoría del Pueblo."
+    }
+   }
+  ],
+  "remitir_si": [
+   "siempre"
+  ],
+  "enfoques": [
+   "VCA"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv VIC03",
+   "Función Pública 14507",
+   "SIDN N725",
+   "Función Pública 80614"
+  ]
+ },
+ {
+  "id": "VIC04",
+  "tipo": "normal",
+  "rama": "VIC",
+  "nombre": "Amenazas a líderes",
+  "frase_ciudadana": "Soy líder social y me amenazaron",
+  "senales": [
+   "soy líder social",
+   "me amenazaron",
+   "me llegó un panfleto",
+   "presidente de la junta",
+   "defensora de derechos humanos",
+   "me van a matar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN02",
+    "si": "la amenaza no tiene relación con un rol de liderazgo"
+   },
+   {
+    "id": "VIC01",
+    "si": "lo que busca es declarar un hecho ya ocurrido"
+   },
+   {
+    "id": "FAM03",
+    "si": "quien amenaza es de la familia"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "el riesgo es inminente"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la protección de personas en riesgo por su liderazgo.",
+   "texto": "La ley prevé que la Fiscalía investigue las amenazas sin querella y que la Unidad Nacional de Protección evalúe el riesgo y decida medidas de protección.",
+   "lo_que_puedes_solicitar": "solicitar una evaluación de riesgo y medidas de protección, y denunciar.",
+   "norma": "Decreto 1066 de 2015 art. 2.4.1.2.40 (mod. Decreto 1139 de 2021)",
+   "norma_fuente": "Función Pública 76835",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "VIC04_V1",
+    "nombre": "Denuncia y protección",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Denuncia las amenazas",
+      "por_que_aqui": "las amenazas no son querellables: la Fiscalía las investiga de oficio",
+      "para_que": "que se investiguen las amenazas",
+      "norma": "Ley 906 de 2004 art. 74",
+      "norma_fuente": "Función Pública 14787",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "UNP",
+      "alternativa": false,
+      "nombre_ciudadano": "Unidad Nacional de Protección",
+      "que_haces": "Pide protección con el formulario de la UNP",
+      "por_que_aqui": "la UNP evalúa el riesgo y decide las medidas de protección",
+      "para_que": "una evaluación de riesgo y medidas de protección",
+      "norma": "Decreto 1066 de 2015 art. 2.4.1.2.40 (mod. Decreto 1139 de 2021)",
+      "norma_fuente": "Función Pública 76835",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "certificado de tu rol (líder, organización social, comunal, sindical, defensora de derechos humanos, etc.)",
+      "amenazas recibidas (mensajes, panfletos, audios) con fechas",
+      "denuncia si ya la hiciste."
+     ],
+     "ten_en_cuenta": [
+      "Si el riesgo es inminente, llama a la Línea 123 y dilo en la solicitud.",
+      "Lleva el certificado de tu rol y las amenazas con fechas.",
+      "La evaluación de riesgo va al comité en máximo 30 días hábiles."
+     ],
+     "si_no_te_resuelven": "La Defensoría del Pueblo, la personería o la Procuraduría deben ayudarte y remitir tu solicitud a la UNP."
+    }
+   }
+  ],
+  "remitir_si": [
+   "siempre"
+  ],
+  "enfoques": [
+   "VCA",
+   "ETN",
+   "LGB",
+   "MUJ"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv VIC04",
+   "Función Pública 76835",
+   "Función Pública 14787"
+  ]
+ },
+ {
+  "id": "AGR01",
+  "tipo": "normal",
+  "rama": "AGR",
+  "nombre": "Despojo y restitución",
+  "frase_ciudadana": "Me quitaron la tierra por el conflicto",
+  "senales": [
+   "me quitaron la tierra",
+   "me tocó dejar la finca",
+   "los armados se quedaron con el predio",
+   "me hicieron vender a las malas",
+   "restitución de tierras",
+   "tierra abandonada por la violencia"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "AGR02",
+    "si": "no hubo conflicto armado y lo que falta son papeles"
+   },
+   {
+    "id": "VIC01",
+    "si": "lo que busca es el registro como víctima"
+   },
+   {
+    "id": "AGR03",
+    "si": "el problema es un camino o un lindero con el vecino"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en el despojo o abandono forzado de tierras.",
+   "texto": "La ley prevé la restitución de tierras despojadas o abandonadas por el conflicto desde 1991. El primer paso es pedir la inscripción del predio ante la Unidad de Restitución de Tierras.",
+   "lo_que_puedes_solicitar": "solicitar la inscripción del predio y luego su restitución.",
+   "norma": "Ley 1448 de 2011 arts. 75 y 76",
+   "norma_fuente": "Función Pública 43043",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "AGR01_V1",
+    "nombre": "Inscripción para la restitución",
+    "tipo_ruta": "una",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "URT",
+      "alternativa": false,
+      "nombre_ciudadano": "Unidad de Restitución de Tierras",
+      "que_haces": "Pide inscribir el predio en el registro de tierras despojadas",
+      "por_que_aqui": "la inscripción ante la URT es requisito para ir al juez de restitución",
+      "para_que": "que el predio quede inscrito y se pueda pedir la restitución",
+      "norma": "Ley 1448 de 2011 arts. 75 y 76",
+      "norma_fuente": "Función Pública 43043",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "relato del despojo o abandono (cuándo, cómo y quién)",
+      "datos del predio (ubicación, vereda, linderos, folio de matrícula si lo hay)",
+      "documentos que tengas (escrituras, recibos, testigos). Si no tienes documentos, puedes probar por otros medios."
+     ],
+     "ten_en_cuenta": [
+      "Aplica a despojos o abandonos desde el 1 de enero de 1991.",
+      "Si faltan documentos del predio, se puede probar por otros medios.",
+      "Es gratuito, no necesitas abogado y la URT puede representarte ante el juez."
+     ],
+     "si_no_te_resuelven": "Si tu solicitud lleva mucho tiempo sin respuesta, pide por escrito que te expliquen en qué va."
+    }
+   }
+  ],
+  "remitir_si": [
+   "siempre"
+  ],
+  "enfoques": [
+   "VCA",
+   "ETN"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv AGR01",
+   "Función Pública 43043",
+   "falta_codigo: juez de restitución de tierras (no está en la lista de puertas)"
+  ]
+ },
+ {
+  "id": "AGR02",
+  "tipo": "normal",
+  "rama": "AGR",
+  "nombre": "Títulos y baldíos",
+  "frase_ciudadana": "No tengo papeles de mi finca",
+  "senales": [
+   "no tengo papeles de la finca",
+   "quiero que me adjudiquen el baldío",
+   "titular el predio",
+   "nunca tuvo escritura",
+   "formalizar la tierra",
+   "trabajo la tierra hace años"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "AGR01",
+    "si": "la tierra se perdió por el conflicto armado"
+   },
+   {
+    "id": "CIV06",
+    "si": "el lote es urbano"
+   },
+   {
+    "id": "AGR03",
+    "si": "el problema es un camino, el agua o un lindero"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la formalización de tierras rurales y los baldíos.",
+   "texto": "La ley prevé que la Agencia Nacional de Tierras inscriba a quien la solicita en un registro y adelante la adjudicación en zonas focalizadas. Fuera de ellas existe también la pertenencia ante el juez.",
+   "lo_que_puedes_solicitar": "solicitar el ingreso al registro de la ANT y la formalización del predio.",
+   "norma": "Decreto Ley 902 de 2017 arts. 4 y 11",
+   "norma_fuente": "Función Pública 81859",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "AGR02_P1",
+   "texto": "¿Tu predio está en una zona donde la ANT adelanta formalización?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "AGR02_V1"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "AGR02_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "AGR02_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "AGR02_V1",
+    "nombre": "Formalizar con la ANT",
+    "tipo_ruta": "una",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "ANT",
+      "alternativa": false,
+      "nombre_ciudadano": "Agencia Nacional de Tierras",
+      "que_haces": "Pide entrar al registro RESO de la ANT",
+      "por_que_aqui": "la ANT adelanta el ordenamiento y la formalización de predios rurales",
+      "para_que": "quedar en el registro y avanzar hacia el título",
+      "norma": "Decreto Ley 902 de 2017 arts. 4 y 11",
+      "norma_fuente": "Función Pública 81859",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "datos del predio (ubicación, linderos, área aproximada)",
+      "pruebas de cuánto tiempo lo ocupas o explotas (recibos, cultivos, testigos, certificaciones de la junta)",
+      "folio de matrícula si existe."
+     ],
+     "ten_en_cuenta": [
+      "Contra la decisión de ingreso al RESO solo procede reposición.",
+      "No necesitas abogado; el procedimiento es gratuito para los sujetos de la ley.",
+      "Tierras despojadas por el conflicto van por restitución (AGR01)."
+     ],
+     "si_no_te_resuelven": "Pide orientación gratis en la personería o en un consultorio jurídico."
+    }
+   },
+   {
+    "id": "AGR02_V2",
+    "nombre": "Fuera de zona focalizada",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Pide la declaración de pertenencia",
+      "por_que_aqui": "fuera de zonas focalizadas existe la pertenencia ante el juez",
+      "para_que": "que un juez declare tu propiedad sobre el predio",
+      "norma": "Ley 1564 de 2012 (declaración de pertenencia)",
+      "norma_fuente": "SIDN N5838 (artículo no leído)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "ANT",
+      "alternativa": true,
+      "nombre_ciudadano": "Agencia Nacional de Tierras",
+      "que_haces": "Pregunta si tu solicitud puede ser aceptada",
+      "por_que_aqui": "fuera de zonas focalizadas el procedimiento empieza de oficio o por solicitud aceptada",
+      "para_que": "saber si la ANT puede tramitar tu caso",
+      "norma": "Decreto Ley 902 de 2017 arts. 4 y 11",
+      "norma_fuente": "Función Pública 81859",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "datos del predio (ubicación, linderos, área aproximada)",
+      "pruebas de cuánto tiempo lo ocupas o explotas (recibos, cultivos, testigos, certificaciones de la junta)",
+      "folio de matrícula si existe."
+     ],
+     "ten_en_cuenta": [
+      "Para la pertenencia ante el juez aplica la regla general sobre abogado.",
+      "Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Pide orientación gratis en la personería o en un consultorio jurídico."
+    }
+   }
+  ],
+  "remitir_si": [
+   "la tierra se perdió por el conflicto: N-AGR-R01"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv AGR02",
+   "Función Pública 81859",
+   "SIDN N5838"
+  ]
+ },
+ {
+  "id": "AGR03",
+  "tipo": "normal",
+  "rama": "AGR",
+  "nombre": "Linderos y servidumbres rurales",
+  "frase_ciudadana": "El vecino de la finca me cerró el camino",
+  "senales": [
+   "me cerró el camino",
+   "me tapó el agua",
+   "corrió la cerca",
+   "servidumbre de paso",
+   "el lindero de la finca",
+   "no me deja pasar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL02",
+    "si": "el predio es urbano"
+   },
+   {
+    "id": "POL04",
+    "si": "es una construcción del vecino en la ciudad"
+   },
+   {
+    "id": "AGR01",
+    "si": "el vecino se quedó con la tierra por el conflicto"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la protección de la posesión y las servidumbres rurales.",
+   "texto": "La ley prevé que la inspección de policía proteja el paso o el agua mediante una querella, sin conciliación previa. Para que un juez defina la servidumbre, antes se intenta conciliar.",
+   "lo_que_puedes_solicitar": "solicitar que se proteja el paso o el agua, o que un juez defina la servidumbre.",
+   "norma": "Ley 1801 de 2016 arts. 77 y 80",
+   "norma_fuente": "Función Pública 80538",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "AGR03_P1",
+   "texto": "¿Quieres que se proteja ya el paso o el agua, o que un juez defina la servidumbre?",
+   "opciones": [
+    {
+     "valor": "proteger",
+     "etiqueta": "Que se proteja ya",
+     "variante": "AGR03_V1"
+    },
+    {
+     "valor": "definir",
+     "etiqueta": "Que un juez la defina",
+     "variante": "AGR03_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "AGR03_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "AGR03_V1",
+    "nombre": "Querella policiva",
+    "tipo_ruta": "una",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "INS",
+      "alternativa": false,
+      "nombre_ciudadano": "Inspección de policía",
+      "que_haces": "Presenta una querella por perturbación del paso o el agua",
+      "por_que_aqui": "la ley asigna a la inspección de policía proteger la posesión y las servidumbres",
+      "para_que": "que se proteja de forma provisional el paso o el agua",
+      "norma": "Ley 1801 de 2016 arts. 77 y 80",
+      "norma_fuente": "Función Pública 80538",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "prueba de que tienes la posesión o tenencia del predio o usas la servidumbre (recibos, escrituras, testigos)",
+      "fotos del cierre del camino o del agua",
+      "datos del vecino."
+     ],
+     "ten_en_cuenta": [
+      "La querella por perturbación por ocupación caduca 4 meses después; acude cuanto antes.",
+      "El inspector no decide quién es el dueño: eso lo decide el juez.",
+      "La mediación policial es opcional y no necesitas abogado."
+     ],
+     "si_no_te_resuelven": "Si quieres una decisión de fondo, el camino es conciliar y luego ir al juez."
+    }
+   },
+   {
+    "id": "AGR03_V2",
+    "nombre": "Que un juez defina la servidumbre",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": false,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "Pide conciliar la servidumbre con el vecino",
+      "por_que_aqui": "para que el juez defina la servidumbre, antes se intenta conciliar",
+      "para_que": "lograr un acuerdo u obtener la constancia para el juez",
+      "norma": "Ley 2220 de 2022 arts. 67 y 68",
+      "norma_fuente": "Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": true,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide conciliar la servidumbre con el vecino",
+      "por_que_aqui": "para que el juez defina la servidumbre, antes se intenta conciliar",
+      "para_que": "lograr un acuerdo u obtener la constancia para el juez",
+      "norma": "Ley 2220 de 2022 arts. 67 y 68",
+      "norma_fuente": "Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda con la constancia",
+      "por_que_aqui": "el juez civil decide sobre la servidumbre cuando no hubo acuerdo",
+      "para_que": "que un juez reconozca o defina la servidumbre",
+      "norma": "Ley 2220 de 2022 arts. 67 y 68",
+      "norma_fuente": "Función Pública 188766",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "Cédula",
+      "prueba de que tienes la posesión o tenencia del predio o usas la servidumbre (recibos, escrituras, testigos)",
+      "fotos del cierre del camino o del agua",
+      "datos del vecino."
+     ],
+     "ten_en_cuenta": [
+      "Si pasan 3 meses desde la solicitud de conciliación sin audiencia, puedes ir al juez.",
+      "Si pides medidas cautelares no se exige conciliar.",
+      "Asesoría gratis: consultorio jurídico, Defensoría del Pueblo o personería."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, pide la constancia y presenta la demanda."
+    }
+   }
+  ],
+  "remitir_si": [
+   "el vecino se quedó con la tierra por el conflicto: N-AGR-R01"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv AGR03",
+   "Función Pública 80538",
+   "Función Pública 188766"
+  ]
+ },
+ {
+  "id": "PNT01",
+  "tipo": "normal",
+  "rama": "PNT",
+  "nombre": "Derechos de la persona presa",
+  "frase_ciudadana": "Mi familiar en la cárcel no recibe atención",
+  "senales": [
+   "está preso",
+   "en la cárcel no lo atienden",
+   "libertad condicional",
+   "redención de pena",
+   "no lo llevan al médico",
+   "el patio está lleno"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN06",
+    "si": "la persona acaba de ser capturada o está siendo investigada"
+   },
+   {
+    "id": "SSO01",
+    "si": "la persona no está presa y le niegan salud"
+   },
+   {
+    "id": "ADM05",
+    "si": "la queja es contra un funcionario por su conducta"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con los derechos de las personas privadas de la libertad.",
+   "texto": "La ley prevé que el juez de ejecución de penas vigile el cumplimiento de la pena, decida sobre la libertad y verifique las condiciones de reclusión. La Defensoría del Pueblo y la personería orientan.",
+   "lo_que_puedes_solicitar": "solicitar al juez de ejecución de penas o pedir acompañamiento a la Defensoría.",
+   "norma": "Ley 65 de 1993 art. 51",
+   "norma_fuente": "SIDN N954 (texto original publicado)",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "PNT01_P1",
+   "texto": "¿Lo que pides tiene que ver con la pena o la libertad, o con el trato en la cárcel?",
+   "opciones": [
+    {
+     "valor": "pena",
+     "etiqueta": "La pena o la libertad",
+     "variante": "PNT01_V2"
+    },
+    {
+     "valor": "trato",
+     "etiqueta": "El trato en la cárcel",
+     "variante": "PNT01_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "PNT01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "PNT01_V1",
+    "nombre": "Condiciones en la cárcel",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide acompañamiento para la queja",
+      "por_que_aqui": "la Defensoría del Pueblo orienta y acompaña a personas privadas de la libertad",
+      "para_que": "que se revise la situación y se haga seguimiento",
+      "norma": "Ley 65 de 1993",
+      "norma_fuente": "SIDN N954 (texto original; reformas de la Ley 1709 de 2014 no leídas)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide acompañamiento para la queja",
+      "por_que_aqui": "la personería orienta y vigila el respeto de los derechos en su municipio",
+      "para_que": "que se revise la situación y se haga seguimiento",
+      "norma": "Ley 65 de 1993",
+      "norma_fuente": "SIDN N954 (texto original; reformas de la Ley 1709 de 2014 no leídas)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JEP",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de ejecución de penas",
+      "que_haces": "Pide verificar las condiciones de reclusión",
+      "por_que_aqui": "la ley le asigna verificar el lugar y las condiciones en que se cumple la pena",
+      "para_que": "que el juez revise las condiciones de reclusión",
+      "norma": "Ley 65 de 1993 art. 51",
+      "norma_fuente": "SIDN N954 (texto original publicado)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "nombre completo y documento del interno",
+      "establecimiento donde está",
+      "juzgado y número del proceso o sentencia",
+      "lo que pides y por qué"
+     ],
+     "ten_en_cuenta": [
+      "Lleva una copia o el radicado de la petición presentada al establecimiento.",
+      "Para el derecho de petición no necesitas abogado."
+     ],
+     "si_no_te_resuelven": "Confirma con la Defensoría del Pueblo o un consultorio jurídico antes de ir."
+    }
+   },
+   {
+    "id": "PNT01_V2",
+    "nombre": "Pena y libertad",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JEP",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado de ejecución de penas",
+      "que_haces": "Presenta la solicitud al juez de ejecución de penas",
+      "por_que_aqui": "la ley le asigna decidir libertad, rebajas y redención de pena del condenado",
+      "para_que": "que el juez decida sobre la libertad o la rebaja de pena",
+      "norma": "Ley 65 de 1993 art. 51",
+      "norma_fuente": "SIDN N954 (texto original publicado)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "DEF",
+      "alternativa": true,
+      "nombre_ciudadano": "Defensoría del Pueblo",
+      "que_haces": "Pide apoyo para preparar la solicitud",
+      "por_que_aqui": "la Defensoría del Pueblo orienta y acompaña a personas privadas de la libertad",
+      "para_que": "contar con apoyo gratis para la solicitud",
+      "norma": "Ley 65 de 1993",
+      "norma_fuente": "SIDN N954 (texto original; reformas de la Ley 1709 de 2014 no leídas)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "nombre completo y documento del interno",
+      "establecimiento donde está",
+      "juzgado y número del proceso o sentencia",
+      "lo que pides y por qué"
+     ],
+     "ten_en_cuenta": [
+      "Lleva el juzgado y el número del proceso o de la sentencia.",
+      "Si se cumplió la pena y no hay otra orden, el director debe ordenar la libertad."
+     ],
+     "si_no_te_resuelven": "Confirma con la Defensoría del Pueblo o un consultorio jurídico antes de ir."
+    }
+   }
+  ],
+  "remitir_si": [
+   "siempre"
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv PNT01",
+   "SIDN N954",
+   "Función Pública 92330",
+   "taxonomía: req_validacion retirar"
+  ]
+ }
+]

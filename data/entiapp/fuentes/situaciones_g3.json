@@ -1,0 +1,3224 @@
+[
+ {
+  "id": "CIV01",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Arriendo",
+  "frase_ciudadana": "El dueño no me devuelve el depósito del arriendo",
+  "senales": [
+   "no me devuelve el depósito",
+   "el inquilino no me paga",
+   "me quieren sacar de la casa arrendada",
+   "me subió el arriendo",
+   "no paga el arriendo y no se va",
+   "el dueño me cambió el candado",
+   "contrato de arrendamiento"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM03",
+    "si": "quien te saca de la casa es tu pareja o un familiar"
+   },
+   {
+    "id": "LAB01",
+    "si": "te sacaron del trabajo y no de la vivienda"
+   },
+   {
+    "id": "CIV08",
+    "si": "ya te notificaron una demanda del juzgado"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el contrato de arrendamiento.",
+   "texto": "La ley regula los derechos y obligaciones de arrendador y arrendatario. Para pedir la restitución del inmueble o cobrar con el contrato no se exige conciliar antes; para otros reclamos del contrato, sí.",
+   "lo_que_puedes_solicitar": "solicitar una conciliación, la restitución del inmueble o el cobro de cánones.",
+   "norma": "Ley 820 de 2003; Ley 2220 de 2022 art. 68; Ley 1564 de 2012 art. 384",
+   "norma_fuente": "SIDN N1264; SIDN N53253; SIDN N5838",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "CIV01_P1",
+   "texto": "¿Qué buscas con el arriendo?",
+   "opciones": [
+    {
+     "valor": "otro",
+     "etiqueta": "Reclamar el depósito, un aumento, arreglos u otro punto del contrato",
+     "variante": "CIV01_V1"
+    },
+    {
+     "valor": "restitucion",
+     "etiqueta": "Soy el dueño y quiero que me devuelvan el inmueble",
+     "variante": "CIV01_V2"
+    },
+    {
+     "valor": "cobrar",
+     "etiqueta": "Soy el dueño y solo quiero cobrar arriendos atrasados con el contrato",
+     "variante": "CIV01_V3"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "CIV01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "CIV01_V1",
+    "nombre": "Otros reclamos del contrato (depósito, aumentos, arreglos)",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación",
+      "por_que_aqui": "la ley prevé intentar conciliar antes de demandar en los procesos civiles declarativos",
+      "para_que": "buscar un acuerdo o la constancia que permite demandar",
+      "norma": "Ley 2220 de 2022 arts. 11 y 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "Pide conciliar con un conciliador en equidad",
+      "por_que_aqui": "la ley lo reconoce como operador de conciliación y su servicio es gratuito",
+      "para_que": "buscar un acuerdo sin costo y sin abogado",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría y conciliación gratuita",
+      "por_que_aqui": "los centros de consultorios universitarios concilian gratis asuntos de hasta 50 salarios mínimos",
+      "para_que": "recibir orientación y conciliar sin pagar",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda",
+      "por_que_aqui": "la ley le asigna al juez civil municipal los procesos civiles de mínima cuantía",
+      "para_que": "que un juez decida el reclamo del contrato",
+      "norma": "Ley 1564 de 2012 art. 17 num. 1",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "contrato de arrendamiento firmado; si fue verbal, testigos",
+      "dirección y linderos del inmueble",
+      "recibos o consignaciones de pago",
+      "dirección física y electrónica de la otra parte"
+     ],
+     "ten_en_cuenta": [
+      "Para estos reclamos la conciliación es requisito antes de demandar.",
+      "Algunos conflictos de vivienda urbana (depósitos, incrementos, copia del contrato) los conoce la alcaldía y no el juez.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Con el acta o la constancia de no acuerdo puedes demandar ante el juez civil o promiscuo municipal."
+    }
+   },
+   {
+    "id": "CIV01_V2",
+    "nombre": "Restitución del inmueble arrendado",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda de restitución del inmueble",
+      "por_que_aqui": "la ley permite al arrendador demandar la restitución directamente, sin conciliar antes",
+      "para_que": "que el juez ordene la entrega del inmueble arrendado",
+      "norma": "Ley 2220 de 2022 art. 68 inc. 2; Ley 1564 de 2012 art. 384",
+      "norma_fuente": "SIDN N53253; SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide ayuda gratis para preparar la demanda",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "presentar la demanda completa y con sus anexos",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "prueba del contrato (documento, confesión o testigos)",
+      "dirección y linderos del inmueble",
+      "cuantía: renta del término pactado o de 12 meses",
+      "correo o canal digital del arrendatario"
+     ],
+     "ten_en_cuenta": [
+      "No tienes que conciliar antes para pedir la restitución.",
+      "Al demandar, indica el correo o canal digital de la otra parte y envíale copia de la demanda (salvo que pidas medidas cautelares).",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Si el juez inadmite la demanda, corrige lo que indique en el plazo que fije el auto."
+    }
+   },
+   {
+    "id": "CIV01_V3",
+    "nombre": "Cobro de cánones con el contrato (ejecutivo)",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta una demanda ejecutiva con el contrato",
+      "por_que_aqui": "la ley permite cobrar con el contrato de arrendamiento por proceso ejecutivo, sin conciliar",
+      "para_que": "que el juez ordene pagar los cánones atrasados",
+      "norma": "Ley 820 de 2003 art. 14; Ley 1564 de 2012 art. 422",
+      "norma_fuente": "SIDN N1264; SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide ayuda gratis para preparar el cobro",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "presentar el cobro completo y con sus anexos",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "contrato de arrendamiento firmado",
+      "relación de cánones o servicios que cobras",
+      "facturas de servicios que pagaste por el arrendatario, si las cobras",
+      "dirección física y electrónica del arrendatario"
+     ],
+     "ten_en_cuenta": [
+      "El cobro ejecutivo no exige conciliación previa.",
+      "Al demandar, indica el correo o canal digital de la otra parte y envíale copia de la demanda (salvo que pidas medidas cautelares).",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Si el juez niega el mandamiento de pago, un consultorio jurídico puede revisar contigo el documento."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Desalojo con fecha ya fijada: remitir a consultorio jurídico (N-CIV-R01)."
+  ],
+  "enfoques": [
+   "MAY"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv CIV01",
+   "SIDN N53253 (Ley 2220 de 2022 arts. 8, 10, 11 y 68 leídos)",
+   "SIDN N5838 (CGP arts. 17 y 384 leídos)",
+   "SIDN N1264"
+  ]
+ },
+ {
+  "id": "CIV02",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Me deben plata",
+  "frase_ciudadana": "Le presté plata a alguien y no me la quiere devolver",
+  "senales": [
+   "me deben plata",
+   "no me quiere pagar",
+   "le presté plata",
+   "trabajo hecho y no pagado",
+   "me firmó una letra",
+   "pagaré",
+   "no me devuelve el préstamo"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "FAM01",
+    "si": "la plata es la cuota de los hijos"
+   },
+   {
+    "id": "LAB01",
+    "si": "lo que no te pagan es un sueldo o una liquidación"
+   },
+   {
+    "id": "CIV03",
+    "si": "eres tú quien ya no puede pagar sus deudas"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el cobro de una obligación de dinero.",
+   "texto": "La ley prevé cobrar por proceso ejecutivo si hay un título, por proceso monitorio si la deuda es de mínima cuantía y no hay título, o conciliar antes de demandar en los demás casos.",
+   "lo_que_puedes_solicitar": "solicitar una conciliación o que un juez ordene el pago.",
+   "norma": "Ley 1564 de 2012 arts. 419 y 422; Ley 2220 de 2022 art. 68",
+   "norma_fuente": "SIDN N5838; SIDN N53253",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "CIV02_P1",
+   "texto": "¿Qué tienes para probar la deuda?",
+   "opciones": [
+    {
+     "valor": "titulo",
+     "etiqueta": "Una letra, un pagaré, un cheque u otro documento firmado por quien debe",
+     "variante": "CIV02_V2"
+    },
+    {
+     "valor": "poca_sin_titulo",
+     "etiqueta": "No tengo ese documento y la deuda es de menos de 40 salarios mínimos",
+     "variante": "CIV02_V3"
+    },
+    {
+     "valor": "sin_titulo",
+     "etiqueta": "No tengo ese documento y la deuda es mayor",
+     "variante": "CIV02_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "CIV02_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "CIV02_V1",
+    "nombre": "Cobro sin título: conciliar y luego demandar",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación",
+      "por_que_aqui": "la ley prevé intentar conciliar antes de demandar en los procesos civiles declarativos",
+      "para_que": "buscar un acuerdo o la constancia que permite demandar",
+      "norma": "Ley 2220 de 2022 arts. 11 y 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "Pide conciliar con un conciliador en equidad",
+      "por_que_aqui": "la ley lo reconoce como operador de conciliación y su servicio es gratuito",
+      "para_que": "buscar un acuerdo sin costo y sin abogado",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría y conciliación gratuita",
+      "por_que_aqui": "los centros de consultorios universitarios concilian gratis asuntos de hasta 50 salarios mínimos",
+      "para_que": "recibir orientación y conciliar sin pagar",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda",
+      "por_que_aqui": "la ley le asigna al juez civil municipal los procesos civiles de mínima cuantía",
+      "para_que": "que un juez decida si se debe pagar",
+      "norma": "Ley 1564 de 2012 art. 17 num. 1",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documentos que prueben la deuda (recibos, contrato, mensajes)",
+      "valor exacto y fecha en que debía pagarse",
+      "datos y dirección física y electrónica de quien debe"
+     ],
+     "ten_en_cuenta": [
+      "Antes de conciliar, conviene cobrar por escrito.",
+      "La conciliación es requisito para el proceso declarativo.",
+      "Las deudas prescriben: no dejes pasar el tiempo. Confirma este punto con la autoridad o con un consultorio jurídico.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Con la constancia de no acuerdo puedes demandar ante el juez civil o promiscuo municipal."
+    }
+   },
+   {
+    "id": "CIV02_V2",
+    "nombre": "Cobro con título ejecutivo",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta una demanda ejecutiva con el título",
+      "por_que_aqui": "la ley permite cobrar directamente al juez una obligación clara, expresa y exigible",
+      "para_que": "que el juez ordene pagar lo que consta en el título",
+      "norma": "Ley 1564 de 2012 art. 422; Ley 2220 de 2022 art. 68",
+      "norma_fuente": "SIDN N5838; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide ayuda gratis para preparar el cobro",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "presentar el cobro completo y con sus anexos",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "el título original (letra, pagaré, cheque, acta de conciliación)",
+      "valor y fecha de vencimiento",
+      "dirección física y electrónica de quien debe"
+     ],
+     "ten_en_cuenta": [
+      "El proceso ejecutivo no exige conciliación previa.",
+      "Al demandar, indica el correo o canal digital de la otra parte y envíale copia de la demanda (salvo que pidas medidas cautelares).",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Si el juez niega el mandamiento de pago, un consultorio jurídico puede revisar contigo el título."
+    }
+   },
+   {
+    "id": "CIV02_V3",
+    "nombre": "Proceso monitorio (mínima cuantía sin título)",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta una demanda monitoria",
+      "por_que_aqui": "la ley creó el monitorio para deudas de dinero de mínima cuantía sin título, sin conciliar",
+      "para_que": "que el juez requiera a quien debe para pagar o explicar",
+      "norma": "Ley 1564 de 2012 arts. 419 y 420; Ley 2220 de 2022 art. 68",
+      "norma_fuente": "SIDN N5838; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide ayuda gratis para la demanda monitoria",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "presentar el monitorio completo",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documentos de la deuda; si no los tienes, lo declaras bajo juramento",
+      "valor exacto y fecha en que debía pagarse",
+      "dirección de quien debe (el monitorio no admite emplazamiento)"
+     ],
+     "ten_en_cuenta": [
+      "El monitorio no exige conciliación previa.",
+      "Si no puedes ubicar a quien debe, el monitorio no sirve: ver la ruta de conciliación.",
+      "Quien debe tiene 10 días para pagar o explicar por qué no paga."
+     ],
+     "si_no_te_resuelven": "Si quien debe se opone, el proceso sigue ante el mismo juez."
+    }
+   }
+  ],
+  "remitir_si": [],
+  "enfoques": [
+   "MIG"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv CIV02",
+   "SIDN N53253",
+   "SIDN N5838"
+  ]
+ },
+ {
+  "id": "CIV03",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "No puedo pagar mis deudas",
+  "frase_ciudadana": "Debo en varios bancos y ya no puedo pagarle a nadie",
+  "senales": [
+   "ya no puedo pagar",
+   "debo en varios bancos",
+   "me llaman a cobrar todo el día",
+   "tarjetas atrasadas",
+   "quiero organizar mis deudas",
+   "insolvencia",
+   "estoy ahogado en deudas"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV08",
+    "si": "ya te llegó una demanda por una deuda"
+   },
+   {
+    "id": "COM02",
+    "si": "es un cobro puntual del banco que no reconoces"
+   },
+   {
+    "id": "COM04",
+    "si": "lo que te preocupa es un reporte en centrales de riesgo"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en la insolvencia de persona natural no comerciante.",
+   "texto": "La ley prevé que una persona natural en cesación de pagos pida una negociación de deudas ante un centro de conciliación autorizado o una notaría de su domicilio, para acordar pagos con sus acreedores.",
+   "lo_que_puedes_solicitar": "solicitar una negociación de deudas con todos tus acreedores a la vez.",
+   "norma": "Ley 1564 de 2012 art. 533 (mod. Ley 2445 de 2025 art. 5)",
+   "norma_fuente": "SIDN N71670",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "CIV03_P1",
+   "texto": "¿Tienes un negocio inscrito como comerciante?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "CIV03_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "CIV03_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "CIV03_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "CIV03_V1",
+    "nombre": "Negociación de deudas de persona natural",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación autorizado",
+      "que_haces": "Pide la negociación de deudas",
+      "por_que_aqui": "la ley asigna estos trámites a centros autorizados por el Ministerio de Justicia de tu domicilio",
+      "para_que": "acordar un plan de pagos con todos tus acreedores",
+      "norma": "Ley 1564 de 2012 art. 533 (mod. Ley 2445 de 2025 art. 5)",
+      "norma_fuente": "SIDN N71670",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "NOT",
+      "alternativa": true,
+      "nombre_ciudadano": "Notaría",
+      "que_haces": "Pide la negociación de deudas en la notaría",
+      "por_que_aqui": "la ley también permite adelantar la negociación ante notarías con conciliadores inscritos",
+      "para_que": "acordar un plan de pagos con todos tus acreedores",
+      "norma": "Ley 1564 de 2012 art. 533 (mod. Ley 2445 de 2025 art. 5)",
+      "norma_fuente": "SIDN N71670",
+      "norma_verificada": true,
+      "costo": "tarifa",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría gratuita para la solicitud",
+      "por_que_aqui": "el servicio de conciliación de los consultorios universitarios es gratuito",
+      "para_que": "preparar la lista de acreedores, bienes e ingresos",
+      "norma": "Ley 2220 de 2022 art. 8",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Sigue la liquidación patrimonial si fracasa",
+      "por_que_aqui": "si la negociación fracasa, el conciliador remite al juez para abrir la liquidación patrimonial",
+      "para_que": "que el juez liquide tus bienes para pagar a los acreedores",
+      "norma": "Ley 1564 de 2012 art. 563 (mod. Ley 2445 de 2025 art. 29)",
+      "norma_fuente": "SIDN N71670",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documento de identidad",
+      "lista de acreedores con dirección, correo, valor, fecha y tasa",
+      "lista de bienes con su valor y soportes",
+      "certificado de ingresos o tu declaración",
+      "certificado del Redam si debes alimentos"
+     ],
+     "ten_en_cuenta": [
+      "Aplica si llevas más de 90 días sin pagar 2 o más deudas a 2 o más acreedores y suman al menos el 30 % de lo que debes.",
+      "La negociación dura 60 días, prorrogables 30.",
+      "Si tus deudas superan 40 salarios mínimos, necesitas abogado."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo, el caso pasa al juez civil o promiscuo municipal para la liquidación patrimonial."
+    }
+   },
+   {
+    "id": "CIV03_V2",
+    "nombre": "Deudas de una persona con negocio",
+    "tipo_ruta": "persona",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría sobre el régimen que te aplica",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "saber si puedes usar la insolvencia de pequeño comerciante",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación autorizado",
+      "que_haces": "Confirma el régimen y radica la solicitud",
+      "por_que_aqui": "la ley asigna estos trámites a centros autorizados por el Ministerio de Justicia de tu domicilio",
+      "para_que": "iniciar la negociación de deudas si te aplica",
+      "norma": "Ley 1564 de 2012 art. 533 (mod. Ley 2445 de 2025 art. 5)",
+      "norma_fuente": "SIDN N71670",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "documento de identidad",
+      "matrícula mercantil",
+      "lista de acreedores y bienes",
+      "estados de cuenta del negocio"
+     ],
+     "ten_en_cuenta": [
+      "La taxonomía pide confirmar en el centro de conciliación qué régimen aplica cuando hay negocio.",
+      "Si tus deudas superan 40 salarios mínimos, necesitas abogado."
+     ],
+     "si_no_te_resuelven": "Si no te aplica este trámite, el consultorio jurídico te orienta sobre la vía de tu negocio."
+    }
+   }
+  ],
+  "remitir_si": [
+   "La persona tiene un negocio: confirmar en el centro de conciliación qué régimen aplica."
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv CIV03",
+   "SIDN N71670 (Ley 2445 de 2025 arts. 5 y 29 leídos)",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "CIV04",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Contratos y servicios entre particulares",
+  "frase_ciudadana": "El maestro de obra me dejó el trabajo mal hecho",
+  "senales": [
+   "no cumplió lo pactado",
+   "el maestro de obra",
+   "obra mal hecha",
+   "le compré a un particular",
+   "le pagué y no hizo el trabajo",
+   "quedamos en algo y no cumplió"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM01",
+    "si": "quien te vendió o te prestó el servicio es un comerciante o empresa"
+   },
+   {
+    "id": "CIV02",
+    "si": "solo reclamas una suma de dinero prestada"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el incumplimiento de un contrato entre particulares.",
+   "texto": "Cuando una persona que no es comerciante no cumple lo pactado, la ley prevé intentar una conciliación antes de demandar ante el juez civil.",
+   "lo_que_puedes_solicitar": "solicitar que se cumpla lo pactado o una indemnización, primero conciliando.",
+   "norma": "Ley 2220 de 2022 arts. 11 y 68",
+   "norma_fuente": "SIDN N53253",
+   "norma_verificada": true
+  },
+  "pregunta": null,
+  "variantes": [
+   {
+    "id": "CIV04_V1",
+    "nombre": "Conciliar y luego demandar el incumplimiento",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación",
+      "por_que_aqui": "la ley prevé intentar conciliar antes de demandar en los procesos civiles declarativos",
+      "para_que": "buscar un acuerdo o la constancia que permite demandar",
+      "norma": "Ley 2220 de 2022 arts. 11 y 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "Pide conciliar con un conciliador en equidad",
+      "por_que_aqui": "la ley lo reconoce como operador de conciliación y su servicio es gratuito",
+      "para_que": "buscar un acuerdo sin costo y sin abogado",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría y conciliación gratuita",
+      "por_que_aqui": "los centros de consultorios universitarios concilian gratis asuntos de hasta 50 salarios mínimos",
+      "para_que": "recibir orientación y conciliar sin pagar",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda",
+      "por_que_aqui": "la ley le asigna al juez civil municipal los procesos civiles de mínima cuantía",
+      "para_que": "que un juez ordene cumplir o indemnizar",
+      "norma": "Ley 1564 de 2012 art. 17 num. 1",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "el contrato o lo que pruebe el acuerdo (mensajes, recibos)",
+      "pruebas del incumplimiento",
+      "cuánto reclamas y por qué",
+      "datos y dirección física y electrónica de la otra parte"
+     ],
+     "ten_en_cuenta": [
+      "Antes de conciliar, conviene reclamar por escrito.",
+      "La solicitud de conciliación suspende la prescripción y la caducidad una vez, hasta el acta o 3 meses.",
+      "Si pides indemnización, debes hacer el juramento estimatorio en la demanda.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Con el acta o la constancia de no acuerdo puedes demandar ante el juez civil o promiscuo municipal."
+    }
+   }
+  ],
+  "remitir_si": [],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv CIV04 (estado nueva, verificar_con_abogada sí)",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "CIV05",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Daños causados por otro",
+  "frase_ciudadana": "Me chocaron la moto y el otro no quiere pagar",
+  "senales": [
+   "me chocaron",
+   "solo fueron daños",
+   "el vecino me dañó la pared",
+   "humedad del vecino",
+   "me rompió",
+   "no quiere pagar el arreglo",
+   "me rayó el carro"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN07",
+    "si": "en el choque hubo personas heridas"
+   },
+   {
+    "id": "POL04",
+    "si": "el daño viene de una construcción del vecino en curso"
+   },
+   {
+    "id": "POL01",
+    "si": "el problema es ruido o mascotas"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en la responsabilidad civil por daños.",
+   "texto": "El Código Civil prevé que quien causa un daño a otro lo indemnice. Antes de demandar la indemnización, la ley prevé intentar una conciliación con quien causó el daño o su aseguradora.",
+   "lo_que_puedes_solicitar": "solicitar el pago de los daños, primero por conciliación.",
+   "norma": "Código Civil art. 2341; Ley 2220 de 2022 art. 68",
+   "norma_fuente": "SIDN N39720; SIDN N53253",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "CIV05_P1",
+   "texto": "¿El daño fue en un choque de tránsito?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "CIV05_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "CIV05_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "CIV05_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "CIV05_V1",
+    "nombre": "Daño fuera del tránsito: conciliar y luego demandar",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación",
+      "por_que_aqui": "la ley prevé intentar conciliar antes de demandar en los procesos civiles declarativos",
+      "para_que": "buscar el pago del daño o la constancia para demandar",
+      "norma": "Ley 2220 de 2022 arts. 11 y 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "Pide conciliar con un conciliador en equidad",
+      "por_que_aqui": "la ley lo reconoce como operador de conciliación y su servicio es gratuito",
+      "para_que": "buscar un acuerdo sin costo y sin abogado",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría y conciliación gratuita",
+      "por_que_aqui": "los centros de consultorios universitarios concilian gratis asuntos de hasta 50 salarios mínimos",
+      "para_que": "recibir orientación y conciliar sin pagar",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda",
+      "por_que_aqui": "la ley le asigna al juez civil municipal los procesos civiles de mínima cuantía",
+      "para_que": "que un juez decida la indemnización",
+      "norma": "Ley 1564 de 2012 art. 17 num. 1",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "fotos, cotizaciones o facturas del daño",
+      "cuánto reclamas por cada concepto",
+      "datos y dirección física y electrónica de quien causó el daño"
+     ],
+     "ten_en_cuenta": [
+      "La conciliación es requisito antes de demandar la indemnización.",
+      "Puedes demandar en el lugar donde ocurrió el hecho.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Con la constancia de no acuerdo puedes demandar ante el juez civil o promiscuo municipal."
+    }
+   },
+   {
+    "id": "CIV05_V2",
+    "nombre": "Choque de tránsito solo con daños",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación",
+      "por_que_aqui": "la ley prevé intentar conciliar antes de demandar en los procesos civiles declarativos",
+      "para_que": "buscar el pago del daño o la constancia para demandar",
+      "norma": "Ley 2220 de 2022 arts. 11 y 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "TTO",
+      "alternativa": true,
+      "nombre_ciudadano": "Secretaría u organismo de tránsito",
+      "que_haces": "Pregunta si concilian choques solo con daños",
+      "por_que_aqui": "la ley permite a los implicados en un choque conciliar; el acta presta mérito ejecutivo",
+      "para_que": "llegar a un acuerdo de pago por los daños",
+      "norma": "Ley 769 de 2002 art. 143",
+      "norma_fuente": "SIDN Ley 769 de 2002 (verificacion_normas_sidn_12dic.md R21)",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "Pide conciliar con un conciliador en equidad",
+      "por_que_aqui": "la ley lo reconoce como operador de conciliación y su servicio es gratuito",
+      "para_que": "buscar un acuerdo sin costo y sin abogado",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda",
+      "por_que_aqui": "la ley le asigna al juez civil municipal los procesos civiles de mínima cuantía",
+      "para_que": "que un juez decida la indemnización",
+      "norma": "Ley 1564 de 2012 art. 17 num. 1",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "informe de tránsito si lo hay",
+      "fotos, cotizaciones o facturas del daño",
+      "placa y datos del otro vehículo y su aseguradora",
+      "dirección física y electrónica del responsable"
+     ],
+     "ten_en_cuenta": [
+      "La conciliación es requisito antes de demandar la indemnización.",
+      "Si hubo heridos, la ruta es otra (PEN07).",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Con la constancia de no acuerdo puedes demandar ante el juez civil o promiscuo municipal."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Hubo heridos: PEN07 (N-CIV-R05)."
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv CIV05",
+   "SIDN N39720 (Código Civil art. 2341 leído)",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "CIV06",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Propiedad de un inmueble urbano",
+  "frase_ciudadana": "Vivo hace años en la casa y no tengo escrituras",
+  "senales": [
+   "no tengo escritura",
+   "quiero la casa por prescripción",
+   "vivo hace muchos años en la casa",
+   "dividir la casa entre hermanos",
+   "la casa está a nombre de otro",
+   "quiero que me reconozcan como dueño"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "AGR02",
+    "si": "el predio es rural"
+   },
+   {
+    "id": "POL02",
+    "si": "alguien está invadiendo o perturbando tu posesión"
+   },
+   {
+    "id": "FAM06",
+    "si": "la casa era de alguien que murió y no se ha hecho la sucesión"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la propiedad de un inmueble urbano.",
+   "texto": "La ley prevé procesos para que el juez declare dueño a quien ha poseído un inmueble el tiempo exigido o para dividir un bien común; estos no exigen conciliar antes. Otros reclamos, sí.",
+   "lo_que_puedes_solicitar": "solicitar la declaración de pertenencia, la división del bien u otro reclamo.",
+   "norma": "Ley 1564 de 2012 arts. 375 y 406; Ley 2220 de 2022 art. 68",
+   "norma_fuente": "SIDN N5838; SIDN N53253",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "CIV06_P1",
+   "texto": "¿Qué buscas con el inmueble?",
+   "opciones": [
+    {
+     "valor": "pertenencia",
+     "etiqueta": "Que me reconozcan como dueño por haberlo poseído muchos años",
+     "variante": "CIV06_V1"
+    },
+    {
+     "valor": "dividir",
+     "etiqueta": "Dividir o vender un inmueble que tengo con otras personas",
+     "variante": "CIV06_V2"
+    },
+    {
+     "valor": "otro",
+     "etiqueta": "Otro reclamo, como que me devuelvan el inmueble",
+     "variante": "CIV06_V3"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "CIV06_V3"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "CIV06_V1",
+    "nombre": "Pertenencia (prescripción)",
+    "tipo_ruta": "persona",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría gratuita con tu caso",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "revisar si cumples el tiempo de posesión y reunir pruebas",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda de pertenencia",
+      "por_que_aqui": "la ley asigna al juez del lugar del inmueble la pertenencia, sin conciliar antes",
+      "para_que": "que el juez declare que eres dueño",
+      "norma": "Ley 1564 de 2012 art. 375; Ley 2220 de 2022 art. 68",
+      "norma_fuente": "SIDN N5838; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 2,
+      "puerta": "ALC",
+      "alternativa": true,
+      "nombre_ciudadano": "Alcaldía (secretaría que corresponda)",
+      "que_haces": "Pregunta si el predio es fiscal titulable",
+      "por_que_aqui": "algunas alcaldías titulan bienes fiscales a sus ocupantes por un trámite propio",
+      "para_que": "saber si puedes obtener el título por vía administrativa",
+      "norma": "Trámite SUIT T22988",
+      "norma_fuente": "gov.co T22988 (norma sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "certificado del registrador sobre el inmueble",
+      "folio de matrícula y linderos",
+      "avalúo catastral",
+      "pruebas de tu posesión: impuestos, servicios, mejoras, testigos"
+     ],
+     "ten_en_cuenta": [
+      "No se exige conciliación previa para la pertenencia.",
+      "No se puede pedir pertenencia sobre bienes imprescriptibles o de uso público.",
+      "Confirma el tiempo de posesión con un consultorio jurídico.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Si el juez inadmite, corrige lo que indique el auto; el consultorio jurídico puede ayudarte."
+    }
+   },
+   {
+    "id": "CIV06_V2",
+    "nombre": "División de un bien común (divisorio)",
+    "tipo_ruta": "persona",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría gratuita con tu caso",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "revisar si conviene dividir de común acuerdo o por proceso",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "NOT",
+      "alternativa": true,
+      "nombre_ciudadano": "Notaría",
+      "que_haces": "Pregunta por la división de común acuerdo",
+      "por_que_aqui": "si todos los dueños están de acuerdo, la división puede hacerse por escritura pública",
+      "para_que": "dividir sin juicio si todos están de acuerdo",
+      "norma": "Código Civil (escritura pública de división)",
+      "norma_fuente": "sin leer",
+      "norma_verificada": false,
+      "costo": "tarifa",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda divisoria",
+      "por_que_aqui": "la ley prevé el proceso divisorio ante el juez del lugar del inmueble, sin conciliar antes",
+      "para_que": "que el juez ordene dividir o vender el bien común",
+      "norma": "Ley 1564 de 2012 art. 406; Ley 2220 de 2022 art. 68",
+      "norma_fuente": "SIDN N5838; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "certificado del registrador sobre el inmueble",
+      "folio de matrícula y linderos",
+      "avalúo catastral",
+      "datos de los demás dueños"
+     ],
+     "ten_en_cuenta": [
+      "No se exige conciliación previa para el divisorio.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Si no hay acuerdo entre dueños, el juez decide la división o la venta."
+    }
+   },
+   {
+    "id": "CIV06_V3",
+    "nombre": "Otros reclamos sobre el inmueble",
+    "tipo_ruta": "persona",
+    "conciliar": "si",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría gratuita con tu caso",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "definir qué reclamo procede y preparar la conciliación",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación",
+      "por_que_aqui": "la ley prevé intentar conciliar antes de demandar en los procesos civiles declarativos",
+      "para_que": "buscar un acuerdo o la constancia que permite demandar",
+      "norma": "Ley 2220 de 2022 arts. 11 y 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda",
+      "por_que_aqui": "la ley le asigna al juez civil municipal los procesos civiles de mínima cuantía",
+      "para_que": "que un juez decida el reclamo sobre el inmueble",
+      "norma": "Ley 1564 de 2012 art. 17 num. 1",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "certificado del registrador sobre el inmueble",
+      "folio de matrícula y linderos",
+      "avalúo catastral",
+      "pruebas del conflicto"
+     ],
+     "ten_en_cuenta": [
+      "Para otros reclamos declarativos (por ejemplo, reivindicar) la conciliación es requisito.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Con la constancia de no acuerdo puedes demandar ante el juez civil o promiscuo municipal."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Siempre conviene asesoría: remitir a consultorio jurídico."
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv CIV06 (estado nueva, verificar_con_abogada sí)",
+   "SIDN N5838",
+   "SIDN N53253",
+   "gov.co T22988"
+  ]
+ },
+ {
+  "id": "CIV07",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Propiedad horizontal",
+  "frase_ciudadana": "La administración del conjunto me puso una multa injusta",
+  "senales": [
+   "la administración del conjunto",
+   "el consejo no rinde cuentas",
+   "me pusieron una multa en el conjunto",
+   "acta de la asamblea",
+   "cuota de administración",
+   "el administrador del edificio"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "el problema es ruido o mascotas"
+   },
+   {
+    "id": "CIV05",
+    "si": "un vecino te causó un daño, como una humedad"
+   },
+   {
+    "id": "POL04",
+    "si": "un vecino está construyendo y te afecta"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el régimen de propiedad horizontal.",
+   "texto": "La ley prevé que el comité de convivencia ayude de forma voluntaria y que el juez civil municipal resuelva los conflictos del conjunto; antes de demandar o impugnar actas se exige intentar conciliar.",
+   "lo_que_puedes_solicitar": "solicitar un acuerdo, o que el juez revise una decisión del conjunto.",
+   "norma": "Ley 675 de 2001 art. 58; Ley 1564 de 2012 art. 17 num. 4; Ley 2220 de 2022 art. 68",
+   "norma_fuente": "SIDN N2546; SIDN N5838; SIDN N53253",
+   "norma_verificada": false
+  },
+  "pregunta": {
+   "id": "CIV07_P1",
+   "texto": "¿Quieres cuestionar una decisión o acta de la asamblea?",
+   "opciones": [
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "CIV07_V2"
+    },
+    {
+     "valor": "no",
+     "etiqueta": "No, es otro problema con la administración o el consejo",
+     "variante": "CIV07_V1"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "CIV07_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "CIV07_V1",
+    "nombre": "Conflicto con la administración o el consejo",
+    "tipo_ruta": "alternativas",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CCV",
+      "alternativa": false,
+      "nombre_ciudadano": "Comité de convivencia del conjunto",
+      "que_haces": "Lleva el caso al comité de convivencia",
+      "por_que_aqui": "la ley prevé un comité de convivencia en el conjunto para buscar arreglos, de forma voluntaria",
+      "para_que": "buscar un arreglo dentro del conjunto",
+      "norma": "Ley 675 de 2001 art. 58",
+      "norma_fuente": "SIDN N2546 (artículo sin confirmar)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": true,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación",
+      "por_que_aqui": "la ley prevé intentar conciliar antes de demandar en los procesos civiles declarativos",
+      "para_que": "buscar un acuerdo o la constancia que permite demandar",
+      "norma": "Ley 2220 de 2022 arts. 11 y 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "Pide conciliar con un conciliador en equidad",
+      "por_que_aqui": "la ley lo reconoce como operador de conciliación y su servicio es gratuito",
+      "para_que": "buscar un acuerdo sin costo y sin abogado",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda de propiedad horizontal",
+      "por_que_aqui": "la ley asigna al juez civil municipal los conflictos entre copropietarios y la administración",
+      "para_que": "que el juez resuelva el conflicto del conjunto",
+      "norma": "Ley 1564 de 2012 art. 17 num. 4; Ley 2220 de 2022 art. 68",
+      "norma_fuente": "SIDN N5838; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "reglamento de propiedad horizontal",
+      "acta o decisión que te afecta",
+      "pruebas del conflicto",
+      "datos de la administración"
+     ],
+     "ten_en_cuenta": [
+      "Antes, conviene una petición escrita a la administración.",
+      "El comité de convivencia es voluntario; para demandar ante el juez la conciliación es requisito.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Con la constancia de no acuerdo puedes demandar ante el juez civil o promiscuo municipal."
+    }
+   },
+   {
+    "id": "CIV07_V2",
+    "nombre": "Impugnar una decisión de la asamblea",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación",
+      "por_que_aqui": "la ley prevé intentar conciliar antes de demandar en los procesos civiles declarativos",
+      "para_que": "buscar un acuerdo y suspender el plazo para impugnar",
+      "norma": "Ley 2220 de 2022 arts. 11 y 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CEQ",
+      "alternativa": true,
+      "nombre_ciudadano": "Conciliador en equidad",
+      "que_haces": "Pide conciliar con un conciliador en equidad",
+      "por_que_aqui": "la ley lo reconoce como operador de conciliación y su servicio es gratuito",
+      "para_que": "buscar un acuerdo sin costo y sin abogado",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría y conciliación gratuita",
+      "por_que_aqui": "los centros de consultorios universitarios concilian gratis asuntos de hasta 50 salarios mínimos",
+      "para_que": "recibir orientación y conciliar sin pagar",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la impugnación de la decisión",
+      "por_que_aqui": "la ley asigna al juez civil municipal los conflictos entre copropietarios y la administración",
+      "para_que": "que el juez revise la decisión de la asamblea",
+      "norma": "Ley 1564 de 2012 art. 17 num. 4; Ley 2220 de 2022 art. 68",
+      "norma_fuente": "SIDN N5838; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "reglamento de propiedad horizontal",
+      "acta de la asamblea",
+      "pruebas de por qué la cuestionas",
+      "datos de la administración"
+     ],
+     "ten_en_cuenta": [
+      "Tienes 2 meses para impugnar: cuéntalos desde la reunión, no desde que te dieron el acta.",
+      "Pedir la conciliación suspende ese plazo hasta el acta, la constancia o 3 meses.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Con la constancia de no acuerdo puedes demandar ante el juez civil o promiscuo municipal, dentro del plazo."
+    }
+   }
+  ],
+  "remitir_si": [],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv CIV07 (req_verificado parcial)",
+   "SIDN N2546 (Ley 675 de 2001, art. 58 sin leer por mí)",
+   "SIDN N5838 (CGP art. 17 num. 4 leído)",
+   "SIDN N53253"
+  ]
+ },
+ {
+  "id": "CIV08",
+  "tipo": "normal",
+  "rama": "CIV",
+  "nombre": "Me llegó una demanda",
+  "frase_ciudadana": "Me llegó una notificación de un juzgado por una deuda",
+  "senales": [
+   "me llegó una demanda",
+   "notificación de un juzgado",
+   "me están demandando",
+   "auto admisorio",
+   "mandamiento de pago",
+   "tengo pocos días para contestar"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV03",
+    "si": "aún no te demandan y ya no puedes pagar tus deudas"
+   },
+   {
+    "id": "PEN06",
+    "si": "lo que te llegó es de la Fiscalía o un juzgado penal"
+   },
+   {
+    "id": "FAM04",
+    "si": "es una demanda de divorcio o de familia"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la notificación de una demanda civil.",
+   "texto": "La ley da a quien es demandado un término para contestar, que depende del tipo de proceso. Quien no puede pagar abogado puede pedir al juez amparo de pobreza.",
+   "lo_que_puedes_solicitar": "solicitar asesoría gratuita, contestar la demanda o pedir amparo de pobreza.",
+   "norma": "Ley 1564 de 2012 arts. 151, 369 y 391",
+   "norma_fuente": "SIDN N5838",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "CIV08_P1",
+   "texto": "¿La demanda es por no pagar el arriendo?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "CIV08_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "CIV08_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "CIV08_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "CIV08_V1",
+    "nombre": "Contestar una demanda civil",
+    "tipo_ruta": "persona",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Lleva la demanda y el auto al consultorio",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "preparar la contestación dentro del plazo",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJ",
+      "alternativa": true,
+      "nombre_ciudadano": "Casa de justicia o centro de convivencia",
+      "que_haces": "Pide orientación con la notificación",
+      "por_que_aqui": "reúne en un solo sitio servicios gratuitos de orientación jurídica",
+      "para_que": "saber a dónde ir y cuánto plazo tienes",
+      "norma": "Ley 1564 de 2012 art. 369",
+      "norma_fuente": "SIDN N5838 (función de la casa de justicia sin norma leída)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Contesta la demanda o pide amparo de pobreza",
+      "por_que_aqui": "la ley permite pedir al juez amparo de pobreza si no puedes pagar los gastos del proceso",
+      "para_que": "defenderte o que te nombren un abogado gratis",
+      "norma": "Ley 1564 de 2012 arts. 151 y 154",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "copia de la demanda y del auto que te notificaron",
+      "fecha en que te notificaron",
+      "tus pruebas: documentos, recibos, testigos",
+      "tu dirección física y electrónica"
+     ],
+     "ten_en_cuenta": [
+      "Verbal: 20 días para contestar; verbal sumario: 10; monitorio: 10; ejecutivo: 5 para pagar y 10 para excepciones.",
+      "Si te notificaron por correo, se entiende hecho 2 días hábiles después del envío.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Si no alcanzas a contestar, busca de inmediato el consultorio jurídico o la Defensoría del Pueblo."
+    }
+   },
+   {
+    "id": "CIV08_V2",
+    "nombre": "Te demandan por no pagar el arriendo",
+    "tipo_ruta": "persona",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Lleva la demanda y el auto al consultorio",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "preparar la contestación y la consignación",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Consigna los cánones reclamados y contesta",
+      "por_que_aqui": "la ley exige consignar lo reclamado o mostrar recibos para oír al arrendatario demandado",
+      "para_que": "que el juez te escuche en el proceso",
+      "norma": "Ley 1564 de 2012 art. 384 num. 4",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "copia de la demanda y del auto",
+      "recibos de pago de los 3 últimos periodos",
+      "fecha en que te notificaron"
+     ],
+     "ten_en_cuenta": [
+      "Si la demanda es por falta de pago, no te escuchan hasta que consignes lo reclamado o muestres los recibos.",
+      "Mientras dura el proceso debes seguir consignando los cánones.",
+      "Si es de mínima cuantía (hasta 40 salarios mínimos) puedes actuar sin abogado; si es mayor, necesitas abogado. Gratis: consultorio jurídico, Defensoría del Pueblo o amparo de pobreza ante el juez."
+     ],
+     "si_no_te_resuelven": "Si ya hay fecha de desalojo, ve de inmediato al consultorio jurídico."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Siempre: hay plazos cortos; remitir a consultorio jurídico."
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv CIV08 (estado nueva, verificar_con_abogada sí)",
+   "SIDN N5838 (CGP art. 384 leído)",
+   "falta_norma: función de la casa de justicia (CJ)"
+  ]
+ },
+ {
+  "id": "COM01",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Garantía y compras",
+  "frase_ciudadana": "Compré algo que salió malo y no me responden la garantía",
+  "senales": [
+   "compré algo que salió malo",
+   "no me responden la garantía",
+   "compra por internet",
+   "me arrepentí de la compra",
+   "el almacén dice que es mal uso",
+   "el taller me lo dejó peor"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV04",
+    "si": "le compraste a una persona que no es comerciante"
+   },
+   {
+    "id": "COM05",
+    "si": "te cobraron una compra que no hiciste"
+   },
+   {
+    "id": "SPD01",
+    "si": "es la factura del agua, la luz o el gas"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la garantía de un producto o servicio.",
+   "texto": "El Estatuto del Consumidor prevé la garantía de calidad e idoneidad. Antes de demandar ante la SIC, que tiene funciones de juez, o ante el juez municipal, se exige el reclamo directo al vendedor.",
+   "lo_que_puedes_solicitar": "solicitar reparación, cambio o devolución del dinero.",
+   "norma": "Ley 1480 de 2011 arts. 7 y 58",
+   "norma_fuente": "SIDN N5135; Función Pública 44306",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "COM01_P1",
+   "texto": "¿Ya le reclamaste al vendedor y no te resolvió en 15 días hábiles?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No, todavía no he reclamado",
+     "variante": "COM01_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí, ya reclamé",
+     "variante": "COM01_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "COM01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "COM01_V1",
+    "nombre": "Reclamo directo y luego demanda de consumo",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "El vendedor o la empresa",
+      "que_haces": "Reclama por escrito al vendedor o fabricante",
+      "por_que_aqui": "la ley exige este reclamo directo antes de demandar por consumo",
+      "para_que": "pedir reparación, cambio o devolución",
+      "norma": "Ley 1480 de 2011 art. 58 num. 5",
+      "norma_fuente": "SIDN N5135",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SIC",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Industria y Comercio",
+      "que_haces": "Presenta la demanda de protección al consumidor",
+      "por_que_aqui": "la ley le da a la SIC funciones de juez en consumo en todo el país",
+      "para_que": "que se ordene cumplir la garantía",
+      "norma": "Ley 1480 de 2011 art. 58 num. 1",
+      "norma_fuente": "SIDN N5135",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": true,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda de consumo ante el juez",
+      "por_que_aqui": "la ley permite que el juez del lugar de la compra conozca, a prevención con la SIC",
+      "para_que": "que se ordene cumplir la garantía",
+      "norma": "Ley 1480 de 2011 art. 58 nums. 1 y 2",
+      "norma_fuente": "SIDN N5135",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "factura o comprobante de compra",
+      "condiciones de la garantía",
+      "fotos o videos del daño",
+      "datos del vendedor: nombre, NIT, dirección y correo"
+     ],
+     "ten_en_cuenta": [
+      "El reclamo puede ser escrito, telefónico o verbal; guarda constancia.",
+      "Retracto en compras a distancia: 5 días hábiles desde que recibes el producto.",
+      "Reversión del pago con tarjeta o PSE: 5 días hábiles desde que supiste del problema."
+     ],
+     "si_no_te_resuelven": "Si en 15 días hábiles no te responden o te niegan, puedes demandar ante la SIC o el juez."
+    }
+   },
+   {
+    "id": "COM01_V2",
+    "nombre": "Demanda de consumo ante la SIC o el juez",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "SIC",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Industria y Comercio",
+      "que_haces": "Presenta la demanda de protección al consumidor",
+      "por_que_aqui": "la ley le da a la SIC funciones de juez en consumo en todo el país",
+      "para_que": "que se ordene reparar, cambiar o devolver el dinero",
+      "norma": "Ley 1480 de 2011 art. 58 num. 1",
+      "norma_fuente": "SIDN N5135",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": true,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda de consumo ante el juez",
+      "por_que_aqui": "la ley permite que el juez del lugar de la compra conozca, a prevención con la SIC",
+      "para_que": "que se ordene cumplir la garantía",
+      "norma": "Ley 1480 de 2011 art. 58 nums. 1 y 2",
+      "norma_fuente": "SIDN N5135",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide ayuda gratis para la demanda",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "presentar la demanda con el reclamo y los anexos",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "copia del reclamo y de la respuesta, o prueba de que no respondieron",
+      "factura o comprobante de compra",
+      "fotos o videos del daño",
+      "datos del vendedor"
+     ],
+     "ten_en_cuenta": [
+      "Demanda por garantía: máximo 1 año después de vencida la garantía.",
+      "Debes probar que reclamaste mientras la garantía estaba vigente.",
+      "Si lo que reclamas vale hasta 40 salarios mínimos puedes demandar sin abogado."
+     ],
+     "si_no_te_resuelven": "Si la SIC o el juez inadmiten, corrige dentro del plazo que te indiquen."
+    }
+   }
+  ],
+  "remitir_si": [],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv COM01",
+   "SIDN N5135 (Ley 1480 de 2011 art. 58 leído)",
+   "Función Pública 44306"
+  ]
+ },
+ {
+  "id": "COM02",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Bancos, créditos y seguros",
+  "frase_ciudadana": "El banco me cobró algo que yo no autoricé",
+  "senales": [
+   "el banco me cobró de más",
+   "cuota de manejo",
+   "me cobraron un seguro que no firmé",
+   "la aseguradora no quiere pagar",
+   "problema con el crédito",
+   "intereses muy altos",
+   "el banco no me responde"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "COM05",
+    "si": "hay movimientos o compras que tú no hiciste"
+   },
+   {
+    "id": "CIV03",
+    "si": "ya no puedes pagar varias deudas"
+   },
+   {
+    "id": "COM04",
+    "si": "lo que te afecta es un reporte en centrales de riesgo"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con la protección del consumidor financiero.",
+   "texto": "La ley prevé que la entidad atienda tu reclamo, que el defensor del consumidor financiero resuelva quejas gratis y que la Superfinanciera decida como juez algunas controversias del contrato.",
+   "lo_que_puedes_solicitar": "solicitar la revisión de un cobro, un crédito o una póliza.",
+   "norma": "Ley 1328 de 2009 art. 13; Ley 1480 de 2011 art. 57",
+   "norma_fuente": "SIDN N4185; Función Pública 44306",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "COM02_P1",
+   "texto": "¿Ya presentaste el reclamo directo a la entidad?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "COM02_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "COM02_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "COM02_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "COM02_V1",
+    "nombre": "Reclamo a la entidad y luego defensor o Superfinanciera",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "BAN",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu banco, entidad o aseguradora",
+      "que_haces": "Presenta un reclamo escrito a la entidad",
+      "por_que_aqui": "la ley exige el reclamo directo antes de demandar ante la Superfinanciera",
+      "para_que": "que la entidad corrija el cobro o responda",
+      "norma": "Ley 1480 de 2011 arts. 57 y 58 num. 5",
+      "norma_fuente": "Función Pública 44306",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SFC",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensor del consumidor financiero",
+      "que_haces": "Presenta la queja al defensor del consumidor financiero",
+      "por_que_aqui": "la ley le asigna resolver gratis las quejas de los consumidores de la entidad",
+      "para_que": "que revise el cobro o el contrato sin costo",
+      "norma": "Ley 1328 de 2009 art. 13",
+      "norma_fuente": "SIDN N4185",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SFC",
+      "alternativa": true,
+      "nombre_ciudadano": "Superintendencia Financiera",
+      "que_haces": "Presenta la demanda ante la Superfinanciera",
+      "por_que_aqui": "la ley le da funciones de juez en controversias del contrato con entidades vigiladas",
+      "para_que": "que se decida la controversia con la entidad",
+      "norma": "Ley 1480 de 2011 art. 57",
+      "norma_fuente": "Función Pública 44306",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "contrato, pagaré o póliza",
+      "extractos y comprobantes de pago",
+      "copia del reclamo y de la respuesta"
+     ],
+     "ten_en_cuenta": [
+      "Ir al defensor del consumidor financiero es opcional y gratuito.",
+      "El defensor no recibe casos de más de 100 salarios mínimos ni de hace 3 años o más."
+     ],
+     "si_no_te_resuelven": "Si la entidad no responde en 15 días hábiles o niega, puedes ir al defensor o demandar ante la Superfinanciera."
+    }
+   },
+   {
+    "id": "COM02_V2",
+    "nombre": "Defensor del consumidor financiero o Superfinanciera",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "SFC",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensor del consumidor financiero",
+      "que_haces": "Presenta la queja al defensor del consumidor financiero",
+      "por_que_aqui": "la ley le asigna resolver gratis las quejas de los consumidores de la entidad",
+      "para_que": "que revise el cobro o el contrato sin costo",
+      "norma": "Ley 1328 de 2009 art. 13",
+      "norma_fuente": "SIDN N4185",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "SFC",
+      "alternativa": true,
+      "nombre_ciudadano": "Superintendencia Financiera",
+      "que_haces": "Presenta la demanda ante la Superfinanciera",
+      "por_que_aqui": "la ley le da funciones de juez en controversias del contrato con entidades vigiladas",
+      "para_que": "que se decida la controversia con la entidad",
+      "norma": "Ley 1480 de 2011 art. 57",
+      "norma_fuente": "Función Pública 44306",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": true,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda ante el juez",
+      "por_que_aqui": "la ley mantiene la competencia del juez civil para las controversias del contrato",
+      "para_que": "que un juez decida la controversia con la entidad",
+      "norma": "Ley 1480 de 2011 art. 58 num. 1",
+      "norma_fuente": "SIDN N5135",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "copia del reclamo con radicado y la respuesta",
+      "contrato, pagaré o póliza",
+      "extractos y comprobantes de pago"
+     ],
+     "ten_en_cuenta": [
+      "Ante la Superfinanciera: 1 año desde que terminó el contrato o desde que conociste los hechos.",
+      "Si lo que reclamas vale hasta 40 salarios mínimos puedes demandar sin abogado."
+     ],
+     "si_no_te_resuelven": "Si el defensor no te da la razón, todavía puedes demandar ante la Superfinanciera o el juez."
+    }
+   }
+  ],
+  "remitir_si": [],
+  "enfoques": [
+   "MAY"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv COM02",
+   "SIDN N4185 (Ley 1328 art. 13, verificado en verificacion_normas_sidn_12dic.md)",
+   "Función Pública 44306"
+  ]
+ },
+ {
+  "id": "COM03",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Celular, internet y televisión",
+  "frase_ciudadana": "La empresa de celular me cobra algo que no pedí",
+  "senales": [
+   "la empresa de celular",
+   "me cobran un plan que cancelé",
+   "me cortaron el internet",
+   "me cambiaron el plan",
+   "el operador no me responde",
+   "la televisión por cable"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "SPD02",
+    "si": "lo cortado es agua, luz o gas"
+   },
+   {
+    "id": "COM04",
+    "si": "solo te preocupa un reporte en centrales de riesgo"
+   },
+   {
+    "id": "COM05",
+    "si": "alguien sacó una línea a tu nombre o usó tu cuenta"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con los derechos de usuario de telecomunicaciones.",
+   "texto": "La ley prevé que el operador responda tu PQR en 15 días hábiles; si no responde, se entiende a tu favor. Si niega, puedes pedir reposición y en subsidio apelación, que decide la SIC.",
+   "lo_que_puedes_solicitar": "solicitar la corrección del cobro, del plan o del servicio.",
+   "norma": "Ley 1341 de 2009 art. 54",
+   "norma_fuente": "Función Pública 36913",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "COM03_P1",
+   "texto": "¿Ya presentaste la queja (PQR) al operador?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "COM03_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí, y me negaron o no me respondieron",
+     "variante": "COM03_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "COM03_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "COM03_V1",
+    "nombre": "PQR al operador y apelación ante la SIC",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu operador de celular, internet o TV",
+      "que_haces": "Presenta la PQR al operador",
+      "por_que_aqui": "la ley obliga al operador a responder tus quejas en 15 días hábiles",
+      "para_que": "que corrijan el cobro o el servicio",
+      "norma": "Ley 1341 de 2009 art. 54",
+      "norma_fuente": "Función Pública 36913",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu operador de celular, internet o TV",
+      "que_haces": "Si niegan, pide reposición y apelación en subsidio",
+      "por_que_aqui": "la ley prevé ese recurso ante el operador para que la SIC revise la decisión",
+      "para_que": "que la SIC revise la respuesta del operador",
+      "norma": "Ley 1341 de 2009 art. 54",
+      "norma_fuente": "Función Pública 36913",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 3,
+      "puerta": "SIC",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Industria y Comercio",
+      "que_haces": "Espera la decisión de la apelación",
+      "por_que_aqui": "la ley asigna a la autoridad de protección del usuario resolver la apelación",
+      "para_que": "una decisión de fondo sobre tu queja",
+      "norma": "Ley 1341 de 2009 art. 54",
+      "norma_fuente": "Función Pública 36913",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "número de línea o de contrato",
+      "facturas",
+      "capturas o grabaciones",
+      "número de radicado (CUN) de la PQR"
+     ],
+     "ten_en_cuenta": [
+      "Pide la apelación en subsidio en el mismo escrito de la reposición; sin ella la SIC no revisa.",
+      "Si el operador no responde en 15 días hábiles, se entiende resuelto a tu favor."
+     ],
+     "si_no_te_resuelven": "Si el operador no cumple lo que se entiende a tu favor, puedes pedir a la SIC que lo haga cumplir."
+    }
+   },
+   {
+    "id": "COM03_V2",
+    "nombre": "Recurso o silencio a tu favor ante la SIC",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu operador de celular, internet o TV",
+      "que_haces": "Pide reposición y apelación en subsidio",
+      "por_que_aqui": "la ley prevé ese recurso ante el operador para que la SIC revise la decisión",
+      "para_que": "que la SIC revise la respuesta del operador",
+      "norma": "Ley 1341 de 2009 art. 54",
+      "norma_fuente": "Función Pública 36913",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "SIC",
+      "alternativa": true,
+      "nombre_ciudadano": "Superintendencia de Industria y Comercio",
+      "que_haces": "Pide que hagan cumplir el silencio a tu favor",
+      "por_que_aqui": "si el operador no respondió a tiempo, la ley entiende resuelta la queja a tu favor",
+      "para_que": "que el operador cumpla lo que pediste",
+      "norma": "Ley 1341 de 2009 art. 54",
+      "norma_fuente": "Función Pública 36913",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "CJU",
+      "alternativa": false,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide orientación gratuita si te pierdes",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "revisar fechas, radicados y recursos",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "número de radicado (CUN) de la PQR y del recurso",
+      "respuesta del operador o prueba de que no respondió",
+      "facturas"
+     ],
+     "ten_en_cuenta": [
+      "El plazo para reclamar una factura lo fija la regulación de la CRC: confírmalo con la entidad o con un consultorio jurídico."
+     ],
+     "si_no_te_resuelven": "Si la SIC resuelve en tu contra, el consultorio jurídico puede orientarte sobre otras vías."
+    }
+   }
+  ],
+  "remitir_si": [],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv COM03 (req_verificado parcial: Resolución CRC 5050 de 2016 sin leer)",
+   "Función Pública 36913"
+  ]
+ },
+ {
+  "id": "COM04",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Datos personales y centrales de riesgo",
+  "frase_ciudadana": "Me reportaron en Datacrédito sin avisarme",
+  "senales": [
+   "me reportaron en datacrédito",
+   "centrales de riesgo",
+   "usan mis datos sin permiso",
+   "no me avisaron antes del reporte",
+   "ya pagué y sigo reportado",
+   "me llaman de empresas que no conozco"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN05",
+    "si": "alguien se hizo pasar por ti para sacar créditos"
+   },
+   {
+    "id": "COM02",
+    "si": "lo que reclamas es un cobro del banco, no el reporte"
+   },
+   {
+    "id": "COM03",
+    "si": "el reporte viene de un plan de celular que ya cancelaste"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con el derecho de hábeas data.",
+   "texto": "La ley prevé que puedas conocer, actualizar y rectificar tus datos. Primero se reclama a quien reportó o a la central de riesgo; si no responde en el plazo, se puede acudir a la SIC.",
+   "lo_que_puedes_solicitar": "solicitar la corrección o el retiro del dato o del reporte.",
+   "norma": "Ley 1266 de 2008 art. 16; Ley 1581 de 2012 arts. 15 y 16",
+   "norma_fuente": "Función Pública 34488; Función Pública 49981",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "COM04_P1",
+   "texto": "¿Ya reclamaste por escrito a quien te reportó o a la central de riesgo?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "COM04_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí, y no me resolvieron",
+     "variante": "COM04_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "COM04_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "COM04_V1",
+    "nombre": "Reclamo a la fuente o a la central y luego queja ante la SIC",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "EMP",
+      "alternativa": false,
+      "nombre_ciudadano": "La empresa que te reportó",
+      "que_haces": "Presenta un reclamo escrito a quien te reportó",
+      "por_que_aqui": "la ley prevé el reclamo ante la fuente o el operador, con respuesta en 15 días hábiles",
+      "para_que": "que corrijan o retiren el dato",
+      "norma": "Ley 1266 de 2008 art. 16",
+      "norma_fuente": "Función Pública 34488",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CRI",
+      "alternativa": true,
+      "nombre_ciudadano": "Central de riesgo (Datacrédito, TransUnion)",
+      "que_haces": "Presenta el reclamo a la central de riesgo",
+      "por_que_aqui": "la ley permite reclamar también ante el operador de la información",
+      "para_que": "que marquen el reclamo y revisen el dato",
+      "norma": "Ley 1266 de 2008 art. 16",
+      "norma_fuente": "Función Pública 34488",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SIC",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Industria y Comercio",
+      "que_haces": "Presenta la queja si no te resuelven",
+      "por_que_aqui": "la ley exige reclamar primero a la fuente o a la central antes de acudir a la SIC",
+      "para_que": "que la SIC ordene corregir y pueda sancionar",
+      "norma": "Ley 1581 de 2012 art. 16",
+      "norma_fuente": "Función Pública 49981",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "historial de la central de riesgo",
+      "paz y salvo o comprobantes de pago",
+      "copia del reclamo"
+     ],
+     "ten_en_cuenta": [
+      "Respuesta en 15 días hábiles, prorrogables 8. En reportes de centrales, el silencio se entiende a tu favor.",
+      "Durante el trámite debe aparecer la leyenda 'reclamo en trámite'."
+     ],
+     "si_no_te_resuelven": "Si no te responden o te niegan, presenta la queja ante la SIC con el radicado del reclamo."
+    }
+   },
+   {
+    "id": "COM04_V2",
+    "nombre": "Queja ante la SIC",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "SIC",
+      "alternativa": false,
+      "nombre_ciudadano": "Superintendencia de Industria y Comercio",
+      "que_haces": "Presenta la queja con el radicado del reclamo",
+      "por_que_aqui": "la ley asigna a la SIC proteger el hábeas data después del reclamo previo",
+      "para_que": "que la SIC ordene corregir y pueda sancionar",
+      "norma": "Ley 1581 de 2012 art. 16; Ley 1266 de 2008 art. 16",
+      "norma_fuente": "Función Pública 49981; Función Pública 34488",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": true,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta una acción de tutela",
+      "por_que_aqui": "la tutela es excepcional y exige haber reclamado antes a la fuente o central",
+      "para_que": "proteger tu derecho cuando la vía ordinaria no alcanza",
+      "norma": "Corte Constitucional T-143/22",
+      "norma_fuente": "taxonomía COM04 req_fuente",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "copia del reclamo con radicado",
+      "respuesta o prueba de que pasaron 15 días hábiles más 8",
+      "historial de la central"
+     ],
+     "ten_en_cuenta": [
+      "Si ya pagaste y no te avisaron antes del reporte, el reporte se retira de inmediato.",
+      "El dato negativo dura el doble de la mora, máximo 4 años desde el pago."
+     ],
+     "si_no_te_resuelven": "Si la SIC no resuelve, el consultorio jurídico o la personería pueden orientarte."
+    }
+   }
+  ],
+  "remitir_si": [],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv COM04 (estado propuesta, verificar_con_abogada sí)",
+   "Función Pública 34488",
+   "Función Pública 49981"
+  ]
+ },
+ {
+  "id": "COM05",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Fraude en cuenta o tarjeta",
+  "frase_ciudadana": "Me sacaron plata de la cuenta por internet",
+  "senales": [
+   "me sacaron plata de la cuenta",
+   "una compra que no hice",
+   "me hackearon la cuenta",
+   "transferencia que no hice",
+   "me llamaron del supuesto banco",
+   "di un código y me vaciaron la cuenta"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "PEN01",
+    "si": "te quitaron la plata en persona"
+   },
+   {
+    "id": "COM02",
+    "si": "es un cobro del banco que no autorizaste, no un movimiento de terceros"
+   },
+   {
+    "id": "PEN05",
+    "si": "te suplantaron para abrir productos a tu nombre"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "Línea de tu banco"
+   ],
+   "si": "la operación acaba de pasar: llama ya al banco para bloquear"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con operaciones financieras que no reconoces.",
+   "texto": "La ley prevé dos trámites distintos: el reclamo al banco para pedir la reversión o devolución del dinero, y la denuncia, que evalúa la Fiscalía. Pueden hacerse al mismo tiempo.",
+   "lo_que_puedes_solicitar": "solicitar el bloqueo, la reversión del pago y presentar una denuncia.",
+   "norma": "Ley 1480 de 2011 art. 51; Ley 1328 de 2009 art. 13; Ley 906 de 2004 art. 69",
+   "norma_fuente": "Función Pública 44306; SIDN N4185; Función Pública 14787",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "COM05_P1",
+   "texto": "¿Hiciste tú la transferencia porque alguien te engañó?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No, la hicieron sin mí",
+     "variante": "COM05_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí, me engañaron y yo la hice",
+     "variante": "COM05_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "COM05_V2"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "COM05_V1",
+    "nombre": "Operación sin tu participación: banco y denuncia en paralelo",
+    "tipo_ruta": "paralelo",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "BAN",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu banco",
+      "que_haces": "Llama para bloquear y reclama por escrito",
+      "por_que_aqui": "la ley prevé la reversión del pago cuando hay fraude u operación no solicitada",
+      "para_que": "bloquear el producto y pedir la devolución del dinero",
+      "norma": "Ley 1480 de 2011 art. 51",
+      "norma_fuente": "Función Pública 44306",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SFC",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensor del consumidor financiero",
+      "que_haces": "Presenta la queja al defensor del consumidor financiero",
+      "por_que_aqui": "la ley le asigna resolver gratis las quejas de los consumidores de la entidad",
+      "para_que": "que revise el cobro o el contrato sin costo",
+      "norma": "Ley 1328 de 2009 art. 13",
+      "norma_fuente": "SIDN N4185",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia",
+      "por_que_aqui": "la Fiscalía investiga de oficio el hurto por medios informáticos y la transferencia no consentida",
+      "para_que": "que se investigue lo que pasó",
+      "norma": "Ley 1273 de 2009 art. 1; Ley 906 de 2004 art. 69",
+      "norma_fuente": "Función Pública 34492; Función Pública 14787",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "POL",
+      "alternativa": true,
+      "nombre_ciudadano": "Policía Nacional (CAI Virtual)",
+      "que_haces": "Presenta la denuncia en línea",
+      "por_que_aqui": "la ley permite presentar la denuncia ante la policía judicial",
+      "para_que": "dejar registro de la denuncia sin desplazarte",
+      "norma": "Ley 906 de 2004 art. 69",
+      "norma_fuente": "Función Pública 14787",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "vigilancia": [
+     "SFC"
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "extracto con los movimientos que no reconoces",
+      "número de bloqueo",
+      "capturas de mensajes, correos o llamadas",
+      "copia del reclamo"
+     ],
+     "ten_en_cuenta": [
+      "Reversión del pago: 5 días hábiles desde que supiste de la operación.",
+      "El reclamo al banco y la denuncia son trámites distintos."
+     ],
+     "si_no_te_resuelven": "Si el banco no devuelve el dinero, puedes ir al defensor del consumidor financiero o demandar ante la Superfinanciera en 1 año."
+    }
+   },
+   {
+    "id": "COM05_V2",
+    "nombre": "Transferencia hecha por engaño: banco, denuncia y conciliación penal",
+    "tipo_ruta": "paralelo",
+    "conciliar": "si",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "BAN",
+      "alternativa": false,
+      "nombre_ciudadano": "Tu banco",
+      "que_haces": "Llama para bloquear y reclama por escrito",
+      "por_que_aqui": "la ley prevé la reversión del pago cuando hay fraude u operación no solicitada",
+      "para_que": "bloquear el producto y pedir la devolución del dinero",
+      "norma": "Ley 1480 de 2011 art. 51",
+      "norma_fuente": "Función Pública 44306",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "SFC",
+      "alternativa": false,
+      "nombre_ciudadano": "Defensor del consumidor financiero",
+      "que_haces": "Presenta la queja al defensor del consumidor financiero",
+      "por_que_aqui": "la ley le asigna resolver gratis las quejas de los consumidores de la entidad",
+      "para_que": "que revise el cobro o el contrato sin costo",
+      "norma": "Ley 1328 de 2009 art. 13",
+      "norma_fuente": "SIDN N4185",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": false,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta la denuncia o querella cuanto antes",
+      "por_que_aqui": "cuando la persona hizo la transferencia por engaño, la ley exige querella y conciliación previa",
+      "para_que": "que se investigue lo que pasó",
+      "norma": "Ley 906 de 2004 arts. 74 y 522",
+      "norma_fuente": "Función Pública 14787",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "POL",
+      "alternativa": true,
+      "nombre_ciudadano": "Policía Nacional (CAI Virtual)",
+      "que_haces": "Presenta la denuncia en línea",
+      "por_que_aqui": "la ley permite presentar la denuncia ante la policía judicial",
+      "para_que": "dejar registro de la denuncia sin desplazarte",
+      "norma": "Ley 906 de 2004 art. 69",
+      "norma_fuente": "Función Pública 14787",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "vigilancia": [
+     "SFC"
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "extracto con la transferencia",
+      "capturas de mensajes, llamadas o enlaces",
+      "copia del reclamo al banco"
+     ],
+     "ten_en_cuenta": [
+      "Si te engañaron para que hicieras la transferencia, la querella debe presentarse dentro de 6 meses desde el hecho.",
+      "Si no sabes cuál es tu caso, denuncia cuanto antes y no dejes pasar 6 meses."
+     ],
+     "si_no_te_resuelven": "Si el banco no responde, puedes ir al defensor del consumidor financiero o a la Superfinanciera."
+    }
+   }
+  ],
+  "remitir_si": [],
+  "enfoques": [
+   "MAY"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv COM05 (estado propuesta, verificar_con_abogada sí)",
+   "Función Pública 44306",
+   "Función Pública 34492",
+   "Función Pública 14787",
+   "SIDN N4185"
+  ]
+ },
+ {
+  "id": "COM06",
+  "tipo": "normal",
+  "rama": "COM",
+  "nombre": "Negocio propio",
+  "frase_ciudadana": "Un cliente no me paga una factura de mi negocio",
+  "senales": [
+   "problema con mi socio",
+   "cheque sin fondos",
+   "un cliente no me paga la factura",
+   "mi negocio",
+   "un proveedor no me cumplió",
+   "pagaré de un cliente"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "CIV03",
+    "si": "tu negocio es pequeño y ya no puedes pagar tus deudas"
+   },
+   {
+    "id": "CIV02",
+    "si": "la deuda no viene de tu negocio"
+   },
+   {
+    "id": "LAB01",
+    "si": "eres trabajador y no socio"
+   }
+  ],
+  "urgencia": {
+   "aplica": false,
+   "lineas": [],
+   "si": ""
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se relaciona con un conflicto comercial de tu negocio.",
+   "texto": "La ley prevé conciliar antes de demandar en conflictos de contratos o con socios. Para cobrar un cheque, una factura o un pagaré se usa el proceso ejecutivo, sin conciliar antes.",
+   "lo_que_puedes_solicitar": "solicitar una conciliación o el cobro ejecutivo de un título valor.",
+   "norma": "Ley 2220 de 2022 art. 68; Ley 1564 de 2012 art. 422",
+   "norma_fuente": "SIDN N53253; SIDN N5838",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "COM06_P1",
+   "texto": "¿Lo que quieres es cobrar un cheque, una factura o un pagaré?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No, es un contrato o un problema con un socio",
+     "variante": "COM06_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí",
+     "variante": "COM06_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "COM06_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "COM06_V1",
+    "nombre": "Conflicto comercial: conciliar y luego demandar",
+    "tipo_ruta": "secuencia",
+    "conciliar": "si",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CC",
+      "alternativa": false,
+      "nombre_ciudadano": "Centro de conciliación",
+      "que_haces": "Pide una audiencia de conciliación",
+      "por_que_aqui": "la ley prevé intentar conciliar antes de demandar en los procesos civiles declarativos",
+      "para_que": "buscar un acuerdo o la constancia que permite demandar",
+      "norma": "Ley 2220 de 2022 arts. 11 y 68",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría y conciliación gratuita",
+      "por_que_aqui": "los centros de consultorios universitarios concilian gratis asuntos de hasta 50 salarios mínimos",
+      "para_que": "recibir orientación y conciliar sin pagar",
+      "norma": "Ley 2220 de 2022 arts. 8 y 10",
+      "norma_fuente": "SIDN N53253",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda",
+      "por_que_aqui": "la ley le asigna al juez civil municipal los procesos civiles de mínima cuantía",
+      "para_que": "que un juez decida el conflicto comercial",
+      "norma": "Ley 1564 de 2012 art. 17 num. 1",
+      "norma_fuente": "SIDN N5838",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula o certificado de existencia del negocio",
+      "contrato o documento de sociedad",
+      "correos o mensajes del conflicto"
+     ],
+     "ten_en_cuenta": [
+      "La conciliación es requisito en los procesos declarativos.",
+      "Los conflictos entre socios de una sociedad pueden ir a la Superintendencia de Sociedades.",
+      "Los consultorios jurídicos atienden según la cuantía."
+     ],
+     "si_no_te_resuelven": "Con la constancia de no acuerdo puedes demandar ante el juez."
+    }
+   },
+   {
+    "id": "COM06_V2",
+    "nombre": "Cobro ejecutivo de un título valor",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no",
+    "remitir_a_persona": true,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "JCM",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "que_haces": "Presenta la demanda ejecutiva con el título original",
+      "por_que_aqui": "la ley permite cobrar directamente al juez una obligación clara, expresa y exigible",
+      "para_que": "que el juez ordene pagar el título",
+      "norma": "Ley 1564 de 2012 art. 422; Ley 2220 de 2022 art. 68",
+      "norma_fuente": "SIDN N5838; SIDN N53253",
+      "norma_verificada": true,
+      "costo": "depende",
+      "abogado": "depende"
+     },
+     {
+      "orden": 1,
+      "puerta": "CJU",
+      "alternativa": true,
+      "nombre_ciudadano": "Consultorio jurídico",
+      "que_haces": "Pide asesoría gratis para el cobro",
+      "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
+      "para_que": "revisar el título y los plazos antes de demandar",
+      "norma": "Decreto 196 de 1971 art. 30",
+      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
+      "norma_verificada": false,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cheque, factura o pagaré originales",
+      "certificado de existencia del negocio",
+      "dirección física y electrónica de quien debe"
+     ],
+     "ten_en_cuenta": [
+      "Cheque: la acción del último tenedor prescribe en 6 meses desde que lo presentaste al banco.",
+      "Factura o pagaré: 3 años desde el vencimiento.",
+      "Al demandar, indica el correo o canal digital de la otra parte y envíale copia de la demanda (salvo que pidas medidas cautelares)."
+     ],
+     "si_no_te_resuelven": "Si el juez niega el mandamiento de pago, revisa el título con un consultorio jurídico."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Siempre conviene asesoría: remitir a consultorio jurídico."
+  ],
+  "enfoques": [],
+  "fuentes": [
+   "taxonomia_submaterias.csv COM06 (estado nueva, verificar_con_abogada sí)",
+   "SIDN N53253",
+   "SIDN N5838",
+   "falta_codigo: Superintendencia de Sociedades (conflictos entre socios)"
+  ]
+ },
+ {
+  "id": "AMB01",
+  "tipo": "normal",
+  "rama": "AMB",
+  "nombre": "Daño ambiental",
+  "frase_ciudadana": "Están contaminando el río de la vereda",
+  "senales": [
+   "están talando",
+   "contaminan el río",
+   "quemas cerca de la casa",
+   "minería en el río",
+   "botan escombros al humedal",
+   "olores de la fábrica",
+   "rellenando el humedal"
+  ],
+  "no_confundir_con": [
+   {
+    "id": "POL01",
+    "si": "es ruido de un vecino"
+   },
+   {
+    "id": "CON03",
+    "si": "es un problema del barrio que no es ambiental, como andenes o parques"
+   },
+   {
+    "id": "POL05",
+    "si": "el problema son animales de un vecino"
+   }
+  ],
+  "urgencia": {
+   "aplica": true,
+   "lineas": [
+    "123"
+   ],
+   "si": "hay un incendio, una quema activa o un derrame en este momento"
+  },
+  "explicacion": {
+   "titulo": "Lo que cuentas se puede enmarcar en lo que la ley llama daño ambiental.",
+   "texto": "La ley define el daño ambiental como el deterioro, alteración o destrucción del ambiente y asigna a las autoridades ambientales investigar y sancionar. También prevé la acción popular para proteger derechos colectivos.",
+   "lo_que_puedes_solicitar": "solicitar medidas de la autoridad ambiental o presentar una acción popular.",
+   "norma": "Ley 1333 de 2009 arts. 1 y 3A; Ley 472 de 1998 art. 9",
+   "norma_fuente": "Función Pública 36879; Función Pública 188",
+   "norma_verificada": true
+  },
+  "pregunta": {
+   "id": "AMB01_P1",
+   "texto": "¿Ya pusiste la queja ante la autoridad ambiental y no actuó?",
+   "opciones": [
+    {
+     "valor": "no",
+     "etiqueta": "No",
+     "variante": "AMB01_V1"
+    },
+    {
+     "valor": "si",
+     "etiqueta": "Sí, y no hizo nada",
+     "variante": "AMB01_V2"
+    },
+    {
+     "valor": "no_se",
+     "etiqueta": "No sé",
+     "variante": "AMB01_V1"
+    }
+   ]
+  },
+  "variantes": [
+   {
+    "id": "AMB01_V1",
+    "nombre": "Queja ante la autoridad ambiental",
+    "tipo_ruta": "alternativas",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CAR",
+      "alternativa": false,
+      "nombre_ciudadano": "Corporación autónoma regional o autoridad ambiental",
+      "que_haces": "Presenta una queja ambiental",
+      "por_que_aqui": "la ley asigna a las autoridades ambientales investigar y sancionar las afectaciones al ambiente",
+      "para_que": "que investigue, tome medidas preventivas y sancione",
+      "norma": "Ley 1333 de 2009 art. 1",
+      "norma_fuente": "Función Pública 36879",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 1,
+      "puerta": "ALC",
+      "alternativa": true,
+      "nombre_ciudadano": "Alcaldía (secretaría de ambiente o la que corresponda)",
+      "que_haces": "Presenta la queja en la alcaldía",
+      "por_que_aqui": "la ley faculta a las entidades territoriales para imponer medidas preventivas ambientales",
+      "para_que": "que se tomen medidas inmediatas mientras actúa la autoridad ambiental",
+      "norma": "Ley 1333 de 2009 art. 2",
+      "norma_fuente": "Función Pública 36879",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": false,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide acompañamiento para hacer seguimiento",
+      "por_que_aqui": "la ley habilita a los personeros para ejercer acciones populares en defensa de derechos colectivos",
+      "para_que": "apoyo para que la queja avance",
+      "norma": "Ley 472 de 1998 art. 12",
+      "norma_fuente": "Función Pública 188",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "FIS",
+      "alternativa": true,
+      "nombre_ciudadano": "Fiscalía",
+      "que_haces": "Presenta una denuncia si quieres que se evalúe",
+      "por_que_aqui": "la Fiscalía recibe denuncias y evalúa si los hechos deben investigarse",
+      "para_que": "que la Fiscalía evalúe lo que pasó",
+      "norma": "Ley 906 de 2004 art. 69",
+      "norma_fuente": "Función Pública 14787",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "qué pasa, dónde y desde cuándo",
+      "fotos, videos o coordenadas",
+      "datos de quien lo causa, si los sabes"
+     ],
+     "ten_en_cuenta": [
+      "La queja ambiental no exige requisito previo.",
+      "La sanción ambiental puede imponerse hasta 20 años después del hecho."
+     ],
+     "si_no_te_resuelven": "Si la autoridad no actúa, puedes pedirle por escrito que tome medidas y, pasados 15 días, presentar una acción popular."
+    }
+   },
+   {
+    "id": "AMB01_V2",
+    "nombre": "Acción popular ante el juez administrativo",
+    "tipo_ruta": "secuencia",
+    "conciliar": "no_aplica",
+    "remitir_a_persona": false,
+    "pasos": [
+     {
+      "orden": 1,
+      "puerta": "CAR",
+      "alternativa": false,
+      "nombre_ciudadano": "Corporación autónoma regional o autoridad ambiental",
+      "que_haces": "Pide por escrito que tome medidas",
+      "por_que_aqui": "la ley asigna a las autoridades ambientales investigar y sancionar las afectaciones al ambiente",
+      "para_que": "dejar constancia del requisito previo de la acción popular",
+      "norma": "Ley 1437 de 2011 art. 144 inc. 3",
+      "norma_fuente": "Función Pública 41249",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "JAD",
+      "alternativa": false,
+      "nombre_ciudadano": "Juzgado administrativo",
+      "que_haces": "Presenta la acción popular",
+      "por_que_aqui": "la ley prevé la acción popular para proteger derechos colectivos como el ambiente",
+      "para_que": "que el juez ordene medidas para proteger el ambiente",
+      "norma": "Ley 472 de 1998 art. 18; Ley 1437 de 2011 art. 144",
+      "norma_fuente": "Función Pública 188; Función Pública 41249",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     },
+     {
+      "orden": 2,
+      "puerta": "PER",
+      "alternativa": true,
+      "nombre_ciudadano": "Personería",
+      "que_haces": "Pide apoyo para redactar la acción popular",
+      "por_que_aqui": "la ley habilita a los personeros para ejercer acciones populares en defensa de derechos colectivos",
+      "para_que": "presentar la acción popular completa",
+      "norma": "Ley 472 de 1998 art. 12",
+      "norma_fuente": "Función Pública 188",
+      "norma_verificada": true,
+      "costo": "gratis",
+      "abogado": "no"
+     }
+    ],
+    "checklist": {
+     "lleva": [
+      "cédula",
+      "copia de la solicitud previa a la autoridad con fecha",
+      "respuesta o prueba de que pasaron 15 días",
+      "fotos, videos o coordenadas",
+      "dirección para notificaciones"
+     ],
+     "ten_en_cuenta": [
+      "Puedes saltarte la solicitud previa si hay peligro inminente de un perjuicio irremediable, explicándolo en la demanda.",
+      "La acción popular puede presentarse mientras subsista la amenaza o el daño, y sin abogado."
+     ],
+     "si_no_te_resuelven": "La tutela procede solo si además se afecta un derecho fundamental."
+    }
+   }
+  ],
+  "remitir_si": [
+   "Incendio, quema o derrame en curso: 123 primero (N-AMB-R01)."
+  ],
+  "enfoques": [
+   "ETN"
+  ],
+  "fuentes": [
+   "taxonomia_submaterias.csv AMB01 (estado nueva, verificar_con_abogada sí)",
+   "Función Pública 36879 (Ley 1333 de 2009 arts. 1, 2 y 3A leídos)",
+   "Función Pública 188",
+   "Función Pública 41249"
+  ]
+ }
+]
