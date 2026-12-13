@@ -61,7 +61,7 @@ export default function App() {
         {temas ? (
           <GuidedScreen key={temas.rama ?? "todos"} onPick={(relato) => openChat({ relato })} onBack={() => navigate("/")} initialRama={temas.rama} />
         ) : (
-          <HomeScreen onSubmit={(relato) => openChat({ relato })} onGuided={(rama) => navigate(rama ? `/#temas-${rama}` : "/#temas")} />
+          <HomeScreen onGuided={(rama) => navigate(rama ? `/#temas-${rama}` : "/#temas")} />
         )}
       </main>
 

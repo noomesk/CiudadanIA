@@ -1,14 +1,10 @@
-import { useRef, useState } from "react";
 import taxonomia from "../mocks/taxonomia-guiada.json";
 import { BottomNav } from "../components/BottomNav";
 import { DoorArt } from "../components/DoorArt";
-import { Icon } from "../components/Icon";
-import { Orb } from "../components/Orb";
 import { ArrowRow, Button, Eyebrow } from "../components/ui";
 import { openChat } from "../lib/router";
-import { DEMO_EXAMPLES } from "../mocks/mockStream";
 
-type Props = { onSubmit: (text: string) => void; onGuided: (ramaId?: string) => void };
+type Props = { onGuided: (ramaId?: string) => void };
 
 const RAMAS = (taxonomia as { ramas: { id: string; rama: string; que_cubre: string }[] }).ramas;
 
@@ -19,10 +15,7 @@ const STEPS = [
   { t: "Sabes a dónde ir", d: "La sede más cercana, qué llevar y, si no estamos seguros, una persona que te ayude." },
 ];
 
-export function HomeScreen({ onSubmit, onGuided }: Props) {
-  const [text, setText] = useState("");
-  const composerRef = useRef<HTMLElement>(null);
-  const canSend = text.trim().length >= 8;
+export function HomeScreen({ onGuided }: Props) {
   // El relato se cuenta en el asistente (/chat): con voz por defecto; con teclado desde ahí mismo.
   const hablar = () => openChat({ voz: true });
 
@@ -60,68 +53,22 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
         </p>
       </section>
 
-      {/* ── Contar el caso ───────────────────────────────────── */}
-      <section ref={composerRef} id="contar" className="mx-auto max-w-[1440px] scroll-mt-24 px-3 sm:px-10">
-        <div className="rounded-card bg-surface p-5 sm:p-10 lg:grid lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
+      {/* ── Contar el caso: el relato se cuenta en el chat (/chat) ── */}
+      <section id="contar" className="mx-auto max-w-[1440px] scroll-mt-24 px-3 sm:px-10">
+        <div className="rounded-card bg-surface p-5 sm:p-10 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
             <Eyebrow>Paso 1</Eyebrow>
             <h2 className="mt-3 text-4xl font-normal leading-[1.02] tracking-[-0.03em] sm:text-6xl">
               Cuéntanos <span className="serif-em">qué pasó</span>
             </h2>
-            <p className="mt-4 max-w-sm text-muted">Habla con el asistente o escríbelo como se lo contarías a un vecino. Te confirma lo que entendió y te muestra tus puertas.</p>
-            <button onClick={hablar} className="on-dark group mt-6 flex w-full items-center gap-4 rounded-[1.5rem] bg-night p-4 text-left text-white transition hover:bg-night-2 sm:max-w-sm">
-              <Orb size="xs" />
-              <span className="flex-1">
-                <span className="block text-lg leading-tight">Hablar con el asistente</span>
-                <span className="text-sm text-white/60">Toca y cuéntalo con tu voz</span>
-              </span>
-              <Icon name="arrow" className="size-5 transition-transform group-hover:translate-x-1" strokeWidth={1.8} />
-            </button>
-            <div className="mt-6 hidden lg:block">
-              <p className="mb-3 text-sm text-muted">Prueba con un ejemplo</p>
-              <Examples onPick={onSubmit} />
-            </div>
+            <p className="mt-4 max-w-sm text-muted">Escríbelo o díctalo como se lo contarías a un vecino. Entre más detalles, mejor la ruta.</p>
           </div>
-
-          <form
-            className="mt-6 flex flex-col gap-3 lg:col-span-7 lg:mt-0"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (canSend) onSubmit(text.trim());
-            }}
-          >
-            <label htmlFor="relato" className="sr-only">Tu situación</label>
-            <div className="relative rounded-[1.5rem] border border-line transition focus-within:border-night">
-              <textarea
-                id="relato"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                rows={6}
-                maxLength={4000}
-                placeholder="Ej.: el dueño del apartamento no me quiere devolver el depósito…"
-                className="block w-full resize-y rounded-[1.5rem] bg-transparent p-5 pb-16 text-lg outline-none placeholder:text-ash"
-              />
-              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={hablar}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-mist px-4 text-sm font-medium text-night transition hover:bg-lime"
-                >
-                  <Icon name="mic" className="size-4" strokeWidth={1.8} />
-                  Dictar
-                </button>
-                <span className="text-xs tabular-nums text-ash">{text.length}/4000</span>
-              </div>
-            </div>
-            <p className="text-sm text-muted">No incluyas nombres, cédulas ni teléfonos: no los necesitamos.</p>
-            <Button type="submit" trailing="arrow" disabled={!canSend} className="min-h-14 text-base sm:self-start sm:px-9">
-              Buscar mi puerta
+          <div className="mt-6 flex flex-col gap-3 lg:col-span-5 lg:mt-0 lg:items-end">
+            <Button trailing="arrow" onClick={() => openChat()} className="min-h-14 text-base sm:self-start sm:px-9 lg:self-end">
+              Ir al chat
             </Button>
-            <div className="mt-4 lg:hidden">
-              <p className="mb-3 text-sm text-muted">Prueba con un ejemplo</p>
-              <Examples onPick={onSubmit} />
-            </div>
-          </form>
+            <p className="text-sm text-muted">Sin registro. No guardamos tu relato ni tu voz.</p>
+          </div>
         </div>
       </section>
 
@@ -216,23 +163,6 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
         active="caso"
         action={{ icon: "mic", label: "Hablar con el asistente", onClick: hablar }}
       />
-    </div>
-  );
-}
-
-function Examples({ onPick }: { onPick: (t: string) => void }) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {DEMO_EXAMPLES.map((ex) => (
-        <button
-          key={ex.key}
-          type="button"
-          onClick={() => onPick(ex.relato)}
-          className="min-h-11 rounded-full border border-night/20 px-4 text-sm font-medium transition hover:border-night hover:bg-night hover:text-white"
-        >
-          {ex.label}
-        </button>
-      ))}
     </div>
   );
 }
