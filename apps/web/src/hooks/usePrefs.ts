@@ -20,10 +20,17 @@ function useStored<T>(key: string, initial: T) {
   return [value, setValue] as const;
 }
 
-/** Preferencias locales: modo accesible y ubicación. No se guarda nada del relato. */
+/**
+ * Preferencias: el modo accesible se recuerda en el teléfono; la ubicación vive solo en memoria
+ * mientras la página está abierta (contrato §10: no se guarda en localStorage ni en cookies).
+ * No se guarda nada del relato.
+ */
 export function usePrefs() {
   const [a11y, setA11y] = useStored("ciudadania.a11y", false);
-  const [ubicacion, setUbicacion] = useStored<Ubicacion>("ciudadania.ubicacion", null);
+  const [ubicacion, setUbicacion] = useState<Ubicacion>(null);
+  useEffect(() => {
+    try { localStorage.removeItem("ciudadania.ubicacion"); } catch { /* versiones anteriores la guardaban */ }
+  }, []);
   useEffect(() => {
     document.documentElement.classList.toggle("a11y", a11y);
   }, [a11y]);

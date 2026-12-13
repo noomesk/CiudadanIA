@@ -14,7 +14,7 @@ export type OrientationState = {
   /** Último aviso de espera del backend ("Estoy buscando en las rutas…"). */
   status: string;
   streaming: boolean;
-  error: { message: string; guided: boolean } | null;
+  error: { message: string; guided: boolean; code?: string } | null;
 };
 
 const INITIAL: OrientationState = {
@@ -46,6 +46,7 @@ export function useOrientation(ubicacion: Ubicacion) {
           switch (ev.type) {
             case "session":
               sessionRef.current = ev.session_token;
+              if (ev.version && !ev.version.startsWith("1.")) console.warn(`La API usa el contrato ${ev.version}; el front espera 1.x`);
               return s;
             case "status":
               return { ...s, status: ev.text };
@@ -56,7 +57,7 @@ export function useOrientation(ubicacion: Ubicacion) {
             case "token":
               return { ...s, text: s.text + ev.text };
             case "error":
-              return silent ? { ...s, streaming: false } : { ...s, phase: "error", error: { message: ev.message, guided: ev.fallback === "guided_mode" } };
+              return silent ? { ...s, streaming: false } : { ...s, phase: "error", error: { message: ev.message, guided: ev.fallback === "guided_mode", code: ev.code } };
             case "done":
               return { ...s, streaming: false };
             default:

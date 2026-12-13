@@ -145,6 +145,15 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
         const t = "Gracias por contarlo. Te muestro a dónde ir para que te protejan.";
         say("asistente", t, t);
         setPhase("listo");
+      } else if (card.submateria_id === "FUERA_DE_ALCANCE") {
+        // No es un tema de justicia que se oriente aquí (§7.1): sin "¿Es eso?", directo a quién preguntar gratis.
+        const t = "No encontré una ruta clara para lo que me cuentas. Te muestro dónde te pueden orientar gratis, o cuéntamelo con otras palabras.";
+        say("asistente", t, t);
+        setPhase("listo");
+      } else if (card.tipo === "mas_cercano") {
+        say("asistente", <>Lo más parecido que encontré es <strong className="font-medium">{card.submateria.toLowerCase()}</strong>. ¿Es eso?</>,
+          `Lo más parecido que encontré es ${card.submateria.toLowerCase()}. ¿Es eso?`);
+        setPhase("confirmar");
       } else {
         say("asistente", <>Entiendo: tu caso es sobre <strong className="font-medium">{card.submateria.toLowerCase()}</strong>. ¿Es eso?</>,
           `Entiendo: tu caso es sobre ${card.submateria.toLowerCase()}. ¿Es eso?`);
@@ -154,9 +163,11 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
       const t = state.error?.message ?? "Algo salió mal.";
       say("asistente", t, t);
       setPhase("error");
+      // rate_limited: el servidor pide esperar un minuto (§8.2); no se ofrece reintentar enseguida.
+      const esperar = state.error?.code === "rate_limited";
       setChips([
-        { label: "Intentar de nuevo", primary: true, onClick: () => { setPhase("pensando"); setChips([]); void run(relatoRef.current); } },
-        { label: "Elegir el tema yo", onClick: onTemas },
+        ...(esperar ? [] : [{ label: "Intentar de nuevo", primary: true, onClick: () => { setPhase("pensando"); setChips([]); void run(relatoRef.current); } }]),
+        { label: "Elegir el tema yo", primary: esperar, onClick: onTemas },
       ]);
     }
   }, [state.phase, state.card, state.questions, state.error, answer, onTemas, run, say]);
@@ -336,7 +347,7 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
           </div>
           <p className="mt-1.5 px-2 text-center text-xs text-white/50">
             No incluyas nombres, cédulas ni teléfonos: no los necesitamos.
-            {mic.supported && <> Tu voz la transcribe tu navegador (en Chrome, el servicio de Google); nosotros solo recibimos el texto.</>}
+            {mic.supported && <> Tu voz la transcribe tu navegador (en Chrome, el servicio de Google); nosotros solo recibimos el texto. Si prefieres, escribe.</>}
           </p>
         </form>
 
@@ -344,11 +355,13 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
       <nav aria-label="Controles del asistente" className="mx-auto flex w-full max-w-[560px] items-center justify-between px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <BarBtn label="Empezar de nuevo" icon="refresh" onClick={() => setConfirmReset(true)} />
         <BarBtn label="Escribir" text="Aa" on={mode === "texto"} onClick={() => { setMode("texto"); inputRef.current?.focus(); }} />
-        <button onClick={toggleMic} disabled={!mic.supported} aria-pressed={mic.listening} aria-label={mic.listening ? "Pausar el micrófono" : "Hablar"}
+        {mic.supported && (
+          <button onClick={toggleMic} aria-pressed={mic.listening} aria-label={mic.listening ? "Pausar el micrófono" : "Hablar"}
           className={`relative grid size-16 place-items-center rounded-full transition disabled:opacity-35 ${mic.listening ? "bg-flame text-white" : "bg-lime text-night hover:bg-lime-strong"}`}>
           {mic.listening && <span className="absolute inset-0 rounded-full bg-flame animate-pulse-ring" aria-hidden="true" />}
           <Icon name={mic.listening ? "stop" : "mic"} className="relative size-7" strokeWidth={1.8} />
         </button>
+        )}
         <BarBtn label="Subir o tomar una foto" icon="camera" on={foto} onClick={() => setFoto(true)} />
         <BarBtn label="Más opciones" text="•••" on={menu} onClick={() => setMenu((v) => !v)} />
       </nav>

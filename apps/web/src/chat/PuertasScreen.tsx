@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Puerta, RouteCard } from "../api/protocol";
+import type { Canal, Puerta, RouteCard } from "../api/protocol";
 import { Icon } from "../components/Icon";
 import { Button, Card, Eyebrow, Pill } from "../components/ui";
 import type { Ubicacion } from "../hooks/usePrefs";
@@ -34,6 +34,35 @@ function DoorActions({ card }: { card: RouteCard }) {
   );
 }
 
+/** Canales oficiales en línea de las puertas (contrato §7.3): radicar o informarse sin ir. */
+function EnLinea({ puertas }: { puertas: Puerta[] }) {
+  const vistos = new Set<string>();
+  const canales: Canal[] = [];
+  for (const d of puertas) for (const c of d.en_linea ?? []) if (c.url && !vistos.has(c.url)) { vistos.add(c.url); canales.push(c); }
+  if (!canales.length) return null;
+  return (
+    <div className="mt-5">
+      <Eyebrow>También en línea</Eyebrow>
+      <ul className="mt-3 grid gap-2">
+        {canales.slice(0, 3).map((c) => (
+          <li key={c.url}>
+            <a href={c.url} target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-3 rounded-2xl bg-white/70 px-4 py-3 transition hover:bg-white">
+              <span>
+                <span className="block leading-snug">{c.nombre}</span>
+                <span className="text-sm text-muted">
+                  {c.tipo === "radicar" ? "Puedes radicar aquí" : "Información oficial"}
+                  {c.costo ? ` · ${c.costo}` : ""}{c.requiere_abogado ? ` · ${c.requiere_abogado}` : ""}
+                </span>
+              </span>
+              <Icon name="arrow" className="size-5 shrink-0 -rotate-45 transition-transform group-hover:rotate-0" strokeWidth={1.8} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ConcPill({ card }: { card: RouteCard }) {
   const c = conciliation(card.conciliacion_previa);
   return c ? <Pill tone={c.tone === "warning" ? "warning" : "neutral"}>{c.short}</Pill> : null;
@@ -57,6 +86,7 @@ function BigDoor({ card, puertas, label, children }: { card: RouteCard; puertas:
       </ul>
       {children}
       <div className="mt-6"><PorQue card={card} /></div>
+      <EnLinea puertas={puertas} />
       <DoorActions card={card} />
     </Card>
   );

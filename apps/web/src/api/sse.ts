@@ -64,6 +64,11 @@ async function readStream(body: ChatStreamRequest, onEvent: (ev: ServerEvent) =>
     body: JSON.stringify(body),
     signal,
   });
+  if (res.status === 422) {
+    // Cuerpo inválido: es un error del front (§8.1). El detalle va a la consola, no a la persona.
+    console.warn("POST /v1/chat/stream 422", await res.json().catch(() => null));
+    throw new TurnError("No pudimos enviar tu consulta. Revisa el texto e intenta de nuevo.");
+  }
   if (!res.ok || !res.body) {
     throw new Error(`Error del servidor (${res.status})`);
   }

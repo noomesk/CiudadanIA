@@ -6,6 +6,8 @@
  * aquí se lleva todo al formato actual. Solo cambia el formato, nunca el número.
  */
 
+import type { TelefonoApi } from "../api/protocol";
+
 /** Indicativo de cada departamento (código DANE de 2 dígitos) en el plan vigente. */
 const INDICATIVO_POR_DEPTO: Record<string, string> = {
   "11": "601", "25": "601", // Bogotá D.C. y Cundinamarca
@@ -36,7 +38,26 @@ export type Telefono = {
   tipo: "fijo" | "celular" | "gratuita" | "corta" | "sin_indicativo";
   indicativo?: string;
   ext?: string;
+  /** Enlace listo del backend (`tel:+57…,ext`); si no viene, se arma con `tel`. */
+  href?: string;
 };
+
+/**
+ * Número que ya normalizó el backend (contrato 1.4.0, §7.4.1). Es la fuente preferida: el backend
+ * no ofrece para marcar lo que no puede interpretar con seguridad.
+ */
+export function fromApi(t: TelefonoApi): Telefono {
+  const tipo = t.tipo === "linea_gratuita" ? "gratuita" : t.tipo === "corto" ? "corta" : t.tipo;
+  const m = t.marcar.match(/^\+57(60\d)(\d{7})$/);
+  return {
+    display: t.texto.replace(/\s*ext\.?\s*\d+$/i, ""),
+    tel: t.marcar,
+    tipo,
+    indicativo: m?.[1],
+    ext: t.ext || undefined,
+    href: t.tel_url,
+  };
+}
 
 export function indicativoDe(codigoDane?: string | null): string | undefined {
   return codigoDane ? INDICATIVO_POR_DEPTO[codigoDane.slice(0, 2)] : undefined;

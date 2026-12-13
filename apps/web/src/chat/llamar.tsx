@@ -66,7 +66,7 @@ function LlamarDialog({ tel, label, onClose }: Llamada & { onClose: () => void }
         <p className="mt-4 text-sm text-muted">Desde el computador no se puede marcar. <span className="serif-em text-base text-night">Márcalo desde tu celular.</span></p>
         <div className="mt-5 flex flex-wrap gap-2">
           <Button icon={copiado ? "check" : "list"} variant={copiado ? "lime" : "primary"} onClick={copiar}>{copiado ? "Número copiado" : "Copiar número"}</Button>
-          <Button href={`tel:${tel.tel}`} icon="phone" variant="ghost" className="px-2">Llamar desde este equipo</Button>
+          <Button href={tel.href ?? `tel:${tel.tel}`} icon="phone" variant="ghost" className="px-2">Llamar desde este equipo</Button>
         </div>
       </div>
     </div>,
