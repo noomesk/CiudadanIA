@@ -52,10 +52,10 @@ PREGUNTA: dict[str, str] = {
     "vago": "¿Qué pasó y con quién tienes el problema? Cuéntamelo con tus palabras y te digo a dónde ir.",
     "vago_llm": "¿Qué pasó y con quién tienes el problema? Cuéntamelo con tus palabras y te digo a dónde ir.",
     "sin_sentido": "¿Me cuentas con tus palabras qué pasó y con quién tienes el problema?",
-    "ajeno": ("En eso no te puedo ayudar: yo oriento cuando tienes un problema con otra persona o con una entidad "
-              "(a dónde ir y qué llevar). Si tienes uno, cuéntame qué pasó."),
-    "ajeno_llm": ("En eso no te puedo ayudar: yo oriento cuando tienes un problema con otra persona o con una entidad "
-                  "(a dónde ir y qué llevar). Si tienes uno, cuéntame qué pasó."),
+    "ajeno": ("Yo te oriento cuando tienes un problema con otra persona o con una entidad: a dónde ir, qué llevar y "
+              "dónde queda. Si tienes uno, cuéntame qué pasó."),
+    "ajeno_llm": ("Yo te oriento cuando tienes un problema con otra persona o con una entidad: a dónde ir, qué llevar y "
+                  "dónde queda. Si tienes uno, cuéntame qué pasó."),
     "amenaza_sin_contexto": ("Si estás en peligro ahora, llama a la línea 123. Para orientarte bien: ¿quién te hace esto "
                              "y qué pasó antes (una deuda, un lindero, una herencia, un despido u otra cosa)?"),
 }

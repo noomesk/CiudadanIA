@@ -644,14 +644,14 @@ def _croma_verificado(task: asyncio.Task, card: RouteCard) -> tuple[str, list]:
 async def _proteccion_sin_ia(deps: Deps, inp: PipelineInput, relato: str, nivel: "primer_nivel.Decision", event: dict,
                              lat: dict, t0: float) -> AsyncIterator[BaseModel]:
     """Regla 2 cuando la IA no responde: tarjeta de protección (líneas y puertas del enfoque), sin LLM."""
-    card = _con_puertas(triage.emergency_card(deps.store, nivel.lineas), deps.store)
+    card = _con_puertas(triage.emergency_card(deps.store, nivel.lineas), deps.store, armado=nivel.armado)
     if inp.codigo_dane or inp.lat is not None:
         dec = RouteDecision(submateria_id=card.submateria_id, submateria=card.submateria, rama=card.rama,
                             certeza="alta", paso_previo=None, conciliacion_previa="",
                             primera_puerta=card.primera_puerta, otras_puertas=card.otras_puertas,
                             si_no_hay_acuerdo=None, normas=card.normas, estado_validacion="")
         card.sede = locate.run(deps.store, dec, inp.codigo_dane, inp.lat, inp.lon)
-    yield RouteCardMsg(card=card, habla=detect_habla(relato)[0])
+    yield RouteCardMsg(card=card, habla=detect_habla(relato)[0], acciones=acciones.de_tarjeta(card))
     yield TokenMsg(text=compose.template_text(card))
     event.update(submateria_id="EMERGENCIA", rama="Emergencia", certeza="alta", referred=True, error_code="llm_unavailable",
                  primary_doors=[d.codigo for d in card.primera_puerta], has_office=card.sede is not None,
@@ -661,10 +661,12 @@ async def _proteccion_sin_ia(deps: Deps, inp: PipelineInput, relato: str, nivel:
     yield DoneMsg()
 
 
-def _con_puertas(card: RouteCard, store: LocalStore) -> RouteCard:
+def _con_puertas(card: RouteCard, store: LocalStore, armado: bool = False) -> RouteCard:
     """Regla 2: líneas Y entidades. Si el peligro no tiene enfoque (p. ej. "me están pegando" o amenazas, sin saber quién
-    escribe), además de las líneas se dan Fiscalía, Policía y comisaría de familia."""
+    escribe), además de las líneas se dan Fiscalía, Policía y comisaría de familia. Con un grupo armado (extorsión,
+    amenazas, desplazamiento): Fiscalía, Policía (GAULA, línea 165), Personería y Defensoría del Pueblo."""
     if not card.primera_puerta:
-        doors = [Door(codigo=c, nombre=store.door_name(c)) for c in ("FIS", "POL", "COM")]
+        codigos = ("FIS", "POL", "PER", "DEF") if armado else ("FIS", "POL", "COM")
+        doors = [Door(codigo=c, nombre=store.door_name(c)) for c in codigos]
         card.primera_puerta, card.otras_puertas = doors[:1], doors[1:]
     return card

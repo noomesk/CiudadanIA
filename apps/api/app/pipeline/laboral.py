@@ -71,7 +71,7 @@ def aplicar(d: RouteDecision, nat: NaturalezaLaboral | None, door_name) -> Route
     upd = d.model_copy(deep=True)
     upd.normas = list(dict.fromkeys(upd.normas + nat.normas))
     if nat.conciliable == "no":
-        upd.conciliacion_previa = "No se concilia: " + nat.motivo
+        upd.conciliacion_previa = "No se concilia: " + nat.motivo[0].lower() + nat.motivo[1:]
         upd.requisito_previo = nat.alternativa
         itr = next((p for p in d.primera_puerta + d.otras_puertas if p.codigo == "ITR"), None) or Door(codigo="ITR", nombre=door_name("ITR"))
         itr = itr.model_copy(update={"que_atiende": "Inspección: puede requerir al empleador y sancionar el incumplimiento; "

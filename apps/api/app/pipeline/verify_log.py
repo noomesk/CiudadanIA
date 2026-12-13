@@ -93,7 +93,8 @@ def verify_sentence(sentence: str, card: RouteCard) -> bool:
 # nivel) se pasa después de la primera frase que sí dice qué hacer. Un negativo que es un hecho jurídico ("No se
 # concilia: el salario…") no cuenta: está formulado sobre la norma, no sobre la herramienta.
 APERTURA_NEGATIVA = re.compile(
-    r"^\W*(no (puedo|podemos|te puedo|le puedo|es posible|se puede saber|encontre|encontramos|tengo|cuento|me es posible)|"
+    r"^\W*((en eso |eso |esto |aqui |por ahora )?no (puedo|podemos|te puedo|le puedo|es posible|se puede saber|encontre|"
+    r"encontramos|tengo|cuento|me es posible)|"
     r"lo siento|lamentablemente|desafortunadamente|por desgracia|no te (puedo|podemos) asegurar|no estoy en capacidad)\b")
 _ORACION = re.compile(r"(?<=[.!?])\s+")
 

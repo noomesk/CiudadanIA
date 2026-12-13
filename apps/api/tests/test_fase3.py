@@ -405,6 +405,7 @@ def test_explicar_responde_la_accion_propia(monkeypatch):
 # ---------------------------------------------------------------- R5. Redacción en afirmativo
 @pytest.mark.parametrize("texto,neg", [("No puedo decirte si vas a ganar.", True), ("Lo siento, no tengo ese dato.", True),
                                        ("No es posible saberlo.", True), ("No te puedo asegurar nada.", True),
+                                       ("En eso no te puedo ayudar.", True),
                                        ("No se concilia: el salario es irrenunciable.", False),
                                        ("Tu primera puerta es la comisaría.", False)])
 def test_detecta_aperturas_negativas(texto, neg):
@@ -430,3 +431,14 @@ def test_los_prompts_piden_abrir_en_afirmativo():
     from app.llm.client import PROMPTS
     for nombre in ("compose.md", "compose_voz.md", "explicar.md", "explicar_fuentes.md", "primera_respuesta.md"):
         assert "no puedo" in (PROMPTS / nombre).read_text(encoding="utf-8").lower(), nombre
+
+
+def test_grupo_armado_sin_ia_da_lineas_y_entidades_de_la_ruta(store):
+    from app.llm.client import LLMError
+
+    class _SinIA(MockLLM):
+        async def extract(self, relato, answers):
+            raise LLMError("sin crédito")
+    card = _card(_run(store, _SinIA(store), text="La guerrilla me está cobrando vacunas"))
+    assert [d.codigo for d in card.primera_puerta + card.otras_puertas] == ["FIS", "POL", "PER", "DEF"]
+    assert {"123", "165"} <= {l.numero for l in card.emergencia.lineas}
