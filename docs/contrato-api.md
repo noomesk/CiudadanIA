@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.6.1
+# Contrato de la API · versión 1.7.0
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -197,6 +197,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 | `lat`, `lon` | number | No | Dentro de Colombia (lat −5 a 14, lon −82 a −66). Si vienen, la sede es la más cercana con distancia |
 | `session_token` | string | No | El último recibido en `session`. Sin él, el servidor crea uno |
 | `answers` | string[] | No | Hasta 3. Respuestas a una `clarifying_question` (ver §6 regla 3) |
+| `hechos` | string[] | No | Hasta 12. Datos del caso que el front ya conoce, como `"clave=valor"` (p. ej. `estado_vinculo=casados`, `hijos_menores=si`, `anos_convivencia=3`). Las claves son las de `data/entiapp/reglas.json`. Ganan sobre lo que la API saca del relato. Lo que no tenga la forma `clave=valor` se ignora. También va en el mensaje WS `text` |
 | `via` | string | No | `texto` (por defecto), `nota_voz` o `voz_tiempo_real`. En voz la respuesta es corta y empieza con una frase inmediata (§6 regla 7) |
 
 #### Respuesta
@@ -204,7 +205,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 `200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
 
 ```
-data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.6.1"}
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.7.0"}
 
 data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
 
@@ -558,6 +559,9 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 | `documento` | `PhotoReading` \| null | Lo que se entendió de la foto, sin datos personales (§7.8) |
 | `emergencia` | `TriageResult` \| null | Líneas de emergencia (§7.6) |
 | `estado_validacion` | string | Estado de validación jurídica (p. ej. "verificada (taxonomia.json)"). Informativo |
+| `explicacion` | `{titulo, texto, lo_que_puedes_solicitar, norma}` \| null | Qué es la situación, escrito por el equipo de Derecho (`data/entiapp`). `norma` solo si está verificada. Viene cuando el motor confirma la misma situación que la API |
+| `alcance` | `AlcanceInfo` \| null | Solo en un trámite sin conflicto (`submateria_id` = `FUERA_DE_ALCANCE`, §7.10): `{en_alcance: false, motivo, mensaje, tramite: {entidad, nombre, tramite, url, norma}}`. No hay puertas: mostrar `mensaje` y un botón al `tramite.url` |
+| `ruta_entiapp` | object \| null | Ruta completa del motor de ENTIAPP con los datos del caso (§7.10): `tipo_ruta`, `pasos` (cada uno con `que_haces`, `por_que_aqui`, `para_que` y `norma` verificada), `conciliar`, `remitir_a_persona`, `checklist`, `reglas_aplicadas` y `hechos_usados`. `null` si el motor no conoce la situación |
 | `aviso` | string | Aviso legal: **mostrar siempre** |
 
 ### 7.2 `Door` (una puerta)
@@ -769,6 +773,15 @@ function AccionesSede({ sede }: { sede: Office }) {
 8. Normas, notas, fuentes (plegables).
 9. `aviso`, siempre al final y visible.
 
+### 7.10 Regla de alcance y datos del caso (motor de ENTIAPP)
+
+La API usa el motor de `data/entiapp` (`apps/api/app/pipeline/entiapp.py`) en dos momentos:
+
+1. **Antes de clasificar** (después del triage): si el relato es un trámite sin conflicto ni derecho en juego (registrar una marca, patentar, inscribir una obra o crear una empresa), el turno termina sin llamar a la IA: `route_card` con `submateria_id` = `FUERA_DE_ALCANCE`, `primera_puerta` vacía, `alcance` con el mensaje y el enlace oficial (p. ej. marca: SIC, `https://www.gov.co/ficha-tramites-y-servicios/T574`), un `token` con ese texto y `done`. Si el relato trae una señal de conflicto ("usa mi marca sin permiso", "me copiaron"), sigue el flujo normal.
+2. **Después de la ruta**: la tarjeta trae `ruta_entiapp`, la ruta del motor para la situación elegida, decidida con los datos del caso como `"clave=valor"`. Esos datos salen de `hechos` (lo que mande el front), de `answers` que tengan esa forma y del relato cuando lo dice con palabras claras (`data/entiapp/hechos_api.json`; si el relato da dos valores para la misma clave, queda sin dato). En separación, divorcio, unión marital y herencias (FAM04, FAM05, FAM06), si los datos disparan una regla de familia, la ruta sale de la situación compleja (FX) y trae `puente_desde`.
+
+Ejemplo: "Mi esposo y yo queremos divorciarnos de mutuo acuerdo, no tenemos hijos" → `hechos_usados` = `acuerdo_en_todo=si, estado_vinculo=casados, hijos_menores=no, quiere=terminar`, `ruta_entiapp.id_situacion` = `FX02`, regla `FX-R06`.
+
 ## 8. Manejo de errores
 
 Hay tres capas. El front debe cubrir las tres.
@@ -825,7 +838,7 @@ Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
 Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
 
 ```
-0,6 s  session      {"session_token":"kvJO…","version":"1.6.1"}
+0,6 s  session      {"session_token":"kvJO…","version":"1.7.0"}
 0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
        status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
 2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
@@ -1059,6 +1072,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.7.0 | Motor de ENTIAPP en la API (§7.10): regla de alcance antes de clasificar (un trámite sin conflicto responde `FUERA_DE_ALCANCE` con `alcance` y el enlace oficial, sin IA); `hechos` ("clave=valor") en `POST /v1/chat/stream` y en el mensaje WS `text`; la tarjeta trae `explicacion`, `alcance` y `ruta_entiapp`. Solo se agregan campos opcionales |
 | 1.6.1 | Sin campos nuevos. Triage: más frases de peligro claro (amenazas de muerte, "me quiere matar", encierro, violación, golpes a la mamá); y `emergencia` con `triggered: false` en tarjetas normales de violencia en la familia, violencia sexual, amenazas y niños en riesgo, o con señales como "me empujó", para ofrecer las líneas sin cambiar la ruta (§7.6, §12.1 B) |
 | 1.6.0 | Voz colombiana por región: `route_card` trae `habla`; `POST /v1/voz` acepta `habla` y elige la voz de esa región (si no hay, la colombiana neutra); `GET /v1/voz/estado` trae `regiones`. Solo se agregan campos opcionales |
 | 1.5.0 | Lectura en voz alta: `GET /v1/voz/estado` y `POST /v1/voz` (§4.8). Opcional: sin el PC de la voz, responde 503 y la app sigue igual |
