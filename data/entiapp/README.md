@@ -17,6 +17,8 @@ Datos de diseño y prueba. No es asesoría legal: la app explica la vía, nunca 
 | `probar_casos.py` | Corre los 1.164 casos contra el motor | |
 | `test_paquete.py` | Pruebas para pytest | |
 | `por_revisar.csv` | Casos donde el motor y la etiqueta no coinciden, con la diferencia | 252 |
+| `DECISIONES.md` | Decisiones de contenido ya aplicadas | |
+| `verificacion/` | Resultado de la verificación de normas en fuente oficial (cita corregida y fuente) | 130 citas |
 | `esquemas/` | JSON Schema de situación y de regla | |
 | `fuentes/` | Los archivos de trabajo por grupo, sus esquemas y el validador | |
 
@@ -33,7 +35,7 @@ Datos de diseño y prueba. No es asesoría legal: la app explica la vía, nunca 
    - `varios_temas`: pestañas, máximo 3 (`tambien_situaciones`).
    Si `urgencia` es verdadera, las `lineas` (123, 155, 141, 165, 106...) van ANTES de todo.
 
-**Regla de normas:** al ciudadano solo se le muestra una norma con `norma_verificada: true`. Las demás se ocultan hasta que Derecho las confirme (hoy 821 de 1.046 pasos están verificados).
+**Regla de normas:** al ciudadano solo se le muestra una norma con `norma_verificada: true`. Las demás se ocultan mientras no se comprueben en fuente oficial. Hoy están verificados 1.041 de 1.046 pasos, cada uno con su `norma_fuente`.
 
 ## Usar el motor
 

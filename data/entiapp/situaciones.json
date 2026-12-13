@@ -1057,8 +1057,8 @@
    "texto": "La filiación no se concilia. La ley prevé que el defensor de familia pueda promover la acción y que el juez de familia la decida, con prueba de ADN cuando haga falta.",
    "lo_que_puedes_solicitar": "solicitar el reconocimiento de la paternidad o discutir una ya registrada.",
    "norma": "Ley 75 de 1968 art. 13; Ley 1564 de 2012 art. 22 num. 2",
-   "norma_fuente": "SIDN N57822; SIDN N5838",
-   "norma_verificada": false
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4828 ; https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202012/Ley%201564%20de%202012.pdf",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "FAM07_P1",
@@ -1112,8 +1112,8 @@
       "por_que_aqui": "el juez de familia decide la filiación si no hay reconocimiento voluntario",
       "para_que": "que un juez declare la paternidad con prueba de ADN",
       "norma": "Ley 1564 de 2012 art. 22 num. 2",
-      "norma_fuente": "SIDN N5838 (no confirmado en la taxonomía)",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202012/Ley%201564%20de%202012.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "depende"
      }
@@ -1149,8 +1149,8 @@
       "por_que_aqui": "el juez de familia decide la impugnación de la paternidad o maternidad",
       "para_que": "que un juez revise la paternidad registrada",
       "norma": "Ley 1564 de 2012 art. 22 num. 2",
-      "norma_fuente": "SIDN N5838 (no confirmado en la taxonomía)",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202012/Ley%201564%20de%202012.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "si"
      }
@@ -1565,8 +1565,8 @@
       "por_que_aqui": "la ley permite firmar acuerdos de apoyo ante un conciliador de un centro de conciliación",
       "para_que": "dejar definido quién apoya y en qué actos",
       "norma": "Ley 1996 de 2019 art. 17",
-      "norma_fuente": "SIDN N39898 (artículo no leído)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=99712",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      }
@@ -1600,9 +1600,9 @@
       "que_haces": "Pide la adjudicación judicial de apoyos",
       "por_que_aqui": "si no hay acuerdo posible, el juez de familia puede fijar los apoyos",
       "para_que": "que un juez defina quién apoya a la persona",
-      "norma": "Ley 1996 de 2019 (adjudicación judicial de apoyos)",
-      "norma_fuente": "SIDN N39898 (artículo no leído)",
-      "norma_verificada": false,
+      "norma": "Ley 1996 de 2019 art. 32 y siguientes",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=99712",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "depende"
      }
@@ -2434,9 +2434,9 @@
       "que_haces": "Pide la declaración de pertenencia",
       "por_que_aqui": "fuera de zonas focalizadas existe la pertenencia ante el juez",
       "para_que": "que un juez declare tu propiedad sobre el predio",
-      "norma": "Ley 1564 de 2012 (declaración de pertenencia)",
-      "norma_fuente": "SIDN N5838 (artículo no leído)",
-      "norma_verificada": false,
+      "norma": "Ley 1564 de 2012 art. 375",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202012/Ley%201564%20de%202012.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "depende"
      },
@@ -2734,9 +2734,9 @@
       "que_haces": "Pide acompañamiento para la queja",
       "por_que_aqui": "la Defensoría del Pueblo orienta y acompaña a personas privadas de la libertad",
       "para_que": "que se revise la situación y se haga seguimiento",
-      "norma": "Ley 65 de 1993",
-      "norma_fuente": "SIDN N954 (texto original; reformas de la Ley 1709 de 2014 no leídas)",
-      "norma_verificada": false,
+      "norma": "Ley 65 de 1993 (mod. Ley 1709 de 2014)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9210",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -2748,9 +2748,9 @@
       "que_haces": "Pide acompañamiento para la queja",
       "por_que_aqui": "la personería orienta y vigila el respeto de los derechos en su municipio",
       "para_que": "que se revise la situación y se haga seguimiento",
-      "norma": "Ley 65 de 1993",
-      "norma_fuente": "SIDN N954 (texto original; reformas de la Ley 1709 de 2014 no leídas)",
-      "norma_verificada": false,
+      "norma": "Ley 65 de 1993 (mod. Ley 1709 de 2014)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9210",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -2812,9 +2812,9 @@
       "que_haces": "Pide apoyo para preparar la solicitud",
       "por_que_aqui": "la Defensoría del Pueblo orienta y acompaña a personas privadas de la libertad",
       "para_que": "contar con apoyo gratis para la solicitud",
-      "norma": "Ley 65 de 1993",
-      "norma_fuente": "SIDN N954 (texto original; reformas de la Ley 1709 de 2014 no leídas)",
-      "norma_verificada": false,
+      "norma": "Ley 65 de 1993 (mod. Ley 1709 de 2014)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9210",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -3544,8 +3544,8 @@
       "por_que_aqui": "la ARL atiende y paga las prestaciones por accidente o enfermedad laboral",
       "para_que": "solicitar atención, incapacidades o la calificación del origen",
       "norma": "Ley 1562 de 2012; Decreto 1072 de 2015",
-      "norma_fuente": "taxonomia_submaterias.csv LAB04 norma_base",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48365 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=72173",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -4186,9 +4186,9 @@
    "titulo": "Lo que cuentas se relaciona con la afiliación a salud o la clasificación del Sisbén.",
    "texto": "La ley prevé que todos los residentes estén afiliados al sistema de salud. La afiliación de quien no tiene EPS la gestiona la secretaría de salud, y la revisión de la encuesta del Sisbén se pide a la oficina del Sisbén.",
    "lo_que_puedes_solicitar": "solicitar tu afiliación a una EPS o la revisión de tu encuesta Sisbén",
-   "norma": "Ley 100 de 1993; Ley 1438 de 2011; Ley 1755 de 2015 art. 14",
-   "norma_fuente": "Función Pública 41355; Función Pública 41249",
-   "norma_verificada": false
+   "norma": "Ley 100 de 1993; Ley 1438 de 2011; CPACA art. 14 (sustituido por Ley 1755 de 2015)",
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41355 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "SSO02_P1",
@@ -4228,8 +4228,8 @@
       "por_que_aqui": "la secretaría de salud gestiona la afiliación de quien no tiene EPS",
       "para_que": "quedar afiliado y recibir atención",
       "norma": "Ley 100 de 1993; Ley 1438 de 2011",
-      "norma_fuente": "Función Pública 41355",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41355",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -4543,8 +4543,8 @@
       "por_que_aqui": "los fondos privados de pensiones son vigilados por la Superintendencia Financiera",
       "para_que": "que se revise la atención del fondo",
       "norma": "Ley 100 de 1993",
-      "norma_fuente": "taxonomia_submaterias.csv SSO03 nota",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -5126,7 +5126,7 @@
       "por_que_aqui": "en lo civil necesitas abogado salvo en mínima cuantía",
       "para_que": "saber cómo reclamar y quién te representa",
       "norma": "Decreto 196 de 1971 art. 28 num. 2",
-      "norma_fuente": "taxonomia_submaterias.csv SSO06 req_abogado",
+      "norma_fuente": "Función Pública 92330",
       "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
@@ -5777,9 +5777,9 @@
       "que_haces": "Pon una queja si te niegan la conexión",
       "por_que_aqui": "la Superservicios vigila a las empresas de servicios públicos",
       "para_que": "que se revise la negativa de la empresa",
-      "norma": "Ley 142 de 1994 art. 101 y siguientes",
-      "norma_fuente": "taxonomia_submaterias.csv SPD03 (art. 101 no confirmado)",
-      "norma_verificada": false,
+      "norma": "Ley 142 de 1994 arts. 79 y 101 y siguientes",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=2752",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -6565,9 +6565,9 @@
       "que_haces": "Pide ayuda gratis para preparar la demanda",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "presentar la demanda completa y con sus anexos",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -6616,9 +6616,9 @@
       "que_haces": "Pide ayuda gratis para preparar el cobro",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "presentar el cobro completo y con sus anexos",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -6829,9 +6829,9 @@
       "que_haces": "Pide ayuda gratis para preparar el cobro",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "presentar el cobro completo y con sus anexos",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -6879,9 +6879,9 @@
       "que_haces": "Pide ayuda gratis para la demanda monitoria",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "presentar el monitorio completo",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -7070,9 +7070,9 @@
       "que_haces": "Pide asesoría sobre el régimen que te aplica",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "saber si puedes usar la insolvencia de pequeño comerciante",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -7558,9 +7558,9 @@
       "que_haces": "Pide asesoría gratuita con tu caso",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "revisar si cumples el tiempo de posesión y reunir pruebas",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -7568,9 +7568,9 @@
       "orden": 2,
       "puerta": "JCM",
       "alternativa": false,
-      "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
+      "nombre_ciudadano": "Alcaldía o entidad de vivienda del municipio",
       "que_haces": "Presenta la demanda de pertenencia",
-      "por_que_aqui": "la ley asigna al juez del lugar del inmueble la pertenencia, sin conciliar antes",
+      "por_que_aqui": "algunas alcaldías o entidades de vivienda titulan bienes fiscales a sus ocupantes",
       "para_que": "que el juez declare que eres dueño",
       "norma": "Ley 1564 de 2012 art. 375; Ley 2220 de 2022 art. 68",
       "norma_fuente": "SIDN N5838; SIDN N53253",
@@ -7582,13 +7582,13 @@
       "orden": 2,
       "puerta": "ALC",
       "alternativa": true,
-      "nombre_ciudadano": "Alcaldía (secretaría que corresponda)",
+      "nombre_ciudadano": "Alcaldía o entidad de vivienda del municipio",
       "que_haces": "Pregunta si el predio es fiscal titulable",
-      "por_que_aqui": "algunas alcaldías titulan bienes fiscales a sus ocupantes por un trámite propio",
+      "por_que_aqui": "algunas alcaldías o entidades de vivienda titulan bienes fiscales a sus ocupantes",
       "para_que": "saber si puedes obtener el título por vía administrativa",
       "norma": "Trámite SUIT T22988",
-      "norma_fuente": "gov.co T22988 (norma sin leer)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.gov.co/ficha-tramites-y-servicios/T22988",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -7624,9 +7624,9 @@
       "que_haces": "Pide asesoría gratuita con tu caso",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "revisar si conviene dividir de común acuerdo o por proceso",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -7688,9 +7688,9 @@
       "que_haces": "Pide asesoría gratuita con tu caso",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "definir qué reclamo procede y preparar la conciliación",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -7787,8 +7787,8 @@
    "texto": "La ley prevé que el comité de convivencia ayude de forma voluntaria y que el juez civil municipal resuelva los conflictos del conjunto; antes de demandar o impugnar actas se exige intentar conciliar.",
    "lo_que_puedes_solicitar": "solicitar un acuerdo, o que el juez revise una decisión del conjunto.",
    "norma": "Ley 675 de 2001 art. 58; Ley 1564 de 2012 art. 17 num. 4; Ley 2220 de 2022 art. 68",
-   "norma_fuente": "SIDN N2546; SIDN N5838; SIDN N53253",
-   "norma_verificada": false
+   "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf ; https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202012/Ley%201564%20de%202012.pdf ; https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202022/Ley%202220%20de%202022.pdf",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "CIV07_P1",
@@ -7828,8 +7828,8 @@
       "por_que_aqui": "la ley prevé un comité de convivencia en el conjunto para buscar arreglos, de forma voluntaria",
       "para_que": "buscar un arreglo dentro del conjunto",
       "norma": "Ley 675 de 2001 art. 58",
-      "norma_fuente": "SIDN N2546 (artículo sin confirmar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -8058,9 +8058,9 @@
       "que_haces": "Lleva la demanda y el auto al consultorio",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "preparar la contestación dentro del plazo",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -8073,8 +8073,8 @@
       "por_que_aqui": "reúne en un solo sitio servicios gratuitos de orientación jurídica",
       "para_que": "saber a dónde ir y cuánto plazo tienes",
       "norma": "Ley 1564 de 2012 art. 369",
-      "norma_fuente": "SIDN N5838 (función de la casa de justicia sin norma leída)",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202012/Ley%201564%20de%202012.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -8123,9 +8123,9 @@
       "que_haces": "Lleva la demanda y el auto al consultorio",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "preparar la contestación y la consignación",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -8341,9 +8341,9 @@
       "que_haces": "Pide ayuda gratis para la demanda",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "presentar la demanda con el reclamo y los anexos",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -8745,9 +8745,9 @@
       "que_haces": "Pide orientación gratuita si te pierdes",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "revisar fechas, radicados y recursos",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -9354,9 +9354,9 @@
       "que_haces": "Pide asesoría gratis para el cobro",
       "por_que_aqui": "los consultorios jurídicos de universidades asesoran gratis a quien no puede pagar abogado",
       "para_que": "revisar el título y los plazos antes de demandar",
-      "norma": "Decreto 196 de 1971 art. 30",
-      "norma_fuente": "Función Pública 92330 (artículo sin leer)",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -9706,8 +9706,8 @@
       "por_que_aqui": "la Policía recibe denuncias y las envía a la Fiscalía",
       "para_que": "dejar constancia rápida de los hechos",
       "norma": "Ley 906 de 2004 art. 69",
-      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -9773,8 +9773,8 @@
       "por_que_aqui": "la Policía recibe denuncias y las envía a la Fiscalía",
       "para_que": "dejar constancia rápida de los hechos",
       "norma": "Ley 906 de 2004 art. 69",
-      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -9904,8 +9904,8 @@
       "por_que_aqui": "la Policía recibe denuncias y las envía a la Fiscalía",
       "para_que": "dejar constancia rápida de los hechos",
       "norma": "Ley 906 de 2004 art. 69",
-      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -10106,8 +10106,8 @@
       "por_que_aqui": "la ley prevé medidas de protección para mujeres en violencia",
       "para_que": "pedir protección frente a la persona agresora",
       "norma": "Ley 1257 de 2008",
-      "norma_fuente": "taxonomía PEN03 norma_base",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34054",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -10158,8 +10158,8 @@
       "por_que_aqui": "la ley le asigna restablecer los derechos de niñas y niños",
       "para_que": "medidas de protección para la niña o niño",
       "norma": "Ley 1098 de 2006",
-      "norma_fuente": "taxonomía PEN03 norma_base",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -10186,8 +10186,8 @@
       "por_que_aqui": "atiende a niñas y niños en riesgo dentro de la familia",
       "para_que": "pedir protección",
       "norma": "Ley 1098 de 2006",
-      "norma_fuente": "taxonomía PEN03 otras_puertas",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -10396,8 +10396,8 @@
       "por_que_aqui": "los consultorios jurídicos orientan gratis",
       "para_que": "redactar la solicitud y la tutela",
       "norma": "Decreto 2591 de 1991 art. 42 num. 7",
-      "norma_fuente": "Función Pública 5304",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -10524,8 +10524,8 @@
       "por_que_aqui": "la Policía recibe denuncias de casos informáticos en línea",
       "para_que": "dejar constancia y recibir orientación",
       "norma": "Ley 906 de 2004 art. 69",
-      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -10683,8 +10683,8 @@
       "por_que_aqui": "la personería orienta y ayuda a pedir defensor público",
       "para_que": "conseguir defensor y orientación",
       "norma": "Ley 941 de 2005",
-      "norma_fuente": "taxonomía PEN06 req_requisito_previo",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=15617",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "si"
      },
@@ -10697,8 +10697,8 @@
       "por_que_aqui": "sus estudiantes pueden actuar ante jueces municipales dentro del sistema",
       "para_que": "recibir defensa gratuita en casos municipales",
       "norma": "Ley 941 de 2005",
-      "norma_fuente": "taxonomía PEN06 req_abogado",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=15617",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "si"
      }
@@ -11008,8 +11008,8 @@
       "por_que_aqui": "el conciliador en equidad ayuda a resolver conflictos vecinales",
       "para_que": "llegar a un acuerdo con el vecino",
       "norma": "Ley 2220 de 2022",
-      "norma_fuente": "SIDN N53253",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53253",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -11060,9 +11060,9 @@
       "que_haces": "Puedes llevar el caso al comité de convivencia",
       "por_que_aqui": "en edificios y conjuntos el comité ayuda a resolver conflictos entre vecinos",
       "para_que": "buscar un arreglo dentro del conjunto",
-      "norma": "Ley 1801 de 2016 arts. 33 y 116 a 124",
-      "norma_fuente": "SIDN N7211",
-      "norma_verificada": false,
+      "norma": "Ley 1801 de 2016 arts. 33 y 116 a 124; Ley 675 de 2001 art. 58",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202016/Ley%201801%20de%202016.pdf ; https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -11218,8 +11218,8 @@
       "por_que_aqui": "el conciliador en equidad ayuda en conflictos de linderos y paso",
       "para_que": "acordar con el vecino sin trámite largo",
       "norma": "Ley 2220 de 2022",
-      "norma_fuente": "SIDN N53253",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53253",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -11271,8 +11271,8 @@
       "por_que_aqui": "la ley lo reconoce como conciliador gratuito",
       "para_que": "intentar un acuerdo sin costo",
       "norma": "Ley 2220 de 2022",
-      "norma_fuente": "SIDN N53253",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53253",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -11299,8 +11299,8 @@
       "por_que_aqui": "los consultorios jurídicos asesoran gratis a quien no puede pagar",
       "para_que": "preparar la demanda con apoyo",
       "norma": "Ley 1801 de 2016 art. 80",
-      "norma_fuente": "SIDN N7211",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202016/Ley%201801%20de%202016.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "si"
      }
@@ -11421,8 +11421,8 @@
       "por_que_aqui": "la personería ayuda a ejercer el derecho de petición",
       "para_que": "que la entidad responda",
       "norma": "Ley 1755 de 2015 (CPACA art. 23)",
-      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -11548,8 +11548,8 @@
       "por_que_aqui": "la alcaldía vigila las licencias de construcción",
       "para_que": "que verifique si la obra tiene licencia",
       "norma": "Ley 1801 de 2016 art. 135",
-      "norma_fuente": "SIDN N7211",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202016/Ley%201801%20de%202016.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -11611,8 +11611,8 @@
       "por_que_aqui": "la ley le asigna decidir sobre la indemnización de daños",
       "para_que": "que se ordene pagar los daños",
       "norma": "Ley 1801 de 2016 art. 135",
-      "norma_fuente": "SIDN N7211",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202016/Ley%201801%20de%202016.pdf",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -11723,8 +11723,8 @@
       "por_que_aqui": "la ley le asigna conocer comportamientos con animales y mascotas",
       "para_que": "que se ordene corregir la tenencia",
       "norma": "Ley 1801 de 2016 arts. 116 a 134",
-      "norma_fuente": "SIDN N7211",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202016/Ley%201801%20de%202016.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -11913,8 +11913,8 @@
       "por_que_aqui": "la ley le asigna conocer comportamientos contrarios a la convivencia",
       "para_que": "que se impongan medidas correctivas",
       "norma": "Ley 1801 de 2016 arts. 27 y 223",
-      "norma_fuente": "SIDN N7211",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202016/Ley%201801%20de%202016.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -11927,8 +11927,8 @@
       "por_que_aqui": "el conciliador en equidad ayuda en conflictos del barrio",
       "para_que": "llegar a acuerdos de convivencia",
       "norma": "Ley 2220 de 2022",
-      "norma_fuente": "SIDN N53253",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53253",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -12090,8 +12090,8 @@
       "por_que_aqui": "la personería ayuda gratis a ejercer el derecho de petición",
       "para_que": "que la entidad responda",
       "norma": "Ley 1755 de 2015 (CPACA art. 23)",
-      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -12167,9 +12167,9 @@
       "que_haces": "Pide orientación gratuita",
       "por_que_aqui": "la personería orienta gratis frente a decisiones de entidades",
       "para_que": "saber si conviene seguir al juez",
-      "norma": "CPACA art. 161",
-      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
-      "norma_verificada": false,
+      "norma": "Ley 1437 de 2011 (CPACA) art. 161",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -12414,8 +12414,8 @@
       "por_que_aqui": "la personería orienta gratis frente a cobros de entidades",
       "para_que": "saber qué es el cobro y cómo responder",
       "norma": "Ley 1755 de 2015 (CPACA art. 23)",
-      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -12427,9 +12427,9 @@
       "que_haces": "También puedes ir a un consultorio jurídico",
       "por_que_aqui": "los consultorios jurídicos asesoran gratis",
       "para_que": "revisar el cobro contigo",
-      "norma": "Decreto 196 de 1971 art. 35",
-      "norma_fuente": "Función Pública 92330",
-      "norma_verificada": false,
+      "norma": "Ley 2113 de 2021",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=39663",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -12494,8 +12494,8 @@
    "texto": "La ley permite corregir el registro civil. Los errores de escritura se corrigen ante la registraduría o notaría donde está el registro; otros, por escritura pública. Si el cambio altera el estado civil, se necesita escritura o decisión de un juez.",
    "lo_que_puedes_solicitar": "Pedir la corrección del registro civil.",
    "norma": "Decreto 1260 de 1970 arts. 89, 90, 91 y 95 (mod. Decreto 999 de 1988)",
-   "norma_fuente": "Función Pública 8256",
-   "norma_verificada": false
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8256",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "ADM03_P1",
@@ -12535,8 +12535,8 @@
       "por_que_aqui": "la ley le asigna corregir errores de escritura en el registro que lleva",
       "para_que": "que corrijan el registro",
       "norma": "Decreto 1260 de 1970 art. 91 (mod. Decreto 999 de 1988)",
-      "norma_fuente": "Función Pública 8256",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8256",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -12549,8 +12549,8 @@
       "por_que_aqui": "la ley le asigna corregir los registros que lleva",
       "para_que": "que corrijan el registro",
       "norma": "Decreto 1260 de 1970 art. 91 (mod. Decreto 999 de 1988)",
-      "norma_fuente": "Función Pública 8256",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8256",
+      "norma_verificada": true,
       "costo": "tarifa",
       "abogado": "no"
      }
@@ -12585,8 +12585,8 @@
       "por_que_aqui": "la ley permite corregir por escritura pública otros errores",
       "para_que": "corregir el registro sin juicio cuando la ley lo permite",
       "norma": "Decreto 1260 de 1970 arts. 91 y 95",
-      "norma_fuente": "Función Pública 8256",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8256",
+      "norma_verificada": true,
       "costo": "tarifa",
       "abogado": "no"
      },
@@ -12595,12 +12595,12 @@
       "puerta": "JCM",
       "alternativa": false,
       "nombre_ciudadano": "Juzgado civil o promiscuo municipal",
-      "que_haces": "Si altera el estado civil, va ante el juez",
-      "por_que_aqui": "la ley reserva al juez los cambios que alteran el estado civil",
+      "que_haces": "Si cambia el estado civil, escritura o juez",
+      "por_que_aqui": "la ley exige escritura pública o decisión del juez para los cambios que alteran el estado civil",
       "para_que": "que el juez ordene la corrección",
       "norma": "Decreto 1260 de 1970 art. 95",
-      "norma_fuente": "Función Pública 8256",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8256",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -12724,8 +12724,8 @@
       "por_que_aqui": "la Defensoría del Pueblo orienta a personas migrantes",
       "para_que": "recibir acompañamiento en el trámite",
       "norma": "Decreto 216 de 2021",
-      "norma_fuente": "taxonomía ADM04 otras_puertas",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=159606",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -12738,8 +12738,8 @@
       "por_que_aqui": "la personería ayuda a ejercer el derecho de petición",
       "para_que": "que Migración responda tu solicitud",
       "norma": "Ley 1755 de 2015 (CPACA arts. 13, 14 y 23)",
-      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -12772,8 +12772,8 @@
       "por_que_aqui": "la registraduría inscribe los nacimientos ocurridos en Colombia",
       "para_que": "que el niño o niña tenga registro civil",
       "norma": "Decreto 1260 de 1970",
-      "norma_fuente": "taxonomía ADM04 otras_puertas",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=8256",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -12786,8 +12786,8 @@
       "por_que_aqui": "la Defensoría del Pueblo orienta a familias migrantes",
       "para_que": "recibir acompañamiento en el trámite",
       "norma": "Decreto 216 de 2021",
-      "norma_fuente": "taxonomía ADM04 otras_puertas",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=159606",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -12975,8 +12975,8 @@
       "por_que_aqui": "la Fiscalía evalúa si los hechos tienen relevancia penal",
       "para_que": "que se investiguen los hechos por la vía penal",
       "norma": "Ley 906 de 2004 art. 69",
-      "norma_fuente": "Función Pública 14787 (Ley 906 de 2004); SIDN N8409 (Ley 1826 de 2017)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -13208,8 +13208,8 @@
       "por_que_aqui": "la ley permite tutela cuando no responden o se afecta el mínimo vital",
       "para_que": "que el juez ordene responder o proteger tu derecho",
       "norma": "Decreto 2591 de 1991 arts. 6, 8 y 14",
-      "norma_fuente": "Función Pública 5304",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -13222,8 +13222,8 @@
       "por_que_aqui": "la personería ayuda gratis a ejercer derechos",
       "para_que": "redactar la tutela",
       "norma": "Ley 1755 de 2015 (CPACA art. 23)",
-      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -13273,8 +13273,8 @@
       "por_que_aqui": "la ley permite tutela transitoria ante riesgo para lo mínimo para vivir",
       "para_que": "que el juez proteja tu derecho",
       "norma": "Decreto 2591 de 1991 arts. 6, 8 y 14",
-      "norma_fuente": "Función Pública 5304",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -13287,8 +13287,8 @@
       "por_que_aqui": "la personería ayuda gratis a ejercer derechos",
       "para_que": "redactar el recurso o la tutela",
       "norma": "Ley 1755 de 2015 (CPACA art. 23)",
-      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -13432,8 +13432,8 @@
       "por_que_aqui": "la ley permite tutela para proteger derechos de niñas y niños",
       "para_que": "que el juez ordene proteger al menor",
       "norma": "Decreto 2591 de 1991 arts. 8, 10 y 14",
-      "norma_fuente": "Función Pública 5304",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -13446,8 +13446,8 @@
       "por_que_aqui": "la personería ayuda gratis a ejercer derechos",
       "para_que": "redactar la tutela",
       "norma": "Ley 1755 de 2015 (CPACA art. 23)",
-      "norma_fuente": "Función Pública 41249 (CPACA con Ley 1755 de 2015)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -14244,7 +14244,7 @@
      ],
      "ten_en_cuenta": [
       "Divorcio: en cualquier tiempo, sin caducidad. Reparaciones económicas: 2 años desde que supiste de los hechos (causales 1 y 7) o desde que ocurrieron (causales 2, 3, 4 y 5). Conciliación: debe hacerse en 3 meses (prorrogables 3 más); si no se hace, vas al juez solo con la solicitud.",
-      "La Ley 2220 art. 69 num. 8 exige conciliar en todos los asuntos de familia que la ley no exceptúe, y el divorcio no está exceptuado; además alimentos y custodia lo exigen expresamente (nums. 1 y 2). No se concilia si hubo violencia (FX05), si juras no conocer el domicilio (FX13) o si pides medidas cautelares (art. 67 pars. 2 y 3). Sharon confirma.",
+      "Antes de demandar el divorcio, la ley prevé intentar la conciliación (Ley 2220 de 2022 art. 69). No se exige si hubo violencia, si no conoces el domicilio del otro cónyuge o si pides medidas cautelares (art. 67).",
       "La notaría no puede divorciar sin el acuerdo de los dos. La comisaría de familia no tramita divorcios."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -14352,7 +14352,7 @@
      ],
      "ten_en_cuenta": [
       "Divorcio: en cualquier tiempo, sin caducidad. Reparaciones económicas: 2 años desde que supiste de los hechos (causales 1 y 7) o desde que ocurrieron (causales 2, 3, 4 y 5). Conciliación: debe hacerse en 3 meses (prorrogables 3 más); si no se hace, vas al juez solo con la solicitud.",
-      "La Ley 2220 art. 69 num. 8 exige conciliar en todos los asuntos de familia que la ley no exceptúe, y el divorcio no está exceptuado; además alimentos y custodia lo exigen expresamente (nums. 1 y 2). No se concilia si hubo violencia (FX05), si juras no conocer el domicilio (FX13) o si pides medidas cautelares (art. 67 pars. 2 y 3). Sharon confirma.",
+      "Antes de demandar el divorcio, la ley prevé intentar la conciliación (Ley 2220 de 2022 art. 69). No se exige si hubo violencia, si no conoces el domicilio del otro cónyuge o si pides medidas cautelares (art. 67).",
       "La notaría no puede divorciar sin el acuerdo de los dos. La comisaría de familia no tramita divorcios."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -14483,9 +14483,9 @@
       "que_haces": "Presenta la denuncia, si lo decides",
       "por_que_aqui": "la ley le asigna investigar la violencia intrafamiliar; la comisaría también le remite el caso",
       "para_que": "solicitar que se investigue lo que pasó",
-      "norma": "Código Penal art. 229",
-      "norma_fuente": "taxonomía FAM, matriz materias-entidades (Fiscalía): verificar",
-      "norma_verificada": false,
+      "norma": "Ley 599 de 2000 (Código Penal) art. 229",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6388",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -14590,9 +14590,9 @@
       "que_haces": "Pide atención para el niño o la niña",
       "por_que_aqui": "la ley asigna al defensor de familia restablecer derechos de niños y conciliar asuntos de familia",
       "para_que": "solicitar protección o una conciliación de familia",
-      "norma": "CC art. 156 inc. 3 (Ley 2442 de 2024 art. 3: reparación integral por causal 3)",
-      "norma_fuente": "Croma funcion_publica_norm 257036 https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=257036 y sidn_norms_search N71563 (Ley 2442 de 2024, leída completa); Croma sidn_norms_search N52196 (Ley 2126 de 2021, art. 5 leído); Croma funcion_publica_norm 5387 y sidn N1569 (Ley 294 de 1996) y ",
-      "norma_verificada": false,
+      "norma": "Ley 1098 de 2006 art. 82",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=22106 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=257036",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -14605,9 +14605,9 @@
       "que_haces": "Presenta la denuncia, si lo decides",
       "por_que_aqui": "la ley le asigna investigar la violencia intrafamiliar; la comisaría también le remite el caso",
       "para_que": "solicitar que se investigue lo que pasó",
-      "norma": "Código Penal art. 229",
-      "norma_fuente": "taxonomía FAM, matriz materias-entidades (Fiscalía): verificar",
-      "norma_verificada": false,
+      "norma": "Ley 599 de 2000 (Código Penal) art. 229",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6388",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -14656,9 +14656,9 @@
       "que_haces": "Presenta la denuncia, si lo decides",
       "por_que_aqui": "la ley le asigna investigar la violencia intrafamiliar; la comisaría también le remite el caso",
       "para_que": "solicitar que se investigue lo que pasó",
-      "norma": "Código Penal art. 229",
-      "norma_fuente": "taxonomía FAM, matriz materias-entidades (Fiscalía): verificar",
-      "norma_verificada": false,
+      "norma": "Ley 599 de 2000 (Código Penal) art. 229",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6388",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -15025,9 +15025,9 @@
       "que_haces": "Firmen el acuerdo de separación de cuerpos",
       "por_que_aqui": "la ley permite formalizar el acuerdo por escritura pública o en acta de conciliación",
       "para_que": "solicitar que conste si es temporal o indefinida y qué pasa con los bienes",
-      "norma": "Ley 2220 de 2022 art. 12; competencia notarial (LegalApp ruta 67)",
-      "norma_fuente": "Croma sidn N53253; competencia notarial en separación de cuerpos: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 2220 de 2022 art. 12",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202022/Ley%202220%20de%202022.pdf",
+      "norma_verificada": true,
       "costo": "tarifa",
       "abogado": "depende"
      },
@@ -15039,9 +15039,9 @@
       "que_haces": "Firmen el acuerdo de separación de cuerpos",
       "por_que_aqui": "la ley permite formalizar el acuerdo por escritura pública o en acta de conciliación",
       "para_que": "solicitar que conste si es temporal o indefinida y qué pasa con los bienes",
-      "norma": "Ley 2220 de 2022 art. 12; competencia notarial (LegalApp ruta 67)",
-      "norma_fuente": "Croma sidn N53253; competencia notarial en separación de cuerpos: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 2220 de 2022 art. 12",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202022/Ley%202220%20de%202022.pdf",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -15053,9 +15053,9 @@
       "que_haces": "Firmen el acuerdo de separación de cuerpos",
       "por_que_aqui": "la ley permite formalizar el acuerdo por escritura pública o en acta de conciliación",
       "para_que": "solicitar que conste si es temporal o indefinida y qué pasa con los bienes",
-      "norma": "Ley 2220 de 2022 art. 12; competencia notarial (LegalApp ruta 67)",
-      "norma_fuente": "Croma sidn N53253; competencia notarial en separación de cuerpos: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 2220 de 2022 art. 12",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202022/Ley%202220%20de%202022.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -15119,9 +15119,9 @@
       "que_haces": "Firmen el acuerdo de separación de cuerpos",
       "por_que_aqui": "la ley permite formalizar el acuerdo por escritura pública o en acta de conciliación",
       "para_que": "solicitar que conste si es temporal o indefinida y qué pasa con los bienes",
-      "norma": "Ley 2220 de 2022 art. 12; competencia notarial (LegalApp ruta 67)",
-      "norma_fuente": "Croma sidn N53253; competencia notarial en separación de cuerpos: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 2220 de 2022 art. 12",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202022/Ley%202220%20de%202022.pdf",
+      "norma_verificada": true,
       "costo": "tarifa",
       "abogado": "depende"
      },
@@ -15133,9 +15133,9 @@
       "que_haces": "Firmen el acuerdo de separación de cuerpos",
       "por_que_aqui": "la ley permite formalizar el acuerdo por escritura pública o en acta de conciliación",
       "para_que": "solicitar que conste si es temporal o indefinida y qué pasa con los bienes",
-      "norma": "Ley 2220 de 2022 art. 12; competencia notarial (LegalApp ruta 67)",
-      "norma_fuente": "Croma sidn N53253; competencia notarial en separación de cuerpos: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 2220 de 2022 art. 12",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202022/Ley%202220%20de%202022.pdf",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -15147,9 +15147,9 @@
       "que_haces": "Firmen el acuerdo de separación de cuerpos",
       "por_que_aqui": "la ley permite formalizar el acuerdo por escritura pública o en acta de conciliación",
       "para_que": "solicitar que conste si es temporal o indefinida y qué pasa con los bienes",
-      "norma": "Ley 2220 de 2022 art. 12; competencia notarial (LegalApp ruta 67)",
-      "norma_fuente": "Croma sidn N53253; competencia notarial en separación de cuerpos: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 2220 de 2022 art. 12",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202022/Ley%202220%20de%202022.pdf",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -15784,7 +15784,7 @@
      ],
      "ten_en_cuenta": [
       "Si la pides dentro de los 30 días siguientes a la sentencia, se notifica por estado (más rápido); después, la notificación es personal. Si en 2 meses desde la sentencia nadie pide la liquidación, se levantan los embargos y secuestros.",
-      "Es la continuación del proceso ya decidido ante el mismo juez (CGP art. 523). Sharon confirma que no se exige conciliar de nuevo.",
+      "Se pide ante el mismo juez que ya decidió el proceso (CGP art. 523), sin volver a conciliar.",
       "Una notaría (sin acuerdo) o un juez distinto al que decretó el divorcio."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -15929,7 +15929,7 @@
      "lleva": [],
      "ten_en_cuenta": [
       "Sin plazo. La afectación se acaba sola con la muerte de uno de los cónyuges.",
-      "La Ley 258 trae su propio paso previo: el notario cita al otro cónyuge y, si no hay acuerdo, se va al juez. Sharon confirma si además se exige conciliación por el art. 69 num. 8 de la Ley 2220.",
+      "Antes de ir al juez, la ley prevé que el notario cite al otro cónyuge (Ley 258 de 1996). Si no hay acuerdo, el caso sigue ante el juez de familia.",
       "La comisaría y el centro de conciliación no levantan la afectación; la Oficina de registro solo inscribe lo que decida la notaría o el juez."
      ],
      "si_no_te_resuelven": "La vivienda tiene patrimonio de familia inembargable con hijos menores, o hay hipoteca o embargo: consultorio jurídico."
@@ -15975,7 +15975,7 @@
      "lleva": [],
      "ten_en_cuenta": [
       "Sin plazo. La afectación se acaba sola con la muerte de uno de los cónyuges.",
-      "La Ley 258 trae su propio paso previo: el notario cita al otro cónyuge y, si no hay acuerdo, se va al juez. Sharon confirma si además se exige conciliación por el art. 69 num. 8 de la Ley 2220.",
+      "Antes de ir al juez, la ley prevé que el notario cite al otro cónyuge (Ley 258 de 1996). Si no hay acuerdo, el caso sigue ante el juez de familia.",
       "La comisaría y el centro de conciliación no levantan la afectación; la Oficina de registro solo inscribe lo que decida la notaría o el juez."
      ],
      "si_no_te_resuelven": "La vivienda tiene patrimonio de familia inembargable con hijos menores, o hay hipoteca o embargo: consultorio jurídico."
@@ -16021,7 +16021,7 @@
      "lleva": [],
      "ten_en_cuenta": [
       "Sin plazo. La afectación se acaba sola con la muerte de uno de los cónyuges.",
-      "La Ley 258 trae su propio paso previo: el notario cita al otro cónyuge y, si no hay acuerdo, se va al juez. Sharon confirma si además se exige conciliación por el art. 69 num. 8 de la Ley 2220.",
+      "Antes de ir al juez, la ley prevé que el notario cite al otro cónyuge (Ley 258 de 1996). Si no hay acuerdo, el caso sigue ante el juez de familia.",
       "La comisaría y el centro de conciliación no levantan la afectación; la Oficina de registro solo inscribe lo que decida la notaría o el juez."
      ],
      "si_no_te_resuelven": "La vivienda tiene patrimonio de familia inembargable con hijos menores, o hay hipoteca o embargo: consultorio jurídico."
@@ -16167,9 +16167,9 @@
       "que_haces": "Presenta una queja por un cobro de un banco",
       "por_que_aqui": "la ley le asigna atender quejas contra entidades financieras, después de reclamar a la entidad",
       "para_que": "solicitar la revisión de un cobro que no reconoces",
-      "norma": "Ley 1328 de 2009 art. 13",
-      "norma_fuente": "taxonomía CON, matriz materias-entidades (SFC): verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1328 de 2009 art. 5 lit. e)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=36841",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -16285,9 +16285,9 @@
       "que_haces": "Presenta una queja por un cobro de un banco",
       "por_que_aqui": "la ley le asigna atender quejas contra entidades financieras, después de reclamar a la entidad",
       "para_que": "solicitar la revisión de un cobro que no reconoces",
-      "norma": "Ley 1328 de 2009 art. 13",
-      "norma_fuente": "taxonomía CON, matriz materias-entidades (SFC): verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1328 de 2009 art. 5 lit. e)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=36841",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -16565,9 +16565,9 @@
       "que_haces": "Firma el poder para el abogado en el consulado",
       "por_que_aqui": "la ley exige presentar el poder en persona; desde afuera, ante el consulado o con apostilla",
       "para_que": "otorgar el poder para tramitar el divorcio en Colombia",
-      "norma": "Decreto 4436 de 2005 art. 2; funciones notariales de los cónsules",
-      "norma_fuente": "Croma sidn N1743; Función Pública 18346; funciones notariales consulares y apostilla: verificar",
-      "norma_verificada": false,
+      "norma": "Decreto 4436 de 2005 art. 2",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=18346",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -16631,9 +16631,9 @@
       "que_haces": "Firma el poder para el abogado en el consulado",
       "por_que_aqui": "la ley exige presentar el poder en persona; desde afuera, ante el consulado o con apostilla",
       "para_que": "otorgar el poder para tramitar el divorcio en Colombia",
-      "norma": "Decreto 4436 de 2005 art. 2; funciones notariales de los cónsules",
-      "norma_fuente": "Croma sidn N1743; Función Pública 18346; funciones notariales consulares y apostilla: verificar",
-      "norma_verificada": false,
+      "norma": "Decreto 4436 de 2005 art. 2",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=18346",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -17274,7 +17274,7 @@
      ],
      "ten_en_cuenta": [
       "Si se intenta la vía de la unión marital, aplica el año desde la separación (Ley 54 art. 8). Los de la vía civil los define el abogado.",
-      "Sea por la vía de familia (Ley 2220 art. 69 nums. 3 y 8) o por la civil, reclamar bienes a la expareja pasa por conciliación antes del juez. Sharon confirma la vía civil.",
+      "Antes de reclamar bienes a la expareja ante el juez, la ley prevé intentar la conciliación (Ley 2220 de 2022 art. 69).",
       "La notaría (sin acuerdo) y la comisaría."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -17916,7 +17916,7 @@
      ],
      "ten_en_cuenta": [
       "1 año desde la muerte para pedir la disolución y liquidación de la sociedad patrimonial (Ley 54 art. 8); la conciliación lo suspende una vez. La sucesión no tiene plazo para abrirse.",
-      "La Ley 2220 art. 69 num. 3 exige conciliar la declaración de la unión y la liquidación de la sociedad patrimonial, también frente a los herederos. Si hay herederos indeterminados o no se sabe dónde están, aplica la excepción del juramento (art. 67 par. 2). Sharon confirma.",
+      "Antes de pedir al juez que declare la unión o liquide los bienes, la ley prevé intentar la conciliación, también con los herederos (Ley 2220 de 2022 art. 69). Si no sabes quiénes son o dónde están, no se exige (art. 67).",
       "La notaría no puede declarar la unión si los herederos no están de acuerdo. La comisaría no decide sobre la casa."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -18009,7 +18009,7 @@
      ],
      "ten_en_cuenta": [
       "1 año desde la muerte para pedir la disolución y liquidación de la sociedad patrimonial (Ley 54 art. 8); la conciliación lo suspende una vez. La sucesión no tiene plazo para abrirse.",
-      "La Ley 2220 art. 69 num. 3 exige conciliar la declaración de la unión y la liquidación de la sociedad patrimonial, también frente a los herederos. Si hay herederos indeterminados o no se sabe dónde están, aplica la excepción del juramento (art. 67 par. 2). Sharon confirma.",
+      "Antes de pedir al juez que declare la unión o liquide los bienes, la ley prevé intentar la conciliación, también con los herederos (Ley 2220 de 2022 art. 69). Si no sabes quiénes son o dónde están, no se exige (art. 67).",
       "La notaría no puede declarar la unión si los herederos no están de acuerdo. La comisaría no decide sobre la casa."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -18514,8 +18514,8 @@
       "por_que_aqui": "la ley le asigna adjudicar apoyos cuando la persona no puede expresar su voluntad",
       "para_que": "solicitar la designación judicial de apoyos",
       "norma": "Ley 1996 de 2019 arts. 32 y 38",
-      "norma_fuente": "Croma sidn N39898 (arts. 32 y 38: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=99712",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "si"
      }
@@ -18577,9 +18577,9 @@
       "que_haces": "Pide asesoría y apoyo gratis",
       "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita",
       "para_que": "preparar la solicitud o la demanda con apoyo",
-      "norma": "Ley 1996 de 2019 arts. 6 (capacidad), 16 y 17 (acuerdos de apoyo ante notario o conciliador) y 32 y 38 (adjudicación judicial)",
-      "norma_fuente": "Croma sidn_norms_search N39898 (Ley 1996 de 2019, arts. 16, 17 y 20 leídos para FAM10); arts. 6, 32 y 38: verificar; Croma sidn_norm N53253 (Ley 2220 de 2022: arts. 7, 8, 12, 56, 60, 67, 69 y 70 leídos)",
-      "norma_verificada": false,
+      "norma": "Ley 1996 de 2019 arts. 6 (capacidad), 16 y 17 (acuerdos de apoyo ante notario o conciliador) y 32 y 38 (adjudicación judicial); Ley 2113 de 2021 (consultorios jurídicos)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=99712 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -18614,9 +18614,9 @@
       "que_haces": "Pide asesoría y apoyo gratis",
       "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita",
       "para_que": "preparar la solicitud o la demanda con apoyo",
-      "norma": "Ley 1996 de 2019 arts. 6 (capacidad), 16 y 17 (acuerdos de apoyo ante notario o conciliador) y 32 y 38 (adjudicación judicial)",
-      "norma_fuente": "Croma sidn_norms_search N39898 (Ley 1996 de 2019, arts. 16, 17 y 20 leídos para FAM10); arts. 6, 32 y 38: verificar; Croma sidn_norm N53253 (Ley 2220 de 2022: arts. 7, 8, 12, 56, 60, 67, 69 y 70 leídos)",
-      "norma_verificada": false,
+      "norma": "Ley 1996 de 2019 arts. 6 (capacidad), 16 y 17 (acuerdos de apoyo ante notario o conciliador) y 32 y 38 (adjudicación judicial); Ley 2113 de 2021 (consultorios jurídicos)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=99712 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -19191,9 +19191,9 @@
       "que_haces": "Pide asesoría y apoyo gratis",
       "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita",
       "para_que": "preparar la solicitud o la demanda con apoyo",
-      "norma": "CGP art. 17 num. 6 (civil municipal: asuntos de familia de única instancia) y art. 20 num. 6 (civil del circuito: asuntos de familia de primera instancia)",
-      "norma_fuente": "Croma sidn_norms_search N5838 (Ley 1564 de 2012, CGP: arts. 17, 20, 21, 22, 388, 523, 577 y 598 leídos); Croma sidn_norm N53253 (Ley 2220 de 2022: arts. 7, 8, 12, 56, 60, 67, 69 y 70 leídos); Croma sidn_norms_search N52196 (Ley 2126 de 2021, art. 5 leído)",
-      "norma_verificada": false,
+      "norma": "CGP art. 17 num. 6 (civil municipal: asuntos de familia de única instancia) y art. 20 num. 6 (civil del circuito: asuntos de familia de primera instancia); Ley 2113 de 2021 (consultorios jurídicos)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -19853,8 +19853,8 @@
       "por_que_aqui": "la ley prevé atención gratuita; dentro de 72 horas hay profilaxis y toma de muestras",
       "para_que": "solicitar atención en salud y toma de muestras",
       "norma": "Ley 1719 de 2014",
-      "norma_fuente": "Ley 1719 de 2014: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57716",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -19909,8 +19909,8 @@
       "por_que_aqui": "hace el examen pericial, una sola vez, por orden de la Fiscalía",
       "para_que": "contar con un examen sin repetirlo a la niña",
       "norma": "Ley 1719 de 2014",
-      "norma_fuente": "Ley 1719 de 2014: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57716",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -19987,8 +19987,8 @@
       "por_que_aqui": "la ley prevé atención gratuita; dentro de 72 horas hay profilaxis y toma de muestras",
       "para_que": "solicitar atención en salud y toma de muestras",
       "norma": "Ley 1719 de 2014",
-      "norma_fuente": "Ley 1719 de 2014: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57716",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -20001,8 +20001,8 @@
       "por_que_aqui": "hace el examen pericial, una sola vez, por orden de la Fiscalía",
       "para_que": "contar con un examen sin repetirlo a la niña",
       "norma": "Ley 1719 de 2014",
-      "norma_fuente": "Ley 1719 de 2014: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57716",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -20467,8 +20467,8 @@
       "por_que_aqui": "la ley prevé que la empresa active un procedimiento con medidas de protección",
       "para_que": "solicitar medidas como la separación de la persona señalada",
       "norma": "Ley 2365 de 2024",
-      "norma_fuente": "SIDN N71062 (artículos de procedimiento: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=244636",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -20481,8 +20481,8 @@
       "por_que_aqui": "vigila que el empleador cumpla y atiende quejas por represalias",
       "para_que": "solicitar que se verifique el cumplimiento de la empresa",
       "norma": "Ley 2365 de 2024",
-      "norma_fuente": "SIDN N71062 (artículos de procedimiento: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=244636",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -20561,8 +20561,8 @@
       "por_que_aqui": "la ley prevé que la empresa active un procedimiento con medidas de protección",
       "para_que": "solicitar medidas como la separación de la persona señalada",
       "norma": "Ley 2365 de 2024",
-      "norma_fuente": "SIDN N71062 (artículos de procedimiento: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=244636",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -20575,8 +20575,8 @@
       "por_que_aqui": "vigila que el empleador cumpla y atiende quejas por represalias",
       "para_que": "solicitar que se verifique el cumplimiento de la empresa",
       "norma": "Ley 2365 de 2024",
-      "norma_fuente": "SIDN N71062 (artículos de procedimiento: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=244636",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -21558,8 +21558,8 @@
    "texto": "La ley prevé que el empleador afilie a sus trabajadores y pague los aportes a salud y pensión. Se puede acudir a la inspección y a la UGPP a la vez; estos aportes no se concilian.",
    "lo_que_puedes_solicitar": "solicitar la afiliación, el pago de aportes y la corrección de tu historia laboral.",
    "norma": "Código Sustantivo del Trabajo art. 486; Ley 100 de 1993 arts. 22 y 24",
-   "norma_fuente": "Función Pública 199983; Ley 100: verificar",
-   "norma_verificada": false
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=199983 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "CP09_P1",
@@ -21613,8 +21613,8 @@
       "por_que_aqui": "la ley le asigna vigilar y cobrar los aportes a seguridad social",
       "para_que": "solicitar que se revise el pago de aportes",
       "norma": "Ley 1607 de 2012 art. 178",
-      "norma_fuente": "Ley 1607: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=51040 ; SIDN N6169",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -21627,8 +21627,8 @@
       "por_que_aqui": "administra tu historia laboral y puede cobrar al empleador",
       "para_que": "solicitar la corrección de semanas cotizadas",
       "norma": "Ley 100 de 1993 arts. 22 y 24",
-      "norma_fuente": "Ley 100: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -21655,8 +21655,8 @@
       "por_que_aqui": "vigila a los fondos privados; recibe quejas, pero no decide tu caso",
       "para_que": "solicitar que se revise la actuación del fondo",
       "norma": "Ley 100 de 1993",
-      "norma_fuente": "Ley 100: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -21707,8 +21707,8 @@
       "por_que_aqui": "la ley le asigna vigilar y cobrar los aportes a seguridad social",
       "para_que": "solicitar que se revise el pago de aportes",
       "norma": "Ley 1607 de 2012 art. 178",
-      "norma_fuente": "Ley 1607: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=51040 ; SIDN N6169",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -21721,8 +21721,8 @@
       "por_que_aqui": "administra tu historia laboral y puede cobrar al empleador",
       "para_que": "solicitar la corrección de semanas cotizadas",
       "norma": "Ley 100 de 1993 arts. 22 y 24",
-      "norma_fuente": "Ley 100: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -21919,8 +21919,8 @@
       "por_que_aqui": "vigila el cumplimiento de normas de seguridad y del reporte de accidentes",
       "para_que": "solicitar que se verifiquen las condiciones de seguridad",
       "norma": "Ley 1562 de 2012",
-      "norma_fuente": "Ley 1562: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48365",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -21958,8 +21958,8 @@
       "por_que_aqui": "vigila el cumplimiento de normas de seguridad y del reporte de accidentes",
       "para_que": "solicitar que se verifiquen las condiciones de seguridad",
       "norma": "Ley 1562 de 2012",
-      "norma_fuente": "Ley 1562: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48365",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -22101,8 +22101,8 @@
       "por_que_aqui": "es la entidad que autoriza los servicios y responde primero",
       "para_que": "solicitar la autorización del servicio",
       "norma": "Ley 1751 de 2015",
-      "norma_fuente": "Ley 1751: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=60733",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -22222,8 +22222,8 @@
       "por_que_aqui": "es la entidad que autoriza los servicios y responde primero",
       "para_que": "solicitar la autorización del servicio",
       "norma": "Ley 1751 de 2015",
-      "norma_fuente": "Ley 1751: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=60733",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -22451,8 +22451,8 @@
       "por_que_aqui": "los jueces pueden ordenar el pago que prevé la ley",
       "para_que": "solicitar una orden de pago",
       "norma": "Ley 100 de 1993",
-      "norma_fuente": "Ley 100: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      },
@@ -22465,8 +22465,8 @@
       "por_que_aqui": "los jueces pueden ordenar el pago que prevé la ley",
       "para_que": "solicitar una orden de pago",
       "norma": "Ley 100 de 1993",
-      "norma_fuente": "Ley 100: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -22544,8 +22544,8 @@
       "por_que_aqui": "los jueces pueden ordenar el pago que prevé la ley",
       "para_que": "solicitar una orden de pago",
       "norma": "Ley 100 de 1993",
-      "norma_fuente": "Ley 100: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      },
@@ -22558,8 +22558,8 @@
       "por_que_aqui": "los jueces pueden ordenar el pago que prevé la ley",
       "para_que": "solicitar una orden de pago",
       "norma": "Ley 100 de 1993",
-      "norma_fuente": "Ley 100: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5248",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -22636,8 +22636,8 @@
    "texto": "La ley prevé atención de urgencias sin cobro y que la ADRES cubra los gastos si no hay SOAT. Las lesiones en accidentes de tránsito requieren querella en 6 meses, con conciliación obligatoria.",
    "lo_que_puedes_solicitar": "solicitar atención, la cobertura de gastos médicos y la reparación de daños.",
    "norma": "Ley 906 de 2004 arts. 74 y 522; Decreto 663 de 1993",
-   "norma_fuente": "Ley 906: verificar; Decreto 663: verificar",
-   "norma_verificada": false
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1348",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "CP13_P1",
@@ -22691,8 +22691,8 @@
       "por_que_aqui": "la ley prevé atención de urgencias aunque no haya SOAT",
       "para_que": "solicitar atención sin cobro previo",
       "norma": "Decreto 663 de 1993",
-      "norma_fuente": "Decreto 663: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1348",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -22705,8 +22705,8 @@
       "por_que_aqui": "la ley prevé que pague el SOAT, o la ADRES si no hay SOAT",
       "para_que": "solicitar el pago de gastos médicos e indemnización",
       "norma": "Decreto 663 de 1993",
-      "norma_fuente": "Decreto 663: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1348",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -22719,8 +22719,8 @@
       "por_que_aqui": "la ley prevé que pague el SOAT, o la ADRES si no hay SOAT",
       "para_que": "solicitar el pago de gastos médicos e indemnización",
       "norma": "Decreto 663 de 1993",
-      "norma_fuente": "Decreto 663: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1348",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -22761,8 +22761,8 @@
       "por_que_aqui": "la ley le asigna investigar; antes cita a conciliación obligatoria",
       "para_que": "solicitar la conciliación o que siga la investigación",
       "norma": "Ley 906 de 2004 arts. 74 y 522",
-      "norma_fuente": "Ley 906: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -22828,8 +22828,8 @@
       "por_que_aqui": "la ley prevé que pague el SOAT, o la ADRES si no hay SOAT",
       "para_que": "solicitar el pago de gastos médicos e indemnización",
       "norma": "Decreto 663 de 1993",
-      "norma_fuente": "Decreto 663: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1348",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -22842,8 +22842,8 @@
       "por_que_aqui": "la ley prevé que pague el SOAT, o la ADRES si no hay SOAT",
       "para_que": "solicitar el pago de gastos médicos e indemnización",
       "norma": "Decreto 663 de 1993",
-      "norma_fuente": "Decreto 663: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1348",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -22884,8 +22884,8 @@
       "por_que_aqui": "la ley le asigna investigar; antes cita a conciliación obligatoria",
       "para_que": "solicitar la conciliación o que siga la investigación",
       "norma": "Ley 906 de 2004 arts. 74 y 522",
-      "norma_fuente": "Ley 906: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -22951,8 +22951,8 @@
       "por_que_aqui": "la ley prevé que pague el SOAT, o la ADRES si no hay SOAT",
       "para_que": "solicitar el pago de gastos médicos e indemnización",
       "norma": "Decreto 663 de 1993",
-      "norma_fuente": "Decreto 663: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1348",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -22993,8 +22993,8 @@
       "por_que_aqui": "la ley le asigna investigar; antes cita a conciliación obligatoria",
       "para_que": "solicitar la conciliación o que siga la investigación",
       "norma": "Ley 906 de 2004 arts. 74 y 522",
-      "norma_fuente": "Ley 906: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -23410,8 +23410,8 @@
       "por_que_aqui": "es la entidad que puede bloquear cuentas y tarjetas",
       "para_que": "solicitar el bloqueo para evitar nuevas operaciones",
       "norma": "Ley 1328 de 2009",
-      "norma_fuente": "SIDN N4185 (solo art. 13 leído)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=36841",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -23438,8 +23438,8 @@
       "por_que_aqui": "la ley les asigna recibir denuncias e investigar",
       "para_que": "presentar una denuncia para que se investigue",
       "norma": "Ley 1273 de 2009",
-      "norma_fuente": "Ley 1273: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34492",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -23452,8 +23452,8 @@
       "por_que_aqui": "la ley les asigna recibir denuncias e investigar",
       "para_que": "presentar una denuncia para que se investigue",
       "norma": "Ley 1273 de 2009",
-      "norma_fuente": "Ley 1273: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34492",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -23480,8 +23480,8 @@
       "por_que_aqui": "vigila a los bancos; la queja no decide tu caso",
       "para_que": "solicitar que se revise la actuación del banco",
       "norma": "Ley 1328 de 2009",
-      "norma_fuente": "SIDN N4185 (solo art. 13 leído)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=36841",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -23626,9 +23626,9 @@
       "que_haces": "Presenta la denuncia sobre el uso de tu documento",
       "por_que_aqui": "la ley le asigna investigar, y la denuncia sirve de soporte",
       "para_que": "presentar una denuncia que respalde tus reclamos",
-      "norma": "Ley 2157 de 2021",
-      "norma_fuente": "Ley 2157: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 2157 de 2021; Ley 906 de 2004",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=173246 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -23748,9 +23748,9 @@
       "que_haces": "Presenta la denuncia sobre el uso de tu documento",
       "por_que_aqui": "la ley le asigna investigar, y la denuncia sirve de soporte",
       "para_que": "presentar una denuncia que respalde tus reclamos",
-      "norma": "Ley 2157 de 2021",
-      "norma_fuente": "Ley 2157: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 2157 de 2021; Ley 906 de 2004",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=173246 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -23842,9 +23842,9 @@
       "que_haces": "Presenta la denuncia sobre el uso de tu documento",
       "por_que_aqui": "la ley le asigna investigar, y la denuncia sirve de soporte",
       "para_que": "presentar una denuncia que respalde tus reclamos",
-      "norma": "Ley 2157 de 2021",
-      "norma_fuente": "Ley 2157: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 2157 de 2021; Ley 906 de 2004",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=173246 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -23991,8 +23991,8 @@
    "texto": "La ley prevé que las amenazas se puedan denunciar ante el GAULA o la Fiscalía y que la Policía proteja a las personas. Las amenazas no se concilian.",
    "lo_que_puedes_solicitar": "solicitar protección y presentar una denuncia.",
    "norma": "Ley 1801 de 2016; Ley 906 de 2004",
-   "norma_fuente": "SIDN N7211; Ley 906: verificar",
-   "norma_verificada": false
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "CP17_P1",
@@ -24061,8 +24061,8 @@
       "por_que_aqui": "la ley le asigna investigar; el GAULA también le remite el caso",
       "para_que": "presentar una denuncia para que se investigue",
       "norma": "Ley 906 de 2004",
-      "norma_fuente": "Ley 906: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -24140,8 +24140,8 @@
       "por_que_aqui": "la ley le asigna investigar; el GAULA también le remite el caso",
       "para_que": "presentar una denuncia para que se investigue",
       "norma": "Ley 906 de 2004",
-      "norma_fuente": "Ley 906: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -25010,9 +25010,9 @@
       "que_haces": "Pide por escrito el soporte de la multa",
       "por_que_aqui": "son los órganos que imponen las sanciones del conjunto",
       "para_que": "solicitar los soportes de la multa y del cobro",
-      "norma": "Ley 675 de 2001 art. 59",
-      "norma_fuente": "SIDN N2546 (art. 59 no leído: verificar)",
-      "norma_verificada": false,
+      "norma": "Ley 675 de 2001 arts. 59 y 60",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co (catálogo SIDN, N2546)",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -25066,9 +25066,9 @@
       "que_haces": "Demanda para impugnar las decisiones",
       "por_que_aqui": "la ley le asigna decidir las impugnaciones de decisiones del conjunto",
       "para_que": "solicitar que se revisen las multas o decisiones",
-      "norma": "Ley 675 de 2001 arts. 49 y 58",
-      "norma_fuente": "SIDN N2546 (art. 49 no leído: verificar)",
-      "norma_verificada": false,
+      "norma": "Ley 675 de 2001 arts. 49, 58 y 62",
+      "norma_fuente": "https://sidn.ramajudicial.gov.co (catálogo SIDN, N2546)",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -25239,8 +25239,8 @@
       "por_que_aqui": "la ley le asigna decidir la responsabilidad por daños entre particulares",
       "para_que": "solicitar el pago de los daños",
       "norma": "Código Civil art. 2341",
-      "norma_fuente": "Código Civil: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr072.html",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      },
@@ -25252,9 +25252,9 @@
       "que_haces": "Concilia en la Procuraduría y luego demanda",
       "por_que_aqui": "si la obra es pública, la ley prevé la vía administrativa",
       "para_que": "solicitar la reparación; hay 2 años para demandar",
-      "norma": "Ley 1437 de 2011 art. 164; Ley 2220 de 2022",
-      "norma_fuente": "Ley 1437: verificar; SIDN N53253",
-      "norma_verificada": false,
+      "norma": "Ley 1437 de 2011 arts. 140 y 164; Ley 2220 de 2022",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -25266,9 +25266,9 @@
       "que_haces": "Concilia en la Procuraduría y luego demanda",
       "por_que_aqui": "si la obra es pública, la ley prevé la vía administrativa",
       "para_que": "solicitar la reparación; hay 2 años para demandar",
-      "norma": "Ley 1437 de 2011 art. 164; Ley 2220 de 2022",
-      "norma_fuente": "Ley 1437: verificar; SIDN N53253",
-      "norma_verificada": false,
+      "norma": "Ley 1437 de 2011 arts. 140 y 164; Ley 2220 de 2022",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "si"
      }
@@ -25360,8 +25360,8 @@
       "por_que_aqui": "la ley le asigna decidir la responsabilidad por daños entre particulares",
       "para_que": "solicitar el pago de los daños",
       "norma": "Código Civil art. 2341",
-      "norma_fuente": "Código Civil: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "http://www.secretariasenado.gov.co/senado/basedoc/codigo_civil_pr072.html",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -25397,8 +25397,8 @@
       "por_que_aqui": "la entidad que decidió es la primera que puede revisar su decisión",
       "para_que": "solicitar que revise, aclare o revoque la decisión",
       "norma": "Ley 1801 de 2016 art. 135",
-      "norma_fuente": "SIDN N7211; Código Civil y Ley 1437: verificar; SIDN N53253",
-      "norma_verificada": false,
+      "norma_fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202016/Ley%201801%20de%202016.pdf",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "depende",
       "abogado": "no"
@@ -25411,9 +25411,9 @@
       "que_haces": "Concilia en la Procuraduría y luego demanda",
       "por_que_aqui": "si la obra es pública, la ley prevé la vía administrativa",
       "para_que": "solicitar la reparación; hay 2 años para demandar",
-      "norma": "Ley 1437 de 2011 art. 164; Ley 2220 de 2022",
-      "norma_fuente": "Ley 1437: verificar; SIDN N53253",
-      "norma_verificada": false,
+      "norma": "Ley 1437 de 2011 arts. 140 y 164; Ley 2220 de 2022",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -25425,9 +25425,9 @@
       "que_haces": "Concilia en la Procuraduría y luego demanda",
       "por_que_aqui": "si la obra es pública, la ley prevé la vía administrativa",
       "para_que": "solicitar la reparación; hay 2 años para demandar",
-      "norma": "Ley 1437 de 2011 art. 164; Ley 2220 de 2022",
-      "norma_fuente": "Ley 1437: verificar; SIDN N53253",
-      "norma_verificada": false,
+      "norma": "Ley 1437 de 2011 arts. 140 y 164; Ley 2220 de 2022",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=188766",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "si"
      }
@@ -26081,9 +26081,9 @@
       "que_haces": "Presenta la demanda contra la entidad",
       "por_que_aqui": "la ley asigna al juez administrativo decidir conflictos con entidades públicas",
       "para_que": "solicitar la nulidad de la decisión o la reparación",
-      "norma": "Ley 1755 de 2015 art. 14",
-      "norma_fuente": "Ley 1755: verificar; Función Pública 5304",
-      "norma_verificada": false,
+      "norma": "Ley 1755 de 2015 art. 14; Ley 1437 de 2011 art. 104",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65334 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "depende",
       "abogado": "si"
@@ -26159,8 +26159,8 @@
    "texto": "La ley prevé una audiencia ante el organismo de tránsito para presentar pruebas y recursos. Es un trámite administrativo; solo para ir al juez se concilia antes.",
    "lo_que_puedes_solicitar": "solicitar la audiencia y presentar pruebas para que se revise la multa.",
    "norma": "Ley 769 de 2002 arts. 135 y 136; Ley 1843 de 2017",
-   "norma_fuente": "Función Pública 5557 (arts. no leídos: verificar); Ley 1843: verificar",
-   "norma_verificada": false
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5557 ; http://www.secretariasenado.gov.co/senado/basedoc/ley_1843_2017.html",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "CP25_P1",
@@ -26201,8 +26201,8 @@
       "por_que_aqui": "la ley le asigna decidir sobre el comparendo que impuso",
       "para_que": "solicitar que se revise el comparendo con tus pruebas",
       "norma": "Ley 769 de 2002 arts. 135 y 136; Ley 1843 de 2017",
-      "norma_fuente": "Función Pública 5557 (arts. no leídos: verificar); Ley 1843: verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5557 ; http://www.secretariasenado.gov.co/senado/basedoc/ley_1843_2017.html",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -26214,9 +26214,9 @@
       "que_haces": "Presenta los recursos contra la decisión",
       "por_que_aqui": "la ley prevé recursos ante la misma autoridad que decidió",
       "para_que": "solicitar una nueva revisión de la decisión",
-      "norma": "Ley 769 de 2002 art. 136",
-      "norma_fuente": "Función Pública 5557 (art. 136 no leído: verificar)",
-      "norma_verificada": false,
+      "norma": "Ley 769 de 2002 art. 142",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5557",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -26315,8 +26315,8 @@
    "texto": "La ley prevé presentar excepciones en el cobro coactivo, como pago, prescripción o no ser el obligado, y pedir levantar embargos sobre montos inembargables. Los asuntos tributarios no se concilian.",
    "lo_que_puedes_solicitar": "solicitar el expediente, presentar excepciones y pedir el levantamiento del embargo.",
    "norma": "Estatuto Tributario arts. 817, 830 y 831; Ley 1066 de 2006",
-   "norma_fuente": "verificar",
-   "norma_verificada": false
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6533 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=20866",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "CP26_P1",
@@ -26357,8 +26357,8 @@
       "por_que_aqui": "la ley le asigna adelantar el cobro y decidir las excepciones",
       "para_que": "solicitar que se revisen las excepciones",
       "norma": "Estatuto Tributario arts. 830 y 831",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6533",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -26371,8 +26371,8 @@
       "por_que_aqui": "la ley le asigna adelantar el cobro y decidir las excepciones",
       "para_que": "solicitar que se revisen las excepciones",
       "norma": "Estatuto Tributario arts. 830 y 831",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6533",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -26384,9 +26384,9 @@
       "que_haces": "Pide levantar el embargo de tu salario",
       "por_que_aqui": "quien ordena el embargo puede levantarlo sobre montos inembargables",
       "para_que": "solicitar el levantamiento del embargo",
-      "norma": "Estatuto Tributario art. 823",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma": "Estatuto Tributario arts. 837 y 837-1",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6533",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -26398,9 +26398,9 @@
       "que_haces": "Demanda la resolución que decide tus excepciones",
       "por_que_aqui": "la ley le asigna revisar las decisiones de cobro",
       "para_que": "solicitar que un juez revise el cobro",
-      "norma": "Ley 1066 de 2006",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1066 de 2006 art. 5; Estatuto Tributario art. 835",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=20866 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6533",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "si"
      },
@@ -26413,8 +26413,8 @@
       "por_que_aqui": "ofrecen asesoría gratuita para redactar escritos",
       "para_que": "solicitar apoyo para presentarlas a tiempo",
       "norma": "Estatuto Tributario arts. 830 y 831",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6533",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -26427,8 +26427,8 @@
       "por_que_aqui": "ofrecen asesoría gratuita para redactar escritos",
       "para_que": "solicitar apoyo para presentarlas a tiempo",
       "norma": "Estatuto Tributario arts. 830 y 831",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=6533",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -27190,9 +27190,9 @@
       "que_haces": "Presenta recursos si se niega la inclusión",
       "por_que_aqui": "la misma Unidad revisa sus decisiones; personería y consultorios jurídicos orientan los recursos",
       "para_que": "solicitar una nueva revisión en el plazo que indique la notificación",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1448 de 2011, art. 157; Ley 136 de 1994, art. 178",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=329",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -27282,9 +27282,9 @@
       "que_haces": "Pide asesoría y apoyo gratis",
       "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita",
       "para_que": "preparar la solicitud o la demanda con apoyo",
-      "norma": "Ley 1448 de 2011 arts. 61 y 155 (mod. Ley 2343 de 2023 art. 3)",
-      "norma_fuente": "Ley 1448: Función Pública 43043 (texto vigente leído); SIDN N5180 (art. 155 leído, incluye el inciso de fuerza mayor). Ley 2421: SIDN N71180 (art. 77 leído en verificacion_juridica_*.md)",
-      "norma_verificada": false,
+      "norma": "Ley 1448 de 2011 arts. 61 y 155 (mod. Ley 2343 de 2023 arts. 2 y 3); Ley 2113 de 2021 (consultorios jurídicos)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=227890",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -27398,9 +27398,9 @@
       "que_haces": "Presenta la denuncia con el panfleto o mensajes",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales",
       "para_que": "solicitar que se investiguen los hechos denunciados",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -27427,8 +27427,8 @@
       "por_que_aqui": "a la Defensoría le corresponde el Sistema de Alertas Tempranas",
       "para_que": "solicitar que se evalúe el riesgo de la zona",
       "norma": "Decreto 2124 de 2017",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=161367",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -27477,9 +27477,9 @@
       "que_haces": "Llama al 123 o acude a la Policía",
       "por_que_aqui": "la ley asigna a la Policía atender situaciones que ponen en riesgo la vida",
       "para_que": "recibir protección inmediata",
-      "norma": "Decreto 4065 de 2011 (crea la UNP)",
-      "norma_fuente": "Decreto 1066 de 2015: Función Pública 76835 (localizado, articulado no leído: verificar). Decreto 4065 y Decreto 2124: verificar. Ley 1448: Función Pública 43043 (texto vigente leído); SIDN N5180",
-      "norma_verificada": false,
+      "norma": "Decreto 4065 de 2011 (crea la UNP); Constitución art. 218 (Policía Nacional)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=44545 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -27492,9 +27492,9 @@
       "que_haces": "Presenta la denuncia con el panfleto o mensajes",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales",
       "para_que": "solicitar que se investiguen los hechos denunciados",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -27521,8 +27521,8 @@
       "por_que_aqui": "a la Defensoría le corresponde el Sistema de Alertas Tempranas",
       "para_que": "solicitar que se evalúe el riesgo de la zona",
       "norma": "Decreto 2124 de 2017",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=161367",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -27679,8 +27679,8 @@
       "por_que_aqui": "a la Defensoría le corresponde emitir alertas tempranas sobre riesgos en una zona",
       "para_que": "solicitar una alerta temprana para la zona",
       "norma": "Decreto 2124 de 2017",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=161367",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -27692,9 +27692,9 @@
       "que_haces": "Pide ayuda humanitaria para la comunidad",
       "por_que_aqui": "a la alcaldía le corresponde activar la ayuda y el comité territorial de justicia transicional",
       "para_que": "solicitar alimentos y atención humanitaria",
-      "norma": "Decreto 4800 de 2011",
-      "norma_fuente": "SIDN N5410 (articulado no leído: verificar)",
-      "norma_verificada": false,
+      "norma": "Decreto 1084 de 2015 (compila el Decreto 4800 de 2011); Ley 1448 de 2011 arts. 47 y 173",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=45063 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -27835,9 +27835,9 @@
       "que_haces": "Presenta la denuncia de la desaparición",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales",
       "para_que": "solicitar la investigación de los hechos",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -27877,9 +27877,9 @@
       "que_haces": "Pide la acreditación si hay un macrocaso",
       "por_que_aqui": "a la JEP le corresponde acreditar a familiares en los macrocasos que conoce",
       "para_que": "solicitar participar en el proceso como familiar",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1922 de 2018, art. 3",
+      "norma_fuente": "SIDN N29091 (Diario Oficial 50658)",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      }
@@ -27928,9 +27928,9 @@
       "que_haces": "Presenta la denuncia de la desaparición",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales",
       "para_que": "solicitar la investigación de los hechos",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -28362,9 +28362,9 @@
       "que_haces": "Presenta la denuncia, con reserva si se prefiere",
       "por_que_aqui": "a la Fiscalía le corresponde investigar y puede recibir denuncias con reserva de identidad",
       "para_que": "solicitar la investigación de los hechos",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -28377,8 +28377,8 @@
       "por_que_aqui": "a la Defensoría le corresponde el Sistema de Alertas Tempranas y acompañar a las familias",
       "para_que": "solicitar acompañamiento y una alerta para la zona",
       "norma": "Decreto 2124 de 2017",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=161367",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -28500,9 +28500,9 @@
       "que_haces": "Pide atención de urgencias",
       "por_que_aqui": "a los servicios de salud les corresponde atender las urgencias",
       "para_que": "solicitar la atención médica necesaria",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1751 de 2015, arts. 10 lit. b) y 14",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=60733 ; SIDN N7353",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -28514,9 +28514,9 @@
       "que_haces": "Reporta el sitio para que se señalice",
       "por_que_aqui": "a la Policía le corresponde atender riesgos para la seguridad de las personas",
       "para_que": "solicitar que el sitio se reporte y se señalice",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 218",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -28787,9 +28787,9 @@
       "que_haces": "La URT lleva tu solicitud ante el juez",
       "por_que_aqui": "la ley asigna a este juez decidir la restitución de tierras",
       "para_que": "solicitar la restitución o compensación del predio",
-      "norma": "Ley 1448 de 2011 arts. 75, 76, 81 y 82",
-      "norma_fuente": "Función Pública 43043 (texto vigente leído); SIDN N5180 (arts. 75, 76, 81 y 82 leídos). Ley 2078 de 2021: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1448 de 2011 arts. 75, 76, 79, 81 y 82",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -28958,9 +28958,9 @@
       "que_haces": "Inicia un proceso de pertenencia, si eliges esa vía",
       "por_que_aqui": "al juez le corresponde decidir la pertenencia cuando el predio es privado",
       "para_que": "solicitar que un juez decida sobre la propiedad",
-      "norma": "Ley 160 de 1994",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma": "Código General del Proceso art. 375; Ley 160 de 1994",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=66789",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -29074,9 +29074,9 @@
       "que_haces": "Inicia un proceso de pertenencia, si eliges esa vía",
       "por_que_aqui": "al juez le corresponde decidir la pertenencia cuando el predio es privado",
       "para_que": "solicitar que un juez decida sobre la propiedad",
-      "norma": "Ley 160 de 1994",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma": "Código General del Proceso art. 375; Ley 160 de 1994",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=66789",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -29203,8 +29203,8 @@
       "por_que_aqui": "la conciliación en equidad es una vía voluntaria y gratuita",
       "para_que": "solicitar una audiencia para intentar un acuerdo",
       "norma": "Ley 2220 de 2022",
-      "norma_fuente": "SIDN N53253 (artículo exacto: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53253",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -29217,8 +29217,8 @@
       "por_que_aqui": "al juez le corresponde decidir de fondo sobre la propiedad y la servidumbre",
       "para_que": "solicitar una decisión final sobre la tierra y el camino",
       "norma": "Código General del Proceso",
-      "norma_fuente": "SIDN N5838 (artículo: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -29289,8 +29289,8 @@
    "texto": "Para la demanda sobre servidumbre o propiedad, la ley prevé intentar antes la conciliación; si no hay acuerdo, la constancia permite acudir al juez. Una persona orienta antes de demandar.",
    "lo_que_puedes_solicitar": "solicitar una audiencia de conciliación y, sin acuerdo, una decisión judicial.",
    "norma": "Ley 2220 de 2022",
-   "norma_fuente": "SIDN N53253 (artículo exacto: verificar)",
-   "norma_verificada": false
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53253",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "TR12_P1",
@@ -29332,8 +29332,8 @@
       "por_que_aqui": "la ley prevé la conciliación como paso previo a esta demanda",
       "para_que": "solicitar un acuerdo o la constancia de no acuerdo",
       "norma": "Ley 2220 de 2022",
-      "norma_fuente": "SIDN N53253 (artículo exacto: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53253",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -29346,8 +29346,8 @@
       "por_que_aqui": "la ley prevé la conciliación como paso previo a esta demanda",
       "para_que": "solicitar un acuerdo o la constancia de no acuerdo",
       "norma": "Ley 2220 de 2022",
-      "norma_fuente": "SIDN N53253 (artículo exacto: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=53253",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -29388,8 +29388,8 @@
       "por_que_aqui": "al juez le corresponde decidir el deslinde y la servidumbre",
       "para_que": "solicitar una decisión sobre el lindero y el agua",
       "norma": "Código General del Proceso",
-      "norma_fuente": "SIDN N5838 (artículo: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -29500,9 +29500,9 @@
       "que_haces": "Averigua si el predio tiene folio de matrícula",
       "por_que_aqui": "el folio muestra a nombre de quién está registrado el predio",
       "para_que": "solicitar información para saber qué vía sigue",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1579 de 2012",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49731",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -29528,9 +29528,9 @@
       "que_haces": "Hagan la sucesión de común acuerdo",
       "por_que_aqui": "la sucesión notarial procede si hay folio y acuerdo de todos los herederos",
       "para_que": "solicitar la sucesión sin proceso judicial",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Decreto 902 de 1988, art. 1",
+      "norma_fuente": "SUIN-Juriscol id 1478913 ; https://www.icbf.gov.co (compilación jurídica, decreto_0902_1988)",
+      "norma_verificada": true,
       "costo": "tarifa",
       "abogado": "depende"
      },
@@ -29542,9 +29542,9 @@
       "que_haces": "Inicia la sucesión si no hay acuerdo",
       "por_que_aqui": "al juez le corresponde la sucesión cuando los herederos no acuerdan",
       "para_que": "solicitar la sucesión por vía judicial",
-      "norma": "Ley 2220 de 2022 art. 69",
-      "norma_fuente": "SIDN N53253 (art. 69 num. 8 pendiente: verificar)",
-      "norma_verificada": false,
+      "norma": "Código General del Proceso arts. 487 y ss.; Ley 2220 de 2022 art. 69",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 ; SIDN N53253",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -29574,9 +29574,9 @@
       "que_haces": "Inicia la sucesión si no hay acuerdo",
       "por_que_aqui": "al juez le corresponde la sucesión cuando los herederos no acuerdan",
       "para_que": "solicitar la sucesión por vía judicial",
-      "norma": "Ley 2220 de 2022 art. 69",
-      "norma_fuente": "SIDN N53253 (art. 69 num. 8 pendiente: verificar)",
-      "norma_verificada": false,
+      "norma": "Código General del Proceso arts. 487 y ss.; Ley 2220 de 2022 art. 69",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425 ; SIDN N53253",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      },
@@ -29588,9 +29588,9 @@
       "que_haces": "Pide asesoría y apoyo gratis",
       "por_que_aqui": "la ley asigna a los consultorios jurídicos asesoría y representación gratuita",
       "para_que": "preparar la solicitud o la demanda con apoyo",
-      "norma": "Decreto Ley 902 de 2017 art. 58",
-      "norma_fuente": "Decreto Ley 902: Función Pública 81859 (art. 58 leído). Ley 2220: SIDN N53253 (art. 69 num. 8 pendiente: verificar)",
-      "norma_verificada": false,
+      "norma": "Decreto Ley 902 de 2017 art. 58; Ley 2113 de 2021 (consultorios jurídicos)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=81859 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168026",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -29728,8 +29728,8 @@
       "por_que_aqui": "pasados 4 meses, la restitución corresponde a la vía judicial",
       "para_que": "solicitar que un juez decida sobre la restitución",
       "norma": "Código General del Proceso",
-      "norma_fuente": "SIDN N5838 (artículo: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -29742,8 +29742,8 @@
       "por_que_aqui": "pasados 4 meses, la restitución corresponde a la vía judicial",
       "para_que": "solicitar que un juez decida sobre la restitución",
       "norma": "Código General del Proceso",
-      "norma_fuente": "SIDN N5838 (artículo: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      },
@@ -29808,8 +29808,8 @@
       "por_que_aqui": "pasados 4 meses, la restitución corresponde a la vía judicial",
       "para_que": "solicitar que un juez decida sobre la restitución",
       "norma": "Código General del Proceso",
-      "norma_fuente": "SIDN N5838 (artículo: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -29822,8 +29822,8 @@
       "por_que_aqui": "pasados 4 meses, la restitución corresponde a la vía judicial",
       "para_que": "solicitar que un juez decida sobre la restitución",
       "norma": "Código General del Proceso",
-      "norma_fuente": "SIDN N5838 (artículo: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      },
@@ -29874,8 +29874,8 @@
       "por_que_aqui": "pasados 4 meses, la restitución corresponde a la vía judicial",
       "para_que": "solicitar que un juez decida sobre la restitución",
       "norma": "Código General del Proceso",
-      "norma_fuente": "SIDN N5838 (artículo: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -29888,8 +29888,8 @@
       "por_que_aqui": "pasados 4 meses, la restitución corresponde a la vía judicial",
       "para_que": "solicitar que un juez decida sobre la restitución",
       "norma": "Código General del Proceso",
-      "norma_fuente": "SIDN N5838 (artículo: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      },
@@ -30026,9 +30026,9 @@
       "que_haces": "Pide orientación sobre tus derechos",
       "por_que_aqui": "tiene una delegada para asuntos étnicos",
       "para_que": "solicitar orientación sobre las opciones disponibles",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 282; Ley 24 de 1992; Decreto 25 de 2014, art. 13",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=15688 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=68763",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -30087,8 +30087,8 @@
       "por_que_aqui": "la ley asigna a la inspección de policía resolver conflictos de convivencia y perturbación",
       "para_que": "solicitar que se restablezca la situación anterior",
       "norma": "Constitución arts. 246 y 330",
-      "norma_fuente": "Función Pública 4125 (arts. 246 y 330 leídos)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -30102,8 +30102,8 @@
       "por_que_aqui": "la ley asigna a la ANT formalizar y adjudicar tierras rurales",
       "para_que": "solicitar el título del predio",
       "norma": "Constitución arts. 246 y 330",
-      "norma_fuente": "Función Pública 4125 (arts. 246 y 330 leídos)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -30116,9 +30116,9 @@
       "que_haces": "Pide orientación sobre tus derechos",
       "por_que_aqui": "tiene una delegada para asuntos étnicos",
       "para_que": "solicitar orientación sobre las opciones disponibles",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 282; Ley 24 de 1992; Decreto 25 de 2014, art. 13",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=15688 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=68763",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -30238,9 +30238,9 @@
       "que_haces": "Presenta la denuncia, si así lo decides",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales",
       "para_que": "solicitar la investigación de los hechos",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -30266,9 +30266,9 @@
       "que_haces": "Pide acompañamiento si una puerta no atiende",
       "por_que_aqui": "tiene delegadas para los derechos de las mujeres y de los pueblos étnicos",
       "para_que": "solicitar acompañamiento para ser atendida",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 282; Ley 24 de 1992; Decreto 25 de 2014, art. 13",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=15688 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=68763",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -30299,8 +30299,8 @@
       "por_que_aqui": "la ley asigna a la Policía atender situaciones que ponen en riesgo la vida",
       "para_que": "recibir protección inmediata",
       "norma": "Ley 1257 de 2008",
-      "norma_fuente": "Constitución: Función Pública 4125 (art. 246 leído). Ley 1257 y Ley 294: verificar artículos. Auto 302 de 2023: citado por La Silla Vacía, verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34054",
+      "norma_verificada": true,
       "texto_generado": true,
       "costo": "gratis",
       "abogado": "no"
@@ -30327,9 +30327,9 @@
       "que_haces": "Presenta la denuncia, si así lo decides",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales",
       "para_que": "solicitar la investigación de los hechos",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -30341,9 +30341,9 @@
       "que_haces": "Pide acompañamiento si una puerta no atiende",
       "por_que_aqui": "tiene delegadas para los derechos de las mujeres y de los pueblos étnicos",
       "para_que": "solicitar acompañamiento para ser atendida",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 282; Ley 24 de 1992; Decreto 25 de 2014, art. 13",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=15688 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=68763",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -30463,8 +30463,8 @@
       "por_que_aqui": "a esta dirección le corresponde determinar si un proyecto requiere consulta previa",
       "para_que": "solicitar que se determine la procedencia de la consulta",
       "norma": "Decreto 2353 de 2019",
-      "norma_fuente": "verificar (no aparece en SIDN)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=104632",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -30476,9 +30476,9 @@
       "que_haces": "Pide acompañamiento durante el proceso",
       "por_que_aqui": "al Ministerio Público le corresponde vigilar el respeto de los derechos colectivos",
       "para_que": "solicitar acompañamiento a la comunidad",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, arts. 277 y 282; Ley 24 de 1992",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=15688 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=68763",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -30490,9 +30490,9 @@
       "que_haces": "Pide acompañamiento durante el proceso",
       "por_que_aqui": "al Ministerio Público le corresponde vigilar el respeto de los derechos colectivos",
       "para_que": "solicitar acompañamiento a la comunidad",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 277, num. 4",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -30536,9 +30536,9 @@
       "que_haces": "Pide acompañamiento durante el proceso",
       "por_que_aqui": "al Ministerio Público le corresponde vigilar el respeto de los derechos colectivos",
       "para_que": "solicitar acompañamiento a la comunidad",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, arts. 277 y 282; Ley 24 de 1992",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=15688 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=68763",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -30550,9 +30550,9 @@
       "que_haces": "Pide acompañamiento durante el proceso",
       "por_que_aqui": "al Ministerio Público le corresponde vigilar el respeto de los derechos colectivos",
       "para_que": "solicitar acompañamiento a la comunidad",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 277, num. 4",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -30565,8 +30565,8 @@
       "por_que_aqui": "a esta dirección le corresponde determinar si un proyecto requiere consulta previa",
       "para_que": "solicitar que se determine la procedencia de la consulta",
       "norma": "Decreto 2353 de 2019",
-      "norma_fuente": "verificar (no aparece en SIDN)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=104632",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -30727,9 +30727,9 @@
       "que_haces": "Pide la restitución de derechos territoriales",
       "por_que_aqui": "le corresponde la restitución cuando el despojo se relaciona con el conflicto armado",
       "para_que": "solicitar la restitución de derechos territoriales",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1448 de 2011, art. 105; Decretos Ley 4633 y 4635 de 2011",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=44966 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=44984",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -30778,9 +30778,9 @@
       "que_haces": "Pide la restitución de derechos territoriales",
       "por_que_aqui": "le corresponde la restitución cuando el despojo se relaciona con el conflicto armado",
       "para_que": "solicitar la restitución de derechos territoriales",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 1448 de 2011, art. 105; Decretos Ley 4633 y 4635 de 2011",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=44966 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=44984",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -31307,8 +31307,8 @@
    "texto": "Una resolución de la Registraduría, prorrogada por 2 años desde el 21 de agosto de 2025, prevé anotar en el registro civil la nota que permite demostrar la nacionalidad. Se puede pedir cuanto antes.",
    "lo_que_puedes_solicitar": "solicitar la nota de nacionalidad en el registro civil del bebé.",
    "norma": "Resolución 9820 de 2025 de la Registraduría; Constitución art. 96",
-   "norma_fuente": "normograma de Cancillería resolucion_registraduria_9820_2025 (no leída completa: verificar); Función Pública 4125 (art. 96: verificar)",
-   "norma_verificada": false
+   "norma_fuente": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_registraduria_9820_2025.htm ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "TR20_P1",
@@ -31348,8 +31348,8 @@
       "por_que_aqui": "le corresponde el registro civil y la aplicación de la medida vigente",
       "para_que": "solicitar la nota de nacionalidad en el registro civil",
       "norma": "Resolución 9820 de 2025 de la Registraduría; Constitución art. 96",
-      "norma_fuente": "normograma de Cancillería resolucion_registraduria_9820_2025 (no leída completa: verificar); Función Pública 4125 (art. 96: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_registraduria_9820_2025.htm ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -31411,8 +31411,8 @@
       "por_que_aqui": "le corresponde el registro civil y la aplicación de la medida vigente",
       "para_que": "solicitar la nota de nacionalidad en el registro civil",
       "norma": "Resolución 9820 de 2025 de la Registraduría; Constitución art. 96",
-      "norma_fuente": "normograma de Cancillería resolucion_registraduria_9820_2025 (no leída completa: verificar); Función Pública 4125 (art. 96: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://cancilleria.gov.co/normograma/compilacion/docs/resolucion_registraduria_9820_2025.htm ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -31554,9 +31554,9 @@
       "que_haces": "Presenta la denuncia, si así lo decides",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales",
       "para_que": "solicitar la investigación de los hechos",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -31569,8 +31569,8 @@
       "por_que_aqui": "le corresponde orientar sobre la situación migratoria de posibles víctimas de trata",
       "para_que": "solicitar orientación sobre la situación migratoria",
       "norma": "Ley 2136 de 2021",
-      "norma_fuente": "SIDN N52206 (leído solo en salud y educación; apartado migratorio: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168067",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -31582,9 +31582,9 @@
       "que_haces": "Reclama salarios y prestaciones",
       "por_que_aqui": "a la inspección de trabajo le corresponde vigilar el cumplimiento de las normas laborales",
       "para_que": "solicitar el pago de salarios y prestaciones que prevé la ley",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Código Sustantivo del Trabajo, arts. 485 y 486",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=199983",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }
@@ -31730,9 +31730,9 @@
       "que_haces": "Presenta una tutela si no hay respuesta",
       "por_que_aqui": "el juez de tutela protege derechos fundamentales cuando no hay respuesta",
       "para_que": "solicitar la protección de derechos fundamentales",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 86; Decreto 2591 de 1991",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -31836,9 +31836,9 @@
       "que_haces": "Presenta una tutela si no hay respuesta",
       "por_que_aqui": "el juez de tutela protege derechos fundamentales cuando no hay respuesta",
       "para_que": "solicitar la protección de derechos fundamentales",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 86; Decreto 2591 de 1991",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -31946,8 +31946,8 @@
       "por_que_aqui": "es la autoridad ambiental de la región",
       "para_que": "solicitar que se investigue la afectación ambiental",
       "norma": "Ley 1333 de 2009 (mod. Ley 2387 de 2024)",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=36879 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=246696",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -31960,8 +31960,8 @@
       "por_que_aqui": "son autoridades locales con funciones de policía en el territorio",
       "para_que": "solicitar que se verifique la actividad en el sitio",
       "norma": "Ley 1801 de 2016",
-      "norma_fuente": "verificar (artículo aplicable a minería no leído)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -31974,8 +31974,8 @@
       "por_que_aqui": "son autoridades locales con funciones de policía en el territorio",
       "para_que": "solicitar que se verifique la actividad en el sitio",
       "norma": "Ley 1801 de 2016",
-      "norma_fuente": "verificar (artículo aplicable a minería no leído)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -31987,9 +31987,9 @@
       "que_haces": "Presenta la denuncia, si así lo decides",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales; se admite la denuncia anónima",
       "para_que": "solicitar la investigación de los hechos",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66, 69 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -32002,8 +32002,8 @@
       "por_que_aqui": "es la autoridad ambiental en los parques y áreas protegidas nacionales",
       "para_que": "solicitar protección del área protegida",
       "norma": "Ley 1333 de 2009 (mod. Ley 2387 de 2024)",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=36879 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=246696",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -32081,9 +32081,9 @@
       "que_haces": "Presenta la denuncia, si así lo decides",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales; se admite la denuncia anónima",
       "para_que": "solicitar la investigación de los hechos",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66, 69 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -32110,8 +32110,8 @@
       "por_que_aqui": "es la autoridad ambiental de la región",
       "para_que": "solicitar que se investigue la afectación ambiental",
       "norma": "Ley 1333 de 2009 (mod. Ley 2387 de 2024)",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=36879 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=246696",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      }
@@ -32148,8 +32148,8 @@
       "por_que_aqui": "es la autoridad ambiental de la región",
       "para_que": "solicitar que se investigue la afectación ambiental",
       "norma": "Ley 1333 de 2009 (mod. Ley 2387 de 2024)",
-      "norma_fuente": "verificar",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=36879 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=246696",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -32162,8 +32162,8 @@
       "por_que_aqui": "son autoridades locales con funciones de policía en el territorio",
       "para_que": "solicitar que se verifique la actividad en el sitio",
       "norma": "Ley 1801 de 2016",
-      "norma_fuente": "verificar (artículo aplicable a minería no leído)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -32176,8 +32176,8 @@
       "por_que_aqui": "son autoridades locales con funciones de policía en el territorio",
       "para_que": "solicitar que se verifique la actividad en el sitio",
       "norma": "Ley 1801 de 2016",
-      "norma_fuente": "verificar (artículo aplicable a minería no leído)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -32189,9 +32189,9 @@
       "que_haces": "Presenta la denuncia, si así lo decides",
       "por_que_aqui": "a la Fiscalía le corresponde investigar las denuncias penales; se admite la denuncia anónima",
       "para_que": "solicitar la investigación de los hechos",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66, 69 y 200; Constitución Política, art. 250",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -32305,8 +32305,8 @@
    "texto": "La ley prevé asistencia médica para toda persona privada de la libertad, y que el juez de ejecución de penas decida la libertad condicional. Una persona, como un defensor público, acompaña esto.",
    "lo_que_puedes_solicitar": "solicitar atención en salud y el estudio de la libertad condicional.",
    "norma": "Ley 906 de 2004 art. 38; Ley 65 de 1993 arts. 104 y 106",
-   "norma_fuente": "Función Pública 14787 (art. 38 leído); SIDN N954 (texto original leído; reformada por la Ley 1709 de 2014: verificar vigencia)",
-   "norma_verificada": false
+   "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9210",
+   "norma_verificada": true
   },
   "pregunta": {
    "id": "TR24_P1",
@@ -32346,8 +32346,8 @@
       "por_que_aqui": "la ley prevé un servicio de sanidad en cada establecimiento de reclusión",
       "para_que": "solicitar atención en salud; la respuesta llega en 15 días hábiles",
       "norma": "Ley 65 de 1993 arts. 104 y 106",
-      "norma_fuente": "SIDN N954 (texto original leído; reformada por la Ley 1709 de 2014: verificar vigencia)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9210",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "no"
      },
@@ -32401,9 +32401,9 @@
       "que_haces": "Presenta una tutela si la salud está en riesgo",
       "por_que_aqui": "el juez de tutela protege derechos fundamentales cuando no hay respuesta",
       "para_que": "solicitar una orden de atención en salud",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 86; Decreto 2591 de 1991",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -32466,9 +32466,9 @@
       "que_haces": "Presenta una tutela si la salud está en riesgo",
       "por_que_aqui": "el juez de tutela protege derechos fundamentales cuando no hay respuesta",
       "para_que": "solicitar una orden de atención en salud",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 86; Decreto 2591 de 1991",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      }
@@ -32594,8 +32594,8 @@
       "por_que_aqui": "al juez municipal le corresponde conocer asuntos donde no hay juez especializado",
       "para_que": "solicitar que el caso se atienda en el municipio",
       "norma": "Código General del Proceso",
-      "norma_fuente": "SIDN N5838 (artículo: verificar)",
-      "norma_verificada": false,
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+      "norma_verificada": true,
       "costo": "depende",
       "abogado": "depende"
      },
@@ -32607,9 +32607,9 @@
       "que_haces": "Denuncia o pide asesoría a distancia",
       "por_que_aqui": "atienden por canales virtuales y telefónicos donde no hay oficina",
       "para_que": "solicitar atención sin viajar a la capital",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Ley 906 de 2004, arts. 66 y 69",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=14787 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -32621,9 +32621,9 @@
       "que_haces": "Denuncia o pide asesoría a distancia",
       "por_que_aqui": "atienden por canales virtuales y telefónicos donde no hay oficina",
       "para_que": "solicitar atención sin viajar a la capital",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Constitución Política, art. 282; Ley 24 de 1992",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=15688 ; https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=68763",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      },
@@ -32635,9 +32635,9 @@
       "que_haces": "Acude cuando la jornada llegue al municipio",
       "por_que_aqui": "reúne varias entidades de justicia durante la jornada",
       "para_que": "solicitar varios servicios en una misma visita",
-      "norma": "Sin norma específica en la tabla",
-      "norma_fuente": "pendiente: verificar",
-      "norma_verificada": false,
+      "norma": "Decreto 1069 de 2015 (Casas de Justicia, compila el Decreto 1477 de 2000)",
+      "norma_fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=74174",
+      "norma_verificada": true,
       "costo": "gratis",
       "abogado": "no"
      }

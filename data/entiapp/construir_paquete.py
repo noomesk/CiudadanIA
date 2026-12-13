@@ -34,6 +34,26 @@ for g in grupos:
 # Convención única de urgencia (decisión de diseño, igual a triage.yaml de la API y a las complejas):
 # urgencia = se muestra una línea (123, 155, 141, 165, 106...) ANTES de la ruta. Si la situación final
 # tiene urgencia.aplica = true, el caso es urgente aunque el agente lo haya etiquetado "no".
+# Verificación de normas en fuente oficial (verificacion/resultado_*.json): corrige la cita y marca norma_verificada
+V = {}; VS = {}
+for f in sorted((A / "verificacion").glob("resultado_*.json")):
+    for r in json.load(open(f, encoding="utf-8")):
+        if "clave" in r: VS.setdefault(r["clave"], []).append(r)
+        else: V[r["norma"]] = r
+verif = Counter()
+def _ver(obj, clave, k_norma="norma", k_ok="norma_verificada"):
+    if obj.get(k_ok): return
+    r = (VS.get(clave) or [None]).pop(0) if obj.get(k_norma) == "Sin norma específica en la tabla" else V.get(obj.get(k_norma))
+    if not r: return
+    if r.get("verificada"):
+        obj[k_norma] = r.get("norma_corregida") or r["norma"]; obj[k_ok] = True
+        if r.get("fuente"): obj["norma_fuente"] = r["fuente"]
+        verif["verificadas"] += 1
+    else: verif["sin_comprobar"] += 1
+for s in sits:
+    _ver(s["explicacion"], None)
+    for v in s["variantes"]:
+        for pso in v["pasos"]: _ver(pso, f'{v["id"]}#{pso["orden"]}')
 SIT = {s["id"]: s for s in sits}; ajustes = []
 for c in casos:
     s = SIT.get(c["id_situacion"])
@@ -66,6 +86,7 @@ idx = [{"id": s["id"], "tipo": s["tipo"], "rama": s["rama"], "nombre": s["nombre
 json.dump(idx, open(A / "indice_clasificador.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 nv = sum(1 for s in sits for v in s["variantes"] for p in v["pasos"] if not p.get("norma_verificada"))
 np_ = sum(1 for s in sits for v in s["variantes"] for p in v["pasos"])
+print("normas verificadas en esta corrida:", dict(verif))
 print(f"grupos {grupos} · situaciones {len(sits)} ({Counter(s['tipo'] for s in sits)}) · variantes {sum(len(s['variantes']) for s in sits)} · pasos {np_} (sin verificar {nv}) · reglas {len(reglas)} · casos {len(casos)} · entidades {len(ent)}")
 dup = [k for k, n in Counter(s["id"] for s in sits).items() if n > 1]
 if dup: print("IDS REPETIDOS", dup)
