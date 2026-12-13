@@ -76,10 +76,14 @@ class Motor:
         rel = norm(relato)
         if not d or not rel:
             return {"en_alcance": True}
-        if any(norm(x) in rel for x in d["senales_conflicto"]):
+        # desde el inicio de una palabra: "robo" no coincide con "microbo"; "me amenaz" sí cubre "me amenazó"
+        rel_b = f" {rel}"
+        def esta(x: str) -> bool:
+            return f" {norm(x)}" in rel_b
+        if any(esta(x) for x in d["senales_conflicto"]):
             return {"en_alcance": True}
         for tr in d["tramites"]:
-            if any(norm(x) in rel for x in tr["senales"]):
+            if any(esta(x) for x in tr["senales"]):
                 info = {k: tr[k] for k in ("entidad", "nombre", "tramite", "url")}
                 if tr.get("norma_verificada"):
                     info.update(norma=tr["norma"], norma_fuente=tr["norma_fuente"])
