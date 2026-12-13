@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pydantic import BaseModel
 
 from app.config import get_settings
-from app.db import entities
+from app.db import directorio, entities
 from app.db.local_store import LocalStore, get_store
 from app.llm.client import LLMClient, LLMError, get_llm
 from app.observability.anonymize import hash_session
@@ -314,7 +314,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     office = locate.run(deps.store, decision, inp.codigo_dane, inp.lat, inp.lon)
     t = mark("locate", t)
 
-    card = assemble_card(decision, ev, office)
+    card = directorio.annotate(assemble_card(decision, ev, office), inp.codigo_dane)
     if document:
         card.documento = document
         if document.menciona_plazo:

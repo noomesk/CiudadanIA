@@ -78,12 +78,43 @@ class Extraction(BaseModel):
     trato: Literal["usted", "tu", "sumerce"] = Field(default="usted", description="Cómo se dirige la persona (no se guarda)")
 
 
+class Canal(BaseModel):
+    """Plataforma oficial en línea de una puerta (data/entidades, solo verificación oficial)."""
+    nombre: str
+    url: str
+    tipo: Literal["radicar", "informacion"] = Field(description="radicar: se puede radicar ahí; informacion: solo orienta")
+    costo: str = ""
+    requiere_abogado: str = ""
+    verificado_en: str = ""
+
+
+class CentroConciliacion(BaseModel):
+    nombre: str
+    tipo: str = Field(description="Consultorio jurídico (gratis), Entidad pública (gratis), Centro privado (puede cobrar)…")
+    gratuito: bool
+    direccion: str = ""
+    telefono: str = ""
+    correo: str = ""
+
+
+class ConciliacionInfo(BaseModel):
+    """Dónde conciliar en el municipio de la persona (directorio SICAAC)."""
+    requisito: str = Field(description="El valor de conciliacion_previa: requisito, opcional o depende")
+    municipio: str = ""
+    gratuitos: list[CentroConciliacion] = Field(default_factory=list, description="Hasta 3, gratuitos primero")
+    total_en_municipio: int = 0
+    gratuitos_en_municipio: int = 0
+    nota: str = ""
+    directorio_url: str
+
+
 class Door(BaseModel):
     codigo: str
     nombre: str
     rol: str = Field(default="", description="Rol en esta materia según la matriz: Primera puerta, Aplica o Solo orienta")
     que_atiende: str = Field(default="", description="Qué atiende en esta materia (matriz de materias por entidades)")
     norma: str = Field(default="", description="Norma que le da esa función (matriz)")
+    en_linea: list[Canal] = Field(default_factory=list, description="Canales oficiales en línea de esta entidad")
 
 
 class Source(BaseModel):
@@ -163,4 +194,5 @@ class RouteCard(BaseModel):
     sede: Office | None = None
     remitir_a_persona: Referral | None = None
     estado_validacion: str = ""
+    conciliacion: ConciliacionInfo | None = Field(default=None, description="Dónde conciliar gratis en su municipio")
     aviso: str = DISCLAIMER

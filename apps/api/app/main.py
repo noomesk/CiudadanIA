@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import chat_sse, checks, health, offices, ws
 from app.config import get_settings
-from app.db import entities
+from app.db import directorio, entities
 from app.db.local_store import get_store
 from app.db.postgres import get_pool
 from app.observability.clickhouse import ClickHouseSink, get_sink
@@ -24,6 +24,7 @@ async def lifespan(_: FastAPI):
     if s.db_backend == "postgres" and s.database_url:
         get_pool()    # abre la conexión antes de la primera consulta
     await asyncio.to_thread(entities.load)  # matriz de materias por entidades (base o JSON)
+    await asyncio.to_thread(directorio.load)  # centros de conciliación y plataformas en línea
     if isinstance(sink := get_sink(), ClickHouseSink):
         sink.start()
     # Abre las conexiones (Redis, Postgres, Anthropic, ClickHouse) antes de la primera persona
