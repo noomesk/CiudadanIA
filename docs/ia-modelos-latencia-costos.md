@@ -95,5 +95,12 @@ Para bajar más el tiempo hasta la primera frase, la siguiente palanca es empeza
 | `casos_verificados` | Trámites de SUIT (`suit:`) y casos enriquecidos (`caso:`, versionados) | Automática, en segundo plano |
 | `enriquecimientos` | Bitácora de cada intento de enriquecer (sin texto de la persona) | Automática |
 | `matriz_materias_entidades` | Qué atiende cada entidad en cada materia, con su norma (240 filas) | `scripts/cargar_entidades.py` (valida cada fila; `--verificar` compara con `data/`) |
+| `centros_conciliacion` | 442 centros SICAAC (el archivo trae 1.035 filas, 571 repetidas), con código DANE cruzado con nuestro directorio (440 de 442; falta San Andrés isla) y si son gratuitos | el mismo script |
+| `plataformas_radicacion` | 21 canales en línea por entidad; a la tarjeta solo llegan los de verificación oficial, riesgo no alto y enlace gov.co | el mismo script |
+
+**Cómo se cruzan con la ruta.** Las reglas eligen las puertas y el valor `conciliacion_previa` de la submateria; los datos de entidades no deciden la ruta, solo la completan:
+- Cada puerta trae `en_linea`: los canales oficiales de esa entidad (los locales, como la demanda en línea de Bogotá, solo en su municipio). El campo `usar_cuando` del directorio es borrador sin validación jurídica y no se usa.
+- Si `conciliacion_previa` es requisito, opcional o depende, la tarjeta trae `conciliacion`: hasta 3 centros gratuitos del municipio (consultorios jurídicos y entidades públicas), cuántos hay en total y el enlace al directorio SICAAC. Si es requisito, añade que la constancia de no acuerdo permite demandar (Minjusticia).
+- El municipio sale del código DANE que envía el front o, con GPS, del municipio de la sede más cercana.
 
 Todas se consultan con sentencias fijas y parámetros (nunca texto pegado en el SQL). Las filas pasan por un esquema (códigos `^[A-Z]{2,5}$`, roles de una lista cerrada, largos máximos) antes de usarse. Si Postgres no responde, la API sigue con los archivos de `data/`.

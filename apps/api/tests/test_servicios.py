@@ -3,7 +3,7 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
-from app.db import entities
+from app.db import directorio, entities
 from app.api import checks
 from app.config import get_settings
 from app.db import postgres
@@ -39,6 +39,7 @@ def _all_cloud(monkeypatch):
         monkeypatch.setattr(s, k, v)
     # La base de esta prueba no existe: la matriz se toma del JSON sin intentar conectarse.
     monkeypatch.setattr(entities, "_uses_db", lambda: False)
+    monkeypatch.setattr(directorio, "_uses_db", lambda: False)
 
 
 def _all_live_ok(monkeypatch):
