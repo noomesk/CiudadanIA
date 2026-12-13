@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field, TypeAdapter, model_validator
 from app.schemas.models import Photo, RouteCard, Via
 from app.utils.habla import Habla
 
-CONTRACT_VERSION = "1.9.1"
+CONTRACT_VERSION = "1.10.0"
 
 
 # ---------------------------------------------------------------- Cliente -> servidor
@@ -110,6 +110,11 @@ class ClarifyingQuestion(BaseModel):
     Con la respuesta, envíe otra vez el mismo relato con `answers`: ese turno ya no pregunta."""
     type: Literal["clarifying_question"] = "clarifying_question"
     questions: list[str] = Field(max_length=3)
+    motivo: Literal["saludo", "vago", "vago_llm", "sin_sentido"] | None = Field(default=None, description=(
+        "Desde 1.10.0 (capa de primer nivel): la persona todavía no contó un problema y por eso no hay ruta. `saludo`: "
+        "solo saludó; `vago`: pidió ayuda o un abogado sin decir para qué; `vago_llm`: la IA no vio un problema concreto; "
+        "`sin_sentido`: texto que no se entiende o una prueba. Sin `motivo` (null) es una pregunta de aclaración normal "
+        "sobre un relato. En ambos casos se responde igual: el mismo relato con `answers`"))
 
 
 class TokenMsg(BaseModel):

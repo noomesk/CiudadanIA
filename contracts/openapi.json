@@ -331,6 +331,25 @@
       "ClarifyingQuestion": {
         "description": "Falta un dato que puede cambiar la puerta. El turno termina aquí (sigue `done`, sin tarjeta).\nCon la respuesta, envíe otra vez el mismo relato con `answers`: ese turno ya no pregunta.",
         "properties": {
+          "motivo": {
+            "anyOf": [
+              {
+                "enum": [
+                  "saludo",
+                  "vago",
+                  "vago_llm",
+                  "sin_sentido"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Desde 1.10.0 (capa de primer nivel): la persona todavía no contó un problema y por eso no hay ruta. `saludo`: solo saludó; `vago`: pidió ayuda o un abogado sin decir para qué; `vago_llm`: la IA no vio un problema concreto; `sin_sentido`: texto que no se entiende o una prueba. Sin `motivo` (null) es una pregunta de aclaración normal sobre un relato. En ambos casos se responde igual: el mismo relato con `answers`",
+            "title": "Motivo"
+          },
           "questions": {
             "items": {
               "type": "string"
@@ -348,7 +367,8 @@
         },
         "required": [
           "type",
-          "questions"
+          "questions",
+          "motivo"
         ],
         "title": "ClarifyingQuestion",
         "type": "object"
@@ -1729,7 +1749,7 @@
             "type": "string"
           },
           "version": {
-            "default": "1.9.1",
+            "default": "1.10.0",
             "description": "Versión del contrato de la API",
             "title": "Version",
             "type": "string"
@@ -2270,7 +2290,7 @@
   "info": {
     "description": "Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
     "title": "CiudadanIA · ¿A qué puerta toco?",
-    "version": "1.9.1"
+    "version": "1.10.0"
   },
   "openapi": "3.1.0",
   "paths": {

@@ -25,6 +25,9 @@ class ExtractionLLM(BaseModel):
     confianza: float = Field(description="Entre 0 y 1")
     pregunta_si_dudas: str = Field(description="Una pregunta corta si duda, o cadena vacía")
 
+    problema_claro: bool = Field(description="true si la persona cuenta un problema concreto que quiere resolver (qué "
+                                             "pasó, con quién o qué necesita de su caso); false si solo saluda, pide ayuda o "
+                                             "un abogado sin decir para qué, hace una prueba o pregunta algo general")
     busqueda: str = Field(description="2 a 4 palabras para buscar el trámite oficial, sin datos personales")
     habla: Literal["neutro", "rolo", "cundiboyacense", "paisa", "costeno", "santandereano", "valluno", "pastuso",
                    "llanero"] = Field(description="Región que sugiere su forma de hablar (palabras como sumercé, parce, "

@@ -23,13 +23,14 @@ from app.observability import meter, usage
 from app.observability.anonymize import hash_session
 from app.integrations import croma
 from app.integrations.croma import Procedure
+from app.llm import fuentes_mcp
 from app.pipeline import (
-    clarify, compose, contrast, curate, enrich, entiapp, etapa, extract, locate, photo, refine, retrieve, route, triage,
-    verify_log,
+    clarify, compose, contrast, curate, enrich, entiapp, etapa, extract, locate, photo, primer_nivel, refine, retrieve,
+    route, triage, verify_log,
 )
 from app.rag.retriever import Doc, LexicalRetriever, Retriever, get_retriever
 from app.rules.engine import default_rules, rescue
-from app.schemas.models import Extraction, Photo, RouteCard, RouteDecision, Source
+from app.schemas.models import Door, Extraction, Photo, RouteCard, RouteDecision, Source
 from app.utils.habla import HABLAS, detect as detect_habla
 from app.schemas.ws import (
     LLM_FAILURE_MESSAGE, ClarifyingQuestion, DoneMsg, ErrorMsg, RouteCardMsg, StatusMsg, TokenMsg,
@@ -202,20 +203,13 @@ async def run_safe(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterato
     yield DoneMsg()
 
 
-SALUDO_Q = "Cuéntame qué pasó: ¿con quién tienes el problema y qué te está afectando?"
-_RELLENO = set("""hola holi buenas buenos buen dia dias tardes noches saludos hey ey que tal como estas esta va
-gracias ok okay listo si no bueno prueba probando test hello hi alo aló ayuda ayudame necesito quiero una un pregunta
-consulta tengo me por favor porfa porfavor y a de la el ola holaa holaaa holaaaa buenass buenaas quiubo quibo qhubo q
-mas pues usted sumerce doctor doctora senor senora senorita asesoria abogado preguntica preguntita colaborar colaboran
-pueden puede ayudas ayudar ayudarme urgente problema duda""".split())
+SALUDO_Q = primer_nivel.PREGUNTA["saludo"]
 
 
 def _sin_relato(relato: str) -> bool:
-    """Verdadero si el mensaje es solo saludo o relleno: no hay ningún hecho que orientar."""
-    import unicodedata
-    t = "".join(c for c in unicodedata.normalize("NFD", relato.lower()) if unicodedata.category(c) != "Mn")
-    palabras = re.findall(r"[a-zñ]+", t)
-    return len(palabras) <= 8 and all(w in _RELLENO for w in palabras)
+    """Verdadero si el mensaje no cuenta ningún problema (saludo, pedir ayuda sin decir para qué, ruido).
+    La regla vive en app/pipeline/primer_nivel.py (regla 1); esto queda por compatibilidad."""
+    return primer_nivel.decidir(relato).sin_ruta
 
 
 async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[BaseModel]:
@@ -264,9 +258,11 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         finally:
             inp.foto = None
 
-    # 1 · Triage
+    # 1 · Primer nivel (app/pipeline/primer_nivel.py): protección primero (regla 2), luego si hay un problema que
+    # orientar (regla 1). El triage que corta el peligro en curso es parte de la regla 2.
     t = time.perf_counter()
-    tri = triage.run(relato)
+    nivel = primer_nivel.decidir(relato, inp.answers, con_documento=document is not None)
+    tri = nivel.triage or triage.run(relato)
     t = mark("triage", t)
     event.update(triage_triggered=tri.triggered, triage_reasons=tri.reasons)
     if tri.triggered and s.triage_stops_flow:
@@ -281,29 +277,30 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
         yield TokenMsg(text=compose.template_text(card))
         event.update(submateria_id="EMERGENCIA", rama="Emergencia", certeza="alta", referred=True,
                      primary_doors=[d.codigo for d in card.primera_puerta], has_office=card.sede is not None,
-                     clarify_count=0, rules_applied=["triage"])
+                     clarify_count=0, rules_applied=["triage", "primer_nivel:proteccion_urgente"])
         lat["total"] = int((time.perf_counter() - t0) * 1000)
         verify_log.log_event({**event, "latency_ms": lat})
         yield DoneMsg()
         return
 
-    # 1a · Saludo o mensaje sin problema ("hola", "prueba"): no se inventa una ruta, se pide el relato.
-    if not inp.answers and document is None and _sin_relato(relato):
-        yield ClarifyingQuestion(questions=[SALUDO_Q])
-        event.update(submateria_id="", clarify_count=1, rules_applied=["saludo"])
+    # 1a · Regla 1: sin un problema claro no hay ruta, ni tarjeta, ni Croma; solo una pregunta para que cuente qué pasó.
+    # Cuenta lo que llegó en `answers`: "hola" + "No sé" sigue sin problema.
+    if nivel.sin_ruta:
+        yield from_nivel_question(nivel)
+        event.update(submateria_id="", clarify_count=1, rules_applied=[f"primer_nivel:{nivel.regla}"])
         lat["total"] = int((time.perf_counter() - t0) * 1000)
         verify_log.log_event({**event, "latency_ms": lat})
         yield DoneMsg()
         return
 
     # 1b · Alcance (data/entiapp/alcance.json): un trámite sin conflicto ni derecho en juego no recibe ruta de
-    # puertas. Va antes de clasificar para no forzar el relato a la submateria más parecida.
-    if fuera := entiapp.alcance(relato):
+    # puertas. Va antes de clasificar para no forzar el relato a la submateria más parecida. Con violencia, no aplica.
+    if not nivel.proteger and (fuera := entiapp.alcance(relato)):
         card = entiapp.tarjeta(fuera)
         yield RouteCardMsg(card=card, habla=detect_habla(relato)[0])
         yield TokenMsg(text=entiapp.texto_tarjeta(fuera))
         event.update(submateria_id="FUERA_DE_ALCANCE", rama="Fuera de alcance", certeza="alta", referred=False,
-                     primary_doors=[], has_office=False, clarify_count=0, rules_applied=["ALCANCE"],
+                     primary_doors=[], has_office=False, clarify_count=0, rules_applied=["ALCANCE", "primer_nivel:relato"],
                      tipo="fuera_de_alcance")
         lat["total"] = int((time.perf_counter() - t0) * 1000)
         verify_log.log_event({**event, "latency_ms": lat})
@@ -318,12 +315,26 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     except (LLMError, TimeoutError) as exc:
         if isinstance(exc, TimeoutError) and getattr(deps.llm, "name", "") == "anthropic":
             usage.fallback("anthropic")
+        if nivel.lineas is not None:  # regla 2 sin depender de la IA: la tarjeta de protección con sus líneas
+            async for msg in _proteccion_sin_ia(deps, inp, relato, nivel, event, lat, t0):
+                yield msg
+            return
         yield ErrorMsg(code="llm_unavailable", message=LLM_FAILURE_MESSAGE, fallback="guided_mode")
         lat["total"] = int((time.perf_counter() - t0) * 1000)
-        verify_log.log_event({**event, "error_code": "llm_unavailable", "latency_ms": lat})
+        verify_log.log_event({**event, "error_code": "llm_unavailable", "latency_ms": lat,
+                              "rules_applied": [f"primer_nivel:{nivel.regla}"]})
         yield DoneMsg()
         return
     t = mark("extract", t)
+
+    # 2a · Regla 1 con la IA: la extracción no ve un problema concreto en un mensaje corto ("¿qué es una tutela?").
+    if not nivel.proteger and document is None and (vago := primer_nivel.vago_segun_llm(ext.problema_claro, relato, inp.answers)):
+        yield from_nivel_question(vago)
+        event.update(submateria_id="", clarify_count=1, rules_applied=[f"primer_nivel:{vago.regla}"])
+        lat["total"] = int((time.perf_counter() - t0) * 1000)
+        verify_log.log_event({**event, "latency_ms": lat})
+        yield DoneMsg()
+        return
 
     # 4 · Fuentes y contraste con Jev y Croma
     yield SEARCHING
@@ -344,24 +355,28 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     # Lo que la persona agregó después ("ya concilié y no cumplió") también cuenta para las reglas y el avance del caso.
     texto_caso = " ".join([relato, *inp.answers])
     decision = route.run(deps.store, ext, texto_caso)
-    decision = etapa.aplicar(deps.store, decision, etapa.detectar(texto_caso))
+    paso = etapa.detectar(texto_caso)
+    decision = etapa.aplicar(deps.store, decision, paso)
     decision = entities.annotate(refine.apply(decision, ev.case), deps.store)
     # Motor de ENTIAPP con los datos del caso ("clave=valor"): sin ellos las reglas de familia no se disparan.
     # Si una regla de familia con datos se disparó (puente FAM → FX), sus puertas pasan a la tarjeta.
     hechos = entiapp.hechos(relato, inp.answers, inp.hechos)
     ruta_motor = entiapp.ruta(decision.submateria_id, texto_caso, hechos)
     decision = entiapp.aplicar_puente(decision, ruta_motor, deps.store)
+    if paso and ruta_motor and ruta_motor.get("puente_desde"):
+        decision = etapa.aplicar(deps.store, decision, paso)  # el puente cambió las puertas: el avance se aplica encima
     t = mark("route", t)
 
     # 3 · Aclaración
     has_loc = inp.lat is not None or bool(inp.codigo_dane)
-    questions = [] if inp.answers or ev.case else clarify.run(ext, decision, s.clarify_confidence_threshold, has_loc)
+    # Regla 2: con violencia contra la persona no se piden más datos antes de orientar.
+    questions = [] if inp.answers or ev.case or nivel.proteger else clarify.run(ext, decision, s.clarify_confidence_threshold, has_loc)
     t = mark("clarify", t)
     if questions:  # se pregunta antes de responder: el turno termina y la respuesta llega con `answers`
         yield ClarifyingQuestion(questions=questions)
         event.update(submateria_id=decision.submateria_id, rama=decision.rama, certeza=decision.certeza,
                      primary_doors=[d.codigo for d in decision.primera_puerta], clarify_count=len(questions),
-                     rules_applied=decision.reglas_aplicadas)
+                     rules_applied=decision.reglas_aplicadas + [f"primer_nivel:{nivel.regla}"])
         lat["total"] = int((time.perf_counter() - t0) * 1000)
         verify_log.log_event({**event, "latency_ms": lat})
         turnos.save_in_background(turnos.row(event["session_hash"], inp.via, None, relato,
@@ -385,15 +400,40 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     if not card.emergencia and (avisos := triage.lineas_sin_corte(relato, card.submateria_id)):
         card.emergencia = avisos  # señales o tema de violencia sin peligro claro: la ruta sigue y se ofrecen las líneas
         event.update(triage_reasons=avisos.reasons)
+    if nivel.lineas is not None:  # regla 2: la tarjeta trae siempre las líneas, aunque el tema elegido no sea de violencia
+        card.emergencia = primer_nivel.unir_lineas(nivel.lineas, card.emergencia)
+        event.update(triage_reasons=card.emergencia.reasons)
+    reglas_nivel = [f"primer_nivel:{nivel.regla}"]
+
+    # 6a · Regla 3: problema claro que la base no cubre -> Claude con Croma (fuentes oficiales) arma la explicación.
+    texto_croma = ""
+    if primer_nivel.necesita_croma(card.tipo, card.submateria_id):
+        if fuentes_mcp.disponible() and hasattr(deps.llm, "client"):
+            task = asyncio.create_task(fuentes_mcp.explicar(
+                deps.llm, card, primer_nivel.pregunta_croma(relato), [], voice=inp.voice,
+                habla=f"{ext.habla if ext.habla in HABLAS else 'neutro'}; trato: {ext.trato}"))
+            yield WAITING[0]
+            async for msg in _waiting(task, s.waiting_every_s, max(5.0, s.turn_budget_s - 10 - (time.perf_counter() - t0))):
+                yield msg
+            texto_croma = _croma_verificado(task, card)
+            reglas_nivel.append("primer_nivel:croma" if texto_croma else "primer_nivel:croma_sin_respuesta")
+        else:
+            reglas_nivel.append("primer_nivel:croma_no_disponible")
+        t = mark("croma", t)
+    decision.reglas_aplicadas = decision.reglas_aplicadas + reglas_nivel
     yield RouteCardMsg(card=card, habla=ext.habla if ext.habla in HABLAS else "neutro")
 
     # 7 · Redacción + 8 · verificación por frase, dentro del tiempo que quede
     yield WRITING
     left = max(1.0, s.turn_budget_s - (time.perf_counter() - t0))
     said: list[str] = []
-    async for piece in _stream_verified(compose.run(deps.llm, card, relato, left, voice=inp.voice, habla=ext.habla, trato=ext.trato), card, stats):
-        said.append(piece)
-        yield TokenMsg(text=piece)
+    if texto_croma:  # ya verificado frase por frase contra la tarjeta y las fuentes oficiales que se citaron
+        said.append(texto_croma)
+        yield TokenMsg(text=texto_croma)
+    else:
+        async for piece in _stream_verified(compose.run(deps.llm, card, relato, left, voice=inp.voice, habla=ext.habla, trato=ext.trato), card, stats):
+            said.append(piece)
+            yield TokenMsg(text=piece)
     mark("compose", t)
 
     event.update(
@@ -411,4 +451,50 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     used_case = ev.case.id if ev.case and decision.submateria_id == "FUERA_DE_ALCANCE" else None
     curate.in_background(deps.llm, card, relato, answer, event["session_hash"], used_case,
                          reenrich=lambda: enrich.in_background(ext, deps.llm, deps.store))
+    yield DoneMsg()
+
+
+def from_nivel_question(nivel: "primer_nivel.Decision") -> ClarifyingQuestion:
+    """La pregunta de primer nivel (sin ruta). `motivo` dice qué regla la hizo (contrato 1.10.0, opcional)."""
+    return ClarifyingQuestion(questions=[nivel.pregunta or SALUDO_Q], motivo=nivel.regla)
+
+
+def _croma_verificado(task: asyncio.Task, card: RouteCard) -> str:
+    """Texto de Claude con Croma, con cada frase verificada contra la tarjeta más las fuentes oficiales encontradas.
+    Las fuentes citadas pasan a `card.fuentes` (con su enlace gov.co). "" si no respondió a tiempo o no quedó nada."""
+    from app.api.explicar import _con_fuentes, _verificada  # mismas reglas que las preguntas con fuentes
+
+    if not task.done() or task.cancelled() or task.exception() is not None:
+        if task.done() and not task.cancelled():
+            log.info("Croma (regla 3) sin respuesta: %s", type(task.exception()).__name__)
+        return ""
+    texto, encontradas = task.result()
+    respuesta = _verificada(texto, _con_fuentes(card, encontradas))
+    if respuesta:
+        card.fuentes = card.fuentes + [
+            Source(titulo=f"{'Sentencia' if c.tipo == 'sentencia' else 'Fuente oficial'} · {c.titulo}", ref="Croma (MCP)", url=c.url)
+            for c in fuentes_mcp.citadas(respuesta, encontradas)]
+    return respuesta
+
+
+async def _proteccion_sin_ia(deps: Deps, inp: PipelineInput, relato: str, nivel: "primer_nivel.Decision", event: dict,
+                             lat: dict, t0: float) -> AsyncIterator[BaseModel]:
+    """Regla 2 cuando la IA no responde: tarjeta de protección (líneas y puertas del enfoque), sin LLM."""
+    card = triage.emergency_card(deps.store, nivel.lineas)
+    if not card.primera_puerta:  # señales sin enfoque (p. ej. amenazas): Fiscalía, Policía y comisaría de familia
+        doors = [Door(codigo=c, nombre=deps.store.door_name(c)) for c in ("FIS", "POL", "COM")]
+        card.primera_puerta, card.otras_puertas = doors[:1], doors[1:]
+    if inp.codigo_dane or inp.lat is not None:
+        dec = RouteDecision(submateria_id=card.submateria_id, submateria=card.submateria, rama=card.rama,
+                            certeza="alta", paso_previo=None, conciliacion_previa="",
+                            primera_puerta=card.primera_puerta, otras_puertas=card.otras_puertas,
+                            si_no_hay_acuerdo=None, normas=card.normas, estado_validacion="")
+        card.sede = locate.run(deps.store, dec, inp.codigo_dane, inp.lat, inp.lon)
+    yield RouteCardMsg(card=card, habla=detect_habla(relato)[0])
+    yield TokenMsg(text=compose.template_text(card))
+    event.update(submateria_id="EMERGENCIA", rama="Emergencia", certeza="alta", referred=True, error_code="llm_unavailable",
+                 primary_doors=[d.codigo for d in card.primera_puerta], has_office=card.sede is not None,
+                 clarify_count=0, rules_applied=["primer_nivel:proteccion", "proteccion_sin_ia"])
+    lat["total"] = int((time.perf_counter() - t0) * 1000)
+    verify_log.log_event({**event, "latency_ms": lat})
     yield DoneMsg()

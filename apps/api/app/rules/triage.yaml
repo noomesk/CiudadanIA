@@ -116,3 +116,33 @@ por_tema:
   PEN02: [riesgo_vida]                    # amenazas y lesiones
   VIC04: [riesgo_vida]                    # amenazas a líderes
   FAM09: [riesgo_vida]                    # maltrato a una persona mayor (13-dic)
+
+# Capa de primer nivel, regla 2 (app/pipeline/primer_nivel.py): violencia contra la persona que escribe, aunque no
+# haya peligro en curso. NO cortan la ruta como `triggers`: la ruta sigue SIN preguntas de aclaración y la tarjeta
+# trae siempre estas líneas. Si la IA no responde, se da la tarjeta de protección (sin depender del LLM).
+# Se buscan como palabras completas, sin una negación justo antes ("no me amenaza", "nunca me pegó").
+# "me pegaba" / "me golpeaba" están aquí a propósito: el triage ya no corta con ellos (Kevin, f666845), pero la
+# persona sí contó violencia contra ella. TODO: validar con abogado (y con el equipo de Derecho).
+proteccion:
+  riesgo_vida: ["me amenaza", "me amenazan", "me amenazo", "me amenazaron", "me ha amenazado", "me han amenazado",
+                "me esta amenazando", "me estan amenazando", "nos amenaza", "nos amenazan", "nos amenazo", "nos amenazaron",
+                "amenazas", "amenazandome", "me agrede", "me agredio", "me agredieron", "me golpearon", "me pegaron",
+                "me hirio", "me hirieron", "me persigue", "me acosa", "me hostiga", "me intimida",
+                "me quiere hacer dano", "me va a hacer dano", "me hizo dano", "me amedrenta",
+                "matarme", "me iban a matar", "nos iban a matar", "me van a hacer algo"]
+  violencia_mujer: ["violencia intrafamiliar", "violencia domestica", "violencia de genero", "violencia sexual",
+                    "violencia psicologica", "violencia economica", "acoso sexual", "me acosa sexualmente", "me abuso",
+                    "abuso de mi", "abusaron de mi", "me toco sin", "me tocaron sin", "me toca sin", "me toco las partes",
+                    "me toco mis partes", "me tocaba", "me manosea", "me manoseo", "me manosearon",
+                    "me pegaba", "me golpeaba", "me maltrataba", "maltrato fisico", "maltrato psicologico",
+                    "me maltrata psicologicamente", "me obligo a tener relaciones", "me obligaba a tener relaciones"]
+  menor_en_riesgo: ["maltrato infantil", "abuso infantil", "abusa de mi nieta", "abusa de mi nieto"]
+# Amenazas que no son de violencia ("me amenaza con demandarme", "con echarme"): no activan la regla 2.
+proteccion_excepto: ["amenaza con demandar", "amenazan con demandar", "amenazo con demandar", "amenazaron con demandar",
+                     "amenaza con denunciar", "amenazan con denunciar", "amenazo con denunciar",
+                     "amenaza con despedir", "amenazan con despedir", "amenazo con despedir", "amenaza con echar",
+                     "amenazan con echar", "amenazo con echar", "amenaza con desalojar", "amenazan con desalojar",
+                     "amenaza con cobrar", "amenazan con cobrar", "amenaza con embargar", "amenazan con embargar",
+                     "amenaza con reportar", "amenazan con reportar", "amenaza con cortar", "amenazan con cortar",
+                     "amenaza con quitar el", "amenaza con quitar la", "amenazan con quitar", "amenaza con suspender",
+                     "amenazan con suspender", "amenaza con multa", "amenazan con multa", "amenaza con llamar a la policia"]

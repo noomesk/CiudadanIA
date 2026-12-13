@@ -240,15 +240,18 @@ def test_sumerce_only_if_the_person_said_it():
     assert checked_trato("sumerce", "Sumercé, ¿a dónde voy?") == "sumerce"
 
 
-@pytest.mark.parametrize("texto", ["hola", "Hola, buenas tardes", "prueba", "necesito ayuda por favor", "hola, tengo una consulta"])
-def test_saludo_pide_el_relato_sin_inventar_ruta(texto, store):
+@pytest.mark.parametrize("texto,motivo", [("hola", "saludo"), ("Hola, buenas tardes", "saludo"), ("prueba", "saludo"),
+                                          ("necesito ayuda por favor", "vago"), ("hola, tengo una consulta", "vago")])
+def test_saludo_pide_el_relato_sin_inventar_ruta(texto, motivo, store):
     from app.llm.client import MockLLM
-    from app.pipeline.orchestrator import SALUDO_Q, _sin_relato
+    from app.pipeline.orchestrator import _sin_relato
+    from app.pipeline.primer_nivel import PREGUNTA
     assert _sin_relato(texto)
     msgs = asyncio.run(_run(store, MockLLM(), text=texto))
     kinds = [m.type for m in msgs]
     assert "route_card" not in kinds and kinds[-1] == "done"
-    assert next(m for m in msgs if m.type == "clarifying_question").questions == [SALUDO_Q]
+    q = next(m for m in msgs if m.type == "clarifying_question")
+    assert q.questions == [PREGUNTA[motivo]] and q.motivo == motivo
 
 
 @pytest.mark.parametrize("texto", ["hola, me despidieron", "¿qué es una tutela?", "mi vecino pone música"])
