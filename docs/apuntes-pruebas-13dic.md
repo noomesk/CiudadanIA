@@ -125,3 +125,49 @@ Lo que tocaba a datos, reglas, el motor de ENTIAPP y su puente ya quedó corregi
 - **Pruebas:** 358 pasan (antes 308), con pruebas nuevas para cada punto.
 
 Informes completos y datos crudos (fuera del repo, carpeta `investigacion/pruebas_13dic/`): `A_exactitud.md`, `B_casos_dificiles.md`, `C_experiencia.md` con 55 capturas, y `D_codigo.md`.
+
+## Ronda 2 (13-dic, mañana)
+
+Informes en `investigacion/pruebas_13dic/ronda2/`: `E_codigo_nuevo.md` (commits de fuentes oficiales, avance del caso, Detener), `F_app_en_vivo.md`, `G_estres_reglas.md` (341 relatos nuevos) y `H_cifras_pitch.md`.
+
+### Ya corregido en la API (contrato 1.9.1, sin campos nuevos)
+
+- **Calificar.** "¿Eso es legal?", "¿es delito?" o "¿voy a ganar?" en `/v1/explicar` reciben una respuesta fija, sin IA (`api/explicar.py`, `pide_calificar`). En producción, la IA contestaba "No… no como un delito" o "Sí, son los pasos que prevé la ley".
+- **Filtro de frases** (`pipeline/verify_log.py`):
+  - quita las palabras vetadas aunque vengan en una negativa ("no puedo decirte si vas a ganar") y las calificaciones ("eso no es legal");
+  - quita sentencias que no vienen de la tarjeta (`T-999 de 2031`).
+
+  En 1.034 frases reales de la ronda 1 solo bloquea 6, y las 6 debían caer.
+- **Avance del caso** (`pipeline/etapa.py`):
+  - ya no se dispara con tratos de palabra ("quedamos en que me pagaba"), con "no se presentó" a secas ni con preguntas ("¿qué dice la sentencia si no pago?");
+  - después del avance se borra `requisito_previo`, que decía "antes de demandar debes conciliar".
+- **Asesoría gratuita.** Ya no sale como "lo más parecido a tu caso" (`tipo` = `coincidencia`).
+- **Tuteo.** Las preguntas de aclaración que escribe la IA van en "tú" (`llm/prompts/extract.md`), y el trato por defecto en `models.py` y en `/v1/explicar` es "tú".
+- **Triage, alcance, datos del caso, saludo y trato**, con los cambios medidos en `G_estres_reglas.md` (todos menos H-5, que el mismo informe descarta):
+
+  | Capa | Antes | Ahora |
+  |---|---|---|
+  | Peligro claro sin corte | 37/86 | 6/86 |
+  | Cortes sin peligro | 51/244 | 9/244 |
+  | Trámites que quedaban en alcance | 21/40 | 4/40 |
+  | Saludos detectados | 6/21 | 21/21 |
+  | Puente que cambia la puerta sin razón | 7/38 | 1/38 |
+  | Trato mal detectado | 9/335 | 2/335 |
+
+  El acierto del motor no cambia (91,7 % / 81,2 %) y pasan 393 pruebas.
+
+### Para los desarrolladores (código del equipo; detalle en `E_codigo_nuevo.md` y `F_app_en_vivo.md`)
+
+| # | Qué falla | Dónde | Arreglo |
+|---|---|---|---|
+| R1 | Tras "ya concilié y no cumplió", el chat dice "tu siguiente puerta es el juzgado", pero la tarjeta de abajo sigue con la primera puerta y el recuadro de conciliación mezcla el texto viejo con el nuevo | front (`useHilo.ts`, `PuertasScreen.tsx`) | Al recibir `rehacer_ruta`, reemplazar la tarjeta completa |
+| R2 | Los enlaces de SIDN llevan al buscador genérico, y como todos tienen la misma URL solo se muestra la primera ley | `llm/fuentes_mcp.py` | Usar la URL de la norma o no mostrar el enlace |
+| R3 | `_limpia` corta contenido: "La Ley 1098 de 2006 artículo 24 obliga a los padres…" queda en "La Ley 1098 de 2006." | `api/explicar.py` (`_ARTICULO`) | Quitar solo "art. N", no el resto de la frase |
+| R4 | "Detener" no vacía la cola de audios | `hooks/useSpeech.ts` | Vaciar la cola y abortar las peticiones pendientes |
+| R5 | "¿Cómo llegar a un acuerdo?" abre Google Maps | `chat/intenciones.ts` | La intención de "cómo llegar" debe exigir "cómo llego a la sede" o "dónde queda" |
+| R6 | Las respuestas con fuentes se guardan 30 días en Redis aunque el contrato (§4.9 y §11) dice que no | `api/explicar.py` (`RESPUESTAS_TTL_S`) | Alinear el contrato o no guardar |
+| R7 | Una pregunta con fuentes puede tardar unos 90 s y el front no tiene tiempo límite | front | Abortar a los 30 s y responder con la tarjeta |
+| R8 | Al recargar se pierden la conversación y la ruta | front | Guardar el hilo en `sessionStorage` |
+| R9 | Se ve el texto interno "no_verificado"; la sentencia T-409/26 se repite en cada bloque del chat | front | Ocultar estados internos; mostrar cada fuente una vez |
+| R10 | Pantalla de "asesoría gratuita": "Te vamos a mostrar: Una persona te acompaña y tu ruta" | `chat/SituacionScreen.tsx` | Con `rama` = ASESORIA, decir "Aquí te orientan gratis" |
+
