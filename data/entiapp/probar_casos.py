@@ -18,7 +18,7 @@ nf = int(sys.argv[sys.argv.index("--fallos") + 1]) if "--fallos" in sys.argv els
 m = Motor.desde_carpeta(AQUI)
 casos = [json.loads(l) for l in (AQUI / "casos.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 campos = ["id_situacion", "tipo_ruta", "puerta_1", "conciliar", "remitir_a_persona", "urgencia"]
-ok = Counter(); total = Counter(); fallos = []; pleno = Counter()
+equiv = Counter(); ok = Counter(); total = Counter(); fallos = []; pleno = Counter()
 for c in casos:
     if c["id_situacion"] not in m.sit:
         fallos.append((c["id_caso"], "situación inexistente", c["id_situacion"], "")); continue
@@ -31,11 +31,17 @@ for c in casos:
         total[(c["tipo"], k)] += 1
         if esp[k] is None or r[k] == esp[k]:
             ok[(c["tipo"], k)] += 1
+        elif k == "puerta_1" and r[k] and m.competente(esp[k], esp["id_situacion"]) and m.competente(r[k], esp["id_situacion"]) \
+                and esp[k] in [p["puerta"] for p in r["pasos"]]:
+            # cruce de funciones: las dos entidades tienen competencia y la esperada también está en la ruta
+            ok[(c["tipo"], k)] += 1; equiv[c["tipo"]] += 1
         else:
             todo = False
             fallos.append((c["id_caso"], k, esp[k], r[k]))
+    if not todo and r.get("descartadas_por_competencia"):
+        fallos.append((c["id_caso"], "competencia", "la ficha de la entidad no cubre esta situación", " ".join(r["descartadas_por_competencia"])))
     pleno[(c["tipo"], todo)] += 1
-print(f"modo {modo} · {len(casos)} casos")
+print(f"modo {modo} · {len(casos)} casos · puerta 1 equivalente por competencia: normal {equiv['normal']}, compleja {equiv['compleja']}")
 for t in ("normal", "compleja"):
     n = pleno[(t, True)] + pleno[(t, False)]
     if not n: continue
@@ -44,3 +50,16 @@ for t in ("normal", "compleja"):
 for f in fallos[:nf]:
     print("   ✗", f)
 json.dump(fallos, open(AQUI / f"fallos_{modo}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+if modo == "oraculo":  # por_revisar.csv: solo los desajustes reales (lo equivalente por competencia ya no entra)
+    porc = {}
+    for idc, k, e, r_ in fallos:
+        porc.setdefault(idc, []).append(f"{k}: esperado {e}, motor {r_}")
+    cs = {c["id_caso"]: c for c in casos}
+    with open(AQUI / "por_revisar.csv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["id_caso", "tipo", "id_situacion", "variante", "relato", "respuesta", "reglas_citadas", "diferencias"])
+        for idc, difs in porc.items():
+            c = cs.get(idc, {})
+            w.writerow([idc, c.get("tipo"), c.get("id_situacion"), c.get("variante_caso", c.get("variante")), c.get("relato"),
+                        c.get("respuesta"), c.get("regla_id"), " | ".join(difs)])
+    print(f"por_revisar.csv: {len(porc)} casos")

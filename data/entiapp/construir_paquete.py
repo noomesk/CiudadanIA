@@ -75,6 +75,43 @@ for (cod, nom), _ in nombres.most_common():
     ent.setdefault(cod, {"codigo": cod, "nombre": nom, "donde_esta_la_direccion": "sin_directorio", "nuevo": True})
 json.dump(sits, open(A / "situaciones.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(reglas, open(A / "reglas.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+# funciones y atribuciones de cada entidad (entidades_trabajo/resultado_*.json, investigadas en fuentes oficiales)
+FUN = {}
+for f in sorted((A / "entidades_trabajo").glob("resultado_*.json")):
+    for e in json.load(open(f, encoding="utf-8")):
+        FUN[e["codigo"]] = e
+sids = {s["id"] for s in sits}
+for k, e in ent.items():
+    f = FUN.get(k)
+    if f:
+        for c in ("naturaleza", "funciones", "atribuciones", "no_hace", "palabras_clave", "norma", "norma_verificada", "fuente", "nota"):
+            if c in f:
+                e[c] = f[c]
+        e["temas"] = sorted(set(f.get("temas", [])) & sids)
+    usadas = {s["id"] for s in sits for v in s["variantes"] for ps in v["pasos"] if ps["puerta"] == k}
+    e["usada_en_rutas"] = sorted(usadas)
+    if f:  # la ficha general no le encontró competencia, pero el paso cita un artículo comprobado que se la da
+        e["competencia_por_paso"] = sorted(usadas - set(e["temas"]))
+# transversales: su función no depende del tema (las ponen las reglas de urgencia, enfoque o falta de recursos)
+TRANSV = {"PER": "Ley 136 de 1994 art. 178 num. 15: orientar a los habitantes ante cualquier autoridad",
+          "DEF": "Constitución art. 282: orientar e instruir en el ejercicio de los derechos",
+          "CJU": "Ley 2113 de 2021: asesoría y representación gratuita en asuntos de mínima cuantía",
+          "AUT": "Constitución art. 246: jurisdicción especial indígena en su territorio",
+          "POL": "Ley 1801 de 2016: protección inmediata de personas y convivencia",
+          "CJ": "Ley 2220 de 2022: conciliación en equidad en asuntos conciliables",
+          "CC": "Ley 2220 de 2022: conciliación en derecho en asuntos conciliables",
+          "COM": "Ley 2126 de 2021: protección ante violencia en el contexto familiar",
+          "JCM": "Ley 1564 de 2012 arts. 17 y 18: juez municipal o promiscuo de primera instancia",
+          "ALC": "Ley 136 de 1994: primera autoridad del municipio"}
+for k, por in TRANSV.items():
+    if k in ent:
+        ent[k]["transversal"] = True; ent[k]["transversal_por"] = por
+competencia = {}
+for e in ent.values():
+    for sid in set(e.get("temas", [])) | set(e.get("usada_en_rutas", [])):
+        competencia.setdefault(sid, []).append(e["codigo"])
+json.dump({k: sorted(v) for k, v in sorted(competencia.items())}, open(A / "competencia.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(f"entidades con funciones: {sum(1 for e in ent.values() if e.get('funciones'))}/{len(ent)}")
 json.dump(list(ent.values()), open(A / "entidades.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(tax["enfoques"], open(A / "enfoques.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 with open(A / "casos.jsonl", "w", encoding="utf-8") as f:

@@ -1,4 +1,4 @@
-# ENTIAPP · Paquete de situaciones, casos y reglas (12-dic-2026)
+# ENTIAPP · Paquete de situaciones, casos y reglas (13-dic-2026)
 
 Todo lo que la app decide y muestra, en datos. Los programadores no escriben derecho: leen estos archivos.
 Datos de diseño y prueba. No es asesoría legal: la app explica la vía, nunca califica los hechos.
@@ -7,11 +7,13 @@ Datos de diseño y prueba. No es asesoría legal: la app explica la vía, nunca 
 
 | Archivo | Qué es | Cantidad |
 |---|---|---|
-| `situaciones.json` | Situaciones normales (una por submateria de la taxonomía) y complejas (FX familia, CP competencias paralelas, TR territorio) | 148 (71 + 77), 289 variantes, 1.046 pasos |
+| `situaciones.json` | Situaciones normales (una por submateria de la taxonomía) y complejas (FX familia, CP competencias paralelas, TR territorio) | 148 (71 + 77), 289 variantes, 1.044 pasos |
 | `reglas.json` | Excepciones transversales con `condicion` y `accion` en vocabulario cerrado | 222 |
 | `casos.jsonl` | Banco de pruebas: relatos como habla la gente, con la respuesta esperada | 1.164 (597 normales + 565 complejos) |
 | `indice_clasificador.json` | Lo que necesita el clasificador (id, nombre, frase, señales, "no confundir con", pregunta) | 148 |
-| `entidades.json` | Códigos de puerta y su nombre (40 de la taxonomía + nuevos) | 67 |
+| `entidades.json` | Cada puerta con `naturaleza`, `funciones`, `atribuciones` (vocabulario cerrado: decide, protege, concilia, investiga, recibe_denuncia, sanciona, vigila, orienta, acompaña, registra, presta_servicio, responde_reclamo, repara), `no_hace`, `temas` (situaciones donde la ley le da competencia), `palabras_clave`, `norma` comprobada y `fuente`; `transversal` en las que actúan en cualquier tema | 67 |
+| `competencia.json` | Índice situación → entidades competentes (temas de la ficha + puertas que la situación ya usa) | 148 |
+| `entidades_trabajo/resultado_*.json` | Fichas investigadas en fuente oficial, de donde sale lo anterior | 67 |
 | `enfoques.json` | Enfoques diferenciales (MUJ, NNA, MAY, DIS, ETN, MIG, LGB, VCA) con su línea | 8 |
 | `motor_entiapp.py` | Motor de referencia determinista (solo librería estándar) | |
 | `probar_casos.py` | Corre los 1.164 casos contra el motor | |
@@ -35,7 +37,7 @@ Datos de diseño y prueba. No es asesoría legal: la app explica la vía, nunca 
    - `varios_temas`: pestañas, máximo 3 (`tambien_situaciones`).
    Si `urgencia` es verdadera, las `lineas` (123, 155, 141, 165, 106...) van ANTES de todo.
 
-**Regla de normas:** al ciudadano solo se le muestra una norma con `norma_verificada: true`. Las demás se ocultan mientras no se comprueben en fuente oficial. Hoy están verificados 1.041 de 1.046 pasos, cada uno con su `norma_fuente`.
+**Regla de normas:** al ciudadano solo se le muestra una norma con `norma_verificada: true`. Las demás se ocultan mientras no se comprueben en fuente oficial. Hoy están verificados los 1.044 pasos y las 67 fichas de entidad, cada uno con su fuente.
 
 ## Usar el motor
 
@@ -49,6 +51,14 @@ r["explicacion"]; r["tipo_ruta"]; r["pasos"]; r["urgencia"]; r["lineas"]; r["che
 Parámetros opcionales: `enfoques=["MUJ"]`, `municipio_sin=["ICBF"]` (lo da el directorio de sedes de `data/geo`), `hechos=["si_es_banco"]` (respuestas a preguntas extra que piden algunas reglas en `condicionales`).
 
 Orden de decisión: situación → variante (por la respuesta; sin respuesta, la de `no_se`) → reglas que se cumplen (urgencia primero) → resultado. Una regla con `accion.situacion` cambia de situación (máximo 2 saltos). En situaciones complejas, si la persona ya respondió la pregunta, las reglas no reescriben la ruta: solo la complementan (urgencia, líneas, conciliación, remisión, agregar o quitar puertas).
+
+### Cruce de funciones de las entidades
+
+- `m.entidades_para("LAB01")` da las entidades competentes para una situación: sirve para identificar la puerta rápido o para validar lo que propone el clasificador.
+- `m.competente("EMP", "LAB01")` dice si una entidad tiene funciones para esa situación.
+- Una regla no puede poner de primera una entidad sin competencia para la situación (queda en `r["descartadas_por_competencia"]`), salvo las transversales (PER, DEF, CJU, AUT, POL, CJ, CC, COM, JCM, ALC).
+- Los pasos que agrega una regla salen con el nombre, la primera función y la norma de la ficha de la entidad.
+- En las pruebas, si la puerta esperada y la del motor son ambas competentes y la esperada también está en la ruta, cuenta como coincidencia por competencia.
 
 ### Vocabulario cerrado de las reglas
 
@@ -68,10 +78,10 @@ Orden de decisión: situación → variante (por la respuesta; sin respuesta, la
 
 | | Con las reglas que cita cada caso | Con reglas disparadas por el relato |
 |---|---|---|
-| Normales, caso completo | 90,3 % (puerta 1: 96,1 %) | 84,4 % |
-| Complejas, caso completo | 66,0 % (puerta 1: 77,5 %) | 41,9 % |
+| Normales, caso completo | 90,5 % (puerta 1: 98,3 %) | 85,8 % |
+| Complejas, caso completo | 77,0 % (puerta 1: 91,5 %) | 48,0 % |
 
-"Caso completo" exige acertar a la vez situación, tipo de ruta, puerta 1, conciliación, remisión y urgencia. Las fallas están en `por_revisar.csv`; la mayoría de las complejas son puertas de acompañamiento (PER, DEF, CJU) y reglas que dependen de un hecho que la app aún no pregunta. El modo "relato" mide qué tan bien se disparan las señales: ahí el clasificador de la API debe ayudar.
+"Caso completo" exige acertar a la vez situación, tipo de ruta, puerta 1, conciliación, remisión y urgencia. Las fallas reales están en `por_revisar.csv` (189 casos; las coincidencias por competencia ya no entran y los descartes por competencia van marcados); la mayoría de las complejas son puertas de acompañamiento (PER, DEF, CJU) y reglas que dependen de un hecho que la app aún no pregunta. El modo "relato" mide qué tan bien se disparan las señales: ahí el clasificador de la API debe ayudar.
 
 ## Convenciones que se decidieron aquí
 

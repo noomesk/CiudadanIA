@@ -30,15 +30,39 @@ def norm(t: str) -> str:
 
 
 class Motor:
-    def __init__(self, situaciones: list[dict], reglas: list[dict]):
+    def __init__(self, situaciones: list[dict], reglas: list[dict], entidades: list[dict] | None = None):
         self.sit = {s["id"]: s for s in situaciones}
         self.reglas = reglas
+        # Cruce de funciones: cada entidad trae funciones, atribuciones y los temas (situaciones) donde la ley le da competencia
+        self.ent = {e["codigo"]: e for e in (entidades or [])}
+        self.compet: dict[str, set] = {}
+        for e in self.ent.values():
+            for sid in e.get("temas", []):
+                self.compet.setdefault(sid, set()).add(e["codigo"])
+        for s in situaciones:  # las puertas que la propia situación ya usa también son competentes
+            for v in s["variantes"]:
+                for ps in v["pasos"]:
+                    self.compet.setdefault(s["id"], set()).add(ps["puerta"])
+
+    def competente(self, codigo: str, sid: str) -> bool:
+        """True si la entidad tiene funciones para esa situación (o si no hay ficha con temas para juzgarlo)."""
+        e = self.ent.get(codigo)
+        if not e or not e.get("temas") or e.get("transversal"):
+            return True
+        return codigo in self.compet.get(sid, set())
+
+    def entidades_para(self, sid: str) -> list[str]:
+        """Entidades con competencia para la situación: sirve para identificar la puerta rápido."""
+        return sorted(self.compet.get(sid, set()))
 
     @classmethod
-    def desde_carpeta(cls, carpeta: Path = AQUI) -> "Motor":
+    def desde_carpeta(cls, carpeta: Path | str = AQUI) -> "Motor":
+        carpeta = Path(carpeta)
         s = json.loads((carpeta / "situaciones.json").read_text(encoding="utf-8"))
         r = json.loads((carpeta / "reglas.json").read_text(encoding="utf-8"))
-        return cls(s, r)
+        fe = carpeta / "entidades.json"
+        e = json.loads(fe.read_text(encoding="utf-8")) if fe.exists() else []
+        return cls(s, r, e)
 
     # 1. variante base
     def _variante(self, s: dict, respuesta: str | None):
@@ -138,9 +162,18 @@ class Motor:
             out["puertas_siguientes"] = [p["puerta"] for p in out["pasos"][1:]]
         return out
 
-    @staticmethod
-    def _paso(cod: str) -> dict:
-        return {"orden": 0, "puerta": cod, "agregado_por_regla": True}
+    def _paso(self, cod: str) -> dict:
+        """Paso que agrega una regla: se llena con la ficha de funciones de la entidad."""
+        e = self.ent.get(cod, {})
+        p = {"orden": 0, "puerta": cod, "agregado_por_regla": True, "nombre_ciudadano": e.get("nombre", cod)}
+        if e.get("funciones"):
+            p["por_que_aqui"] = e["funciones"][0]
+        if e.get("norma"):
+            p.update(norma=e["norma"], norma_fuente=e.get("fuente"), norma_verificada=bool(e.get("norma_verificada")))
+        return p
+
+    def _filtrar(self, codigos: list) -> list:
+        return [c for c in codigos if self.competente(c, self._sid)]
 
     def _aplicar(self, r: dict, a: dict) -> None:
         if a.get("urgencia"):
@@ -164,6 +197,12 @@ class Motor:
             i = next((i for i, p in enumerate(pasos) if p["puerta"] == viejo), None)
             if i is not None:
                 pasos[i:i + 1] = [self._paso(c) for c in nuevos if all(p["puerta"] != c for p in pasos)]
+        a = dict(a)
+        for k in ("agregar_al_inicio", "agregar", "puerta_1_una_de"):
+            if a.get(k):
+                a[k] = self._filtrar(lista(a[k]))
+        if a.get("puerta_1") and not self.competente(a["puerta_1"], self._sid):
+            r.setdefault("descartadas_por_competencia", []).append(a.pop("puerta_1"))
         for c in reversed(lista(a.get("agregar_al_inicio"))):
             pasos[:] = [p for p in pasos if p["puerta"] != c]
             pasos.insert(0, self._paso(c))
