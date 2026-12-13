@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.10.0
+# Contrato de la API · versión 1.12.0
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -106,6 +106,8 @@ Vercel apaga la instancia tras ~5 minutos sin tráfico. **La primera petición e
 | [`GET /v1/voz/estado`](#48-voz-get-v1vozestado-y-post-v1voz) | ¿Está disponible la lectura en voz alta? | 200 |
 | [`POST /v1/voz`](#48-voz-get-v1vozestado-y-post-v1voz) | Leer en voz alta el texto de una respuesta (audio) | 200 audio / 422 / 429 / 503 |
 | [`POST /v1/explicar`](#49-post-v1explicar-preguntas-de-seguimiento) | Seguir conversando sobre la ruta ya entregada ("no entiendo qué es conciliar") | 200 / 422 / 429 / 503 |
+| [`GET /v1/publico/metricas/*`](#410-métricas-ciudadanas-públicas-1120) | Métricas abiertas y agregadas (sin clave, CORS abierto). **No las usa el chat** | 200 / 422 / 429 / 503 |
+| [`POST /v1/metricas/eventos`](#410-métricas-ciudadanas-públicas-1120) | El front reporta un clic en el mapa o en una sede, "Tus puertas" o una llamada | 202 / 403 / 422 / 429 |
 | `GET /docs`, `GET /openapi.json` | Documentación interactiva y esquema | 200 |
 | `GET /monitor` | Tablero interno (HTTP Basic). **No es para el front**; está fuera del contrato | 200 / 401 / 404 |
 
@@ -553,6 +555,38 @@ Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y
 
 En el front de noomesk (`chat/useHilo.ts`) hay un solo hilo de preguntas para el chat, "Tu situación" y "Tus puertas". Los datos exactos (dirección, teléfono, horario, qué llevar, plazo, abogado) se responden al instante con la tarjeta (`chat/intenciones.ts`, sin IA); lo que pide explicar, o trae palabras de miedo o agresión, va a este endpoint. Si el endpoint falla, se responde con la tarjeta lo que se pueda.
 
+### 4.10 Métricas ciudadanas públicas (1.12.0)
+
+Datos abiertos y agregados para entidades del Estado y el Ministerio de Justicia. Guía completa, con ejemplos: `docs/metricas-ciudadanas.md`. Qué debe reportar el front y cuándo: `docs/guia-front-metricas.md`.
+
+**GET** (sin clave, `Access-Control-Allow-Origin: *`, `Cache-Control: public, max-age=60`, 60 consultas por minuto por IP):
+
+| Ruta | Qué devuelve en `datos` |
+|---|---|
+| `/v1/publico/metricas/resumen` | `consultas`, `con_ruta`, `con_pregunta_de_aclaracion`, `proteccion_o_emergencia`, `con_croma`, `con_municipio`, `por_canal`, `por_regla_primer_nivel`, `por_etapa` |
+| `/v1/publico/metricas/series?periodo=dia\|semana\|mes` | `periodo` y `puntos: [{inicio, consultas}]` (la semana empieza el lunes; los periodos sin consultas salen en 0) |
+| `/v1/publico/metricas/entidades` | `primera`, `siguientes` (`[{entidad, nombre, consultas}]`) y `pasos` (`[{de, a, consultas}]`) |
+| `/v1/publico/metricas/materias` | `materias` (`[{materia, nombre, consultas}]`) y `submaterias` (`[{submateria, nombre, materia, consultas}]`) |
+| `/v1/publico/metricas/municipios?nivel=municipio\|departamento` | `lugares` (`[{codigo_dane, municipio, departamento, consultas}]`) y `sin_ubicacion` |
+| `/v1/publico/metricas/mapa` | Interacciones del front: `por_tipo`, `por_entidad`, `por_sede` (con la ubicación pública de la sede), `por_municipio`, `lineas`, `por_periodo` |
+
+Filtros comunes: `desde`, `hasta` (AAAA-MM-DD, hora de Colombia; por defecto los últimos 30 días; máximo 366), `municipio` (DANE de 5 dígitos), `departamento` (2 dígitos), `materia`, `submateria`, `entidad`, `canal` (`texto`, `voz`), `regla` (de primer nivel), `proteccion`, `croma`, `etapa` (`ninguna`, `acuerdo_incumplido`, `sin_acuerdo`). `/mapa` acepta `desde`, `hasta`, `municipio`, `departamento`, `entidad` y `tipo`. Toda respuesta trae `meta` (`desde`, `hasta`, `filtros`, `k_minimo`, `generado`, `fuente`, `nota`).
+
+**Supresión.** Ningún conteo entre 1 y k−1 se publica: sale como el texto `"<5"` (o `"<10"`). Así que **un conteo es un entero o un texto**. En las listas, las celdas pequeñas van juntas en una fila con `"otros": true`; si esa fila no llega a k, se le suman las celdas publicadas más pequeñas. Protección y emergencia usan k = 10, también dentro de las listas y con cualquier filtro de protección, y nunca salen por día.
+
+**POST `/v1/metricas/eventos`** (CORS de `ALLOWED_ORIGINS`; un `Origin` de otro dominio responde 403; 60 por minuto por IP). Cuerpo (`EventoInteraccion`, sin campos de más):
+
+| Campo | Qué es |
+|---|---|
+| `tipo` | `clic_mapa`, `clic_sede`, `como_llegar`, `abrir_puertas`, `llamar_linea` o `llamar_sede` |
+| `entidad` | Código de la puerta (`COM`, `FIS`…). Opcional |
+| `sede_id` | `Office.id` de la tarjeta (nuevo en 1.12.0). Si viene, la entidad y el municipio salen de la sede |
+| `codigo_dane` | Municipio (5 dígitos). Opcional |
+| `linea` | Solo con `llamar_linea`: la línea corta (`155`, `123`, `141`) |
+| `sesion` | Opcional: id anónimo de la visita (`crypto.randomUUID()`), **no** el `session_token`. Se guarda con hash y nunca se publica |
+
+Responde `202 {"registrado": true}`. 422 si un campo no se conoce, la sede, la entidad o el municipio no existen, o falta `linea`/`sede_id`.
+
 ## 5. Mensajes del servidor
 
 Todos llegan como JSON con `type`, por SSE (`data: …`) o por WebSocket (un mensaje de texto cada uno).
@@ -680,6 +714,7 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 | `distancia_km` | Solo si se envió `lat`/`lon`; si no, `null` |
 | `nota` | Mostrar si no está vacía. Ejemplos: "Hay 94 sedes en su municipio: comparta su ubicación para ver la más cercana." Si empieza por "Esta sede es de otra puerta", la sede no es de la primera puerta |
 | `fuente` | De dónde sale el dato |
+| `id` | Desde 1.12.0: id de la sede en la matriz de sedes (p. ej. `LA788`); vacío si la sede sale del directorio municipal. El front lo manda como `sede_id` en `POST /v1/metricas/eventos` |
 
 #### 7.4.1 `Telefono`
 
@@ -1160,6 +1195,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.12.0 | Métricas ciudadanas (§4.10): `GET /v1/publico/metricas/{resumen,series,entidades,materias,municipios,mapa}` (públicas, agregadas, con supresión de celdas menores que 5) y `POST /v1/metricas/eventos` (clics del front). Campo nuevo `Office.id`. Sin cambios en los mensajes del chat. **Número:** la rama `feat/primer-nivel` usa 1.11.0; esta va en 1.12.0. Si se integran en otro orden, al fusionar se deja la mayor y se juntan las dos filas de esta tabla |
 | 1.10.0 | Capa de primer nivel (§6.1). Campo opcional `motivo` en `clarifying_question` (`saludo`, `vago`, `vago_llm`, `sin_sentido`; null en las preguntas de aclaración de siempre). Sin un problema claro no hay tarjeta ni Croma; con violencia contra la persona no hay preguntas y la tarjeta trae siempre las líneas, aun si la IA no responde; si la base no cubre un problema claro, la explicación sale de Croma con fuentes oficiales. Correcciones: el filtro de frases ya no bota "delito", "culpa" o "le deben" sueltos (sí "es un delito", "te deben pagar"); `/v1/explicar` no toma "delito" suelto como pedir calificar; el avance del caso reconoce "¿Qué hago? No hubo acuerdo…" y vuelve a contar "acordamos", "quedamos en", "la sentencia" y "el acuerdo"; con `puente_desde` la tarjeta conserva `si_no_hay_acuerdo` y el avance se aplica sobre las puertas del motor |
 | 1.9.1 | Sin campos nuevos (§7.10). Con `puente_desde`, la tarjeta toma las puertas, la conciliación y la remisión de `ruta_entiapp`; la redacción ya no recibe `ruta_entiapp`; todo `FUERA_DE_ALCANCE` trae `alcance` (`motivo` = `sin_conflicto` si no hay trámite). Datos: regla de alcance por inicio de palabra y con más señales de conflicto (herencia, socio, "a su nombre"); triage con agresión en curso ("le está pegando", "estoy escondida") y sin las falsas alarmas "tengo 15 años trabajando", "me pegó una infección" y la mención de un grupo armado sin amenaza actual (pasa a líneas sin corte); textos de la taxonomía sin palabras vetadas |
 | 1.9.0 | Fuentes oficiales: la tarjeta trae `jurisprudencia` (sentencias ancla de la Corte Constitucional) y en `fuentes` las normas con enlace oficial que el equipo verificó con Croma; las guías de LegalApp solo se citan si no hay ninguna fuente oficial. `POST /v1/explicar` responde preguntas sobre leyes y sentencias consultando Croma por MCP y devuelve `fuentes` (§4.9); esas respuestas se guardan 30 días por tema y pregunta (la misma pregunta dicha distinto no vuelve a Croma). Avance del caso: `etapa` en la tarjeta y `rehacer_ruta` en `/v1/explicar`; las `answers` cuentan para las reglas. Sin Jev, un caso guardado en la base se usa si su similitud es ≥ 0,85 (`BASE_SIMILITUD_MIN`) en vez de volver a Croma. Voz: si la GPU está ocupada, el servidor reintenta; el audio de frases repetidas se guarda una hora. Croma se consulta también con encaje de Jev menor que 0,65 (antes 0,50) o sin Jev con confianza menor que 0,80 (`CROMA_ENCAJE_MIN`, `CROMA_CONFIANZA_MIN`) |
