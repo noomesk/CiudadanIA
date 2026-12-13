@@ -1,0 +1,827 @@
+[
+ {
+  "codigo": "LIN",
+  "nombre": "Líneas de atención inmediata (123, 155, 141, 165)",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Contestan de inmediato, a cualquier hora y sin costo.",
+   "Mandan a la Policía o a una ambulancia cuando hay peligro ahora (123).",
+   "Orientan a mujeres víctimas de violencia sobre sus derechos y a dónde ir (155).",
+   "Reciben avisos de niñas y niños en riesgo (141 del ICBF) y de extorsión o secuestro (165 del GAULA).",
+   "Activan a las entidades que deben atender el caso."
+  ],
+  "atribuciones": [
+   "orienta",
+   "presta_servicio"
+  ],
+  "no_hace": [
+   "No reemplaza la denuncia formal ante la Fiscalía.",
+   "No dicta medidas de protección: eso lo hace la comisaría o el juez.",
+   "No da asesoría legal a fondo ni lleva el caso."
+  ],
+  "temas": [
+   "CP01",
+   "CP02",
+   "CP03",
+   "CP05",
+   "CP13",
+   "CP17",
+   "FAM03",
+   "FAM08",
+   "PEN03"
+  ],
+  "palabras_clave": [
+   "línea 155",
+   "123",
+   "141",
+   "165",
+   "llamar ya",
+   "emergencia",
+   "me están pegando",
+   "peligro",
+   "ayuda urgente",
+   "número de ayuda"
+  ],
+  "norma": "Ley 1257 de 2008 art. 8 (derecho a orientación gratuita e inmediata); Ley 1801 de 2016 (Policía)",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202008/Ley%201257%20de%202008.pdf",
+  "nota": "El código se usa para varias líneas (123, 155, 141, 165) aunque el nombre dice solo Línea 155; se renombró."
+ },
+ {
+  "codigo": "ADRES",
+  "nombre": "ADRES (administradora de los recursos de la salud)",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Maneja la plata pública del sistema de salud.",
+   "Paga la atención de víctimas de accidentes de tránsito cuando el vehículo no tenía SOAT o no fue identificado.",
+   "Paga la atención de víctimas de eventos catastróficos y terroristas, como minas.",
+   "Recibe las reclamaciones de esas víctimas o de los hospitales que las atendieron."
+  ],
+  "atribuciones": [
+   "presta_servicio",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No atiende pacientes ni autoriza cirugías: eso es la EPS o el hospital.",
+   "No resuelve quejas contra la EPS: eso es la Superintendencia de Salud.",
+   "No paga si el vehículo sí tenía SOAT: paga la aseguradora."
+  ],
+  "temas": [
+   "CP13",
+   "PEN07",
+   "TR08"
+  ],
+  "palabras_clave": [
+   "sin SOAT",
+   "carro fantasma",
+   "atropellado",
+   "accidente de tránsito",
+   "mina",
+   "reclamar gastos médicos",
+   "ADRES",
+   "indemnización"
+  ],
+  "norma": "Ley 1753 de 2015 arts. 66 y 67",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202015/Ley%201753%20de%202015.pdf",
+  "nota": "Se agregan choque con heridos y víctimas de minas, cubiertos con recursos que administra la ADRES."
+ },
+ {
+  "codigo": "DCF",
+  "nombre": "Defensor del consumidor financiero de tu banco o aseguradora",
+  "naturaleza": "privada con funciones públicas",
+  "funciones": [
+   "Atiende las quejas de los clientes de esa entidad financiera.",
+   "Resuelve gratis y con independencia del banco las quejas por incumplimientos o mal servicio.",
+   "Puede conciliar entre tú y la entidad; el acuerdo obliga a ambas partes.",
+   "Habla por el cliente ante la entidad."
+  ],
+  "atribuciones": [
+   "responde_reclamo",
+   "concilia",
+   "orienta"
+  ],
+  "no_hace": [
+   "No es un juez ni condena a pagar perjuicios.",
+   "No sanciona al banco: eso lo hace la Superintendencia Financiera.",
+   "No trabaja para el banco aunque esté dentro de él."
+  ],
+  "temas": [
+   "CP15",
+   "CP27",
+   "CP16",
+   "COM02",
+   "COM05"
+  ],
+  "palabras_clave": [
+   "queja al banco",
+   "defensor del cliente",
+   "me robaron de la cuenta",
+   "cobro abusivo",
+   "seguro no paga",
+   "crédito",
+   "tarjeta",
+   "cobranza"
+  ],
+  "norma": "Ley 1328 de 2009 art. 13",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202009/Ley%201328%20de%202009.pdf",
+  "nota": "Cada entidad vigilada tiene el suyo; se agregan bancos, fraude en cuenta y crédito suplantado."
+ },
+ {
+  "codigo": "CRI",
+  "nombre": "Central de riesgo (Datacrédito, TransUnion u otra)",
+  "naturaleza": "privada",
+  "funciones": [
+   "Te deja consultar gratis lo que dice tu historial de crédito.",
+   "Recibe reclamos para corregir o actualizar tus datos.",
+   "Debe anotar \"reclamo en trámite\" mientras estudia tu caso.",
+   "Debe responder el reclamo en un plazo fijado por la ley."
+  ],
+  "atribuciones": [
+   "registra",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No decide si debes o no la deuda: eso lo discute la fuente o un juez.",
+   "No es una entidad del Estado ni sanciona: eso lo hace la Superintendencia de Industria y Comercio.",
+   "No borra un reporte solo porque lo pidas."
+  ],
+  "temas": [
+   "COM04",
+   "CP16",
+   "PEN05"
+  ],
+  "palabras_clave": [
+   "Datacrédito",
+   "reportado",
+   "centrales de riesgo",
+   "historial crediticio",
+   "borrar reporte",
+   "me suplantaron",
+   "TransUnion",
+   "puntaje"
+  ],
+  "norma": "Ley 1266 de 2008 art. 16 (consultas y reclamos ante el operador)",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202008/Ley%201266%20de%202008.pdf",
+  "nota": "Se agrega suplantación, donde también se reclama el dato ante el operador."
+ },
+ {
+  "codigo": "IPS",
+  "nombre": "Hospital, clínica o centro de salud",
+  "naturaleza": "mixta",
+  "funciones": [
+   "Atiende las urgencias de cualquier persona, tenga o no plata o afiliación.",
+   "No puede exigir autorización de la EPS para atender una urgencia.",
+   "Presta los servicios de salud que te ordenan.",
+   "Debe responder las peticiones y quejas de sus pacientes."
+  ],
+  "atribuciones": [
+   "presta_servicio",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No decide si te cubren un servicio: eso lo autoriza la EPS.",
+   "No sanciona ni investiga sus propias fallas: eso es la Superintendencia de Salud.",
+   "No paga indemnizaciones por daños en la atención sin un proceso."
+  ],
+  "temas": [
+   "PEN03",
+   "TR08",
+   "TR19",
+   "CP03",
+   "CP13",
+   "SSO06"
+  ],
+  "palabras_clave": [
+   "hospital",
+   "urgencias",
+   "clínica",
+   "centro de salud",
+   "no me atienden",
+   "sin papeles",
+   "sin EPS",
+   "ambulancia"
+  ],
+  "norma": "Ley 100 de 1993 art. 168; Ley 1751 de 2015 art. 14",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202015/Ley%201751%20de%202015.pdf",
+  "nota": "Puede ser pública o privada; se agregan abuso sexual infantil, accidente de tránsito y daño en la atención."
+ },
+ {
+  "codigo": "ARL",
+  "nombre": "Tu ARL (administradora de riesgos laborales)",
+  "naturaleza": "privada con funciones públicas",
+  "funciones": [
+   "Atiende y paga la salud por accidente o enfermedad de trabajo.",
+   "Paga las incapacidades y prestaciones de origen laboral.",
+   "Califica en primera oportunidad si el accidente o la enfermedad son laborales.",
+   "Si no estás de acuerdo, tienes 10 días para decirlo y debe enviar el caso a la Junta de Calificación."
+  ],
+  "atribuciones": [
+   "presta_servicio",
+   "decide",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "Su calificación no es la última palabra: se puede llevar a la Junta.",
+   "No obliga al empleador a pagar salarios ni liquidación.",
+   "No sanciona al empleador por no afiliarte: eso es el Ministerio de Trabajo."
+  ],
+  "temas": [
+   "CP10",
+   "LAB04",
+   "SSO04",
+   "SSO05"
+  ],
+  "palabras_clave": [
+   "ARL",
+   "accidente de trabajo",
+   "enfermedad laboral",
+   "me accidenté en la obra",
+   "calificación",
+   "incapacidad",
+   "origen laboral",
+   "junta"
+  ],
+  "norma": "Decreto-ley 19 de 2012 art. 142; Ley 1562 de 2012",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=45322",
+  "nota": "Se agregan incapacidades y calificación de invalidez de origen laboral."
+ },
+ {
+  "codigo": "TEC",
+  "nombre": "Autoridad religiosa de tu iglesia",
+  "naturaleza": "privada",
+  "funciones": [
+   "Decide, según sus propias reglas, si un matrimonio religioso es nulo.",
+   "Comunica su decisión al juez de familia para que tenga efectos civiles.",
+   "Orienta a sus fieles sobre el trámite religioso."
+  ],
+  "atribuciones": [
+   "decide",
+   "orienta"
+  ],
+  "no_hace": [
+   "No decreta el divorcio ni la cesación de efectos civiles: eso es el juez o el notario.",
+   "No reparte bienes ni fija cuota de alimentos.",
+   "Su decisión no cambia el registro civil sin pasar por el juez de familia."
+  ],
+  "temas": [
+   "FX06"
+  ],
+  "palabras_clave": [
+   "nulidad religiosa",
+   "matrimonio católico",
+   "tribunal eclesiástico",
+   "anular matrimonio",
+   "iglesia",
+   "casados por la iglesia"
+  ],
+  "norma": "Ley 25 de 1992 art. 3 (modifica art. 146 del Código Civil)",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201992/Ley%2025%20de%201992.pdf",
+  "nota": "Sin cambios en temas; solo para nulidad religiosa."
+ },
+ {
+  "codigo": "CONS",
+  "nombre": "Consulado de Colombia",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Atiende a colombianos que viven en el exterior.",
+   "Recibe en persona el poder para que un abogado te represente en Colombia.",
+   "Hace trámites de registro civil y documentos para colombianos afuera.",
+   "Orienta sobre trámites con entidades colombianas."
+  ],
+  "atribuciones": [
+   "registra",
+   "orienta",
+   "presta_servicio"
+  ],
+  "no_hace": [
+   "No tramita el divorcio ni otros procesos: eso es el juez o el notario en Colombia.",
+   "No da abogado gratis.",
+   "No resuelve problemas con las autoridades del otro país."
+  ],
+  "temas": [
+   "FX14",
+   "ADM03"
+  ],
+  "palabras_clave": [
+   "consulado",
+   "vivo afuera",
+   "exterior",
+   "poder desde afuera",
+   "apostilla",
+   "colombiano en el extranjero",
+   "registro civil"
+  ],
+  "norma": "Ley 1564 de 2012 (Código General del Proceso) art. 74",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=48425",
+  "nota": "Se agrega identidad y registro civil (registro de colombianos en el exterior); esa función no se verificó por artículo."
+ },
+ {
+  "codigo": "SAL",
+  "nombre": "Urgencias de cualquier hospital",
+  "naturaleza": "mixta",
+  "funciones": [
+   "Atiende urgencias a cualquier persona, sin pedir contrato, orden ni plata.",
+   "Atiende de inmediato y gratis a víctimas de violencia sexual.",
+   "Atiende a heridos en accidentes aunque no haya SOAT.",
+   "Atiende urgencias sin importar la situación migratoria."
+  ],
+  "atribuciones": [
+   "presta_servicio"
+  ],
+  "no_hace": [
+   "No recibe la denuncia: eso es la Fiscalía.",
+   "No decide quién paga: eso lo resuelven la EPS, el SOAT o la ADRES.",
+   "No puede negarse por falta de afiliación."
+  ],
+  "temas": [
+   "CP03",
+   "CP13",
+   "PEN03",
+   "PEN07",
+   "TR08",
+   "TR19"
+  ],
+  "palabras_clave": [
+   "urgencias",
+   "hospital",
+   "herido",
+   "violación",
+   "emergencia médica",
+   "atropellado",
+   "sin SOAT",
+   "sin papeles"
+  ],
+  "norma": "Ley 100 de 1993 art. 168; Ley 1751 de 2015 art. 14; Ley 1257 de 2008 art. 8",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201993/Ley%20100%20de%201993.pdf",
+  "nota": "Se traslapa con IPS; se agregan violencia sexual, choque con heridos, minas y migrantes."
+ },
+ {
+  "codigo": "UGPP",
+  "nombre": "UGPP (Unidad de Gestión Pensional y Parafiscales)",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Revisa que los empleadores paguen completos los aportes a salud y pensión.",
+   "Pide información a empleadores para verificar los pagos.",
+   "Puede cobrar los aportes que no se pagaron, incluso por cobro coactivo.",
+   "Reconoce pensiones de entidades públicas nacionales liquidadas."
+  ],
+  "atribuciones": [
+   "vigila",
+   "decide"
+  ],
+  "no_hace": [
+   "No te afilia ni te paga incapacidades.",
+   "No te devuelve directamente la plata que te descontaron.",
+   "No resuelve el despido ni la liquidación: eso es el juez laboral o el inspector."
+  ],
+  "temas": [
+   "CP09",
+   "LAB03"
+  ],
+  "palabras_clave": [
+   "UGPP",
+   "no me afilió",
+   "me descuentan y no pagan",
+   "aportes",
+   "salud y pensión",
+   "evasión",
+   "seguridad social"
+  ],
+  "norma": "Ley 1151 de 2007 art. 156",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202007/Ley%201151%20de%202007.pdf",
+  "nota": "Se agrega contrato y afiliación del trabajador; las pensiones solo de entidades nacionales liquidadas."
+ },
+ {
+  "codigo": "ASE",
+  "nombre": "Aseguradora del SOAT",
+  "naturaleza": "privada con funciones públicas",
+  "funciones": [
+   "Paga la atención médica de los heridos en un accidente con el vehículo asegurado.",
+   "Paga indemnizaciones por incapacidad o muerte y gastos de transporte de la víctima.",
+   "Paga con la sola prueba del accidente y sus consecuencias.",
+   "Debe responder las reclamaciones de las víctimas."
+  ],
+  "atribuciones": [
+   "presta_servicio",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No paga daños al vehículo ni a cosas.",
+   "No decide quién tuvo la culpa.",
+   "Si el vehículo no tenía SOAT, no paga: reclama ante la ADRES."
+  ],
+  "temas": [
+   "CP13",
+   "PEN07"
+  ],
+  "palabras_clave": [
+   "SOAT",
+   "aseguradora",
+   "accidente",
+   "atropellado",
+   "gastos médicos",
+   "indemnización",
+   "moto",
+   "reclamar SOAT"
+  ],
+  "norma": "Decreto 663 de 1993 (Estatuto Orgánico del Sistema Financiero) arts. 192 y 194",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=1348",
+  "nota": "Se agrega choque con heridos."
+ },
+ {
+  "codigo": "GAU",
+  "nombre": "GAULA de la Policía o del Ejército (línea 165)",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Atiende casos de extorsión y secuestro.",
+   "Recibe la denuncia y la lleva a la Fiscalía.",
+   "Actúa para proteger a la víctima y capturar a los responsables.",
+   "Orienta sobre qué hacer ante amenazas por cobros."
+  ],
+  "atribuciones": [
+   "recibe_denuncia",
+   "investiga",
+   "protege",
+   "orienta"
+  ],
+  "no_hace": [
+   "No cobra ni negocia deudas.",
+   "No juzga ni condena: eso es el juez.",
+   "No atiende deudas legales con bancos si no hay amenaza o delito."
+  ],
+  "temas": [
+   "CP17",
+   "PEN01",
+   "PEN02"
+  ],
+  "palabras_clave": [
+   "GAULA",
+   "165",
+   "extorsión",
+   "gota a gota",
+   "me amenazan por plata",
+   "secuestro",
+   "vacuna",
+   "cobradiario"
+  ],
+  "norma": "Ley 282 de 1996 art. 4",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201996/Ley%20282%20de%201996.pdf",
+  "nota": "Se agregan robo o engaño para sacar plata (extorsión) y amenazas."
+ },
+ {
+  "codigo": "ENT",
+  "nombre": "La entidad pública que decidió o que debe responder",
+  "naturaleza": "pública territorial",
+  "funciones": [
+   "Debe responder tus peticiones, por regla general en 15 días.",
+   "Revisa su propia decisión si presentas recurso de reposición.",
+   "Cobra lo que se le debe, como impuestos o multas, y decide las excepciones.",
+   "Debe atender primero la solicitud de proteger un derecho colectivo antes de ir al juez."
+  ],
+  "atribuciones": [
+   "responde_reclamo",
+   "decide"
+  ],
+  "no_hace": [
+   "No es imparcial frente a su propia decisión: para eso existe el juez o el superior.",
+   "No investiga a sus funcionarios: eso es la Personería o la Procuraduría.",
+   "No responder no cierra el caso: puedes acudir a tutela."
+  ],
+  "temas": [
+   "ADM01",
+   "CON03",
+   "CP22",
+   "CP24",
+   "CP26",
+   "SSO05",
+   "ADM02",
+   "CP25"
+  ],
+  "palabras_clave": [
+   "derecho de petición",
+   "no me responden",
+   "alcaldía",
+   "recurso de reposición",
+   "embargo por impuesto",
+   "fotomulta",
+   "entidad",
+   "apelar decisión"
+  ],
+  "norma": "Ley 1437 de 2011 arts. 74, 98 y 144; Ley 1755 de 2015 art. 14",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41249",
+  "nota": "Código genérico (puede ser nacional o territorial); se agregan multas e impuestos y fotomultas. En SSO05 aplica si quien calificó es pública."
+ },
+ {
+  "codigo": "CPV",
+  "nombre": "Ministerio del Interior, Dirección de la Autoridad Nacional de Consulta Previa",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Determina si un proyecto, obra o medida requiere consulta previa.",
+   "Dirige y coordina los procesos de consulta con las comunidades étnicas.",
+   "Define la ruta y los tiempos de cada consulta.",
+   "Garantiza la participación de la comunidad por medio de sus autoridades propias."
+  ],
+  "atribuciones": [
+   "decide",
+   "presta_servicio"
+  ],
+  "no_hace": [
+   "No otorga ni niega la licencia ambiental: eso es la autoridad ambiental.",
+   "No reconoce la propiedad del territorio: eso es la Agencia Nacional de Tierras.",
+   "No suspende obras por sí sola: eso lo puede ordenar un juez de tutela."
+  ],
+  "temas": [
+   "TR17"
+  ],
+  "palabras_clave": [
+   "consulta previa",
+   "comunidad indígena",
+   "consejo comunitario",
+   "obra en el territorio",
+   "proyecto",
+   "no nos consultaron",
+   "resguardo"
+  ],
+  "norma": "Decreto 2353 de 2019 art. 16",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=104632",
+  "nota": "Sin cambios en temas."
+ },
+ {
+  "codigo": "GRD",
+  "nombre": "Gobernación o UNGRD (gestión del riesgo de desastres)",
+  "naturaleza": "pública territorial",
+  "funciones": [
+   "Apoya al municipio cuando la emergencia lo supera.",
+   "Coordina la atención humanitaria tras un desastre.",
+   "La UNGRD coordina el sistema nacional de gestión del riesgo.",
+   "Acompaña la recuperación de las zonas afectadas."
+  ],
+  "atribuciones": [
+   "presta_servicio",
+   "orienta"
+  ],
+  "no_hace": [
+   "No es la primera puerta: primero es la alcaldía y su consejo de gestión del riesgo.",
+   "No indemniza automáticamente los bienes perdidos.",
+   "No reemplaza a bomberos ni a la Defensa Civil en el momento de la emergencia."
+  ],
+  "temas": [
+   "TR22"
+  ],
+  "palabras_clave": [
+   "inundación",
+   "se llevó mi casa",
+   "desastre",
+   "emergencia",
+   "damnificado",
+   "ayuda humanitaria",
+   "río",
+   "deslizamiento"
+  ],
+  "norma": "Ley 1523 de 2012 arts. 13 y 18",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202012/Ley%201523%20de%202012.pdf",
+  "nota": "Gobernación es territorial y la UNGRD nacional; sin cambios en temas."
+ },
+ {
+  "codigo": "PHA",
+  "nombre": "Administración y consejo de administración del conjunto",
+  "naturaleza": "privada",
+  "funciones": [
+   "El administrador ejecuta el reglamento, cobra las cuotas y representa al conjunto.",
+   "La asamblea o el consejo imponen sanciones por incumplir el reglamento.",
+   "Deben respetar un procedimiento y tu derecho a defenderte antes de sancionar.",
+   "Deben atender las solicitudes de los propietarios."
+  ],
+  "atribuciones": [
+   "sanciona",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No puede cortarte servicios públicos esenciales.",
+   "No es una autoridad de policía ni un juez.",
+   "No puede cobrar multas que no estén en el reglamento."
+  ],
+  "temas": [
+   "CP21",
+   "CIV07"
+  ],
+  "palabras_clave": [
+   "administración",
+   "conjunto",
+   "multa",
+   "consejo de administración",
+   "propiedad horizontal",
+   "parqueadero",
+   "cuota de administración",
+   "reglamento"
+  ],
+  "norma": "Ley 675 de 2001 arts. 51, 59 y 60",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202001/Ley%20675%20de%202001.pdf",
+  "nota": "Se agrega propiedad horizontal."
+ },
+ {
+  "codigo": "JPAZ",
+  "nombre": "Jurisdicción Especial para la Paz (JEP)",
+  "naturaleza": "judicial",
+  "funciones": [
+   "Conoce de las conductas cometidas por causa o con ocasión del conflicto armado.",
+   "Permite a las víctimas participar en sus casos y acreditarse.",
+   "Busca verdad y reparación para las víctimas en los macrocasos.",
+   "Impone sanciones a los responsables que comparecen."
+  ],
+  "atribuciones": [
+   "decide",
+   "investiga",
+   "sanciona",
+   "repara"
+  ],
+  "no_hace": [
+   "No registra víctimas ni paga indemnizaciones: eso es la Unidad para las Víctimas.",
+   "No investiga hechos nuevos ni posteriores al acuerdo de paz: eso es la Fiscalía.",
+   "No busca personas desaparecidas: eso es la Unidad de Búsqueda."
+  ],
+  "temas": [
+   "TR05",
+   "VIC03"
+  ],
+  "palabras_clave": [
+   "JEP",
+   "conflicto armado",
+   "macrocaso",
+   "desaparecido",
+   "verdad",
+   "acreditarme como víctima",
+   "FARC",
+   "falsos positivos"
+  ],
+  "norma": "Ley 1957 de 2019 (Estatutaria de la JEP) arts. 14 y 62",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202019/Ley%201957%20de%202019.pdf",
+  "nota": "Se agrega desaparición ocurrida en el conflicto."
+ },
+ {
+  "codigo": "JRT",
+  "nombre": "Juez de restitución de tierras",
+  "naturaleza": "judicial",
+  "funciones": [
+   "Decide si te devuelven la tierra que perdiste por despojo o abandono forzado en el conflicto.",
+   "Formaliza títulos de quienes fueron despojados.",
+   "Puede ordenar medidas para que el regreso sea posible.",
+   "Recibe la demanda, por lo general presentada por la Unidad de Restitución de Tierras."
+  ],
+  "atribuciones": [
+   "decide",
+   "repara"
+  ],
+  "no_hace": [
+   "No es la primera puerta: primero hay que pedir la inscripción en el registro de tierras despojadas.",
+   "No resuelve linderos ni pleitos entre vecinos sin relación con el conflicto.",
+   "No paga la indemnización administrativa de víctimas."
+  ],
+  "temas": [
+   "TR09",
+   "AGR01"
+  ],
+  "palabras_clave": [
+   "restitución de tierras",
+   "nos sacaron de la finca",
+   "despojo",
+   "desplazamiento",
+   "recuperar la tierra",
+   "juez de tierras",
+   "finca"
+  ],
+  "norma": "Ley 1448 de 2011 art. 79",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043",
+  "nota": "Se agrega despojo y restitución."
+ },
+ {
+  "codigo": "MIN",
+  "nombre": "Línea nacional contra la trata de personas (Ministerio del Interior)",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Recibe casos de trata de personas.",
+   "Activa la asistencia inmediata: regreso, alojamiento, salud y orientación.",
+   "Coordina con las autoridades para proteger a la víctima.",
+   "Protege la intimidad y la identidad de la víctima."
+  ],
+  "atribuciones": [
+   "orienta",
+   "protege",
+   "presta_servicio"
+  ],
+  "no_hace": [
+   "No juzga ni investiga: eso es la Fiscalía.",
+   "No cobra salarios adeudados al empleador.",
+   "No resuelve la situación migratoria: eso es Migración Colombia."
+  ],
+  "temas": [
+   "TR21"
+  ],
+  "palabras_clave": [
+   "trata de personas",
+   "me quitaron el pasaporte",
+   "promesa de trabajo",
+   "explotación",
+   "no me dejan salir",
+   "no me pagan",
+   "engaño"
+  ],
+  "norma": "Ley 985 de 2005 art. 7",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202005/Ley%20985%20de%202005.pdf",
+  "nota": "Sin cambios en temas."
+ },
+ {
+  "codigo": "PNN",
+  "nombre": "Parques Nacionales Naturales de Colombia",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Administra y cuida los parques y áreas protegidas nacionales.",
+   "Es la autoridad ambiental dentro de esas áreas.",
+   "Reglamenta el uso de los parques.",
+   "Puede adelantar procesos sancionatorios ambientales en sus áreas."
+  ],
+  "atribuciones": [
+   "vigila",
+   "sanciona",
+   "recibe_denuncia"
+  ],
+  "no_hace": [
+   "No es la autoridad ambiental fuera de los parques: allí es la corporación autónoma regional.",
+   "No juzga delitos ambientales: eso es la Fiscalía.",
+   "No da permisos de minería."
+  ],
+  "temas": [
+   "TR23",
+   "AMB01"
+  ],
+  "palabras_clave": [
+   "parque nacional",
+   "área protegida",
+   "minería ilegal",
+   "dragas",
+   "daño ambiental",
+   "río contaminado",
+   "tala"
+  ],
+  "norma": "Decreto 3572 de 2011 art. 2",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=65329",
+  "nota": "Se agrega daño ambiental, solo dentro de áreas del sistema de parques."
+ },
+ {
+  "codigo": "INPC",
+  "nombre": "Dirección de la cárcel (INPEC)",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Custodia a las personas presas y responde por su seguridad.",
+   "Debe garantizar el acceso a la salud de las personas presas.",
+   "Debe atender peticiones de los internos y sus familias.",
+   "Organiza el servicio de sanidad en cada cárcel."
+  ],
+  "atribuciones": [
+   "presta_servicio",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No decide la libertad ni rebajas de pena: eso es el juez de ejecución de penas.",
+   "No investiga faltas de sus guardianes: eso es la Procuraduría o su control disciplinario.",
+   "No juzga delitos."
+  ],
+  "temas": [
+   "TR24",
+   "PNT01"
+  ],
+  "palabras_clave": [
+   "cárcel",
+   "INPEC",
+   "preso",
+   "no lo atienden",
+   "salud en la cárcel",
+   "recluso",
+   "visitas",
+   "detenido"
+  ],
+  "norma": "Ley 65 de 1993 art. 104 (modificado por la Ley 1709 de 2014)",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202014/Ley%201709%20de%202014.pdf",
+  "nota": "Se agrega derechos de la persona presa."
+ }
+]

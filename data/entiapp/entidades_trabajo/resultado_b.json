@@ -1,0 +1,966 @@
+[
+ {
+  "codigo": "SIS",
+  "nombre": "Oficina del Sisbén de tu alcaldía",
+  "naturaleza": "pública territorial",
+  "funciones": [
+   "Te hace la encuesta del Sisbén en tu casa cuando la pides",
+   "Actualiza tus datos si te mudas o cambia tu situación",
+   "Te dice en qué grupo quedaste y para qué programas sirve",
+   "Debe contestar tus peticiones sobre la encuesta"
+  ],
+  "atribuciones": [
+   "registra",
+   "presta_servicio",
+   "responde_reclamo",
+   "orienta"
+  ],
+  "no_hace": [
+   "No entrega subsidios ni decide quién recibe cada programa: eso lo hace cada programa",
+   "No te afilia a una EPS"
+  ],
+  "temas": [
+   "SSO02",
+   "ADM07"
+  ],
+  "palabras_clave": [
+   "sisbén",
+   "encuesta",
+   "puntaje",
+   "grupo A",
+   "grupo B",
+   "subsidio",
+   "actualizar sisbén",
+   "me bajaron el sisbén"
+  ],
+  "norma": "Decreto 1082 de 2015, art. 2.2.8.3.1 y 2.2.8.3.2 (sustituidos por el Decreto 441 de 2017, que reglamenta el art. 24 de la Ley 1176 de 2007)",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80193",
+  "nota": "Se agregó ADM07 porque el Sisbén es la puerta de entrada a casi todos los programas sociales."
+ },
+ {
+  "codigo": "SSM",
+  "nombre": "Secretaría de salud de tu municipio",
+  "naturaleza": "pública territorial",
+  "funciones": [
+   "Gestiona la afiliación al régimen subsidiado de quien no tiene EPS y no puede pagar",
+   "Identifica a la población pobre y vulnerable para el régimen subsidiado",
+   "Promueve que quien puede pagar se afilie al régimen contributivo",
+   "Orienta sobre cómo entrar al sistema de salud"
+  ],
+  "atribuciones": [
+   "orienta",
+   "presta_servicio",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No autoriza cirugías ni medicamentos: eso lo hace la EPS",
+   "No sanciona a las EPS: eso es de la Superintendencia de Salud"
+  ],
+  "temas": [
+   "SSO02",
+   "TR19"
+  ],
+  "palabras_clave": [
+   "no tengo EPS",
+   "afiliación",
+   "régimen subsidiado",
+   "secretaría de salud",
+   "salud gratis",
+   "afiliar a mi hijo",
+   "migrante salud"
+  ],
+  "norma": "Ley 715 de 2001, art. 44 (numeral 44.2, aseguramiento)",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0715_2001.html",
+  "nota": "Se agregó TR19: la afiliación de niños migrantes regularizados pasa por la entidad territorial."
+ },
+ {
+  "codigo": "REG",
+  "nombre": "Registraduría Nacional del Estado Civil",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Inscribe nacimientos, matrimonios y defunciones en el registro civil",
+   "Corrige errores de escritura en tu registro civil",
+   "Anota en el registro civil divorcios, separaciones y reconocimientos de hijos",
+   "Expide la cédula y la tarjeta de identidad",
+   "Inscribe a bebés nacidos en Colombia y aplica las reglas de nacionalidad vigentes"
+  ],
+  "atribuciones": [
+   "registra",
+   "presta_servicio",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No decide divorcios ni paternidades: solo anota lo que decidió el juez, el notario o la persona",
+   "No da permisos a migrantes: eso es de Migración Colombia"
+  ],
+  "temas": [
+   "ADM03",
+   "ADM04",
+   "TR20",
+   "FX07",
+   "FX02",
+   "FAM07"
+  ],
+  "palabras_clave": [
+   "registro civil",
+   "cédula",
+   "tarjeta de identidad",
+   "corregir nombre",
+   "registrar bebé",
+   "nacionalidad",
+   "acta de nacimiento",
+   "error en el registro"
+  ],
+  "norma": "Decreto 1260 de 1970, art. 118 (encargados del registro civil) y art. 91 (corrección de errores)",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/decreto_1260_1970.html",
+  "nota": "Se agregaron FX02 y FAM07 porque el divorcio y el reconocimiento de hijos se inscriben en el registro civil."
+ },
+ {
+  "codigo": "UV",
+  "nombre": "Unidad para las Víctimas",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Valora tu declaración y decide si te incluye en el Registro Único de Víctimas",
+   "Entrega ayuda humanitaria a víctimas incluidas",
+   "Gestiona la indemnización administrativa y la reparación integral",
+   "Coordina a las entidades que atienden a las víctimas"
+  ],
+  "atribuciones": [
+   "decide",
+   "registra",
+   "repara",
+   "presta_servicio",
+   "orienta",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No recibe la declaración: se hace ante Personería, Defensoría o Procuraduría",
+   "No da escoltas: eso es de la UNP",
+   "No devuelve tierras: eso es de la URT y el juez de restitución"
+  ],
+  "temas": [
+   "VIC01",
+   "VIC02",
+   "TR01",
+   "TR02",
+   "TR04",
+   "TR08",
+   "VIC03",
+   "TR05",
+   "TR07"
+  ],
+  "palabras_clave": [
+   "víctima",
+   "desplazado",
+   "RUV",
+   "indemnización",
+   "ayuda humanitaria",
+   "reparación",
+   "declaración",
+   "conflicto armado",
+   "mina"
+  ],
+  "norma": "Ley 1448 de 2011, art. 168 (funciones) y art. 156 (procedimiento de registro)",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043",
+  "nota": "Se agregaron VIC03, TR05 y TR07: desaparición y reclutamiento son hechos que se registran y reparan."
+ },
+ {
+  "codigo": "URT",
+  "nombre": "Unidad de Restitución de Tierras",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Lleva el registro de tierras despojadas y abandonadas por el conflicto",
+   "Inscribe tu predio en ese registro, de oficio o si lo pides",
+   "Reúne pruebas del despojo para el proceso judicial",
+   "Puede presentar la demanda ante el juez de restitución en tu nombre, sin costo"
+  ],
+  "atribuciones": [
+   "registra",
+   "investiga",
+   "acompaña",
+   "orienta"
+  ],
+  "no_hace": [
+   "No decide la restitución: la decide el juez o magistrado de restitución",
+   "No titula baldíos que nunca fueron despojados: eso es de la ANT"
+  ],
+  "temas": [
+   "AGR01",
+   "TR09"
+  ],
+  "palabras_clave": [
+   "restitución",
+   "despojo",
+   "me quitaron la finca",
+   "tierras",
+   "desplazamiento",
+   "registro de tierras",
+   "juez de restitución"
+  ],
+  "norma": "Ley 1448 de 2011, art. 105 (funciones) y art. 82 (solicitud a nombre del titular)",
+  "norma_verificada": true,
+  "fuente": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43043",
+  "nota": "Se quitó TR18: el título colectivo de un consejo comunitario lo da la ANT; la URT solo entra si hubo despojo por el conflicto."
+ },
+ {
+  "codigo": "ANT",
+  "nombre": "Agencia Nacional de Tierras",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Adjudica baldíos a campesinos que los trabajan",
+   "Formaliza predios rurales sin título, también a favor de herederos",
+   "Da títulos colectivos a comunidades negras y constituye resguardos indígenas",
+   "Administra y recupera los baldíos de la Nación",
+   "Ejecuta programas de acceso a tierras y el subsidio de reforma agraria"
+  ],
+  "atribuciones": [
+   "decide",
+   "registra",
+   "presta_servicio",
+   "orienta",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No saca a invasores de un predio privado: eso es policía o juez",
+   "No resuelve linderos entre vecinos",
+   "No decide asuntos internos del resguardo, como quién trabaja cada parcela"
+  ],
+  "temas": [
+   "AGR02",
+   "TR10",
+   "TR13",
+   "TR18"
+  ],
+  "palabras_clave": [
+   "baldío",
+   "título",
+   "escritura finca",
+   "formalizar",
+   "adjudicación",
+   "tierra campesina",
+   "título colectivo",
+   "resguardo"
+  ],
+  "norma": "Decreto Ley 2363 de 2015, art. 4 (funciones; num. 11 administración y titulación de baldíos)",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202015/Decreto%202363%20de%202015%20(Crea%20la%20Agencia%20Nacional%20de%20Tierras,%20ANT).pdf",
+  "nota": "Se quitaron TR14 (invasión de predio propio: policía o juez) y TR15 (parcela dentro del resguardo: autoridad indígena)."
+ },
+ {
+  "codigo": "UBPD",
+  "nombre": "Unidad de Búsqueda de Personas dadas por Desaparecidas",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Busca a personas desaparecidas en el contexto del conflicto armado",
+   "Recibe información confidencial de familias y de cualquier persona",
+   "Recupera, identifica y entrega dignamente los cuerpos",
+   "Hace la búsqueda humanitaria, sin fines judiciales"
+  ],
+  "atribuciones": [
+   "investiga",
+   "presta_servicio",
+   "acompaña",
+   "orienta"
+  ],
+  "no_hace": [
+   "No investiga ni castiga a responsables: eso es de la Fiscalía o la JEP",
+   "No busca desaparecidos recientes fuera del conflicto: para eso está la Fiscalía y el mecanismo de búsqueda urgente"
+  ],
+  "temas": [
+   "TR05",
+   "VIC03"
+  ],
+  "palabras_clave": [
+   "desaparecido",
+   "búsqueda",
+   "se lo llevaron",
+   "no volvió",
+   "restos",
+   "fosa",
+   "identificación",
+   "conflicto"
+  ],
+  "norma": "Decreto Ley 589 de 2017, art. 5 (funciones y atribuciones)",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202017/Decreto%200589%20de%202017.pdf",
+  "nota": "Competencia limitada a desapariciones en el contexto y en razón del conflicto armado."
+ },
+ {
+  "codigo": "UNP",
+  "nombre": "Unidad Nacional de Protección",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Evalúa el riesgo de quien pide protección",
+   "Define medidas de protección como esquemas, chalecos o medios de comunicación",
+   "Protege a personas en riesgo extraordinario o extremo, como líderes sociales",
+   "Puede dar medidas provisionales en casos de riesgo inminente"
+  ],
+  "atribuciones": [
+   "protege",
+   "decide",
+   "presta_servicio"
+  ],
+  "no_hace": [
+   "No investiga quién amenaza: eso es de la Fiscalía",
+   "No da protección inmediata en la calle: para una urgencia se llama a la Policía"
+  ],
+  "temas": [
+   "TR03",
+   "VIC04"
+  ],
+  "palabras_clave": [
+   "amenaza",
+   "líder social",
+   "escolta",
+   "protección",
+   "panfleto",
+   "riesgo",
+   "defensor de derechos humanos"
+  ],
+  "norma": "Decreto 4065 de 2011, art. 4 (funciones)",
+  "norma_verificada": true,
+  "fuente": "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202011/Decreto%204065%20de%202011%20(Crea%20la%20UNP).pdf",
+  "nota": "Sin cambios en temas."
+ },
+ {
+  "codigo": "JCI",
+  "nombre": "Junta regional o nacional de calificación de invalidez",
+  "naturaleza": "privada con funciones públicas",
+  "funciones": [
+   "Revisa la calificación de pérdida de capacidad laboral cuando no estás de acuerdo",
+   "Define el origen: si el accidente o la enfermedad fue laboral o común",
+   "La junta regional decide en primera instancia y la nacional resuelve la apelación"
+  ],
+  "atribuciones": [
+   "decide"
+  ],
+  "no_hace": [
+   "No hace la primera calificación: esa la hacen la EPS, la ARL, Colpensiones o la aseguradora",
+   "No paga pensiones ni incapacidades"
+  ],
+  "temas": [
+   "SSO05",
+   "LAB04",
+   "CP10"
+  ],
+  "palabras_clave": [
+   "junta de calificación",
+   "pérdida de capacidad laboral",
+   "dictamen",
+   "origen laboral",
+   "invalidez",
+   "apelar calificación",
+   "porcentaje"
+  ],
+  "norma": "Ley 100 de 1993, arts. 41 y 42 (modificados por el Decreto 19 de 2012 y la Ley 1562 de 2012)",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0100_1993.html",
+  "nota": "Organismos del Sistema de Seguridad Social, de creación legal, con integrantes particulares."
+ },
+ {
+  "codigo": "MIG",
+  "nombre": "Migración Colombia",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Expide el Permiso por Protección Temporal (PPT) a migrantes venezolanos",
+   "Lleva el registro de extranjeros y verifica su situación migratoria",
+   "Orienta sobre permisos y trámites migratorios",
+   "Ejerce el control migratorio en el país"
+  ],
+  "atribuciones": [
+   "registra",
+   "vigila",
+   "orienta",
+   "sanciona"
+  ],
+  "no_hace": [
+   "No da la nacionalidad colombiana a bebés nacidos aquí: eso lo anota la Registraduría",
+   "No asigna cupos escolares ni presta salud"
+  ],
+  "temas": [
+   "ADM04",
+   "TR19",
+   "TR21"
+  ],
+  "palabras_clave": [
+   "PPT",
+   "papeles",
+   "venezolano",
+   "permiso",
+   "migrante",
+   "extranjero",
+   "regularizar",
+   "pasaporte"
+  ],
+  "norma": "Decreto 4062 de 2011, art. 4 (funciones); Decreto 216 de 2021, arts. 10 y 11 (PPT)",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/decreto_4062_2011.html",
+  "nota": "En TR21 (trata) su papel es orientar sobre la situación migratoria; la denuncia va a Fiscalía."
+ },
+ {
+  "codigo": "CAR",
+  "nombre": "Corporación autónoma regional o autoridad ambiental",
+  "naturaleza": "pública territorial",
+  "funciones": [
+   "Es la autoridad ambiental de la región",
+   "Otorga y vigila permisos y licencias para usar ríos, bosques y suelo",
+   "Investiga y sanciona daños al ambiente",
+   "Controla vertimientos, emisiones y minería que afecte el agua"
+  ],
+  "atribuciones": [
+   "vigila",
+   "investiga",
+   "sanciona",
+   "recibe_denuncia",
+   "orienta"
+  ],
+  "no_hace": [
+   "No atiende ruido de fiestas del vecino: eso es de la Policía",
+   "No repara a cada persona afectada: eso se pide ante un juez"
+  ],
+  "temas": [
+   "AMB01",
+   "TR23"
+  ],
+  "palabras_clave": [
+   "daño ambiental",
+   "río contaminado",
+   "minería",
+   "tala",
+   "CAR",
+   "licencia ambiental",
+   "dragas",
+   "vertimiento"
+  ],
+  "norma": "Ley 99 de 1993, art. 31 (funciones); Ley 1333 de 2009, art. 1 (potestad sancionatoria, modificado por la Ley 2387 de 2024)",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0099_1993.html",
+  "nota": "Se quitó CP23: el ruido entre vecinos es asunto de convivencia (Policía), no de la autoridad ambiental."
+ },
+ {
+  "codigo": "AUT",
+  "nombre": "Autoridad étnica (cabildo indígena o consejo comunitario)",
+  "naturaleza": "pública territorial",
+  "funciones": [
+   "La autoridad indígena puede resolver conflictos en su territorio con sus propias normas",
+   "El consejo comunitario administra el territorio colectivo de la comunidad negra",
+   "Asigna áreas y cuida el uso de las tierras de la comunidad",
+   "Representa a la comunidad, por ejemplo en la consulta previa y en la solicitud de título colectivo"
+  ],
+  "atribuciones": [
+   "decide",
+   "concilia",
+   "registra",
+   "orienta"
+  ],
+  "no_hace": [
+   "Su jurisdicción no puede ir contra la Constitución ni los derechos de las mujeres y los niños",
+   "No expide el título colectivo: lo da la ANT"
+  ],
+  "temas": [
+   "TR15",
+   "TR16",
+   "TR17",
+   "TR18"
+  ],
+  "palabras_clave": [
+   "cabildo",
+   "resguardo",
+   "consejo comunitario",
+   "gobernador indígena",
+   "territorio colectivo",
+   "consulta previa",
+   "comunidad negra",
+   "justicia propia"
+  ],
+  "norma": "Constitución Política, arts. 246 y 330; Ley 70 de 1993, art. 5",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/constitucion_politica_1991.html",
+  "nota": "Sin cambios en temas; en TR16 también hay rutas de protección ordinarias."
+ },
+ {
+  "codigo": "JAD",
+  "nombre": "Juzgado administrativo",
+  "naturaleza": "judicial",
+  "funciones": [
+   "Decide demandas contra entidades públicas",
+   "Ordena reparar daños causados por el Estado (reparación directa)",
+   "Anula actos de la administración, como multas o cobros",
+   "Conoce las acciones populares por derechos colectivos"
+  ],
+  "atribuciones": [
+   "decide",
+   "repara",
+   "protege"
+  ],
+  "no_hace": [
+   "No resuelve pleitos entre particulares, como daños entre vecinos",
+   "Para demandar casi siempre se exige conciliar antes ante la Procuraduría"
+  ],
+  "temas": [
+   "ADM01",
+   "ADM02",
+   "ADM06",
+   "AMB01",
+   "CON03",
+   "CP24",
+   "CP25",
+   "CP26",
+   "SSO06",
+   "TR23"
+  ],
+  "palabras_clave": [
+   "demandar al Estado",
+   "juez administrativo",
+   "reparación directa",
+   "nulidad",
+   "acción popular",
+   "multa injusta",
+   "embargo impuesto",
+   "hospital público"
+  ],
+  "norma": "Ley 1437 de 2011, art. 155 (modificado por la Ley 2080 de 2021) y art. 140 (reparación directa)",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1437_2011.html",
+  "nota": "Se quitó CP22: el daño por una construcción privada vecina es asunto del juez civil; solo va aquí si la obra es pública."
+ },
+ {
+  "codigo": "JEP",
+  "nombre": "Juzgado de ejecución de penas y medidas de seguridad",
+  "naturaleza": "judicial",
+  "funciones": [
+   "Decide lo relativo a la pena de quien ya fue condenado",
+   "Resuelve libertad condicional, rebajas y redención de pena",
+   "Verifica el lugar y las condiciones en que se cumple la pena",
+   "Garantiza la legalidad de la ejecución de la sanción"
+  ],
+  "atribuciones": [
+   "decide",
+   "protege",
+   "vigila"
+  ],
+  "no_hace": [
+   "No es la Jurisdicción Especial para la Paz, aunque se abrevie igual",
+   "No decide si alguien es culpable: eso ya lo decidió el juez de conocimiento"
+  ],
+  "temas": [
+   "PNT01",
+   "TR24"
+  ],
+  "palabras_clave": [
+   "condenado",
+   "rebaja de pena",
+   "libertad condicional",
+   "cárcel",
+   "preso",
+   "redención",
+   "prisión domiciliaria",
+   "juez de penas"
+  ],
+  "norma": "Ley 906 de 2004, art. 38 (modificado por la Ley 2098 de 2021); Ley 65 de 1993, art. 51",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0906_2004.html",
+  "nota": "El código JEP puede confundirse con la Jurisdicción Especial para la Paz; conviene renombrarlo."
+ },
+ {
+  "codigo": "CCV",
+  "nombre": "Comité de convivencia (laboral, escolar o del conjunto)",
+  "naturaleza": "privada",
+  "funciones": [
+   "En la empresa: recibe quejas de acoso laboral y busca arreglos internos y confidenciales",
+   "En el colegio: atiende primero los casos de matoneo y activa la ruta de convivencia",
+   "En el conjunto: propone fórmulas de arreglo entre vecinos",
+   "Deja constancia en acta de los acuerdos"
+  ],
+  "atribuciones": [
+   "concilia",
+   "orienta"
+  ],
+  "no_hace": [
+   "No impone sanciones ni multas",
+   "No reemplaza la denuncia penal ni la queja ante el Ministerio del Trabajo"
+  ],
+  "temas": [
+   "LAB02",
+   "CP04",
+   "ADM08",
+   "CIV07",
+   "CP21",
+   "POL01"
+  ],
+  "palabras_clave": [
+   "comité de convivencia",
+   "acoso laboral",
+   "matoneo",
+   "bullying",
+   "conflicto con vecinos",
+   "conjunto",
+   "propiedad horizontal",
+   "queja interna"
+  ],
+  "norma": "Ley 1010 de 2006, art. 9; Ley 1620 de 2013, art. 13; Ley 675 de 2001, art. 58",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1010_2006.html",
+  "nota": "Agrupa tres comités distintos; en una entidad pública el comité laboral es público."
+ },
+ {
+  "codigo": "SED",
+  "nombre": "Secretaría de educación",
+  "naturaleza": "pública territorial",
+  "funciones": [
+   "Asigna cupos en colegios públicos, también a niños migrantes",
+   "Vigila que los colegios apliquen la ruta de convivencia escolar",
+   "Responde peticiones sobre el servicio educativo",
+   "Participa en el comité territorial de convivencia escolar"
+  ],
+  "atribuciones": [
+   "vigila",
+   "presta_servicio",
+   "responde_reclamo",
+   "orienta"
+  ],
+  "no_hace": [
+   "No sanciona al estudiante que hace matoneo: eso lo hace el colegio con su manual",
+   "No reemplaza a la Policía de Infancia o a la Fiscalía si hay delito"
+  ],
+  "temas": [
+   "ADM08",
+   "TR19"
+  ],
+  "palabras_clave": [
+   "cupo escolar",
+   "colegio",
+   "matoneo",
+   "secretaría de educación",
+   "matrícula",
+   "bullying",
+   "niño sin colegio"
+  ],
+  "norma": "Ley 715 de 2001, art. 7 (competencias en educación); Ley 1620 de 2013, art. 16",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1620_2013.html",
+  "nota": "Solo la secretaría de una entidad territorial certificada tiene estas competencias plenas."
+ },
+ {
+  "codigo": "COLP",
+  "nombre": "Colpensiones o fondo privado de pensiones",
+  "naturaleza": "mixta",
+  "funciones": [
+   "Reconoce y paga pensiones de vejez, invalidez y sobrevivientes",
+   "Administra tu historia laboral y cobra al empleador los aportes que no pagó",
+   "Califica en primera oportunidad la pérdida de capacidad laboral",
+   "Paga el subsidio por incapacidad después de los primeros 180 días",
+   "Debe responder tus peticiones en los plazos de ley"
+  ],
+  "atribuciones": [
+   "decide",
+   "registra",
+   "presta_servicio",
+   "responde_reclamo"
+  ],
+  "no_hace": [
+   "No paga las incapacidades de los primeros 180 días: eso es de la EPS",
+   "No obliga al empleador a pagar: puede cobrarle, y lo demás se pide ante el juez laboral"
+  ],
+  "temas": [
+   "SSO03",
+   "CP09",
+   "FX20",
+   "CP12",
+   "SSO04",
+   "SSO05"
+  ],
+  "palabras_clave": [
+   "pensión",
+   "Colpensiones",
+   "fondo de pensiones",
+   "historia laboral",
+   "semanas cotizadas",
+   "sobreviviente",
+   "invalidez",
+   "aportes"
+  ],
+  "norma": "Ley 100 de 1993, art. 41 (modificado por el Decreto 19 de 2012); Ley 1151 de 2007, art. 155 (Colpensiones); Ley 1755 de 2015, art. 33",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0100_1993.html",
+  "nota": "Colpensiones es pública; los fondos privados son privados con funciones públicas. Se agregaron SSO04 y SSO05."
+ },
+ {
+  "codigo": "EPS",
+  "nombre": "Tu EPS",
+  "naturaleza": "privada con funciones públicas",
+  "funciones": [
+   "Autoriza y garantiza los servicios de salud que te ordenan",
+   "Administra tu afiliación y la de tu familia",
+   "Reconoce y paga incapacidades por enfermedad general",
+   "Califica en primera oportunidad el origen de la enfermedad",
+   "Debe responder tus peticiones y reclamos en los plazos de ley"
+  ],
+  "atribuciones": [
+   "presta_servicio",
+   "responde_reclamo",
+   "decide",
+   "registra"
+  ],
+  "no_hace": [
+   "No paga accidentes de trabajo: eso es de la ARL",
+   "No es quien sanciona: las quejas contra la EPS van a la Superintendencia de Salud"
+  ],
+  "temas": [
+   "SSO01",
+   "SSO04",
+   "CP11",
+   "CP12",
+   "CP07",
+   "CP10",
+   "SSO02",
+   "SSO05"
+  ],
+  "palabras_clave": [
+   "EPS",
+   "autorización",
+   "cirugía",
+   "incapacidad",
+   "medicamento",
+   "cita",
+   "negaron el servicio",
+   "afiliación"
+  ],
+  "norma": "Ley 1122 de 2007, art. 14 (aseguramiento); Ley 100 de 1993, art. 41; Ley 1755 de 2015, art. 33",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1122_2007.html",
+  "nota": "Se agregaron SSO02 y SSO05."
+ },
+ {
+  "codigo": "EMP",
+  "nombre": "La empresa (de servicios públicos, vendedor o empleador)",
+  "naturaleza": "privada",
+  "funciones": [
+   "La empresa de servicios públicos debe atender tus peticiones, quejas y recursos sobre la factura y el corte",
+   "El vendedor o productor debe responder tu reclamo directo por garantía antes de que demandes",
+   "El operador de celular o internet debe atender tus quejas",
+   "El empleador debe afiliarte, pagar aportes y tener un procedimiento interno contra el acoso laboral"
+  ],
+  "atribuciones": [
+   "responde_reclamo",
+   "presta_servicio"
+  ],
+  "no_hace": [
+   "No es autoridad: si no responde, se acude a la Superintendencia o al juez",
+   "No puede cobrarte sin soporte ni cortarte el servicio sin seguir el debido proceso"
+  ],
+  "temas": [
+   "SPD01",
+   "SPD02",
+   "SPD03",
+   "CP19",
+   "COM01",
+   "CP14",
+   "COM03",
+   "COM04",
+   "CP16",
+   "CP27",
+   "LAB01",
+   "LAB03",
+   "CP05",
+   "CP12",
+   "SSO04",
+   "LAB02",
+   "CP04",
+   "CP08",
+   "CP09"
+  ],
+  "palabras_clave": [
+   "empresa",
+   "factura",
+   "reclamo",
+   "garantía",
+   "operador",
+   "empleador",
+   "corte del servicio",
+   "PQR",
+   "tienda"
+  ],
+  "norma": "Ley 142 de 1994, arts. 152 a 154; Ley 1480 de 2011, art. 58 num. 5; Ley 1341 de 2009, art. 53; Ley 1010 de 2006, art. 9",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0142_1994.html",
+  "nota": "El código mezcla empresa de servicios, vendedor y empleador; conviene separarlos. Se agregaron LAB02, CP04, CP08 y CP09."
+ },
+ {
+  "codigo": "MED",
+  "nombre": "Instituto Nacional de Medicina Legal y Ciencias Forenses",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Hace el examen y dictamen de lesiones que ordenan la comisaría, la Policía o la Fiscalía",
+   "Hace exámenes en casos de violencia sexual, por orden de la autoridad",
+   "Hace pruebas forenses, como las de ADN, que piden jueces y fiscales",
+   "Lleva el Registro Nacional de Desaparecidos y el banco de perfiles genéticos"
+  ],
+  "atribuciones": [
+   "presta_servicio",
+   "registra"
+  ],
+  "no_hace": [
+   "No recibe denuncias ni investiga: eso es de la Fiscalía",
+   "Normalmente no te atiende sin una orden de autoridad",
+   "No da tratamiento médico"
+  ],
+  "temas": [
+   "CP01",
+   "CP02",
+   "CP03",
+   "FAM03",
+   "PEN02",
+   "PEN03",
+   "PEN07",
+   "FAM07",
+   "TR05",
+   "TR06",
+   "VIC03"
+  ],
+  "palabras_clave": [
+   "medicina legal",
+   "dictamen",
+   "lesiones",
+   "examen",
+   "valoración",
+   "ADN",
+   "prueba de paternidad",
+   "incapacidad médico legal"
+  ],
+  "norma": "Ley 938 de 2004, art. 36 (funciones del INMLCF)",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_0938_2004.html",
+  "nota": "MED y MLG son la misma entidad; conviene unificar los códigos. Se agregaron delitos y paternidad."
+ },
+ {
+  "codigo": "BAN",
+  "nombre": "Tu banco o entidad financiera",
+  "naturaleza": "privada",
+  "funciones": [
+   "Debe atender tus reclamos y tener un defensor del consumidor financiero",
+   "Puede bloquear cuentas y tarjetas cuando reportas un fraude",
+   "Como fuente de información, debe corregir el dato que reportó a las centrales de riesgo",
+   "Debe cobrar solo por canales autorizados, en horarios y con frecuencia limitada"
+  ],
+  "atribuciones": [
+   "responde_reclamo",
+   "presta_servicio",
+   "registra"
+  ],
+  "no_hace": [
+   "No es autoridad: si no responde, se acude a la Superintendencia Financiera",
+   "No investiga el delito: el fraude se denuncia ante la Fiscalía"
+  ],
+  "temas": [
+   "COM02",
+   "COM05",
+   "CP15",
+   "CP16",
+   "CP27",
+   "PEN05",
+   "COM04"
+  ],
+  "palabras_clave": [
+   "banco",
+   "tarjeta",
+   "fraude",
+   "Datacrédito",
+   "cobranza",
+   "crédito",
+   "defensor del consumidor financiero",
+   "me vaciaron la cuenta",
+   "reporte negativo"
+  ],
+  "norma": "Ley 1328 de 2009, arts. 5, 7 y 13; Ley 1266 de 2008, art. 16; Ley 2300 de 2023, arts. 2 y 3",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1328_2009.html",
+  "nota": "Se agregó COM04 por su papel de fuente ante centrales de riesgo."
+ },
+ {
+  "codigo": "ORIP",
+  "nombre": "Oficina de registro de instrumentos públicos",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Registra compraventas, hipotecas, embargos y demás actos sobre inmuebles",
+   "Expide el certificado de tradición y libertad",
+   "Registra la afectación a vivienda familiar y su levantamiento",
+   "Da publicidad a quién es el dueño de cada inmueble"
+  ],
+  "atribuciones": [
+   "registra"
+  ],
+  "no_hace": [
+   "No decide quién es el dueño en un pleito: eso es del juez",
+   "No hace escrituras: eso es de la notaría"
+  ],
+  "temas": [
+   "FX09",
+   "FX11",
+   "CIV06",
+   "FAM06"
+  ],
+  "palabras_clave": [
+   "registro",
+   "certificado de tradición",
+   "folio de matrícula",
+   "escritura",
+   "inmueble",
+   "afectación a vivienda familiar",
+   "embargo casa"
+  ],
+  "norma": "Ley 1579 de 2012, arts. 2 y 4",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1579_2012.html",
+  "nota": "Se agregaron CIV06 y FAM06 porque la propiedad y las sucesiones de inmuebles se registran aquí."
+ },
+ {
+  "codigo": "MLG",
+  "nombre": "Instituto Nacional de Medicina Legal y Ciencias Forenses",
+  "naturaleza": "pública nacional",
+  "funciones": [
+   "Recibe aviso cuando se activa el mecanismo de búsqueda urgente para cruzar datos",
+   "Administra el Registro Nacional de Desaparecidos",
+   "Guarda muestras de familiares en el banco de perfiles genéticos para identificar personas",
+   "Identifica cuerpos y restos"
+  ],
+  "atribuciones": [
+   "registra",
+   "presta_servicio"
+  ],
+  "no_hace": [
+   "No activa el mecanismo de búsqueda urgente: eso lo pide un juez o fiscal",
+   "No investiga la desaparición: eso es de la Fiscalía"
+  ],
+  "temas": [
+   "TR05",
+   "TR06",
+   "VIC03",
+   "CP01",
+   "CP02",
+   "CP03",
+   "FAM03",
+   "PEN02",
+   "PEN03",
+   "PEN07",
+   "FAM07"
+  ],
+  "palabras_clave": [
+   "desaparecido",
+   "búsqueda urgente",
+   "ADN",
+   "muestra",
+   "identificación",
+   "medicina legal",
+   "perfil genético"
+  ],
+  "norma": "Ley 971 de 2005, art. 5; Ley 1408 de 2010, art. 5; Ley 938 de 2004, art. 36",
+  "norma_verificada": true,
+  "fuente": "http://www.secretariasenado.gov.co/senado/basedoc/ley_1408_2010.html",
+  "nota": "Duplicado de MED; conviene unificar. Se agregó VIC03."
+ }
+]
