@@ -72,3 +72,29 @@ async def voz_estado() -> VozEstado:
     s = get_settings()
     return VozEstado(disponible=ok, ms=ms, max_caracteres=s.voz_max_caracteres, formato=s.voz_formato,
                      regiones=voicestudio.regiones())
+
+
+class FraseEspera(BaseModel):
+    id: str
+    etapa: str
+    texto: str
+    audio_url: str | None = Field(description="null mientras el audio no esté generado")
+
+
+@router.get("/voz/espera", response_model=list[FraseEspera])
+async def frases_espera() -> list[FraseEspera]:
+    """Desde 1.11.0: los mensajes de espera y su audio ya generado (para precargarlos al abrir la app)."""
+    from app.pipeline import espera
+    return [FraseEspera(id=i, etapa=e, texto=t, audio_url=espera.audio_url(i)) for i, e, t in espera.FRASES]
+
+
+@router.get("/voz/espera/{frase_id}", response_class=Response,
+            responses={200: {"content": {"audio/mpeg": {}}, "description": "Audio ya generado del mensaje de espera"},
+                       404: {"description": "Esa frase no existe o su audio aún no está listo"}})
+async def audio_espera(frase_id: str) -> Response:
+    """Desde 1.11.0: audio de un mensaje de espera (`status.audio_url`). Se sirve de la caché: suena al instante."""
+    from app.pipeline import espera
+    if not (hit := espera.leer(frase_id)):
+        return JSONResponse({"detail": "Ese audio no está listo."}, status_code=404)
+    audio, media = hit
+    return Response(content=audio, media_type=media, headers={"Cache-Control": "public, max-age=86400"})

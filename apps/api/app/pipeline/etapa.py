@@ -22,8 +22,7 @@ HUBO_ACUERDO = ["concilie", "conciliamos", "conciliaron", "hicimos un acuerdo", 
                 "llegamos a un acuerdo", "hicimos la conciliacion", "en la conciliacion quedamos", "en la conciliacion acordamos",
                 "lo acordado en la conciliacion", "acta de conciliacion", "el acta", "me fijaron", "le fijaron", "fijaron la cuota",
                 "fijo la cuota", "cuota fijada", "ya hay una cuota", "el juez fijo", "el juez ordeno", "en la audiencia quedamos",
-                # Restauradas (Edwin, 13-dic): "acordamos la cuota y no paga" ya es un acuerdo incumplido.
-                # TODO: Derecho decide si un trato de palabra ("quedamos en que me pagaba") cuenta como acuerdo.
+                # Restauradas (Edwin, 13-dic). Son "débiles" (DEBIL): sin el tipo de acuerdo se pregunta (fase 3).
                 "acordamos", "quedamos en", "la sentencia", "el acuerdo"]
 # …y no se cumple.
 INCUMPLE = ["no cumple", "no cumplio", "no ha cumplido", "incumpl", "no paga", "no pago", "no ha pagado", "dejo de pagar",
@@ -34,6 +33,19 @@ SIN_ACUERDO = ["no hubo acuerdo", "no llegamos a un acuerdo", "no llegamos a nin
                "no fue a la audiencia", "no fue a la conciliacion", "no se presento a la audiencia",
                "no se presento a la conciliacion", "no se presento a la citacion", "no llego a la audiencia",
                "constancia de no acuerdo", "fracaso la conciliacion", "no se pudo conciliar", "no hubo conciliacion"]
+
+# Fase 3 (Edwin, 13-dic): "quedamos en", "acordamos" o "el acuerdo" no dicen qué tipo de acuerdo fue. Antes de mover
+# la ruta se pregunta: acta de conciliación, sentencia o decisión de una entidad -> el juez hace cumplir lo acordado;
+# de palabra o por escrito simple -> el caso sigue en la primera puerta (normalmente conciliar).
+DEBIL = ["acordamos", "quedamos en", "el acuerdo", "hicimos un acuerdo", "firmamos un acuerdo", "hubo un acuerdo",
+         "llegamos a un acuerdo"]
+FORMAL = ["acta", "concilia", "concilie", "juzgado", "juez", "jueza", "sentencia", "comisaria", "icbf", "defensoria",
+          "inspeccion", "notaria", "audiencia", "fijaron", "fijo la cuota", "otra entidad", "una entidad", "la entidad",
+          "tribunal", "resolucion"]
+INFORMAL = ["de palabra", "verbal", "verbalmente", "por whatsapp", "por chat", "por mensaje", "por escrito", "un papel",
+            "una carta", "un documento", "documento privado", "un contrato", "entre nosotros", "sin papeles", "nada firmado"]
+PREGUNTA_ACUERDO = ("Para saber a dónde ir: ¿fue de palabra, por escrito, en un acta de conciliación o ante un juzgado u "
+                    "otra entidad?")
 
 DICHO: dict[str, str] = {
     "acuerdo_incumplido": "ya hubo un acuerdo y no se está cumpliendo",
@@ -91,7 +103,8 @@ def detectar(texto: str) -> Etapa | None:
         return None  # "¿qué dice la sentencia si no pago?" o "¿qué pasa si no hay acuerdo?": hipótesis, no avance
     incumple = any(f in t for f in INCUMPLE + _INCUMPLE_MAS)
     if any(f in t for f in HUBO_ACUERDO) and incumple and not any(f in t for f in SIN_ACUERDO):
-        return "acuerdo_incumplido"
+        # Un acuerdo de palabra o por escrito simple no se cobra ante el juez directo: sigue la primera puerta.
+        return "acuerdo_incumplido" if _acuerdo_formal(t) else None
     if any(f in t for f in SIN_ACUERDO + AGOTO) or ("no se presento" in t and any(w in t for w in ("audiencia", "conciliacion", "citaron", "citacion"))):
         return "sin_acuerdo"
     if any(f in t for f in ("no fue a la citacion", "no asistio a la citacion", "no llego a la citacion")):
@@ -99,6 +112,30 @@ def detectar(texto: str) -> Etapa | None:
     if any(f in t for f in YA_CONCILIO) and (any(f in t for f in NO_ARREGLO) or incumple):
         return "sin_acuerdo"
     return None
+
+
+def tipo_acuerdo(texto: str) -> Literal["formal", "informal"] | None:
+    """Qué tipo de acuerdo fue, si se sabe. Lo formal gana: "por escrito en el centro de conciliación" es un acta."""
+    t = norm(texto)
+    if any(f in t for f in FORMAL):
+        return "formal"
+    if any(f in t for f in INFORMAL):
+        return "informal"
+    return None
+
+
+def _acuerdo_formal(t: str) -> bool:
+    fuerte = any(f in t for f in HUBO_ACUERDO if f not in DEBIL)
+    return fuerte or tipo_acuerdo(t) == "formal"
+
+
+def pregunta_tipo_acuerdo(texto: str) -> bool:
+    """El relato habla de un acuerdo que no se cumple, pero no dice de qué tipo: hay que preguntar antes de mover la ruta."""
+    t = _afirmado(texto)
+    if not t or any(f in t for f in SIN_ACUERDO):
+        return False
+    incumple = any(f in t for f in INCUMPLE + _INCUMPLE_MAS)
+    return incumple and any(f in t for f in DEBIL) and not _acuerdo_formal(t) and tipo_acuerdo(t) is None
 
 
 def puertas_siguientes(store: LocalStore, si_no_hay_acuerdo: str | None) -> list[Door]:

@@ -25,6 +25,16 @@ class ExtractionLLM(BaseModel):
     confianza: float = Field(description="Entre 0 y 1")
     pregunta_si_dudas: str = Field(description="Una pregunta corta si duda, o cadena vacía")
 
+    contraparte_rol: Literal["expareja", "pareja", "madre", "padre", "hijo", "familiar", "vecino", "empleador",
+                             "trabajador", "arrendador", "arrendatario", "socio", "banco", "cobrador", "empresa", "eps",
+                             "entidad_publica", "grupo_armado", "comprador_vendedor", "conocido", "desconocido_calle",
+                             "otro", "desconocido", "ninguno"] = Field(
+        description="Rol de la otra persona frente a quien consulta. 'desconocido' si alguien le hace algo pero el relato "
+                    "no dice quién es (p. ej. solo un nombre propio); 'ninguno' si no hay otra persona o entidad")
+    tipo_mensaje: Literal["problema", "saludo", "ajeno", "mecanismo", "abogado_gratis", "sin_problema"] = Field(
+        description="problema: cuenta un caso; saludo; ajeno: otro tema (clima, chistes, preguntas generales); mecanismo: "
+                    "pregunta qué es una tutela, un derecho de petición, etc.; abogado_gratis: solo pide asesoría jurídica "
+                    "gratuita; sin_problema: pide ayuda sin decir para qué")
     problema_claro: bool = Field(description="true si la persona cuenta un problema concreto que quiere resolver (qué "
                                              "pasó, con quién o qué necesita de su caso); false si solo saluda, pide ayuda o "
                                              "un abogado sin decir para qué, hace una prueba o pregunta algo general")

@@ -110,11 +110,14 @@ def test_plantilla_desarrolla_las_puertas_paralelas():
     ("¿Qué hago? No hubo acuerdo en la conciliación con el papá de mi hijo", "sin_acuerdo"),
     ("¿Cómo cobro? En la conciliación acordamos la cuota y no paga", "acuerdo_incumplido"),
     ("que hago no hubo acuerdo en la conciliacion", "sin_acuerdo"),  # sin signos, como llega de la voz
-    # Frases restauradas (Edwin, 13-dic). TODO Derecho: ¿un trato de palabra cuenta como acuerdo?
-    ("Acordamos que me pagaba 300 mil y no ha pagado", "acuerdo_incumplido"),
-    ("Quedamos en que me pagaba y no ha pagado", "acuerdo_incumplido"),
+    # Frases restauradas (Edwin, 13-dic). Sin el tipo de acuerdo no mueven la ruta: se pregunta (fase 3, punto 8).
+    ("Acordamos que me pagaba 300 mil y no ha pagado", None),
+    ("Quedamos en que me pagaba y no ha pagado", None),
     ("La sentencia fijó la cuota y no paga", "acuerdo_incumplido"),
-    ("El acuerdo dice que paga cada mes y no cumple", "acuerdo_incumplido"),
+    ("El acuerdo dice que paga cada mes y no cumple", None),
+    ("Quedamos en que me pagaba y no ha pagado. Fue en un acta de conciliación", "acuerdo_incumplido"),
+    ("Acordamos la cuota y no paga. Ante un juzgado u otra entidad", "acuerdo_incumplido"),
+    ("Quedamos en que me pagaba y no ha pagado. Fue de palabra", None),
 ])
 def test_pregunta_con_hechos_y_frases_restauradas(texto, esperado):
     assert etapa.detectar(texto) == esperado

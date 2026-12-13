@@ -102,6 +102,9 @@ class Extraction(BaseModel):
     confianza: float = Field(ge=0, le=1, description="0 a 1: qué tan seguro está de la submateria")
     pregunta_si_dudas: str = Field(default="", description="Una pregunta corta si duda entre dos submaterias")
     busqueda: str = Field(default="", description="2 a 4 palabras del trámite, sin datos personales")
+    contraparte_rol: str = Field(default="", description="Rol de la otra persona frente a quien consulta (sin nombres): "
+                                 "expareja, empleador, arrendador, vecino, banco, cobrador, grupo_armado… o desconocido")
+    tipo_mensaje: str = Field(default="", description="problema, saludo, ajeno, mecanismo, abogado_gratis o sin_problema")
     problema_claro: bool | None = Field(default=None, description="La IA ve un problema concreto (capa de primer nivel, "
                                                                   "regla 1). None: no lo dijo (mock o versión anterior)")
     habla: str = Field(default="neutro", description="Región aproximada por la forma de hablar (no se guarda)")
@@ -147,6 +150,38 @@ class Door(BaseModel):
     que_atiende: str = Field(default="", description="Qué atiende en esta materia (matriz de materias por entidades)")
     norma: str = Field(default="", description="Norma que le da esa función (matriz)")
     en_linea: list[Canal] = Field(default_factory=list, description="Canales oficiales en línea de esta entidad")
+    detalle: "PuertaDetalle | None" = Field(default=None, description=(
+        "Desde 1.11.0 (competencia paralela): qué puede y qué no puede resolver esta entidad, qué pide y cómo se activa"))
+
+
+class PuertaDetalle(BaseModel):
+    """Desde 1.11.0: una puerta desarrollada, no solo nombrada (equipo de Derecho, R2). Solo con datos de la base."""
+    puede: str = Field(default="", description="Qué puede resolver en esta materia")
+    no_puede: str = Field(default="", description="Qué no puede resolver (o si solo orienta)")
+    requisitos: str = Field(default="", description="Qué pide antes o al llegar")
+    como_activar: str = Field(default="", description="Cómo se activa: en línea (con el canal) o en persona")
+
+
+class AccionPropia(BaseModel):
+    """Desde 1.11.0: lo primero no es ir a una entidad sino un acto que la persona hace por sí misma (R4)."""
+    accion: str = Field(description="Qué hacer, p. ej. \"Impugnar el fallo de tutela\"")
+    ante_quien: str = Field(description="Ante quién se presenta")
+    termino: str = Field(default="", description="El término, verificado (vacío si no se pudo verificar)")
+    desde_cuando: str = Field(default="", description="Desde cuándo corre el término")
+    norma: str = Field(default="", description="Norma verificada que fija el término")
+    norma_url: str | None = Field(default=None, description="Enlace oficial de la norma")
+    verificado: bool = Field(default=False, description="false: el término no se pudo verificar; la persona debe confirmarlo")
+    radicacion: Canal | None = Field(default=None, description="Enlace oficial de radicación en línea de la jurisdicción")
+    acompanamiento: list[str] = Field(default_factory=list, description="Quién acompaña gratis: Personería, Defensoría…")
+
+
+class NaturalezaLaboral(BaseModel):
+    """Desde 1.11.0: si el asunto laboral se puede conciliar (art. 53 de la Constitución, arts. 13 a 15 del CST)."""
+    conciliable: Literal["no", "si", "depende"]
+    motivo: str = Field(description="Por qué, en una frase sobre la norma (no sobre la app)")
+    alternativa: str = Field(default="", description="Qué sí puede hacer")
+    normas: list[str] = Field(default_factory=list)
+    fuentes: list[Source] = Field(default_factory=list)
 
 
 class Source(BaseModel):
@@ -283,4 +318,15 @@ class RouteCard(BaseModel):
         "Ruta del motor de ENTIAPP (data/entiapp/motor_entiapp.py) para esta situación, con los datos del caso "
         "(`hechos_usados`): explicación, tipo de ruta, pasos con por qué, para qué y norma verificada, conciliación, "
         "remisión, checklist y reglas aplicadas. Esquema en data/entiapp/esquemas. null si el motor no conoce la situación"))
+    contraparte_rol: str | None = Field(default=None, description=(
+        "Desde 1.11.0: rol de la otra persona frente a quien consulta (expareja, empleador, arrendador, vecino, banco, "
+        "cobrador, grupo_armado, entidad_publica…). Nunca un nombre propio"))
+    naturaleza_laboral: NaturalezaLaboral | None = Field(default=None, description=(
+        "Desde 1.11.0, solo en temas laborales: si lo que se reclama se puede conciliar. Con `conciliable: \"no\"` "
+        "(derechos ciertos e indiscutibles) no se ofrece conciliar"))
+    accion_propia: AccionPropia | None = Field(default=None, description=(
+        "Desde 1.11.0: cuando lo primero es un acto de la persona (impugnar una tutela, un recurso): va antes de las puertas"))
     aviso: str = DISCLAIMER
+
+
+Door.model_rebuild()

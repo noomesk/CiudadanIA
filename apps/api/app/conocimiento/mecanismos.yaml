@@ -1,0 +1,76 @@
+# Mecanismos de protección de derechos (fase 3, punto 3) y ayuda jurídica gratuita (punto 4).
+# Se explican como INFORMACIÓN previa a una ruta, no como ruta. Textos en tú, sin calificar casos ni dar estrategia.
+# Fuentes: enlaces oficiales ya verificados en el repo (data/croma/verificacion_normas_croma.csv: Función Pública 4125,
+# 5304 y 34488) o devueltos por Croma (SIDN, 13-dic-2026). TODO: validar los textos con el equipo de Derecho.
+
+fuentes:
+  constitucion: {titulo: "Constitución Política de 1991", url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125"}
+  decreto_2591: {titulo: "Decreto 2591 de 1991", url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"}
+  ley_393: {titulo: "Ley 393 de 1997", url: "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%201997/Ley%20393%20de%201997.pdf"}
+  ley_1266: {titulo: "Ley 1266 de 2008", url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=34488"}
+  ley_2113: {titulo: "Ley 2113 de 2021", url: "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202021/Ley%202113%20de%202021.pdf"}
+  ley_941: {titulo: "Ley 941 de 2005", url: "https://sidn.ramajudicial.gov.co/SIDN/NORMATIVA/TEXTOS_COMPLETOS/7_LEYES/LEYES%202005/Ley%20941%20de%202005.pdf"}
+
+mecanismos:
+  tutela:
+    nombre: "acción de tutela"
+    frases: ["tutela", "tutelas", "accion de tutela", "poner una tutela", "interponer una tutela"]
+    texto: >-
+      La acción de tutela sirve para pedirle a un juez que proteja de inmediato un derecho fundamental (como la salud,
+      la vida, la dignidad o el debido proceso) cuando una autoridad, y en algunos casos un particular, lo vulnera o lo
+      pone en riesgo. La puedes presentar tú mismo, sin abogado y gratis, ante cualquier juez, y el juez debe decidir en
+      pocos días. En general procede cuando no tienes otro camino para defender ese derecho o para evitar un daño grave.
+    normas: [constitucion, decreto_2591]
+  peticion:
+    nombre: "derecho de petición"
+    frases: ["derecho de peticion", "derechos de peticion", "un derecho de peticion", "peticion respetuosa"]
+    texto: >-
+      El derecho de petición te permite pedirle a una entidad pública, y a algunas empresas privadas, información,
+      documentos, una respuesta o que actúe en un asunto. Es gratis, no necesitas abogado y puedes hacerlo por escrito,
+      en línea o de forma verbal. La entidad tiene un plazo general de 15 días hábiles para responder, y menos o más
+      según el tipo de solicitud. Si no responde, ese silencio puede ser la base para una tutela.
+    normas: [constitucion]
+  cumplimiento:
+    nombre: "acción de cumplimiento"
+    frases: ["accion de cumplimiento", "acciones de cumplimiento"]
+    texto: >-
+      La acción de cumplimiento sirve para pedirle a un juez que ordene a una autoridad cumplir una ley o un acto
+      administrativo que no está cumpliendo. Antes de presentarla, debes pedirle por escrito a esa autoridad que cumpla
+      (eso se llama constituirla en renuencia). La puede presentar cualquier persona y no necesitas abogado.
+    normas: [constitucion, ley_393]
+  habeas_data:
+    nombre: "habeas data"
+    frases: ["habeas data", "abeas data", "habeasdata", "datacredito", "centrales de riesgo", "reporte negativo"]
+    texto: >-
+      El habeas data es tu derecho a conocer, actualizar y corregir la información que entidades y empresas tienen sobre
+      ti, por ejemplo un reporte en las centrales de riesgo. Primero haces el reclamo a la entidad o empresa que tiene
+      el dato; si no te responde o no lo corrige, puedes acudir a la Superintendencia de Industria y Comercio (o a la
+      Financiera si es un banco). Es gratis y no necesitas abogado.
+    normas: [constitucion, ley_1266]
+  popular:
+    nombre: "acción popular"
+    frases: ["accion popular", "acciones populares"]
+    texto: >-
+      La acción popular sirve para proteger derechos colectivos, que son de todos: el ambiente sano, el espacio público,
+      la seguridad y la salubridad públicas, entre otros. La puede presentar cualquier persona ante un juez cuando una
+      autoridad o un particular los afecta o los pone en riesgo.
+    normas: [constitucion]
+  habeas_corpus:
+    nombre: "habeas corpus"
+    frases: ["habeas corpus", "abeas corpus"]
+    texto: >-
+      El habeas corpus protege la libertad: sirve cuando una persona está privada de la libertad de forma ilegal o su
+      detención se prolonga ilegalmente. La puede pedir la misma persona o cualquiera en su nombre ante cualquier juez,
+      sin abogado, y el juez debe resolver muy rápido. Si es una emergencia, llama también a la línea 123.
+    normas: [constitucion]
+
+abogado_gratis:
+  frases: ["abogado gratis", "abogado gratuito", "abogada gratis", "abogados gratis", "asesoria juridica", "asesoria legal",
+           "asesoria gratis", "asesoria gratuita", "orientacion juridica", "orientacion legal", "consultorio juridico",
+           "defensor publico", "defensoria publica", "abogado de oficio", "abogado que no cobre", "no tengo plata para un abogado",
+           "no tengo para pagar un abogado", "no puedo pagar un abogado", "ayuda juridica", "ayuda legal"]
+  texto: >-
+    Si necesitas asesoría jurídica gratuita, puedes acudir a los consultorios jurídicos de las universidades, a la
+    Defensoría del Pueblo (defensoría pública), a la personería de tu municipio o a una casa de justicia. Allí te
+    orientan sin costo y, en muchos casos, te pueden representar.
+  normas: [ley_2113, ley_941]

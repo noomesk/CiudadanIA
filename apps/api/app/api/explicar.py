@@ -24,15 +24,17 @@ from app.llm.schemas import Seccion
 from app.db.local_store import get_store
 from app.integrations.redis_store import digest, get_redis
 from app.utils.text import norm
+from app.pipeline import accion_propia, acciones, contraparte, primer_nivel
 from app.pipeline import etapa as avance
 from app.pipeline import triage, verify_log
+from app.schemas.ws import Accion
 from app.schemas.models import RouteCard, TriageResult, Via
 from app.utils.habla import Habla
 
 router = APIRouter(prefix="/v1", tags=["explicar"])
 MUCHAS = "Hiciste muchas preguntas seguidas. Espera un minuto e inténtalo de nuevo."
-NO_PUDE = ("No pude responder en este momento. Puedes volver a preguntar, o pedir orientación gratis en un "
-           "consultorio jurídico, la personería o la Defensoría del Pueblo.")
+NO_PUDE = ("Esta vez la respuesta tardó más de la cuenta. Vuelve a preguntar en un momento; también te orientan gratis "
+           "en un consultorio jurídico, la personería o la Defensoría del Pueblo.")
 _FRASE = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -70,6 +72,10 @@ class ExplicarResponse(BaseModel):
     rehacer_ruta: bool = Field(default=False, description=(
         "Desde 1.9.0: la persona contó que ya pasó por la primera puerta (\"ya concilié y no cumplió\"). El front pide la ruta "
         "otra vez con la pregunta en `answers` (mismo relato) y muestra la nueva primera puerta"))
+    acciones: list[Accion] = Field(default_factory=list, description=(
+        "Desde 1.11.0: acciones de pantalla que pide la pregunta (\"muéstrame en el mapa\" -> abrir_mapa, \"¿qué "
+        "documentos llevo?\" -> ir puertas + resaltar checklist, \"llama a la 155\" -> llamar…). El front las aplica "
+        "y muestra `respuesta` donde esté la persona; si no las conoce, las ignora"))
     seccion: Seccion | None = Field(default=None, description=(
         "Dónde ve la persona ese dato en \"Tus puertas\": `puertas` (a qué entidad ir), `sede` (dirección, teléfono, horario), "
         "`checklist` (qué llevar, plazo, abogado), `conciliacion` (si hay que conciliar antes) o `explicacion` (qué es su caso)"))
@@ -129,11 +135,12 @@ def pide_calificar(pregunta: str) -> bool:
 
 
 def respuesta_sin_calificar(card: RouteCard) -> str:
+    """R5: en afirmativo. Quién decide y con qué criterio, una sola vez, y enseguida la acción siguiente."""
     puerta = " o ".join(p.nombre for p in card.primera_puerta[:2])
-    donde = f" Tu primera puerta es {puerta}: allí revisan tu caso." if puerta else ""
-    return ("No puedo decirte si algo está permitido o no, ni cómo va a terminar: eso lo decide la autoridad que revisa "
-            f"tu caso.{donde} Si quieres que una persona lo mire contigo, un consultorio jurídico o la Defensoría del "
-            "Pueblo te orientan gratis.")
+    donde = f" Tu siguiente paso es ir a {puerta}: allí revisan tu caso." if puerta else ""
+    return ("Si algo está permitido y cómo termina lo decide la autoridad que revisa tu caso, con base en la ley y en "
+            f"las pruebas que lleves.{donde} Un consultorio jurídico o la Defensoría del Pueblo te orientan gratis si "
+            "quieres que una persona lo mire contigo.")
 
 
 @router.post("/explicar", response_model=ExplicarResponse,
@@ -145,22 +152,49 @@ async def explicar(req: ExplicarRequest, request: Request):
     if not await sessions.under(quien, s.explicar_por_minuto):
         return JSONResponse({"detail": MUCHAS}, status_code=429)
 
+    # Nombres propios: no se guardan ni se mandan a ningún modelo (fase 3, punto 1).
+    req.pregunta = contraparte.quitar_nombres(req.pregunta, req.card.contraparte_rol)
+    accs = acciones.de_pregunta(req.pregunta, req.card)
+
     tri = triage.run(req.pregunta)
     if tri.triggered:  # peligro: las líneas primero, sin esperar al modelo
         lineas = " o ".join(f"la línea {l.numero}" for l in tri.lineas)
         return ExplicarResponse(respuesta=f"Lo que me cuentas es importante. Si estás en peligro ahora, llama ya a {lineas}.",
-                                nuevo_caso=True, emergencia=tri)
+                                nuevo_caso=True, emergencia=tri,
+                                acciones=acciones.llamar(tri) + [Accion(tipo="nuevo_caso")])
 
     # Calificar o predecir ("¿eso es legal?", "¿es delito?", "¿voy a ganar?"): respuesta fija, sin IA.
     if pide_calificar(req.pregunta):
-        return ExplicarResponse(respuesta=respuesta_sin_calificar(req.card), nuevo_caso=False, seccion="puertas")
+        return ExplicarResponse(respuesta=respuesta_sin_calificar(req.card), nuevo_caso=False, seccion="puertas",
+                                acciones=[Accion(tipo="ir", destino="puertas"), Accion(tipo="resaltar", destino="puertas")])
+
+    # R4: un acto de la persona (impugnar la tutela): término verificado y enlace de radicación, sin IA.
+    if propia := accion_propia.detectar(req.pregunta):
+        extra = [Accion(tipo="abrir_enlace", datos={"url": propia.radicacion.url, "titulo": propia.radicacion.nombre})] \
+            if propia.radicacion else []
+        fuentes = [FuenteOficial(titulo=propia.norma, url=propia.norma_url, tipo="norma")] if propia.norma_url else []
+        return ExplicarResponse(respuesta=accion_propia.texto(propia), nuevo_caso=False, seccion="puertas",
+                                fuentes=fuentes, acciones=extra)
+
+    # Mecanismos ("¿qué es una tutela?"): información de la base, con sus fuentes oficiales, sin IA.
+    if mec := primer_nivel.mecanismo_de(req.pregunta):
+        datos = primer_nivel.mecanismos()["mecanismos"][mec]
+        return ExplicarResponse(respuesta=f"{datos['texto'].strip()} {primer_nivel.AVISO}", nuevo_caso=False,
+                                seccion="explicacion", fuentes=[FuenteOficial(**f) for f in primer_nivel.fuentes_de(datos["normas"])])
 
     # Avance del caso: la ruta cambia de puerta; no es una pregunta para el modelo.
-    paso = avance.detectar(req.pregunta)
+    # Con un acuerdo sin tipo ("quedamos en…"), primero se pregunta qué tipo de acuerdo fue (fase 3, punto 8); la
+    # respuesta llega en la pregunta siguiente y se lee junto con la anterior.
+    previa = req.historial[-1].pregunta if req.historial and req.historial[-1].respuesta == avance.PREGUNTA_ACUERDO else ""
+    texto_avance = f"{previa}. {req.pregunta}" if previa else req.pregunta
+    if avance.pregunta_tipo_acuerdo(texto_avance):
+        return ExplicarResponse(respuesta=avance.PREGUNTA_ACUERDO, nuevo_caso=False, seccion="puertas")
+    paso = avance.detectar(texto_avance)
     if paso and paso != req.card.etapa and (siguientes := avance.puertas_siguientes(get_store(), req.card.si_no_hay_acuerdo)):
         puertas = " o ".join(p.nombre.split(" (")[0].lower() for p in siguientes)
         return ExplicarResponse(respuesta=f"Entiendo: {avance.DICHO[paso]}. Entonces tu siguiente puerta es {puertas}. Te actualizo la ruta.",
-                                nuevo_caso=False, rehacer_ruta=True, seccion="puertas")
+                                nuevo_caso=False, rehacer_ruta=True, seccion="puertas",
+                                acciones=[Accion(tipo="rehacer_ruta"), Accion(tipo="ir", destino="puertas")])
 
     habla = f"{req.habla or 'neutro'}; trato: {req.trato}"
     llm = get_llm()
@@ -174,14 +208,15 @@ async def explicar(req: ExplicarRequest, request: Request):
             texto, encontradas = await fuentes_mcp.explicar(llm, req.card, req.pregunta,
                                                            [t.model_dump() for t in req.historial[-6:]],
                                                            voice=req.via != "texto", habla=habla)
-            respuesta = _verificada(texto, _con_fuentes(req.card, encontradas))
+            respuesta = verify_log.afirmativo(_verificada(texto, _con_fuentes(req.card, encontradas)))
             if req.via != "texto":
                 respuesta = " ".join(_FRASE.split(respuesta)[:4])
             if respuesta:
                 citadas = fuentes_mcp.citadas(respuesta, encontradas)
                 if cache:
                     await cache.set_json(clave, {"respuesta": respuesta, "fuentes": [f.model_dump() for f in citadas]}, RESPUESTAS_TTL_S)
-                return ExplicarResponse(respuesta=respuesta, nuevo_caso=False, seccion="explicacion", fuentes=citadas)
+                return ExplicarResponse(respuesta=respuesta, nuevo_caso=False, seccion="explicacion", fuentes=citadas,
+                                        acciones=accs)
         except LLMError:
             pass  # sin Croma o sin respuesta: se responde con la tarjeta, como cualquier pregunta
     try:
@@ -189,9 +224,14 @@ async def explicar(req: ExplicarRequest, request: Request):
                                       voice=req.via != "texto", habla=habla)
     except LLMError:
         return JSONResponse({"detail": NO_PUDE}, status_code=503)
-    respuesta = _verificada(out.respuesta, req.card)
+    respuesta = verify_log.afirmativo(_verificada(out.respuesta, req.card))
     if req.via != "texto":  # para escuchar: como mucho 4 frases, aunque el modelo se alargue
         respuesta = " ".join(_FRASE.split(respuesta)[:4])
     if not respuesta:
         return JSONResponse({"detail": NO_PUDE}, status_code=503)
-    return ExplicarResponse(respuesta=respuesta, nuevo_caso=out.nuevo_caso, seccion=None if out.nuevo_caso else out.seccion)
+    seccion = None if out.nuevo_caso else out.seccion
+    if out.nuevo_caso:
+        accs = [Accion(tipo="nuevo_caso")]
+    elif not accs and seccion and seccion != "explicacion":  # la respuesta tiene un lugar en "Tus puertas": llevar ahí
+        accs = [Accion(tipo="ir", destino="puertas"), Accion(tipo="resaltar", destino=seccion)]
+    return ExplicarResponse(respuesta=respuesta, nuevo_caso=out.nuevo_caso, seccion=seccion, acciones=accs)

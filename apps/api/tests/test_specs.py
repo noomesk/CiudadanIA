@@ -251,10 +251,11 @@ def test_saludo_pide_el_relato_sin_inventar_ruta(texto, motivo, store):
     kinds = [m.type for m in msgs]
     assert "route_card" not in kinds and kinds[-1] == "done"
     q = next(m for m in msgs if m.type == "clarifying_question")
-    assert q.questions == [PREGUNTA[motivo]] and q.motivo == motivo
+    assert q.questions[0].startswith(PREGUNTA[motivo]) and q.motivo == motivo
 
 
-@pytest.mark.parametrize("texto", ["hola, me despidieron", "¿qué es una tutela?", "mi vecino pone música"])
+# "¿qué es una tutela?" ya no es un relato: es información (fase 3, punto 3; tests/test_primer_nivel.py)
+@pytest.mark.parametrize("texto", ["hola, me despidieron", "mi vecino pone música"])
 def test_relato_con_hechos_no_es_saludo(texto):
     from app.pipeline.orchestrator import _sin_relato
     assert not _sin_relato(texto)

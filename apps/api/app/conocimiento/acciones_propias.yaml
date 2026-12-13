@@ -1,0 +1,38 @@
+# Acciones que la persona hace por sí misma antes de ir a una entidad (equipo de Derecho, R4).
+# El término SOLO va si está verificado en una fuente oficial (`verificado: true` con la fuente). Si no, se dice que hay
+# que confirmarlo en la notificación o con el despacho. TODO: validar con Derecho.
+acciones:
+  impugnar_tutela:
+    frases: ["me negaron una tutela", "me negaron la tutela", "negaron la tutela", "negaron mi tutela", "perdi la tutela",
+             "fallaron en contra la tutela", "fallo de tutela en contra", "no me concedieron la tutela",
+             "no prospero la tutela", "rechazaron la tutela", "apelar la tutela", "apelar una tutela", "impugnar la tutela",
+             "impugnar una tutela", "impugnar el fallo", "tutela negada", "me la negaron la tutela", "tutela y me la negaron"]
+    accion: "Impugnar el fallo de tutela"
+    ante_quien: "El mismo juez que decidió la tutela; él la envía al juez superior"
+    termino: "3 días"
+    desde_cuando: "desde que te notificaron el fallo"
+    norma: "Decreto 2591 de 1991 art. 31"
+    norma_url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=5304"
+    verificado: true
+    fuente: "Croma · Función Pública 5304, art. 31 leído el 13-dic-2026: «Dentro de los tres días siguientes a su notificación el fallo podrá ser impugnado»"
+    plataforma: ventanilla_servicios_rama
+  contestar_demanda:
+    frases: ["me demandaron", "me llego una demanda", "contestar la demanda", "contestar una demanda", "me notificaron una demanda"]
+    accion: "Contestar la demanda"
+    ante_quien: "El juzgado que te notificó la demanda"
+    termino: ""
+    desde_cuando: "desde la notificación (el término exacto lo dice el auto que te notificaron)"
+    norma: ""
+    verificado: false
+    plataforma: ventanilla_servicios_rama
+  recurso:
+    frases: ["interponer un recurso", "poner un recurso", "recurso de reposicion", "recurso de apelacion", "apelar la decision",
+             "apelar el fallo", "apelar la sentencia"]
+    accion: "Presentar el recurso contra la decisión"
+    ante_quien: "La autoridad que tomó la decisión"
+    termino: ""
+    desde_cuando: "desde la notificación de la decisión (el término lo dice la decisión o la norma del trámite)"
+    norma: ""
+    verificado: false
+    plataforma: ventanilla_servicios_rama
+acompanamiento: ["Personería", "Defensoría del Pueblo", "Consultorio jurídico"]

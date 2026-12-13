@@ -21,9 +21,14 @@ def template_text(card: RouteCard) -> str:
         lines.append(f"Te recomendamos hablar con una persona: {card.remitir_a_persona.motivo} "
                      f"Puedes acudir a: {card.remitir_a_persona.a_quien}.")
     if card.certeza == "baja":
-        lines.append("No tenemos certeza de la ruta. Confírmala en la personería o en un consultorio jurídico.")
+        lines.append("Confirma esta ruta en la personería o en un consultorio jurídico: es la más cercana que encontramos.")
+    if card.accion_propia:  # R4: el acto de la persona va antes de cualquier puerta
+        from app.pipeline.accion_propia import texto as texto_accion
+        lines.append(texto_accion(card.accion_propia))
     if card.submateria_id not in ("EMERGENCIA",):
         lines.append(f"Lo que entendí: tu caso es sobre {card.submateria.lower()}.")
+    if card.naturaleza_laboral:  # R1: si el asunto laboral se puede conciliar
+        lines.append(f"{card.naturaleza_laboral.motivo} {card.naturaleza_laboral.alternativa}".strip())
     if card.paso_previo:
         lines.append(f"Antes de ir: {card.paso_previo}.")
     if card.primera_puerta:
@@ -71,7 +76,7 @@ def spoken_lead(card: RouteCard, trato: str = "tu") -> str:
         return f"{refer}: {card.remitir_a_persona.a_quien}.\n"
     parts = []
     if card.certeza == "baja":
-        parts.append(f"No tenemos certeza de la ruta; {confirm} en la personería o en un consultorio jurídico.")
+        parts.append(f"{confirm.capitalize()} en la personería o en un consultorio jurídico: es la más cercana que encontramos.")
     if card.primera_puerta:
         parts.append(f"{first} " + " o ".join(d.nombre for d in card.primera_puerta) + ".")
     s = card.sede

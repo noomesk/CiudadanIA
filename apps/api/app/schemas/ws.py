@@ -10,10 +10,10 @@ from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
-from app.schemas.models import Photo, RouteCard, Via
+from app.schemas.models import Photo, RouteCard, TriageResult, Via
 from app.utils.habla import Habla
 
-CONTRACT_VERSION = "1.10.0"
+CONTRACT_VERSION = "1.11.0"
 
 
 # ---------------------------------------------------------------- Cliente -> servidor
@@ -74,6 +74,36 @@ client_message_adapter: TypeAdapter[ClientMessage] = TypeAdapter(ClientMessage)
 
 
 # ---------------------------------------------------------------- Servidor -> cliente
+TipoAccion = Literal["ir", "resaltar", "abrir_mapa", "llamar", "abrir_enlace", "mostrar_documento", "leer", "detener",
+                     "rehacer_ruta", "nuevo_caso"]
+
+
+class Accion(BaseModel):
+    """Desde 1.11.0: algo que el asistente le pide al front hacer en la pantalla (opcional; el front puede ignorarlo).
+
+    - `ir` (destino: `chat` | `situacion` | `puertas`): llevar a esa pantalla.
+    - `resaltar` (destino: `puertas` | `sede` | `checklist` | `conciliacion` | `explicacion` | `lineas` | `fuentes` |
+      `accion_propia`): bajar a esa parte y resaltarla.
+    - `abrir_mapa` (datos: `lat`, `lon`, `nombre` si se conocen): abrir la sede en el mapa.
+    - `llamar` (datos: `numero`, `tel_url`): ofrecer llamar (el front pide confirmación con un toque).
+    - `abrir_enlace` (datos: `url`, `titulo`): abrir un enlace oficial (radicación, norma).
+    - `mostrar_documento`: mostrar "Tu documento" (la foto leída).
+    - `leer` (datos: `texto`): leer ese texto en voz alta.
+    - `detener`: callar la voz y dejar de escuchar.
+    - `rehacer_ruta`: pedir la ruta otra vez con la pregunta en `answers`.
+    - `nuevo_caso`: contar otro problema (reenviar como relato nuevo).
+    """
+    tipo: TipoAccion
+    destino: str | None = None
+    datos: dict[str, str | float | int | bool | None] = Field(default_factory=dict)
+
+
+class FuenteOficialMsg(BaseModel):
+    titulo: str
+    url: str
+    tipo: str = Field(description="norma | sentencia | tramite | pagina")
+
+
 class SessionMsg(BaseModel):
     """Primer mensaje del servidor. Guarde el token para retomar la sesión o borrarla."""
     type: Literal["session"] = "session"
@@ -84,8 +114,14 @@ class SessionMsg(BaseModel):
 class StatusMsg(BaseModel):
     """Mensaje neutro mientras la persona espera. Un cliente que no lo conozca puede ignorarlo."""
     type: Literal["status"] = "status"
-    stage: Literal["recibido", "leyendo_foto", "buscando", "consultando_fuentes", "redactando"]
+    stage: Literal["recibido", "leyendo_foto", "buscando", "consultando_fuentes", "redactando", "procesando"]
     text: str
+    audio_url: str | None = Field(default=None, description=(
+        "Desde 1.11.0: audio ya generado de `text` con la voz de la app (ruta relativa a la API, p. ej. "
+        "/v1/voz/espera/e2). Suena al instante; si falta, el front lee `text` como siempre"))
+    paso: int | None = Field(default=None, description="Desde 1.11.0: número de este mensaje de espera (1, 2, 3…)")
+    progreso: float | None = Field(default=None, ge=0, le=1, description=(
+        "Desde 1.11.0: avance aproximado del turno, de 0 a 1 (para una barra). No es una promesa de tiempo"))
 
 
 class SessionDeleted(BaseModel):
@@ -110,11 +146,36 @@ class ClarifyingQuestion(BaseModel):
     Con la respuesta, envíe otra vez el mismo relato con `answers`: ese turno ya no pregunta."""
     type: Literal["clarifying_question"] = "clarifying_question"
     questions: list[str] = Field(max_length=3)
-    motivo: Literal["saludo", "vago", "vago_llm", "sin_sentido"] | None = Field(default=None, description=(
-        "Desde 1.10.0 (capa de primer nivel): la persona todavía no contó un problema y por eso no hay ruta. `saludo`: "
-        "solo saludó; `vago`: pidió ayuda o un abogado sin decir para qué; `vago_llm`: la IA no vio un problema concreto; "
-        "`sin_sentido`: texto que no se entiende o una prueba. Sin `motivo` (null) es una pregunta de aclaración normal "
-        "sobre un relato. En ambos casos se responde igual: el mismo relato con `answers`"))
+    motivo: Literal["saludo", "vago", "vago_llm", "sin_sentido", "ajeno", "ajeno_llm", "mecanismo",
+                    "amenaza_sin_contexto", "contraparte", "acuerdo"] | None = Field(default=None, description=(
+        "Desde 1.10.0 (capa de primer nivel): por qué se pregunta. Sin ruta todavía: `saludo`, `vago`, `vago_llm`, "
+        "`sin_sentido`, `ajeno` / `ajeno_llm` (otro tema), `mecanismo` (información sobre una tutela, un derecho de "
+        "petición…: llega también un mensaje `info`), `amenaza_sin_contexto` (quién y por qué; trae `emergencia`). "
+        "Sobre un relato (desde 1.11.0): `contraparte` (qué relación tiene esa persona) y `acuerdo` (qué tipo de acuerdo "
+        "fue). null: pregunta de aclaración de siempre. Con `motivo`, el front NO antepone \"Una pregunta más:\". "
+        "En todos los casos se responde igual: el mismo relato con `answers`"))
+    emergencia: TriageResult | None = Field(default=None, description=(
+        "Desde 1.11.0: líneas para mostrar ya mientras se pregunta (p. ej. una amenaza sin contexto)"))
+    acciones: list[Accion] = Field(default_factory=list, description="Desde 1.11.0: acciones de pantalla sugeridas")
+
+
+class InfoMsg(BaseModel):
+    """Desde 1.11.0: información sin ruta (qué es una tutela, ayuda gratuita…), con fuentes oficiales.
+    Llega antes de la `clarifying_question` con `motivo` del mismo turno, que repite `texto` para clientes que no
+    conocen este mensaje. El front nuevo muestra `texto` con sus `fuentes` y no repite la pregunta."""
+    type: Literal["info"] = "info"
+    tema: str = Field(description="mecanismo:<clave>, saludo, ajeno…")
+    texto: str
+    aviso: str | None = Field(default=None, description="El aviso de que la app solo orienta (una vez por sesión)")
+    fuentes: list[FuenteOficialMsg] = Field(default_factory=list)
+    acciones: list[Accion] = Field(default_factory=list)
+
+
+class FuentesMsg(BaseModel):
+    """Desde 1.11.0: fuentes oficiales que encontró Croma DESPUÉS de enviar la tarjeta (la explicación llega en
+    `token` mientras tanto). Se muestran como enlaces debajo de la explicación. Llega antes de `done`."""
+    type: Literal["fuentes"] = "fuentes"
+    fuentes: list[FuenteOficialMsg]
 
 
 class TokenMsg(BaseModel):
@@ -129,6 +190,8 @@ class RouteCardMsg(BaseModel):
     card: RouteCard
     habla: Habla = Field(default="neutro", description="Región aproximada por la forma de hablar. Mándela en "
                          "POST /v1/voz para leer con una voz de esa región. No se guarda")
+    acciones: list[Accion] = Field(default_factory=list, description=(
+        "Desde 1.11.0: acciones de pantalla sugeridas con la ruta (p. ej. `llamar` con una emergencia)"))
 
 
 ErrorCode = Literal[
@@ -159,7 +222,7 @@ class DoneMsg(BaseModel):
 
 ServerMessage = Annotated[
     Union[SessionMsg, StatusMsg, SessionDeleted, TranscriptPartial, TranscriptFinal, ClarifyingQuestion, TokenMsg,
-          RouteCardMsg, ErrorMsg, DoneMsg],
+          RouteCardMsg, InfoMsg, FuentesMsg, ErrorMsg, DoneMsg],
     Field(discriminator="type"),
 ]
 

@@ -31,7 +31,11 @@ async def lifespan(_: FastAPI):
     # Abre las conexiones (Redis, Postgres, Anthropic, ClickHouse) antes de la primera persona
     warm = asyncio.create_task(checks.run_all(use_cache=False))
     purge = asyncio.create_task(turnos.purge_every_hour()) if turnos.enabled() else None  # 7 días y se borra
+    from app.pipeline import espera
+    audios = espera.precalentar_en_segundo_plano()  # audio de los mensajes de espera, una vez (fase 3, punto 9)
     yield
+    if audios:
+        audios.cancel()
     warm.cancel()
     if purge:
         purge.cancel()

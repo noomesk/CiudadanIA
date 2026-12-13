@@ -1,5 +1,7 @@
 """POST /v1/explicar: preguntas de seguimiento sobre la ruta ya entregada (LLM simulado, sin red)."""
 import pytest
+
+from app.pipeline import verify_log
 from fastapi.testclient import TestClient
 
 from app.api import explicar, security
@@ -39,7 +41,10 @@ def test_responde_con_la_tarjeta_y_pasa_voz_habla_e_historial(client, monkeypatc
                                           "historial": [{"pregunta": "¿Dónde?", "respuesta": "En el centro."}]})
     assert r.status_code == 200
     assert r.json() == {"respuesta": "Conciliar es sentarse a hablar con un conciliador. Lleve el contrato.",
-                        "nuevo_caso": False, "emergencia": None, "seccion": "conciliacion", "fuentes": [], "rehacer_ruta": False}
+                        "nuevo_caso": False, "emergencia": None, "seccion": "conciliacion", "fuentes": [], "rehacer_ruta": False,
+                        # 1.11.0: "¿qué es conciliar?" lleva a la parte de conciliar en "Tus puertas"
+                        "acciones": [{"tipo": "ir", "destino": "puertas", "datos": {}},
+                                     {"tipo": "resaltar", "destino": "conciliacion", "datos": {}}]}
     c = llm.calls[0]
     assert c["pregunta"] == "¿Qué es conciliar?" and c["voice"] and c["habla"] == "paisa; trato: tu"
     assert c["historial"] == [{"pregunta": "¿Dónde?", "respuesta": "En el centro."}]
@@ -150,7 +155,9 @@ def test_pedir_que_califique_da_respuesta_fija_sin_ia(client, monkeypatch, pregu
     monkeypatch.setattr(explicar, "get_llm", lambda: llm)
     body = client.post("/v1/explicar", json={"pregunta": pregunta, "card": _card()}).json()
     r = body["respuesta"].lower()
-    assert r.startswith("no puedo decirte si algo está permitido") and "consultorio jurídico" in r
+    # R5 (Derecho): en afirmativo; quién decide y con qué criterio, una vez, y enseguida la acción siguiente
+    assert r.startswith("si algo está permitido y cómo termina lo decide la autoridad") and "consultorio jurídico" in r
+    assert "tu siguiente paso es ir a" in r and not verify_log.abre_en_negativo(body["respuesta"])
     for vetada in ("delito", "ilegal", "es legal", "vas a ganar", "razón"):
         assert vetada not in r
 

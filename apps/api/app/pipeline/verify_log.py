@@ -88,6 +88,31 @@ def verify_sentence(sentence: str, card: RouteCard) -> bool:
     return all(d in phones or len(d) < 7 or contacto.digitos_vigentes(d) in phones for d in _digits(sentence))
 
 
+# R5 (equipo de Derecho): las respuestas abren en afirmativo. Una apertura sobre la herramienta ("no puedo", "no es
+# posible", "no te puedo asegurar", "lo siento") se detecta aquí; en las respuestas completas (explicar, Croma, primer
+# nivel) se pasa después de la primera frase que sí dice qué hacer. Un negativo que es un hecho jurídico ("No se
+# concilia: el salario…") no cuenta: está formulado sobre la norma, no sobre la herramienta.
+APERTURA_NEGATIVA = re.compile(
+    r"^\W*(no (puedo|podemos|te puedo|le puedo|es posible|se puede saber|encontre|encontramos|tengo|cuento|me es posible)|"
+    r"lo siento|lamentablemente|desafortunadamente|por desgracia|no te (puedo|podemos) asegurar|no estoy en capacidad)\b")
+_ORACION = re.compile(r"(?<=[.!?])\s+")
+
+
+def abre_en_negativo(texto: str) -> bool:
+    return bool(APERTURA_NEGATIVA.search(norm(texto or "").strip()))
+
+
+def afirmativo(texto: str) -> str:
+    """Si la respuesta abre con un "no puedo…", esa oración pasa después de la primera que sí dice qué hacer."""
+    oraciones = [o for o in _ORACION.split((texto or "").strip()) if o]
+    negativas = []
+    while oraciones and abre_en_negativo(oraciones[0]) and len(oraciones) > 1:
+        negativas.append(oraciones.pop(0))
+    if not negativas:
+        return (texto or "").strip()
+    return " ".join(oraciones[:1] + negativas + oraciones[1:])
+
+
 def log_event(event: dict) -> None:
     """Emite el evento anonimizado, con los tokens, el costo y las llamadas del medidor del turno."""
     if m := meter.current():

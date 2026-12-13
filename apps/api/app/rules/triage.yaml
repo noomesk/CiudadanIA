@@ -89,13 +89,15 @@ lines:
   - id: grupos_armados
     numero: "165"
     descripcion: "Línea 165 del GAULA: cobros o amenazas de grupos armados"
-    triggers: ["pagar vacuna", "cobran vacuna", "cobrando vacuna", "extorsion", "me cobran por dejarme trabajar",
-               "nos estan amenazando los", "me estan amenazando los", "me amenaza la guerrilla", "nos amenaza la guerrilla",
-               "amenazados por la guerrilla", "amenazados por los paramilitares", "amenazado por un grupo armado",
-               "amenazada por un grupo armado", "nos amenazan los paramilitares"]
-    # 13-dic: una víctima que pide reparación nombra al grupo armado; eso no es una amenaza actual
-    avisos: ["grupo armado", "paramilitares", "guerrilla", "disidencias", "bacrim",
-             "nos sacaron los armados"]
+    # Fase 3 (Edwin, 13-dic): los grupos armados NO cortan la conversación. Se atienden siempre con la ruta del caso
+    # (extorsión, amenazas, desplazamiento) más las líneas 123 y 165 (primer_nivel, `proteccion.grupos_armados`).
+    # Con peligro en curso, primero las líneas y luego la ruta. Antes estas frases eran `triggers` (cortaban).
+    triggers: []
+    avisos: ["pagar vacuna", "cobran vacuna", "cobrando vacuna", "extorsion", "me cobran por dejarme trabajar",
+             "nos estan amenazando los", "me estan amenazando los", "me amenaza la guerrilla", "nos amenaza la guerrilla",
+             "amenazados por la guerrilla", "amenazados por los paramilitares", "amenazado por un grupo armado",
+             "amenazada por un grupo armado", "nos amenazan los paramilitares",
+             "grupo armado", "paramilitares", "guerrilla", "disidencias", "bacrim", "nos sacaron los armados"]
   - id: riesgo_propia_vida
     numero: "106"
     descripcion: "Línea 106 de salud mental (Minsalud, gratuita, 24 horas) y Línea 123"
@@ -137,6 +139,12 @@ proteccion:
                     "me pegaba", "me golpeaba", "me maltrataba", "maltrato fisico", "maltrato psicologico",
                     "me maltrata psicologicamente", "me obligo a tener relaciones", "me obligaba a tener relaciones"]
   menor_en_riesgo: ["maltrato infantil", "abuso infantil", "abusa de mi nieta", "abusa de mi nieto"]
+  # Fase 3: grupos armados -> ruta + líneas 123 y 165, sin cortar.
+  grupos_armados: ["vacuna", "vacunas", "extorsion", "extorsionan", "extorsionando", "me extorsionan", "guerrilla",
+                   "guerrilleros", "paramilitares", "paras", "grupo armado", "grupos armados", "disidencias", "bacrim",
+                   "clan del golfo", "eln", "los armados", "desplazado", "desplazada", "desplazados", "desplazamiento",
+                   "nos sacaron de la finca", "nos sacaron de la vereda", "reclutamiento", "reclutando", "minas",
+                   "me cobran por dejarme trabajar", "cobro por seguridad"]
 # Amenazas que no son de violencia ("me amenaza con demandarme", "con echarme"): no activan la regla 2.
 proteccion_excepto: ["amenaza con demandar", "amenazan con demandar", "amenazo con demandar", "amenazaron con demandar",
                      "amenaza con denunciar", "amenazan con denunciar", "amenazo con denunciar",
@@ -145,4 +153,5 @@ proteccion_excepto: ["amenaza con demandar", "amenazan con demandar", "amenazo c
                      "amenaza con cobrar", "amenazan con cobrar", "amenaza con embargar", "amenazan con embargar",
                      "amenaza con reportar", "amenazan con reportar", "amenaza con cortar", "amenazan con cortar",
                      "amenaza con quitar el", "amenaza con quitar la", "amenazan con quitar", "amenaza con suspender",
-                     "amenazan con suspender", "amenaza con multa", "amenazan con multa", "amenaza con llamar a la policia"]
+                     "amenazan con suspender", "amenaza con multa", "amenazan con multa"]
+# Fase 3: "amenaza con llamar a la policía" ya NO es excepción (Edwin): se pregunta quién y por qué.
