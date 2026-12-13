@@ -14,6 +14,14 @@ from app.utils.text import norm
 
 NORM_RE = re.compile(r"\b(ley|decreto|resolucion)\s+(\d+)\s+de\s+(\d{4})", re.I)
 PHONE_RE = re.compile(r"(?<!\d)(\d[\d\s\-()]{5,}\d)(?!\d)")
+# Guardarraíles (data/guia_respuesta.md y spec 03): orientar sin calificar, aconsejar ni calcular plazos.
+FORBIDDEN_RE = re.compile(
+    r"\b(es|seria|fue) (algo )?(un |una )?(ilegal|delito|estafa|abuso)\b|\blo estafaron\b"
+    # "Le conviene pedir por escrito..." es un paso que Derecho escribió en la taxonomía; la estrategia no
+    r"|\b(le|te) (conviene|recomiendo) (demandar|denunciar|aceptar|no aceptar|firmar|no firmar|ir a juicio)\b"
+    r"|\bva a (ganar|perder)\b|\bno tiene caso\b|\btiene derecho a que\b"
+    # el plazo de la persona no se calcula ni se afirma; el plazo general de la entidad sí se puede decir
+    r"|(^|\busted |\ble )(tiene|quedan?) (hasta |solo )?\d+ (dias|meses)( habiles| calendario)?\b")
 SHORT_LINE_RE = re.compile(r"\b(?:linea|línea)\s+(\d{3})\b", re.I)
 
 
@@ -26,9 +34,13 @@ def _digits(text: str) -> set[str]:
 
 
 def allowed_refs(card: RouteCard) -> tuple[set[tuple[str, str, str]], set[str]]:
-    corpus = " ".join(card.normas + card.notas + [card.conciliacion_previa or ""])
+    doors = [f"{d.que_atiende} {d.norma}" for d in card.primera_puerta + card.otras_puertas]
+    corpus = " ".join(card.normas + card.notas + doors + [card.conciliacion_previa or "", card.requisito_previo, card.plazo, card.abogado])
     norms = _norm_keys(corpus)
     phones: set[str] = set()
+    if card.conciliacion:  # teléfonos de los centros de conciliación del municipio
+        for c in card.conciliacion.gratuitos:
+            phones |= _digits(c.telefono)
     if card.sede:
         phones |= _digits(card.sede.telefono)
     if card.emergencia:
@@ -37,6 +49,8 @@ def allowed_refs(card: RouteCard) -> tuple[set[tuple[str, str, str]], set[str]]:
 
 
 def verify_sentence(sentence: str, card: RouteCard) -> bool:
+    if FORBIDDEN_RE.search(norm(sentence)):
+        return False
     norms, phones = allowed_refs(card)
     if not _norm_keys(sentence) <= norms:
         return False

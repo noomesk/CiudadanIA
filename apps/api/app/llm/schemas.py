@@ -22,6 +22,13 @@ class ExtractionLLM(BaseModel):
     confianza: float = Field(description="Entre 0 y 1")
     pregunta_si_dudas: str = Field(description="Una pregunta corta si duda, o cadena vacía")
 
+    busqueda: str = Field(description="2 a 4 palabras para buscar el trámite oficial, sin datos personales")
+    habla: Literal["neutro", "rolo", "cundiboyacense", "paisa", "costeno", "santandereano", "valluno", "pastuso",
+                   "llanero"] = Field(description="Región que sugiere su forma de hablar (palabras como sumercé, parce, "
+                                                  "ajá, mirá ve, home). neutro si no hay señales claras")
+    trato: Literal["usted", "tu", "sumerce"] = Field(description="Cómo trata la persona: sumerce si dice sumercé, "
+                                                                 "tu si tutea, si no usted")
+
     def to_extraction(self) -> Extraction:
         data = self.model_dump()
         data["confianza"] = max(0.0, min(1.0, data["confianza"]))

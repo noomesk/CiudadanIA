@@ -15,19 +15,31 @@ class Settings(BaseSettings):
     llm_provider: Literal["auto", "anthropic", "mock"] = "auto"
     anthropic_api_key: str = ""
     model_fast: str = "claude-haiku-5-5"
-    model_smart: str = "claude-opus-5-5"
+    model_smart: str = "claude-sonnet-5-5"  # spec 03 R6
+    # Arma los casos nuevos en segundo plano: no suma tiempo de respuesta. Sonnet fue más rápido y más preciso
+    # que Haiku con la misma evidencia (enlazó normas de SIDN y eligió mejor la rama).
+    model_case: str = "claude-sonnet-5-5"
+    # Esfuerzo de la redacción. "low": primera palabra en ~0,5 s en vez de ~5 s (medido 12-dic).
+    compose_effort: str = "low"
     llm_timeout_s: float = 30.0
 
     # RAG
     embeddings_provider: Literal["lexical", "voyage"] = "lexical"
     voyage_api_key: str = ""
-    voyage_model: str = "voyage-3.5"
+    voyage_model: str = "voyage-4-lite"
 
     # DB
-    db_backend: Literal["local", "supabase"] = "local"
-    supabase_url: str = ""
-    supabase_service_key: str = ""
+    db_backend: Literal["local", "postgres"] = "local"
+    database_url: str = ""
+    redis_url: str = ""  # vacío = sesiones y límites en memoria
     data_dir: Path = REPO_ROOT / "data"
+
+    # Jev (TypeSafe) y Croma: se activan al poner la llave
+    typesafe_api_key: str = ""
+    typesafe_url: str = "https://api.typesafe.ai"
+    jev_timeout_s: float = 2.5
+    croma_api_key: str = ""
+    croma_timeout_s: float = 6.0
 
     # Observabilidad
     observability_backend: Literal["jsonl", "clickhouse", "none"] = "jsonl"
@@ -35,6 +47,8 @@ class Settings(BaseSettings):
     clickhouse_url: str = ""
     clickhouse_user: str = ""
     clickhouse_password: str = ""
+    # true: la API no arranca si algún servicio quedó en su alternativa local (ver GET /v1/servicios)
+    require_cloud: bool = False
 
     # Voz
     stt_provider: Literal["mock", "example_real"] = "mock"
@@ -42,11 +56,17 @@ class Settings(BaseSettings):
 
     # Seguridad
     allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
-    rate_limit_per_min: int = 20
+    rate_limit_per_min: int = 20          # por sesión
+    rate_limit_ip_per_min: int = 60       # por IP (con hash): varias personas pueden compartir una red
+    trust_proxy: bool = False             # True solo detrás de un proxy que escriba x-forwarded-for (Vercel)
 
     # Pipeline
     clarify_confidence_threshold: float = 0.6
     triage_stops_flow: bool = True
+    extract_timeout_s: float = 20.0
+    evidence_budget_s: float = 30.0       # spec 03: espera máxima por fuentes oficiales
+    turn_budget_s: float = 55.0           # spec 03 R8: ninguna respuesta pasa de 60 s
+    waiting_every_s: float = 6.0
 
     @property
     def origins(self) -> list[str]:

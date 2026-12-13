@@ -6,6 +6,8 @@ os.environ["STT_PROVIDER"] = "mock"
 os.environ["OBSERVABILITY_BACKEND"] = "none"
 os.environ["DB_BACKEND"] = "local"
 os.environ["EMBEDDINGS_PROVIDER"] = "lexical"
+for _k in ("REDIS_URL", "DATABASE_URL", "VOYAGE_API_KEY", "TYPESAFE_API_KEY", "CROMA_API_KEY"):
+    os.environ[_k] = ""
 os.environ["ALLOWED_ORIGINS"] = "http://localhost:5173"
 os.environ["RATE_LIMIT_PER_MIN"] = "1000"
 

@@ -24,10 +24,10 @@ Rama de trabajo: `feat/base-architecture`. Tiene commits locales y **todavía no
 | Parte | Estado |
 |---|---|
 | `data/` | Datos del equipo de Derecho, verificados: taxonomía de 71 submaterias, 781 rutas de LegalApp, 30.524 sedes, directorio de 1.102 municipios y 160 casos de prueba. **No se modifica desde el código.** |
-| `apps/api` | Backend FastAPI funcionando. **40 tests pasan** sin claves (LLM y STT en modo mock). |
+| `apps/api` | Backend FastAPI funcionando. **75 tests pasan** sin claves (LLM y STT en modo mock). |
 | `apps/web` | Scaffold mínimo con React, Vite, Tailwind y PWA. `npm run build` pasa. **Sin commit todavía.** |
-| `eval/` | `cases.jsonl` con 10 casos tomados de los casos etiquetados del equipo. **Falta** `run_eval.py`. **Sin commit todavía.** |
-| `scripts/` | Carpeta vacía. Falta `ingest_legalapp.py` (carga a Supabase). |
+| `eval/` | `casos_equipo.jsonl` (90 casos del equipo, sin validar por Derecho) y `run_eval.py`, que también corre los 120 casos de Derecho. |
+| `scripts/` | `ingest_documentos.py` carga LegalApp y la taxonomía en Postgres. |
 | `docs/` | Carpeta vacía. Faltan la arquitectura y el protocolo WebSocket. |
 | Pendiente | `CLAUDE.md`, `Makefile` y `docs/` |
 
@@ -49,12 +49,14 @@ Sigue un flujo de 8 pasos (`apps/api/app/pipeline/`):
 | Método | Ruta | Para qué |
 |---|---|---|
 | GET | `/health` | Estado de la API y de los datos cargados |
+| GET | `/health/deep` | Llama de verdad a cada servicio externo (guardado 60 s); 503 si alguno falla |
+| GET | `/v1/servicios` | Estado de cada servicio: `fuente` (nube, local o apagado), si responde, latencia y cuántas veces se usó el servicio o su respaldo local. 503 si alguno no está en la nube, no responde o usó el respaldo en los últimos 5 minutos. Sin URLs, llaves ni textos de error |
 | GET | `/docs` | Documentación OpenAPI |
 | POST | `/v1/chat/stream` | Respuesta en streaming (Server-Sent Events) |
 | WS | `/v1/ws` | Texto y voz en tiempo real |
 | GET | `/v1/offices` | Sedes cercanas por coordenadas o por municipio |
 
-Orden de los eventos que recibe el cliente: `session` → `clarifying_question` (opcional) → `route_card` → `token`… → `done`. Si la IA falla, llega `error` con `fallback: "guided_mode"`.
+Orden de los eventos que recibe el cliente: `session` → `status`… → `route_card` → `token`… → `done`. Si falta un dato, el turno es `session` → `clarifying_question` → `done`, y la respuesta llega en otro turno con `answers`. Si la IA falla, llega `error` con `fallback: "guided_mode"`.
 
 ### Hallazgo en los datos (para revisar con Derecho)
 
@@ -79,13 +81,13 @@ Todas las reglas YAML llevan la marca `# TODO: validar con abogado`.
 │     │  ├─ llm/           # cliente Claude (y mock), prompts, esquemas
 │     │  ├─ rag/           # embeddings (Voyage opcional) y retriever
 │     │  ├─ voice/         # interfaz SttProvider + proveedores (mock, esqueleto real)
-│     │  ├─ db/            # carga local de data/, cliente Supabase, migrations SQL
+│     │  ├─ db/            # carga local de data/, Postgres y migración SQL
 │     │  ├─ observability/ # eventos anonimizados (JSONL o ClickHouse)
 │     │  └─ schemas/       # modelos Pydantic (RouteCard, mensajes WS)
 │     └─ tests/
 ├─ data/                   # datos del equipo de Derecho (no se modifica)
 ├─ eval/                   # casos de prueba y ejecutor
-├─ scripts/                # carga de datos a Supabase
+├─ scripts/                # carga de datos a Postgres
 ├─ docs/
 └─ README.md
 ```
@@ -96,7 +98,7 @@ Por defecto todo corre **local y sin servicios pagos**:
 - Las sedes se calculan en memoria.
 - Los eventos se guardan en `var/events.jsonl`.
 
-Supabase (PostGIS y pgvector), Voyage y ClickHouse ya tienen su interfaz lista y se activan con variables de entorno.
+Redis, Postgres (pgvector), Voyage, Jev, Croma y ClickHouse se activan con variables de entorno (`.env.example`). Cada uno tiene respaldo: si falla, la API sigue con los datos de `data/`.
 
 ---
 
@@ -124,7 +126,7 @@ uv run pytest
 
 > **Ojo con los créditos.** Con `LLM_PROVIDER=auto`, si tu sistema tiene definida `ANTHROPIC_API_KEY`, la API llama a Claude de verdad y gasta créditos. Para probar gratis, pon `LLM_PROVIDER=mock` en `apps/api/.env`.
 
-Modelos configurables en `.env`: `MODEL_FAST=claude-haiku-5-5` (extracción) y `MODEL_SMART=claude-opus-5-5` (redacción).
+Modelos configurables en `.env`: `MODEL_FAST=claude-haiku-5-5` (extracción) y `MODEL_SMART=claude-sonnet-5-5` (redacción, con `COMPOSE_EFFORT=low`).
 
 ### Web
 

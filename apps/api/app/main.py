@@ -1,12 +1,16 @@
 """CiudadanIA · ¿A qué puerta toco? — API."""
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import chat_sse, health, offices, ws
+from app.api import chat_sse, checks, health, offices, ws
 from app.config import get_settings
+from app.db import directorio, entities
 from app.db.local_store import get_store
+from app.db.postgres import get_pool
+from app.observability.clickhouse import ClickHouseSink, get_sink
 from app.rules.engine import default_rules
 
 
@@ -14,7 +18,19 @@ from app.rules.engine import default_rules
 async def lifespan(_: FastAPI):
     get_store()       # carga data/ una sola vez (~2 s)
     default_rules()   # valida los YAML al arrancar
+    s = get_settings()
+    if s.require_cloud and (local := checks.not_in_cloud()):
+        raise RuntimeError(f"REQUIRE_CLOUD=true pero estos servicios no están en la nube: {', '.join(local)}")
+    if s.db_backend == "postgres" and s.database_url:
+        get_pool()    # abre la conexión antes de la primera consulta
+    await asyncio.to_thread(entities.load)  # matriz de materias por entidades (base o JSON)
+    await asyncio.to_thread(directorio.load)  # centros de conciliación y plataformas en línea
+    if isinstance(sink := get_sink(), ClickHouseSink):
+        sink.start()
+    # Abre las conexiones (Redis, Postgres, Anthropic, ClickHouse) antes de la primera persona
+    warm = asyncio.create_task(checks.run_all(use_cache=False))
     yield
+    warm.cancel()
 
 
 def create_app() -> FastAPI:

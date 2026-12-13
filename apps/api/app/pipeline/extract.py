@@ -15,4 +15,5 @@ async def run(llm: LLMClient, relato: str, answers: list[str] | None = None) -> 
         "hechos": [scrub(h) for h in ext.hechos],
         "partes": [scrub(p) for p in ext.partes],
         "relacion": scrub(ext.relacion),
+        "busqueda": scrub(ext.busqueda),
     })
