@@ -87,7 +87,7 @@ function OtrasPuertas({ puertas, tambien = [] }: { puertas: Puerta[]; tambien?: 
       {rest.length > 0 && (
         <details className="group rounded-card bg-surface p-5">
           <summary className="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-            <span>Ver {rest.length} {rest.length === 1 ? "puerta más" : "puertas más"}</span>
+            <span>{rest.length === 1 ? "Ver otra opción para tu caso" : `Ver otras ${rest.length} opciones para tu caso`}</span>
             <Icon name="plus" className="size-5 transition group-open:rotate-45" />
           </summary>
           <ul className="mt-3 flex flex-wrap gap-2">{rest.map((d) => <li key={d.codigo}><Pill tone="outline">{d.nombre}</Pill></li>)}</ul>

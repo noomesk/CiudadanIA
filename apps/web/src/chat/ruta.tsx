@@ -260,7 +260,7 @@ export function Checklist({ card, id }: { card: RouteCard; id?: string }) {
         </ul>
         {(conc || card.si_no_hay_acuerdo || card.abogado || card.plazo) && (
           <div className="mt-4 grid gap-3 border-t border-night/10 pt-4 text-[0.95rem]">
-            {conc && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Ten en cuenta</span><br />🤝 {conc.label}.</p>}
+            {conc && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Ten en cuenta</span><br />{conc.label}.</p>}
             {card.si_no_hay_acuerdo && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Si no te resuelven</span><br />{card.si_no_hay_acuerdo}</p>}
             {card.abogado && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">¿Necesitas abogado?</span><br />{card.abogado.charAt(0).toUpperCase() + card.abogado.slice(1)}</p>}
             {card.plazo && <p><span className="text-xs font-medium uppercase tracking-[0.18em] opacity-70">Plazos</span><br />{card.plazo}</p>}
