@@ -50,7 +50,14 @@ Anthropic, Postgres + pgvector, Voyage, Redis (Upstash), Jev (TypeSafe), Croma y
 
 ## Tablero interno `/monitor`
 
-La API trae un tablero en `/monitor` (HTTP Basic, fuera del contrato público). En producción está **apagado** (responde 404) hasta que se configure `MONITOR_PASSWORD` como variable de Vercel y se vuelva a desplegar.
+`https://ciudadania-api.vercel.app/monitor` (HTTP Basic, fuera del contrato público). Usuario `monitor`; la contraseña está **solo** en `CiudadanIA-pruebas/.env` (`MONITOR_PASSWORD`, generada con `secrets` de Python, 32 caracteres) y en la variable de Vercel del mismo nombre. Nunca en el repo. Sin la clave responde 401; si se borra la variable, responde 404.
+
+Para cambiarla: genere otra, reemplace la línea en `CiudadanIA-pruebas/.env` y súbala a Vercel sin mostrarla:
+
+```bash
+grep '^MONITOR_PASSWORD=' ../CiudadanIA-pruebas/.env | cut -d= -f2- | tr -d '\r\n' | npx vercel env add MONITOR_PASSWORD production --force --token "$VERCEL_TOKEN"
+VERCEL_TOKEN=… scripts/desplegar_vercel.sh
+```
 
 ## Volver a desplegar
 
