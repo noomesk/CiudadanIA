@@ -108,13 +108,13 @@
    Titular tipo "valla" (3D billboard flip): dos caras apiladas en la
    misma celda; la tarjeta gira 180° hacia la izquierda (eje Y), como
    una puerta que se abre, y muestra la otra.
-   Ciclo de 7 s: ~2,9 s cada cara + ~0,55 s por giro.
+   Ciclo de 9 s: ~2,9 s la primera cara, ~5 s la segunda y ~0,55 s por giro.
 ---------------------------------------------------------------- */
 .billboard { perspective: 1400px; }
 .billboard-card {
   display: grid;
   transform-style: preserve-3d;
-  animation: billboard-flip 7s infinite;
+  animation: billboard-flip 9s infinite;
 }
 .billboard-face {
   grid-area: 1 / 1;
@@ -126,9 +126,9 @@
 .billboard-back { transform: rotateY(180deg); justify-self: end; }
 
 @keyframes billboard-flip {
-  0%, 40% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(0.68, -0.25, 0.27, 1.25); }
-  48%, 90% { transform: rotateY(-180deg); animation-timing-function: cubic-bezier(0.68, -0.25, 0.27, 1.25); }
-  98%, 100% { transform: rotateY(-360deg); }
+  0%, 32% { transform: rotateY(0deg); animation-timing-function: cubic-bezier(0.68, -0.25, 0.27, 1.25); }
+  38%, 94% { transform: rotateY(-180deg); animation-timing-function: cubic-bezier(0.68, -0.25, 0.27, 1.25); }
+  100% { transform: rotateY(-360deg); }
 }
 
 /* Palabra resaltada en serif itálica, como en la referencia. */
