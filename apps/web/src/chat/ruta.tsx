@@ -73,13 +73,13 @@ export function sedeFor(card: RouteCard, ubicacion: Ubicacion): RouteCard["sede"
 
 export function speechSummary(card: RouteCard): string {
   const parts: string[] = [];
-  if (card.emergencia?.lineas.length) parts.push(`Primero comuníquese con la ${card.emergencia.lineas.map((l) => `línea ${l.numero}`).join(" o la ")}.`);
-  if (card.primera_puerta.length) parts.push(`Su primera puerta es: ${card.primera_puerta.map((d) => d.nombre).join(" o ")}.`);
+  if (card.emergencia?.lineas.length) parts.push(`Primero comunícate con la ${card.emergencia.lineas.map((l) => `línea ${l.numero}`).join(" o la ")}.`);
+  if (card.primera_puerta.length) parts.push(`Tu primera puerta es: ${card.primera_puerta.map((d) => d.nombre).join(" o ")}.`);
   if (card.sede?.direccion) parts.push(`Queda en ${card.sede.direccion}.`);
   const c = conciliation(card.conciliacion_previa);
   if (c) parts.push(`¿Hay que conciliar antes? ${c.label}.`);
-  if (card.si_no_hay_acuerdo) parts.push(`Si no hay acuerdo, puede ir a: ${card.si_no_hay_acuerdo}.`);
-  parts.push("Recuerde: esta herramienta orienta, no es asesoría legal.");
+  if (card.si_no_hay_acuerdo) parts.push(`Si no hay acuerdo, puedes ir a: ${card.si_no_hay_acuerdo}.`);
+  parts.push("Recuerda: esta herramienta orienta, no es asesoría legal.");
   return parts.join(" ");
 }
 

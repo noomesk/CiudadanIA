@@ -40,12 +40,25 @@ En Vercel (proyecto `ciudadania-api`), y luego redesplegar:
 |---|---|
 | `VOZ_URL` | La URL de `url.txt` (dominio fijo de ngrok, no cambia al reiniciar) |
 | `VOZ_API_KEY` | La misma `VOICESTUDIO_API_KEY` |
-| `VOZ_VOZ` | `alloy` (voz por defecto del motor) o el id de un perfil creado en VoiceStudio |
+| `VOZ_VOZ` | `co-neutro` (por defecto). Debe ser un perfil **bloqueado**: `alloy` y los demás nombres de OpenAI no son una voz fija, OmniVoice inventa una distinta en cada audio (hombre en una frase, mujer en la siguiente) |
+| `VOZ_SEMILLA` | `20261213` (por defecto): la misma semilla en cada audio |
 | `VOZ_VELOCIDAD` | `1.0` (0,25 a 4,0) |
 | `VOZ_VOCES` | Voz colombiana por región: `{"neutro":"co-neutro","paisa":"co-paisa",…}` (ver abajo). En producción: `{"neutro":"co-neutro"}` |
 | `VOZ_INSTRUCCIONES` | Etiquetas de OmniVoice, p. ej. `female, middle-aged, low pitch`. El texto libre ("tono cálido") se ignora |
 
-Otras: `VOZ_FORMATO` (`mp3`), `VOZ_MAX_CARACTERES` (1500), `VOZ_POR_MINUTO` (10 por IP), `VOZ_TIMEOUT_S` (120).
+Otras: `VOZ_FORMATO` (`mp3`), `VOZ_MAX_CARACTERES` (1500), `VOZ_POR_MINUTO` (30 por IP), `VOZ_TIMEOUT_S` (120).
+
+## Una sola voz: el perfil `co-neutro`
+
+Desde el 13-dic-2026 el PC tiene el perfil **`co-neutro`**: una voz sintética de VoiceStudio (la prediseñada "Spanish Companion": mujer joven, tono conversacional; no es la voz de una persona real), **bloqueada** sobre una muestra fija, así que todas las frases salen con la misma voz. Medido: con `alloy` el tono saltaba entre 121 y 229 Hz de una frase a otra (voces distintas); con `co-neutro`, entre 270 y 289 Hz (la misma voz).
+
+Cómo se creó (por si hay que rehacerlo, con la clave de `.env`):
+
+1. `POST /archetypes/ml_spanish_companion/use?name=co-neutro` → crea el perfil de diseño (devuelve `profile_id`).
+2. `POST /generate` (multipart) con `text` = una frase en español, `language=Spanish`, `profile_id` y `seed=20261213` → queda en `GET /history` con su `id`.
+3. `POST /profiles/{profile_id}/lock` (formulario) con `history_id` y `seed` → el perfil queda fijo sobre esa muestra.
+
+Para cambiar de voz, escuchen otras en la interfaz (Archetypes; en español hay "Spanish Narrator", mujer madura de tono grave, y "Spanish Explainer", hombre joven), borren el perfil y repitan con el nombre `co-neutro`. El acento sigue sin controlarse: OmniVoice no tiene acentos para el español. Para que suene colombiana hay que clonar una voz real con consentimiento (abajo).
 
 ## Voz colombiana (perfiles clonados)
 
@@ -59,7 +72,7 @@ OmniVoice habla español (`VOZ_IDIOMA=es`), pero no tiene un ajuste de acento pa
    - nombre: **`co-neutro`** (exacto) para la voz general; para una región, `co-` más la `habla`: `co-rolo`, `co-cundiboyacense`, `co-paisa`, `co-costeno`, `co-santandereano`, `co-valluno`, `co-pastuso`, `co-llanero`;
    - idioma: español; texto de referencia: lo que se leyó, palabra por palabra;
    - acepten el registro de consentimiento que pide VoiceStudio.
-3. `co-neutro` ya está en `VOZ_VOCES` de Vercel, así que se usa apenas exista: no hay que redesplegar. Mientras no exista, VoiceStudio usa su voz por defecto (en español, acento sin controlar) y la app no falla.
+3. `co-neutro` es la voz que usa la API (`VOZ_VOZ` y `VOZ_VOCES`): si clonan una voz colombiana con ese nombre (borrando antes el perfil sintético), se usa de inmediato, sin redesplegar.
 4. Para una región nueva agreguen su perfil a `VOZ_VOCES` en Vercel y redesplieguen. Sin voz propia, esa región usa `co-neutro`.
 
 Prueba local: `POST http://127.0.0.1:3900/v1/audio/speech` con `{"model":"omnivoice","input":"…","voice":"co-neutro","language":"es"}` y la clave de `.env`.

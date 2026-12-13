@@ -5,6 +5,7 @@ la respuesta que se va a leer. Los errores se informan por tipo, nunca con la UR
 """
 from __future__ import annotations
 
+import re
 import time
 
 import httpx
@@ -42,10 +43,20 @@ def regiones() -> list[str]:
     return sorted(h for h, perfil in get_settings().voz_voces.items() if perfil)
 
 
+def para_voz(texto: str) -> str:
+    """En voz se dice "opciones" en lugar de "puertas" (mismo género: "la opción"); en pantalla no cambia."""
+    def igual(m: re.Match, nueva: str) -> str:
+        return nueva.capitalize() if m.group(0)[0].isupper() else nueva
+    texto = re.sub(r"\bpuertas\b", lambda m: igual(m, "opciones"), texto, flags=re.IGNORECASE)
+    return re.sub(r"\bpuerta\b", lambda m: igual(m, "opción"), texto, flags=re.IGNORECASE)
+
+
 def cuerpo(texto: str, habla: str | None = None) -> dict:
     s = get_settings()
-    body = {"model": s.voz_modelo, "input": texto, "voice": voz_para(habla), "response_format": s.voz_formato,
+    body = {"model": s.voz_modelo, "input": para_voz(texto), "voice": voz_para(habla), "response_format": s.voz_formato,
             "speed": s.voz_velocidad, "language": s.voz_idioma}
+    if s.voz_semilla is not None:
+        body["seed"] = s.voz_semilla
     if s.voz_instrucciones:
         body["instructions"] = s.voz_instrucciones
     return body

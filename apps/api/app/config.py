@@ -66,7 +66,10 @@ class Settings(BaseSettings):
     voz_url: str = ""                     # p. ej. https://<dominio>.ngrok-free.app (sin la ruta)
     voz_api_key: str = ""                 # la VOICESTUDIO_API_KEY del contenedor
     voz_modelo: str = "omnivoice"
-    voz_voz: str = "alloy"                # perfil de voz de VoiceStudio o nombre OpenAI (= voz por defecto del motor)
+    # Perfil de VoiceStudio. Debe ser un perfil bloqueado: "alloy" y los demás nombres de OpenAI no son una voz fija
+    # (OmniVoice inventa una distinta en cada audio). "co-neutro" se crea en el PC (scripts/voz_pc/README.md).
+    voz_voz: str = "co-neutro"
+    voz_semilla: int | None = 20261213    # misma semilla en cada audio: la voz no varía entre frases
     # Voz colombiana por región: JSON {habla: perfil de VoiceStudio}, p. ej. {"neutro": "co-bogota", "paisa": "co-paisa"}.
     # Cada perfil es una voz clonada de una grabación (con consentimiento). Sin la región, usa "neutro" y luego VOZ_VOZ.
     voz_voces: Annotated[dict[str, str], NoDecode] = {}
@@ -87,7 +90,7 @@ class Settings(BaseSettings):
     voz_formato: Literal["mp3", "opus", "aac", "wav"] = "mp3"
     voz_timeout_s: float = 120.0  # la 1.ª generación tras reiniciar el PC puede pasar de 60 s
     voz_max_caracteres: int = 1500
-    voz_por_minuto: int = 10              # por IP: cada audio usa la GPU del PC
+    voz_por_minuto: int = 30              # por IP: en una conversación por voz cada respuesta es un audio
     voz_global_por_minuto: int = 40       # entre todas las personas: protege la GPU aunque usen muchas IP
     explicar_por_minuto: int = 20         # preguntas de seguimiento por IP (POST /v1/explicar)
 

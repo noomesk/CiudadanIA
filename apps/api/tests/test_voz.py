@@ -48,8 +48,19 @@ def test_lee_el_texto_con_los_parametros_configurados(client, pc):
     assert str(req.url) == "https://pc.ejemplo.ngrok-free.app/v1/audio/speech"
     assert req.headers["authorization"] == "Bearer clave-pc" and req.headers["ngrok-skip-browser-warning"] == "1"
     body = httpx.Response(200, content=req.content).json()
-    assert body == {"model": "omnivoice", "input": "Su primera puerta es la comisaría de familia.", "voice": "perfil-1",
-                    "response_format": "mp3", "speed": 0.9, "language": "es", "instructions": "tono cálido"}
+    # En voz dice "opción" en vez de "puerta", siempre con la misma semilla (la voz no cambia entre frases).
+    assert body == {"model": "omnivoice", "input": "Su primera opción es la comisaría de familia.", "voice": "perfil-1",
+                    "response_format": "mp3", "speed": 0.9, "language": "es", "seed": 20261213, "instructions": "tono cálido"}
+
+
+def test_dice_opciones_en_lugar_de_puertas():
+    assert voicestudio.para_voz("Tus puertas: Puerta 1 y otras puertas. La puerta.") == "Tus opciones: Opción 1 y otras opciones. La opción."
+    assert voicestudio.para_voz("Soporte en la oportunidad") == "Soporte en la oportunidad"
+
+
+def test_voz_por_defecto_es_un_perfil_fijo():
+    from app.config import Settings
+    assert Settings().voz_voz == "co-neutro" and Settings().voz_semilla is not None
 
 
 def test_pc_apagado_o_sin_configurar_responde_503_sin_detalles(client, pc, monkeypatch):

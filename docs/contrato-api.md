@@ -491,6 +491,8 @@ Donde se llama: `voice.speak(speechSummary(card), habla)` en `chat/ruta.tsx` y `
 
 La voz por región, la velocidad y las etiquetas de estilo se ajustan en el servidor (`VOZ_VOCES`, `VOZ_VELOCIDAD`, `VOZ_INSTRUCCIONES`), sin cambiar el front.
 
+**Una sola voz.** El servidor usa siempre el perfil fijo `co-neutro` con la misma semilla, y en el audio dice "opciones" en lugar de "puertas" (en pantalla no cambia). El front no debe mezclar voces: si `/v1/voz` responde 429, espere 1,5 s y repita una vez; si falla dos veces seguidas, use la voz del navegador por 2 minutos y luego vuelva a probar (`hooks/useSpeech.ts`).
+
 ### 4.9 `POST /v1/explicar` (preguntas de seguimiento)
 
 Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y "Tus puertas": qué es una palabra, qué llevar, qué hacer primero, "explícamelo más fácil". Si la conversación va por voz, la app lee la respuesta y vuelve a escuchar. El modelo responde **solo con los datos de la tarjeta** que manda el front: no busca puertas nuevas, no da asesoría legal y no cita artículos. Cada frase pasa la misma verificación de normas y teléfonos que la explicación del chat (§6). Ni la pregunta ni la respuesta se guardan.

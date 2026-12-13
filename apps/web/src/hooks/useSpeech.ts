@@ -73,7 +73,22 @@ export function useDictation(onFinal: (text: string) => void) {
 const lecturas = new Set<() => void>();
 
 /** Si el audio de la API no llega en este tiempo, se lee con la voz del navegador (contrato §4.8). */
-const ESPERA_MAX_MS = 15_000;
+const ESPERA_MAX_MS = 25_000;
+
+/**
+ * Una sola voz en toda la conversación: mezclar la del PC con la del navegador suena a dos personas.
+ * Si la voz del PC falla dos veces seguidas, se usa la del navegador por 2 minutos y luego se vuelve a probar.
+ */
+const voz = { fallos: 0, navegadorHasta: 0 };
+const PAUSA_PC_MS = 120_000;
+
+/** En voz se dice "opciones" en lugar de "puertas" (en pantalla sigue "Tus puertas"). Mismo género: "la opción". */
+export function paraVoz(texto: string): string {
+  const igual = (palabra: string, nueva: string) => (palabra[0] === palabra[0].toUpperCase() ? nueva[0].toUpperCase() + nueva.slice(1) : nueva);
+  return texto
+    .replace(/\bpuertas\b/giu, (m) => igual(m, "opciones"))
+    .replace(/\bpuerta\b/giu, (m) => igual(m, "opción"));
+}
 
 /**
  * Lectura en voz alta. Primero la voz neural de la API (POST /v1/voz, con la región de la persona);
@@ -132,28 +147,33 @@ export function useReadAloud(onEnd?: () => void) {
     return () => { lecturas.delete(callar); };
   }, [callar]);
 
-  const speak = useCallback(async (text: string, habla?: Habla) => {
-    if (!supported || !text.trim()) return;
+  const speak = useCallback(async (original: string, habla?: Habla) => {
+    if (!supported || !original.trim()) return;
+    const text = paraVoz(original);
     lecturas.forEach((otra) => { if (otra !== callar) otra(); });
     parar();
     const mio = new AbortController();
     turno.current = mio;
     setSpeaking(true);
-    if (!neural) return leerNativo(text, mio);
+    if (!neural || Date.now() < voz.navegadorHasta) return leerNativo(text, mio);
     const a = new Audio(); // se crea dentro del toque: Safari solo deja reproducir así
     audio.current = a;
     const reloj = setTimeout(() => mio.abort(), ESPERA_MAX_MS);
+    const pedir = () => fetch(`${API_URL}/v1/voz`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texto: text.slice(0, 1500), habla }),
+      signal: mio.signal,
+    });
     try {
-      const r = await fetch(`${API_URL}/v1/voz`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ texto: text.slice(0, 1500), habla }),
-        signal: mio.signal,
-      });
+      let r = await pedir();
+      // Muchas frases seguidas (429): se espera un momento y se intenta otra vez antes de cambiar de voz.
+      if (r.status === 429) { await new Promise((ok) => setTimeout(ok, 1500)); if (turno.current !== mio) return; r = await pedir(); }
       if (!r.ok) throw new Error(String(r.status)); // 422, 429 o 503: voz del navegador
       const blob = await r.blob();
       clearTimeout(reloj);
       if (turno.current !== mio) return;
+      voz.fallos = 0;
       a.src = URL.createObjectURL(blob);
       a.onended = () => {
         if (audio.current !== a) return;
@@ -168,6 +188,7 @@ export function useReadAloud(onEnd?: () => void) {
       clearTimeout(reloj);
       if (turno.current !== mio) return; // lo detuvo la persona u otra lectura
       if (audio.current === a) audio.current = null;
+      if (++voz.fallos >= 2) { voz.fallos = 0; voz.navegadorHasta = Date.now() + PAUSA_PC_MS; }
       leerNativo(text, mio);
     }
   }, [supported, neural, parar, callar, leerNativo, terminar]);
