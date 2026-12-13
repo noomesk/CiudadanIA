@@ -101,8 +101,8 @@ class TranscriptFinal(BaseModel):
 
 
 class ClarifyingQuestion(BaseModel):
-    """Falta un dato que puede cambiar la puerta. Llega antes de `route_card`: la tarjeta de ese turno es
-    provisional. Si la persona responde, envíe otra vez el mismo relato con `answers` (no vuelve a preguntar)."""
+    """Falta un dato que puede cambiar la puerta. El turno termina aquí (sigue `done`, sin tarjeta).
+    Con la respuesta, envíe otra vez el mismo relato con `answers`: ese turno ya no pregunta."""
     type: Literal["clarifying_question"] = "clarifying_question"
     questions: list[str] = Field(max_length=3)
 

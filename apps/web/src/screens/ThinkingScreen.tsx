@@ -2,15 +2,22 @@ import { useEffect, useState } from "react";
 import { DoorArt } from "../components/DoorArt";
 import { Icon } from "../components/Icon";
 import { Eyebrow } from "../components/ui";
+import type { StatusEvent } from "../api/protocol";
 
 const STEPS = ["Entendiendo tu caso", "Buscando la puerta correcta", "Revisando la norma", "Buscando la sede más cercana"];
+// Etapa que avisa el servidor (`status.stage`) → paso de la lista.
+const STAGE_STEP: Record<StatusEvent["stage"], number> = {
+  recibido: 0, leyendo_foto: 0, buscando: 1, consultando_fuentes: 2, redactando: 3,
+};
 
-export function ThinkingScreen({ relato }: { relato: string }) {
-  const [step, setStep] = useState(0);
+export function ThinkingScreen({ relato, status }: { relato: string; status: StatusEvent | null }) {
+  const [tick, setTick] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setStep((s) => Math.min(s + 1, STEPS.length - 1)), 450);
+    const t = setInterval(() => setTick((s) => Math.min(s + 1, STEPS.length - 1)), 450);
     return () => clearInterval(t);
   }, []);
+  // Con la API real avanza según el servidor; en la maqueta, con el reloj.
+  const step = status ? STAGE_STEP[status.stage] : tick;
 
   return (
     <div className="on-dark min-h-[calc(100svh-5rem)] bg-night text-white" aria-live="polite" aria-busy="true">
@@ -31,6 +38,7 @@ export function ThinkingScreen({ relato }: { relato: string }) {
               </li>
             ))}
           </ol>
+          {status && <p className="mt-6 text-lg text-white/70" role="status">{status.text}</p>}
         </div>
       </div>
     </div>

@@ -41,7 +41,8 @@ cliente  → start_session {session_token?, mode?}
 servidor → session {session_token, version}
 cliente  → location {lat, lon} | {codigo_dane}          (opcional, vale para la sesión)
 cliente  → text {text?, foto?, answers?}                 (o audio_chunk… + audio_end)
-servidor → status* → [clarifying_question] → route_card → status → token* → done
+servidor → status* → route_card → status → token* → done
+         | status* → clarifying_question → done         (falta un dato)
 cliente  → delete_session
 servidor → session_deleted
 ```
@@ -52,7 +53,7 @@ Un mensaje que no cumple el contrato responde `error` con `bad_message` y la con
 
 1. **`done` llega siempre, una sola vez, y es lo último del turno.** Pasa también con errores y con errores inesperados del servidor. El front puede dejar de mostrar "cargando" al recibirlo.
 2. **`status` llega en menos de 300 ms** y se repite con textos distintos mientras se espera. Sirve para mostrar avance. Etapas: `recibido`, `leyendo_foto`, `buscando`, `consultando_fuentes`, `redactando`.
-3. **`clarifying_question` llega antes de `route_card`.** La tarjeta de ese turno es provisional. Si la persona responde, se envía otra vez el mismo relato con `answers` (máximo 3), y ese turno ya no pregunta.
+3. **`clarifying_question` cierra el turno:** sigue `done`, sin tarjeta. Con la respuesta, se envía otra vez el mismo relato con `answers` (máximo 3), y ese turno ya no pregunta.
 4. **`route_card` llega como mucho una vez por turno y antes de cualquier `token`.** Los `token` se concatenan en orden: son la explicación en lenguaje sencillo.
 5. **Emergencia:** si hay riesgo para la vida, llega una `route_card` con `submateria_id: "EMERGENCIA"` y `emergencia.lineas`, un solo `token` con un texto fijo (no lo escribe la IA) y luego `done`.
 6. **`error`** trae un `message` que se puede mostrar tal cual. Si `fallback` es `guided_mode`, ofrezca el modo guiado.
@@ -112,6 +113,16 @@ El servidor envía todos los campos, aunque estén vacíos (`""`, `[]` o `null`)
 | 10 (20 consultas) | 0 | 0,29 s | 5,4 / 8,2 s | 18,0 / 22,4 s |
 
 Por etapa (p50 / p90): extracción 2,8 / 4,1 s; búsqueda y contraste 1,2 / 3,8 s; redacción 11,3 / 14,6 s.
+
+Esas cifras son con la redacción en esfuerzo por defecto. Con `COMPOSE_EFFORT=low` (el valor actual), en la API local con servicios reales, para el caso de arriendo (3 corridas):
+
+| Momento | Antes | Ahora |
+|---|---|---|
+| `route_card` | 3,8 s | 2,3–3,2 s |
+| Primer `token` | 10,0 s | 3,5–4,4 s |
+| `done` | 14 s | 7,7–8,5 s |
+
+Con esfuerzo bajo, Sonnet empieza a escribir en ~0,5 s en lugar de ~5 s. En 16 casos del equipo los textos tienen unas 309 palabras de media (263–377), todas las secciones y 0 frases bloqueadas por el verificador.
 
 ## Cambiar el contrato
 

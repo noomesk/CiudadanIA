@@ -21,7 +21,8 @@ WS_DESCRIPTION = """WebSocket para texto, voz y foto. Se abre con el header `Ori
 1. Cliente: `start_session` → servidor: `session` (guarde `session_token`).
 2. Opcional: `location` con coordenadas o código DANE; vale para toda la sesión.
 3. Cliente: `text` (relato, foto o ambos) o `audio_chunk`… `audio_end`.
-4. Servidor, en este orden: `status`* → [`clarifying_question`] → `route_card` → `status` → `token`* → `done`.
+4. Servidor, en este orden: `status`* → `route_card` → `status` → `token`* → `done`.
+   Si falta un dato: `status`* → `clarifying_question` → `done`; luego `text` con el mismo relato y `answers`.
    Con riesgo para la vida: `route_card` (líneas de emergencia) → `token` (texto fijo, sin IA) → `done`. Si algo falla: `error` → `done`.
 5. `delete_session` borra la sesión (`session_deleted`).
 

@@ -43,7 +43,7 @@ export default function App() {
 
   let content;
   const dark = state.phase === "thinking";
-  if (state.phase === "thinking") content = <ThinkingScreen relato={state.relato} />;
+  if (state.phase === "thinking") content = <ThinkingScreen relato={state.relato} status={state.status} />;
   else if (state.phase === "clarifying")
     content = (
       <ClarifyScreen relato={state.relato} questions={state.questions}

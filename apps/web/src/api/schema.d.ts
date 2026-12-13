@@ -113,7 +113,8 @@ export interface paths {
          *     1. Cliente: `start_session` → servidor: `session` (guarde `session_token`).
          *     2. Opcional: `location` con coordenadas o código DANE; vale para toda la sesión.
          *     3. Cliente: `text` (relato, foto o ambos) o `audio_chunk`… `audio_end`.
-         *     4. Servidor, en este orden: `status`* → [`clarifying_question`] → `route_card` → `status` → `token`* → `done`.
+         *     4. Servidor, en este orden: `status`* → `route_card` → `status` → `token`* → `done`.
+         *        Si falta un dato: `status`* → `clarifying_question` → `done`; luego `text` con el mismo relato y `answers`.
          *        Con riesgo para la vida: `route_card` (líneas de emergencia) → `token` (texto fijo, sin IA) → `done`. Si algo falla: `error` → `done`.
          *     5. `delete_session` borra la sesión (`session_deleted`).
          *
@@ -198,8 +199,8 @@ export interface components {
         };
         /**
          * ClarifyingQuestion
-         * @description Falta un dato que puede cambiar la puerta. Llega antes de `route_card`: la tarjeta de ese turno es
-         *     provisional. Si la persona responde, envíe otra vez el mismo relato con `answers` (no vuelve a preguntar).
+         * @description Falta un dato que puede cambiar la puerta. El turno termina aquí (sigue `done`, sin tarjeta).
+         *     Con la respuesta, envíe otra vez el mismo relato con `answers`: ese turno ya no pregunta.
          */
         ClarifyingQuestion: {
             /** Questions */

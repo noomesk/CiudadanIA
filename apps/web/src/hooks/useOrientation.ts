@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { orient } from "../api/client";
-import type { RouteCard, ServerEvent } from "../api/protocol";
+import type { RouteCard, ServerEvent, StatusEvent } from "../api/protocol";
 import type { Ubicacion } from "./usePrefs";
 
 export type Phase = "idle" | "thinking" | "clarifying" | "result" | "error";
@@ -12,16 +12,20 @@ export type OrientationState = {
   card: RouteCard | null;
   text: string;
   streaming: boolean;
+  /** Último aviso del servidor mientras espera (`status`). */
+  status: StatusEvent | null;
   error: { message: string; guided: boolean } | null;
 };
 
 const INITIAL: OrientationState = {
-  phase: "idle", relato: "", questions: [], card: null, text: "", streaming: false, error: null,
+  phase: "idle", relato: "", questions: [], card: null, text: "", streaming: false, status: null, error: null,
 };
 
 export function useOrientation(ubicacion: Ubicacion) {
   const [state, setState] = useState<OrientationState>(INITIAL);
   const abortRef = useRef<AbortController | null>(null);
+  // La sesión anónima se reutiliza entre turnos (por ejemplo, al responder una pregunta).
+  const sessionRef = useRef<string | undefined>(undefined);
 
   const run = useCallback(
     async (relato: string, answers: string[] = []) => {
@@ -38,6 +42,11 @@ export function useOrientation(ubicacion: Ubicacion) {
       const onEvent = (ev: ServerEvent) => {
         setState((s) => {
           switch (ev.type) {
+            case "session":
+              sessionRef.current = ev.session_token;
+              return s;
+            case "status":
+              return { ...s, status: ev };
             case "clarifying_question":
               return { ...s, phase: "clarifying", questions: ev.questions };
             case "route_card":
@@ -55,7 +64,7 @@ export function useOrientation(ubicacion: Ubicacion) {
       };
 
       try {
-        await orient({ text: relato, answers, ...loc }, onEvent, ctrl.signal);
+        await orient({ text: relato, answers, session_token: sessionRef.current, ...loc }, onEvent, ctrl.signal);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setState((s) => ({

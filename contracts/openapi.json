@@ -158,7 +158,7 @@
         "type": "object"
       },
       "ClarifyingQuestion": {
-        "description": "Falta un dato que puede cambiar la puerta. Llega antes de `route_card`: la tarjeta de ese turno es\nprovisional. Si la persona responde, envíe otra vez el mismo relato con `answers` (no vuelve a preguntar).",
+        "description": "Falta un dato que puede cambiar la puerta. El turno termina aquí (sigue `done`, sin tarjeta).\nCon la respuesta, envíe otra vez el mismo relato con `answers`: ese turno ya no pregunta.",
         "properties": {
           "questions": {
             "items": {
@@ -1500,7 +1500,7 @@
     },
     "/v1/ws": {
       "get": {
-        "description": "WebSocket para texto, voz y foto. Se abre con el header `Origin` de un dominio permitido.\n\n1. Cliente: `start_session` → servidor: `session` (guarde `session_token`).\n2. Opcional: `location` con coordenadas o código DANE; vale para toda la sesión.\n3. Cliente: `text` (relato, foto o ambos) o `audio_chunk`… `audio_end`.\n4. Servidor, en este orden: `status`* → [`clarifying_question`] → `route_card` → `status` → `token`* → `done`.\n   Con riesgo para la vida: `route_card` (líneas de emergencia) → `token` (texto fijo, sin IA) → `done`. Si algo falla: `error` → `done`.\n5. `delete_session` borra la sesión (`session_deleted`).\n\nUn mensaje inválido responde `error` con `bad_message` y la conexión sigue abierta.\nCada mensaje es un JSON de `ClientMessage` (cliente) o `ServerMessage` (servidor).",
+        "description": "WebSocket para texto, voz y foto. Se abre con el header `Origin` de un dominio permitido.\n\n1. Cliente: `start_session` → servidor: `session` (guarde `session_token`).\n2. Opcional: `location` con coordenadas o código DANE; vale para toda la sesión.\n3. Cliente: `text` (relato, foto o ambos) o `audio_chunk`… `audio_end`.\n4. Servidor, en este orden: `status`* → `route_card` → `status` → `token`* → `done`.\n   Si falta un dato: `status`* → `clarifying_question` → `done`; luego `text` con el mismo relato y `answers`.\n   Con riesgo para la vida: `route_card` (líneas de emergencia) → `token` (texto fijo, sin IA) → `done`. Si algo falla: `error` → `done`.\n5. `delete_session` borra la sesión (`session_deleted`).\n\nUn mensaje inválido responde `error` con `bad_message` y la conexión sigue abierta.\nCada mensaje es un JSON de `ClientMessage` (cliente) o `ServerMessage` (servidor).",
         "operationId": "websocket",
         "responses": {
           "101": {
