@@ -48,7 +48,8 @@ def test_only_official_platforms_with_gov_links_are_shown(from_files):
 def test_a_door_gets_its_online_channels_and_local_ones_only_in_their_city():
     card = directorio.annotate(_card(doors=("ITR", "JCM")), "05001")
     itr, jcm = card.primera_puerta
-    assert [c.url for c in itr.en_linea] and all(".gov.co" in c.url for c in itr.en_linea)
+    urls = [c.url for c in itr.en_linea]
+    assert urls and all(".gov.co" in u for u in urls) and len(urls) == len(set(urls))
     assert not jcm.en_linea  # la demanda en línea es solo de Bogotá
     bogota = directorio.annotate(_card(doors=("JCM",)), "11001")
     assert bogota.primera_puerta[0].en_linea[0].tipo == "radicar"

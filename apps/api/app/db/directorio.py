@@ -194,7 +194,10 @@ class Directorio:
         rank = {"bajo": 0, "medio": 1, "": 2}
         found = [p for p in self.by_door.get(door, []) if p.mostrable and p.id != "conciliacion_extrajudicial"
                  and (p.solo_dane is None or p.solo_dane == codigo_dane)]
-        return sorted(found, key=lambda p: rank.get(p.riesgo_url, 3))[:2]
+        unique: dict[str, Plataforma] = {}  # dos registros pueden llevar al mismo enlace (MinTrabajo): uno por enlace
+        for p in sorted(found, key=lambda p: rank.get(p.riesgo_url, 3)):
+            unique.setdefault(p.url_radicacion or p.url_informativa or p.id, p)
+        return list(unique.values())[:2]
 
     def centros_en(self, codigo_dane: str | None) -> list[Centro]:
         """Centros del municipio, los gratuitos primero."""
