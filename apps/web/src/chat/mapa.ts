@@ -1,4 +1,5 @@
 // "Abre el mapa", "¿cómo llego?": abrir la ruta a la sede en el mapa, en vez de solo responder con texto.
+import { desdeSede, reportar } from "../api/metricas";
 import type { RouteCard } from "../api/protocol";
 import { mapsUrl } from "./ruta";
 
@@ -27,6 +28,7 @@ export function abrirMapa(card: RouteCard): ResultadoMapa {
   const url = urlMapa(card);
   const nombre = card.sede?.nombre ?? "la sede";
   if (!url) return { estado: "sin_sede", texto: "Para abrir el mapa necesito saber en qué municipio estás. Elígelo y te muestro la sede más cercana." };
+  reportar({ tipo: "como_llegar", ...desdeSede(card) });
   const w = window.open(url, "_blank"); // sin "noopener" para saber si se bloqueó; se corta el vínculo después
   if (w) w.opener = null;
   return w

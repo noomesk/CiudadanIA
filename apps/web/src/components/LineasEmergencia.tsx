@@ -1,7 +1,9 @@
+import { reportar } from "../api/metricas";
 import { useLlamar } from "../chat/llamar";
 import { CIUDADES_SOLO_123, LINEAS_CIUDADES, LINEAS_NACIONALES, type Linea } from "../data/lineas-emergencia";
 import { parseTelefono } from "../lib/telefono";
 import { Icon } from "./Icon";
+import type { MouseEvent } from "react";
 
 /**
  * Líneas de emergencia dentro del bloque rojo del inicio: las nacionales (gratis, todo el país) y las propias de
@@ -15,7 +17,11 @@ export function LineasEmergencia() {
     if (l.canal === "whatsapp") {
       return { href: `https://wa.me/57${l.numero.replace(/\D/g, "")}`, target: "_blank", rel: "noopener noreferrer" };
     }
-    return { href: t?.href ?? `tel:${t?.tel ?? l.numero}`, onClick: onCall(t ?? l.numero, l.para) };
+    const llamar = onCall(t ?? l.numero, l.para);
+    return {
+      href: t?.href ?? `tel:${t?.tel ?? l.numero}`,
+      onClick: (e: MouseEvent<HTMLElement>) => { reportar({ tipo: "llamar_linea", linea: l.numero }); llamar(e); },
+    };
   };
 
   return (
