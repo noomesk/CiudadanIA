@@ -1,39 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 /* Tokens de diseño. En Tailwind v4 esto es lo que manda;
    tailwind.config.ts es solo un espejo de referencia. */
 @theme {
   /* Marca */
-  --color-primary: #1546a8;
-  --color-primary-strong: #0d2f73;
-  --color-primary-soft: #e8efff;
-  --color-primary-fg: #ffffff;
-  --color-accent: #f4b400;
-  --color-accent-soft: #fff6d6;
+  --color-primary: #22c55e;
+  --color-primary-strong: #4ade80;
+  --color-primary-soft: #10251a;
+  --color-primary-fg: #09090b;
+  --color-accent: #f3a853;
+  --color-accent-soft: #302316;
 
   /* Superficies y texto */
-  --color-canvas: #f4f6fa;
-  --color-surface: #ffffff;
-  --color-line: #dce3ee;
-  --color-ink: #0f1f38;
-  --color-muted: #52627c;
+  --color-canvas: #080809;
+  --color-surface: #111114;
+  --color-line: #303034;
+  --color-ink: #ffffff;
+  --color-muted: #a1a1aa;
 
   /* Estados */
-  --color-danger: #b42318;
-  --color-danger-soft: #fdecea;
-  --color-success: #157f3c;
-  --color-success-soft: #e6f5ec;
-  --color-warning: #8a5a00;
-  --color-warning-soft: #fff3d1;
+  --color-danger: #f87171;
+  --color-danger-soft: #351719;
+  --color-success: #22c55e;
+  --color-success-soft: #10251a;
+  --color-warning: #f3a853;
+  --color-warning-soft: #302316;
 
-  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --text-base: 1.0625rem;
   --text-base--line-height: 1.6;
 
-  --radius-card: 1.25rem;
+  --radius-card: 1rem;
   --radius-button: 9999px;
 
-  --shadow-card: 0 1px 2px rgb(15 31 56 / 0.06), 0 8px 24px -12px rgb(15 31 56 / 0.18);
+  --shadow-card: 0 12px 32px -18px rgb(0 0 0 / 0.8);
 
   --animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
   --animate-fade-up: fade-up 0.35s ease-out both;
