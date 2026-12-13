@@ -12,7 +12,7 @@ import psycopg
 from psycopg_pool import PoolTimeout
 
 from app.config import get_settings
-from app.observability.anonymize import scrub
+from app.observability.anonymize import scrub, scrub_keeping
 
 log = logging.getLogger(__name__)
 RETENCION_DIAS = 7
@@ -39,7 +39,8 @@ def row(sesion: str, via: str, card, pregunta: str, respuesta: str, ms: int) -> 
         "sesion": sesion, "via": via if via in ("texto", "nota_voz", "voz_tiempo_real") else "texto",
         "submateria_id": (card.submateria_id if card else "")[:40], "certeza": (card.certeza if card else "")[:10],
         "tipo": (card.tipo if card else "")[:30], "puertas": [d.codigo for d in card.primera_puerta] if card else [],
-        "pregunta": scrub(pregunta)[:4000], "respuesta": scrub(respuesta)[:8000], "ms": ms,
+        "pregunta": scrub(pregunta)[:4000],
+        "respuesta": (scrub_keeping(respuesta, card.model_dump_json()) if card else scrub(respuesta))[:8000], "ms": ms,
     }
 
 

@@ -96,3 +96,13 @@ def test_official_phones_and_emails_from_the_card_are_not_personal_data():
     ok = "Llame al (572)4882525 Ext. 263000 o escriba a atencion@icbf.gov.co."
     assert curate.by_code(card, ok) == []
     assert [h.tipo for h in curate.by_code(card, ok + " O al 3001234567.")] == ["pii", "cita_invalida"]
+
+
+def test_the_reviewer_sees_official_contacts_but_not_personal_ones(saved):
+    from app.schemas.models import Office
+
+    card = _card(sede=Office(nombre="Centro Zonal", tipo="ICBF", telefono="(572)4882525", fuente="prueba"))
+    llm = FakeLLM()
+    asyncio.run(curate.review(llm, card, "Soy Ana Pérez, cel 3001234567", "Llame al (572)4882525.", "0123456789abcdef"))
+    sent = llm.calls[0]
+    assert "4882525" in sent["respuesta"] and "3001234567" not in sent["relato"] and "Ana" not in sent["relato"]

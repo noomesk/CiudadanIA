@@ -23,6 +23,21 @@ def scrub(text: str) -> str:
     return NAME.sub(lambda m: f"{m.group(1)} [nombre]", text)
 
 
+def scrub_keeping(text: str, official: str) -> str:
+    """Como scrub, pero deja los correos y números que vienen de `official` (la tarjeta: sedes, centros de
+    conciliación y líneas oficiales son datos públicos, no de la persona)."""
+    digits = re.sub(r"\D", "", official)
+    low = official.lower()
+
+    def keep_or(label: str, is_official):
+        return lambda m: m.group(0) if is_official(m.group(0)) else label
+
+    text = EMAIL.sub(keep_or("[correo]", lambda v: v.rstrip(".,;:").lower() in low), text or "")
+    text = PHONE.sub(keep_or("[teléfono]", lambda v: re.sub(r"\D", "", v) in digits), text)
+    text = ID.sub(keep_or("[número]", lambda v: re.sub(r"\D", "", v) in digits), text)
+    return NAME.sub(lambda m: f"{m.group(1)} [nombre]", text)
+
+
 def hash_session(token: str | None) -> str:
     return hashlib.sha256((token or "anon").encode()).hexdigest()[:16]
 

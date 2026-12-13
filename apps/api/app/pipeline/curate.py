@@ -49,17 +49,7 @@ def sampled(tipo: str, rate: float | None = None) -> bool:
 def personal_data(card: RouteCard, respuesta: str) -> bool:
     """Un correo, teléfono o número de documento que NO viene de la tarjeta (las sedes y los centros de
     conciliación tienen teléfonos y correos públicos), o un nombre presentado ("me llamo …")."""
-    official = card.model_dump_json()
-    digits = re.sub(r"\D", "", official)
-    for rx in (anonymize.EMAIL, anonymize.PHONE, anonymize.ID):
-        for m in rx.finditer(respuesta):
-            value = m.group(0).rstrip(".,;:")
-            if rx is anonymize.EMAIL:
-                if value.lower() not in official.lower():
-                    return True
-            elif re.sub(r"\D", "", value) not in digits:
-                return True
-    return bool(anonymize.NAME.search(respuesta))
+    return anonymize.scrub_keeping(respuesta, card.model_dump_json()) != respuesta
 
 
 def by_code(card: RouteCard, respuesta: str) -> list[Hallazgo]:
@@ -118,7 +108,7 @@ async def review(llm: LLMClient, card: RouteCard, relato: str, respuesta: str, s
     n_code = len(found)
     if not any(h.severidad == "alta" for h in found):
         turno = {"relato": scrub(relato), "tarjeta": card.model_dump(exclude={"aviso"}, exclude_none=True),
-                 "respuesta": scrub(respuesta), "tipo": card.tipo}
+                 "respuesta": anonymize.scrub_keeping(respuesta, card.model_dump_json()), "tipo": card.tipo}
         try:
             found += (await llm.review_turn(turno)).hallazgos
         except LLMError as exc:
@@ -130,7 +120,8 @@ async def review(llm: LLMClient, card: RouteCard, relato: str, respuesta: str, s
     retire = base_id if any(r["accion"].startswith("retirado") for r in rows) else None
     redaction = next((r for r in rows if r["accion"] == "regresion"), None)
     regression = {"submateria_id": card.submateria_id[:40], "tipo": redaction["tipo"], "detalle": redaction["detalle"],
-                  "pregunta": scrub(relato)[:4000], "respuesta": scrub(respuesta)[:8000]} if redaction else None
+                  "pregunta": scrub(relato)[:4000],
+                  "respuesta": anonymize.scrub_keeping(respuesta, card.model_dump_json())[:8000]} if redaction else None
     if rows and _enabled():
         try:
             await asyncio.to_thread(_save, rows, regression, retire)
