@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.10.0
+# Contrato de la API · versión 1.11.0
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -207,7 +207,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 `200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
 
 ```
-data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.10.0"}
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.11.0"}
 
 data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
 
@@ -538,6 +538,7 @@ Después de la tarjeta, la persona puede seguir preguntando en "Tu situación" y
 | `nuevo_caso` | `true` si la pregunta cuenta **otro** problema ("y además mi jefe no me paga"): diga la respuesta (una frase corta) y mande la pregunta como relato nuevo a `POST /v1/chat/stream` |
 | `fuentes` | Desde 1.9.0. Solo cuando la pregunta es sobre leyes, normas o jurisprudencia ("¿qué ley me respalda?", "¿hay sentencias?"): la API consulta Croma por MCP y devuelve las normas y sentencias oficiales que cita la respuesta, `[{titulo, url, tipo}]` con `tipo` = `norma`, `sentencia`, `tramite` o `pagina` y `url` siempre de gov.co. Muéstrelas como enlaces debajo de la respuesta. Esa respuesta tarda más (5 a 15 s): muestre "Buscando en fuentes oficiales…" |
 | `rehacer_ruta` | Desde 1.9.0. `true` si la persona cuenta que ya pasó por la primera puerta ("ya concilié y no cumplió", "no hubo acuerdo"): la respuesta dice cuál es la puerta siguiente y el front pide la ruta otra vez con el mismo `text` y la pregunta agregada a `answers`. La nueva tarjeta trae `etapa` y la primera puerta del paso siguiente |
+| `acciones` | Desde 1.11.0. Acciones de pantalla que pide la pregunta (§6.3): "muéstrame en el mapa" → `ir` puertas + `resaltar` sede + `abrir_mapa`; "¿qué documentos llevo?" → `ir` puertas + `resaltar` checklist; "llama a la 155" → `llamar`; "léemelo" → `leer`; "para" → `detener`; avance del caso → `rehacer_ruta`; otro problema → `nuevo_caso`; "me negaron una tutela" → `abrir_enlace` (radicación). Con la respuesta en el chat, el front la muestra ahí y aplica las acciones |
 | `seccion` | Desde 1.8.0. Dónde ve la persona ese dato en "Tus puertas": `puertas` (a qué entidad ir), `sede` (dirección, teléfono, horario), `checklist` (qué llevar, plazo, abogado), `conciliacion` o `explicacion` (qué es su caso). `null` si no aplica o es un caso nuevo. Úsela para desplazar la pantalla a esa parte o mostrar su tarjeta en el chat |
 | `emergencia` | Si la pregunta muestra peligro claro ("me quiere matar"): llega un `TriageResult` (§7.6) con `lineas`, la respuesta es fija ("Si estás en peligro ahora, llama ya a la línea…"), no pasa por el modelo y `nuevo_caso` es `true`. Muestre el aviso con los botones de llamar |
 
@@ -560,10 +561,12 @@ Todos llegan como JSON con `type`, por SSE (`data: …`) o por WebSocket (un men
 | `type` | Campos | Cuándo | Qué hace el front |
 |---|---|---|---|
 | `session` | `session_token`, `version` | Primer evento de cada turno SSE; respuesta a `start_session` en WS | Guardar el token (reemplaza el anterior). Si `version` cambia de mayor, avisar en consola |
-| `status` | `stage`, `text` | En menos de 300 ms y luego mientras se espera | Mostrar `text` como avance (o leerlo en voz). No es un error |
-| `route_card` | `card` (§7), `habla` | Como mucho una vez por turno, antes de cualquier `token` | Pintar la tarjeta de inmediato. Guardar `habla` (en memoria, junto a la tarjeta) para pedir la voz de esa región en `POST /v1/voz` (§4.8) |
+| `status` | `stage`, `text`; desde 1.11.0 `audio_url`, `paso`, `progreso` (opcionales) | En menos de 300 ms y luego mientras se espera | Mostrar `text` como avance. En voz, reproducir `audio_url` (audio ya generado, suena al instante) o, si no viene, leer `text`. `progreso` (0 a 1) sirve para una barra. No es un error |
+| `route_card` | `card` (§7), `habla`; desde 1.11.0 `acciones` (§6.3) | Como mucho una vez por turno, antes de cualquier `token` | Pintar la tarjeta de inmediato. Guardar `habla` (en memoria, junto a la tarjeta) para pedir la voz de esa región en `POST /v1/voz` (§4.8) |
 | `token` | `text` | Después de la tarjeta, varios | Concatenar en orden; es la explicación en lenguaje sencillo (con saltos de línea `\n`) |
-| `clarifying_question` | `questions` (1 a 3), `motivo` (desde 1.10.0, opcional) | Falta un dato para decidir; con `motivo`, la persona aún no contó un problema (§6.1) | Mostrar las preguntas; con las respuestas, reenviar el mismo relato con `answers` |
+| `clarifying_question` | `questions` (1 a 3), `motivo` (1.10.0), `emergencia` y `acciones` (1.11.0), opcionales | Falta un dato para decidir; con `motivo`, por qué se pregunta (§6.1, §6.2) | Mostrar las preguntas; con las respuestas, reenviar el mismo relato con `answers`. Con `motivo`, sin anteponer "Una pregunta más:" |
+| `info` | `tema`, `texto`, `aviso`, `fuentes`, `acciones` (desde 1.11.0) | Información sin ruta (qué es una tutela, un derecho de petición…), antes de la `clarifying_question` con `motivo: "mecanismo"` del mismo turno | Mostrar `texto` con sus `fuentes` como enlaces y `aviso` en pequeño; no repetir la pregunta que sigue (trae el mismo texto para clientes viejos) |
+| `fuentes` | `fuentes` (`[{titulo, url, tipo}]`, desde 1.11.0) | Después de la tarjeta y de los `token` de Croma, antes de `done` | Mostrar como enlaces oficiales debajo de la explicación |
 | `error` | `code`, `message`, `fallback` | Algo no se pudo hacer (§8.2) | Mostrar `message` tal cual; si `fallback` es `guided_mode`, ofrecer el modo guiado |
 | `done` | — | Siempre, una vez, al final del turno | Quitar el "cargando"; habilitar otra consulta |
 | `session_deleted` | — | Respuesta a `delete_session` (WS) o a `POST /v1/session/delete` | Borrar el token y lo local |
@@ -573,11 +576,14 @@ Etapas de `status` (`stage`) y sus textos actuales:
 
 | `stage` | Texto |
 |---|---|
-| `recibido` | "Con mucho gusto. Ya estoy revisando su caso." |
+| `recibido` | Primer turno de la sesión: "Hola. Soy un asistente que orienta: te digo a qué entidad ir, qué llevar y dónde queda. No soy un abogado." (con audio). Después: "Con mucho gusto. Ya estoy revisando tu caso." |
 | `leyendo_foto` | "Estoy mirando el documento para entender de qué se trata." |
-| `buscando` | "Estoy buscando en las rutas de justicia del Ministerio de Justicia." |
-| `consultando_fuentes` | Uno de: "Un momento, por favor. Lo estoy buscando en fuentes oficiales." · "Estoy confirmando que la información venga de fuentes oficiales." · "Sigo con su consulta. Ya casi tengo a dónde puede acudir." |
-| `redactando` | "Listo, ya casi. Le explico en palabras sencillas." |
+| `buscando` | "Estoy buscando tu caso en las rutas de justicia del Ministerio de Justicia." (con audio) |
+| `consultando_fuentes` | Uno de: "Estoy revisando normas, sentencias y trámites en fuentes oficiales del Estado." · "Todo lo que te muestre trae su fuente oficial, para que puedas confirmarlo." · "Gracias por esperar. Estoy confirmando que cada dato venga de una fuente oficial." (con audio) |
+| `procesando` (1.11.0) | Mientras Croma arma una respuesta nueva: "Al final vas a ver tu primera puerta, qué llevar y la sede más cercana." · "Sigo armando tu respuesta con lo que encontré. Ya casi." (con audio) |
+| `redactando` | "Listo, ya casi. Te lo explico en palabras sencillas." |
+
+Desde 1.11.0 las frases de espera tienen audio ya generado con la voz de la app: `GET /v1/voz/espera` las lista (`id`, `etapa`, `texto`, `audio_url`) y `GET /v1/voz/espera/{id}` devuelve el audio (mp3, `Cache-Control: public, max-age=86400`; 404 si aún no está listo). Medido en local: 2 ms desde la caché frente a 2,5–2,9 s generándolo en la GPU.
 
 Use `stage` para la lógica (por ejemplo, un ícono) y `text` para mostrar; los textos pueden cambiar.
 
@@ -603,6 +609,44 @@ Antes de armar una ruta, la API decide qué hacer con el mensaje (`apps/api/app/
 | 2 | **Violencia contra la persona** (`proteccion`): amenazas, abuso, violencia intrafamiliar o sexual, "me pegaba" | La ruta sigue **sin preguntas de aclaración** y la tarjeta trae siempre `emergencia.lineas` (`triggered: false`, al menos la 123). Si la IA no responde, llega la tarjeta `EMERGENCIA` de protección en vez de `error`. Gana sobre la regla 3: "ayuda, me amenazan" no es un mensaje vago. |
 | 3 | **Sin problema** (`saludo`, `vago`, `sin_sentido`; y `vago_llm` si la IA tampoco ve un problema concreto en un mensaje corto) | Solo `clarifying_question` con `motivo` y una pregunta en tú para que cuente qué pasó. Sin tarjeta, sin Croma; sin tarjeta tampoco hay "Tu situación", "Tus puertas" ni `/v1/explicar`. |
 | 4 | **Problema claro** (`relato`) | La ruta de siempre. Si la base no lo cubre (la tarjeta queda en `tipo: "mas_cercano"`), la explicación (`token`) la arma Claude consultando Croma por MCP con fuentes oficiales (mismas herramientas públicas y verificación que §4.9), y las fuentes citadas se agregan a `fuentes` con `ref: "Croma (MCP)"` y su enlace gov.co. Se registra `primer_nivel:croma` (o `croma_no_disponible` / `croma_sin_respuesta`, y queda la explicación normal). Ese turno puede tardar hasta ~45 s, con `status` cada 6 s. |
+
+### 6.2 Fase 3 del primer nivel y reglas de Derecho (1.11.0)
+
+| Caso | Qué llega |
+|---|---|
+| Saludo ("hol1", "Hola!", "holaa 👋", por voz) | `clarifying_question` `motivo: "saludo"`: la primera vez "Hola, ¿en qué te puedo ayudar?" + el aviso; si ya se saludó en la sesión, "Hola, sigo aquí para ayudarte." |
+| Otro tema (clima, chistes, preguntas generales) | `clarifying_question` `motivo: "ajeno"` (o `ajeno_llm`): respuesta breve que reconduce, sin ruta |
+| Mecanismo ("¿qué es una tutela?", derecho de petición, acción de cumplimiento, habeas data, acción popular, habeas corpus) | `info` (texto, aviso, fuentes oficiales) + `clarifying_question` `motivo: "mecanismo"`. Sin tarjeta |
+| "Necesito un abogado gratis" / "asesoría jurídica" | `route_card` `ASESORIA` (consultorio jurídico, Defensoría, personería, casa de justicia) con fuentes (Ley 2113 de 2021, Ley 941 de 2005) y la sede si se sabe el municipio; `token` fijo |
+| Grupo armado (vacunas, extorsión, amenaza, desplazamiento) | Ruta del caso, nunca `EMERGENCIA`, y siempre `emergencia.lineas` con 123 y 165 (con peligro en curso, primero las líneas) |
+| Amenaza o acoso sin contexto ("me amenazan") | `clarifying_question` `motivo: "amenaza_sin_contexto"`: quién y por qué, con `emergencia` (la 123) y `acciones` (`llamar`) |
+| Nadie identificable ("Wilmer me debe plata") | `clarifying_question` `motivo: "contraparte"`: "¿Qué relación tiene esa persona contigo?" Los nombres propios nunca se guardan: se cambian por el rol |
+| Acuerdo sin tipo ("quedamos en…", "acordamos…" y no cumple) | `clarifying_question` `motivo: "acuerdo"`: "¿fue de palabra, por escrito, en un acta de conciliación o ante un juzgado u otra entidad?" Acta, sentencia o entidad → juez (etapa `acuerdo_incumplido`); palabra o escrito simple → primera puerta |
+| Laboral (R1) | `card.naturaleza_laboral`: `conciliable` `no` (salario, prestaciones causadas, aportes: no se ofrece conciliar; Ministerio de Trabajo y juez laboral), `si` o `depende` |
+| Varias entidades (R2) | Cada `Door` trae `detalle`: `puede`, `no_puede`, `requisitos`, `como_activar` (solo con datos de la base) |
+| Conciliación agotada (R3) | Como en 1.9.0 (`etapa`), también después del puente del motor |
+| Acción propia (R4: "me negaron una tutela, ¿puedo apelar?") | `card.accion_propia` (acción, ante quién, término verificado y norma, enlace de radicación con su estado, acompañamiento) y el primer `token` la dice en ese orden, sin IA |
+| Croma (regla 3) | La tarjeta y una primera frase salen ya; luego `status` `procesando` (con audio), los `token` de Croma y un mensaje `fuentes` |
+| Redacción (R5) | Las respuestas abren en afirmativo; las aperturas "no puedo…" se detectan y se pasan después de la primera frase útil |
+
+Los eventos anonimizados de cada turno suman `primer_nivel`, `contraparte_rol`, `croma` y `acciones` (categorías, nunca texto).
+
+### 6.3 Acciones de pantalla (1.11.0)
+
+`acciones: [{tipo, destino, datos}]` llega en `route_card`, `clarifying_question`, `info` y en la respuesta de `POST /v1/explicar`. Es opcional: un front que no lo conozca lo ignora y la respuesta en texto sigue sirviendo.
+
+| `tipo` | `destino` / `datos` | Qué hace el front |
+|---|---|---|
+| `ir` | `chat` \| `situacion` \| `puertas` | Navegar a esa pantalla (la respuesta se muestra donde esté la persona) |
+| `resaltar` | `puertas` \| `sede` \| `checklist` \| `conciliacion` \| `explicacion` \| `lineas` \| `fuentes` \| `accion_propia` | Bajar a esa parte y resaltarla |
+| `abrir_mapa` | `datos`: `nombre`, `lat`, `lon` | Abrir la sede en el mapa (si el navegador lo bloquea, mostrar "Cómo llegar") |
+| `llamar` | `datos`: `numero`, `tel_url` | Ofrecer el botón de llamar (un toque de la persona) |
+| `abrir_enlace` | `datos`: `url`, `titulo` | Ofrecer el enlace oficial (radicación, norma) |
+| `mostrar_documento` | — | Mostrar "Tu documento" |
+| `leer` | — | Leer en voz alta la última respuesta |
+| `detener` | — | Callar la voz y dejar de escuchar |
+| `rehacer_ruta` | — | Pedir la ruta otra vez con la pregunta en `answers` |
+| `nuevo_caso` | — | Tratar la pregunta como un relato nuevo |
 
 ## 7. La tarjeta (`RouteCard`)
 
@@ -919,7 +963,7 @@ Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
 Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
 
 ```
-0,6 s  session      {"session_token":"kvJO…","version":"1.10.0"}
+0,6 s  session      {"session_token":"kvJO…","version":"1.11.0"}
 0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
        status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
 2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
@@ -1160,6 +1204,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.11.0 | Fase 3 del primer nivel y reglas de Derecho (§6.2) y acciones de pantalla (§6.3). Nuevos mensajes `info` y `fuentes`. Campos opcionales: `status.audio_url`, `paso`, `progreso` y la etapa `procesando`; `clarifying_question.emergencia` y `acciones` (y más valores de `motivo`); `route_card.acciones`; `RouteCard.contraparte_rol`, `naturaleza_laboral`, `accion_propia`; `Door.detalle`; `/v1/explicar` `acciones`. Nuevos `GET /v1/voz/espera` y `GET /v1/voz/espera/{id}`. Textos de espera en tú. Grupos armados ya no cortan (ruta + 123 y 165). Croma: prompt propio para la primera respuesta, arranque en paralelo y respuesta parcial |
 | 1.10.0 | Capa de primer nivel (§6.1). Campo opcional `motivo` en `clarifying_question` (`saludo`, `vago`, `vago_llm`, `sin_sentido`; null en las preguntas de aclaración de siempre). Sin un problema claro no hay tarjeta ni Croma; con violencia contra la persona no hay preguntas y la tarjeta trae siempre las líneas, aun si la IA no responde; si la base no cubre un problema claro, la explicación sale de Croma con fuentes oficiales. Correcciones: el filtro de frases ya no bota "delito", "culpa" o "le deben" sueltos (sí "es un delito", "te deben pagar"); `/v1/explicar` no toma "delito" suelto como pedir calificar; el avance del caso reconoce "¿Qué hago? No hubo acuerdo…" y vuelve a contar "acordamos", "quedamos en", "la sentencia" y "el acuerdo"; con `puente_desde` la tarjeta conserva `si_no_hay_acuerdo` y el avance se aplica sobre las puertas del motor |
 | 1.9.1 | Sin campos nuevos (§7.10). Con `puente_desde`, la tarjeta toma las puertas, la conciliación y la remisión de `ruta_entiapp`; la redacción ya no recibe `ruta_entiapp`; todo `FUERA_DE_ALCANCE` trae `alcance` (`motivo` = `sin_conflicto` si no hay trámite). Datos: regla de alcance por inicio de palabra y con más señales de conflicto (herencia, socio, "a su nombre"); triage con agresión en curso ("le está pegando", "estoy escondida") y sin las falsas alarmas "tengo 15 años trabajando", "me pegó una infección" y la mención de un grupo armado sin amenaza actual (pasa a líneas sin corte); textos de la taxonomía sin palabras vetadas |
 | 1.9.0 | Fuentes oficiales: la tarjeta trae `jurisprudencia` (sentencias ancla de la Corte Constitucional) y en `fuentes` las normas con enlace oficial que el equipo verificó con Croma; las guías de LegalApp solo se citan si no hay ninguna fuente oficial. `POST /v1/explicar` responde preguntas sobre leyes y sentencias consultando Croma por MCP y devuelve `fuentes` (§4.9); esas respuestas se guardan 30 días por tema y pregunta (la misma pregunta dicha distinto no vuelve a Croma). Avance del caso: `etapa` en la tarjeta y `rehacer_ruta` en `/v1/explicar`; las `answers` cuentan para las reglas. Sin Jev, un caso guardado en la base se usa si su similitud es ≥ 0,85 (`BASE_SIMILITUD_MIN`) en vez de volver a Croma. Voz: si la GPU está ocupada, el servidor reintenta; el audio de frases repetidas se guarda una hora. Croma se consulta también con encaje de Jev menor que 0,65 (antes 0,50) o sin Jev con confianza menor que 0,80 (`CROMA_ENCAJE_MIN`, `CROMA_CONFIANZA_MIN`) |
