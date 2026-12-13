@@ -76,7 +76,10 @@ export function useOrientation(ubicacion: Ubicacion) {
         if (silent) return setState((s) => ({ ...s, streaming: false }));
         setState((s) => ({
           ...s, phase: "error", streaming: false,
-          error: { message: "No pudimos conectarnos. Revisa tu conexión o usa el modo guiado.", guided: true },
+          error: {
+            message: (e as Error).name === "TurnError" ? (e as Error).message : "No pudimos conectarnos. Revisa tu conexión o usa el modo guiado.",
+            guided: true,
+          },
         }));
       }
     },

@@ -334,7 +334,10 @@ export function AsistenteScreen({ state, run, reset, initialRelato, startWithVoi
               <Icon name="arrow" className="size-5" strokeWidth={1.8} />
             </button>
           </div>
-          <p className="mt-1.5 px-2 text-center text-xs text-white/50">No incluyas nombres, cédulas ni teléfonos: no los necesitamos.</p>
+          <p className="mt-1.5 px-2 text-center text-xs text-white/50">
+            No incluyas nombres, cédulas ni teléfonos: no los necesitamos.
+            {mic.supported && <> Tu voz la transcribe tu navegador (en Chrome, el servicio de Google); nosotros solo recibimos el texto.</>}
+          </p>
         </form>
 
       {/* Barra inferior: reiniciar · escribir · micrófono · foto · más (cerrar está arriba, en ← ENTIAPP) */}
