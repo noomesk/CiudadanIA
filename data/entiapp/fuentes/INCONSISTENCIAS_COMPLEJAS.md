@@ -1,4 +1,4 @@
-# Inconsistencias de los casos complejos (para que Sharon decida)
+# Inconsistencias de los casos complejos (decisiones tomadas)
 
 Entrega del 12-dic-2026. Archivos: situaciones_complejas.json, casos_complejas.csv, reglas_complejas.csv (validar_normales.py complejas: OK). Datos de diseño y prueba, no asesoría legal.
 

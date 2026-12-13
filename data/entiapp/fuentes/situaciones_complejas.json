@@ -694,7 +694,7 @@
      ],
      "ten_en_cuenta": [
       "Divorcio: en cualquier tiempo, sin caducidad. Reparaciones económicas: 2 años desde que supiste de los hechos (causales 1 y 7) o desde que ocurrieron (causales 2, 3, 4 y 5). Conciliación: debe hacerse en 3 meses (prorrogables 3 más); si no se hace, vas al juez solo con la solicitud.",
-      "La Ley 2220 art. 69 num. 8 exige conciliar en todos los asuntos de familia que la ley no exceptúe, y el divorcio no está exceptuado; además alimentos y custodia lo exigen expresamente (nums. 1 y 2). No se concilia si hubo violencia (FX05), si juras no conocer el domicilio (FX13) o si pides medidas cautelares (art. 67 pars. 2 y 3). Sharon confirma.",
+      "Antes de demandar el divorcio, la ley prevé intentar la conciliación (Ley 2220 de 2022 art. 69). No se exige si hubo violencia, si no conoces el domicilio del otro cónyuge o si pides medidas cautelares (art. 67).",
       "La notaría no puede divorciar sin el acuerdo de los dos. La comisaría de familia no tramita divorcios."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -802,7 +802,7 @@
      ],
      "ten_en_cuenta": [
       "Divorcio: en cualquier tiempo, sin caducidad. Reparaciones económicas: 2 años desde que supiste de los hechos (causales 1 y 7) o desde que ocurrieron (causales 2, 3, 4 y 5). Conciliación: debe hacerse en 3 meses (prorrogables 3 más); si no se hace, vas al juez solo con la solicitud.",
-      "La Ley 2220 art. 69 num. 8 exige conciliar en todos los asuntos de familia que la ley no exceptúe, y el divorcio no está exceptuado; además alimentos y custodia lo exigen expresamente (nums. 1 y 2). No se concilia si hubo violencia (FX05), si juras no conocer el domicilio (FX13) o si pides medidas cautelares (art. 67 pars. 2 y 3). Sharon confirma.",
+      "Antes de demandar el divorcio, la ley prevé intentar la conciliación (Ley 2220 de 2022 art. 69). No se exige si hubo violencia, si no conoces el domicilio del otro cónyuge o si pides medidas cautelares (art. 67).",
       "La notaría no puede divorciar sin el acuerdo de los dos. La comisaría de familia no tramita divorcios."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -2234,7 +2234,7 @@
      ],
      "ten_en_cuenta": [
       "Si la pides dentro de los 30 días siguientes a la sentencia, se notifica por estado (más rápido); después, la notificación es personal. Si en 2 meses desde la sentencia nadie pide la liquidación, se levantan los embargos y secuestros.",
-      "Es la continuación del proceso ya decidido ante el mismo juez (CGP art. 523). Sharon confirma que no se exige conciliar de nuevo.",
+      "Se pide ante el mismo juez que ya decidió el proceso (CGP art. 523), sin volver a conciliar.",
       "Una notaría (sin acuerdo) o un juez distinto al que decretó el divorcio."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -2379,7 +2379,7 @@
      "lleva": [],
      "ten_en_cuenta": [
       "Sin plazo. La afectación se acaba sola con la muerte de uno de los cónyuges.",
-      "La Ley 258 trae su propio paso previo: el notario cita al otro cónyuge y, si no hay acuerdo, se va al juez. Sharon confirma si además se exige conciliación por el art. 69 num. 8 de la Ley 2220.",
+      "Antes de ir al juez, la ley prevé que el notario cite al otro cónyuge (Ley 258 de 1996). Si no hay acuerdo, el caso sigue ante el juez de familia.",
       "La comisaría y el centro de conciliación no levantan la afectación; la Oficina de registro solo inscribe lo que decida la notaría o el juez."
      ],
      "si_no_te_resuelven": "La vivienda tiene patrimonio de familia inembargable con hijos menores, o hay hipoteca o embargo: consultorio jurídico."
@@ -2425,7 +2425,7 @@
      "lleva": [],
      "ten_en_cuenta": [
       "Sin plazo. La afectación se acaba sola con la muerte de uno de los cónyuges.",
-      "La Ley 258 trae su propio paso previo: el notario cita al otro cónyuge y, si no hay acuerdo, se va al juez. Sharon confirma si además se exige conciliación por el art. 69 num. 8 de la Ley 2220.",
+      "Antes de ir al juez, la ley prevé que el notario cite al otro cónyuge (Ley 258 de 1996). Si no hay acuerdo, el caso sigue ante el juez de familia.",
       "La comisaría y el centro de conciliación no levantan la afectación; la Oficina de registro solo inscribe lo que decida la notaría o el juez."
      ],
      "si_no_te_resuelven": "La vivienda tiene patrimonio de familia inembargable con hijos menores, o hay hipoteca o embargo: consultorio jurídico."
@@ -2471,7 +2471,7 @@
      "lleva": [],
      "ten_en_cuenta": [
       "Sin plazo. La afectación se acaba sola con la muerte de uno de los cónyuges.",
-      "La Ley 258 trae su propio paso previo: el notario cita al otro cónyuge y, si no hay acuerdo, se va al juez. Sharon confirma si además se exige conciliación por el art. 69 num. 8 de la Ley 2220.",
+      "Antes de ir al juez, la ley prevé que el notario cite al otro cónyuge (Ley 258 de 1996). Si no hay acuerdo, el caso sigue ante el juez de familia.",
       "La comisaría y el centro de conciliación no levantan la afectación; la Oficina de registro solo inscribe lo que decida la notaría o el juez."
      ],
      "si_no_te_resuelven": "La vivienda tiene patrimonio de familia inembargable con hijos menores, o hay hipoteca o embargo: consultorio jurídico."
@@ -3724,7 +3724,7 @@
      ],
      "ten_en_cuenta": [
       "Si se intenta la vía de la unión marital, aplica el año desde la separación (Ley 54 art. 8). Los de la vía civil los define el abogado.",
-      "Sea por la vía de familia (Ley 2220 art. 69 nums. 3 y 8) o por la civil, reclamar bienes a la expareja pasa por conciliación antes del juez. Sharon confirma la vía civil.",
+      "Antes de reclamar bienes a la expareja ante el juez, la ley prevé intentar la conciliación (Ley 2220 de 2022 art. 69).",
       "La notaría (sin acuerdo) y la comisaría."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -4366,7 +4366,7 @@
      ],
      "ten_en_cuenta": [
       "1 año desde la muerte para pedir la disolución y liquidación de la sociedad patrimonial (Ley 54 art. 8); la conciliación lo suspende una vez. La sucesión no tiene plazo para abrirse.",
-      "La Ley 2220 art. 69 num. 3 exige conciliar la declaración de la unión y la liquidación de la sociedad patrimonial, también frente a los herederos. Si hay herederos indeterminados o no se sabe dónde están, aplica la excepción del juramento (art. 67 par. 2). Sharon confirma.",
+      "Antes de pedir al juez que declare la unión o liquide los bienes, la ley prevé intentar la conciliación, también con los herederos (Ley 2220 de 2022 art. 69). Si no sabes quiénes son o dónde están, no se exige (art. 67).",
       "La notaría no puede declarar la unión si los herederos no están de acuerdo. La comisaría no decide sobre la casa."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
@@ -4459,7 +4459,7 @@
      ],
      "ten_en_cuenta": [
       "1 año desde la muerte para pedir la disolución y liquidación de la sociedad patrimonial (Ley 54 art. 8); la conciliación lo suspende una vez. La sucesión no tiene plazo para abrirse.",
-      "La Ley 2220 art. 69 num. 3 exige conciliar la declaración de la unión y la liquidación de la sociedad patrimonial, también frente a los herederos. Si hay herederos indeterminados o no se sabe dónde están, aplica la excepción del juramento (art. 67 par. 2). Sharon confirma.",
+      "Antes de pedir al juez que declare la unión o liquide los bienes, la ley prevé intentar la conciliación, también con los herederos (Ley 2220 de 2022 art. 69). Si no sabes quiénes son o dónde están, no se exige (art. 67).",
       "La notaría no puede declarar la unión si los herederos no están de acuerdo. La comisaría no decide sobre la casa."
      ],
      "si_no_te_resuelven": "Juzgado de familia (o municipal donde no hay)"
