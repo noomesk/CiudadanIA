@@ -104,6 +104,32 @@
   }
 }
 
+/* ---------------------------------------------------------------
+   Titular tipo "valla" (3D billboard flip): dos caras apiladas en la
+   misma celda; la tarjeta gira 180° sobre el eje X y muestra la otra.
+   Ciclo de 11 s: ~4,6 s cada cara + ~0,9 s por giro.
+---------------------------------------------------------------- */
+.billboard { perspective: 1400px; }
+.billboard-card {
+  display: grid;
+  transform-style: preserve-3d;
+  animation: billboard-flip 11s infinite;
+}
+.billboard-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.billboard-back { transform: rotateX(180deg); }
+/* Si la persona pasa el mouse o enfoca, la valla se detiene para leer con calma. */
+.billboard:hover .billboard-card { animation-play-state: paused; }
+
+@keyframes billboard-flip {
+  0%, 40% { transform: rotateX(0deg); animation-timing-function: cubic-bezier(0.68, -0.25, 0.27, 1.25); }
+  48%, 90% { transform: rotateX(180deg); animation-timing-function: cubic-bezier(0.68, -0.25, 0.27, 1.25); }
+  98%, 100% { transform: rotateX(360deg); }
+}
+
 /* Palabra resaltada en serif itálica, como en la referencia. */
 @utility serif-em {
   font-family: var(--font-serif);

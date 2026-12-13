@@ -44,8 +44,17 @@ export function HomeScreen({ onSubmit, onGuided }: Props) {
 
         <div className="relative flex flex-1 flex-col justify-center py-10 lg:py-0">
           <DoorArt className="pointer-events-none absolute -right-4 top-2 w-36 animate-float sm:w-52 lg:right-[3%] lg:top-1/2 lg:w-[min(24vw,22rem)] lg:-translate-y-1/2" />
-          <h1 className="relative z-10 max-w-[9ch] text-[clamp(3.4rem,10.5vw,9rem)] font-normal leading-[0.92] tracking-[-0.045em] lg:max-w-[70%]">
-            ¿A qué <span className="serif-em">puerta</span> toco?<span className="relative -top-[0.9em] ml-1 text-[0.35em]" aria-hidden="true">*</span>
+          <h1 className="billboard relative z-10 text-[clamp(3.4rem,10.5vw,9rem)] font-normal leading-[0.92] tracking-[-0.045em]">
+            {/* Lectores de pantalla: leen ambos mensajes una sola vez, sin animación. */}
+            <span className="sr-only">¿A qué puerta toco? ¿Tienes un problema? Aquí vas a entender a dónde acudir.</span>
+            <span className="billboard-card" aria-hidden="true">
+              <span className="billboard-face block max-w-[9ch] self-center lg:max-w-[70%]">
+                ¿A qué <span className="serif-em">puerta</span> toco?<span className="relative -top-[0.9em] ml-1 text-[0.35em]">*</span>
+              </span>
+              <span className="billboard-face billboard-back block max-w-[13ch] self-center text-[0.5em] leading-[0.98] lg:max-w-[60%] lg:text-[0.55em]">
+                ¿Tienes un problema? Aquí vas a entender <span className="serif-em">a dónde acudir.</span>
+              </span>
+            </span>
           </h1>
           <p className="relative mt-8 max-w-md text-lg leading-relaxed text-muted sm:text-xl">
             Cuéntanos qué te pasó y te decimos a qué autoridad acudir, qué norma te respalda y qué llevar.
