@@ -17,11 +17,13 @@ __pycache__/
 htmlcov/
 
 # --- Node / web ---
+# Se generan con npm ci / npm run build: nunca al repo (Vercel los crea al desplegar).
 node_modules/
 dist/
 dev-dist/
 *.local
 .vite/
+*.tsbuildinfo
 
 # --- Salidas locales ---
 var/
