@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EntiApp · monitor</title>
+<style>
+  :root { --ink:#16181d; --muted:#5d6470; --line:#e3e6ea; --bg:#f7f8fa; --ok:#1f7a4d; --warn:#a15c00; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:16px 24px; background:#fff; border-bottom:1px solid var(--line); }
+  h1 { font-size:18px; margin:0; } h2 { font-size:14px; margin:0 0 10px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  main { padding:20px 24px; display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; overflow:auto; }
+  section.wide { grid-column:1 / -1; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; }
+  .kpi b { display:block; font-size:22px; font-variant-numeric:tabular-nums; } .kpi span { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:6px 8px; border-top:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; border-top:0; }
+  td.num, th.num { text-align:right; }
+  .bar { height:8px; background:var(--line); border-radius:4px; min-width:80px; } .bar i { display:block; height:100%; border-radius:4px; background:var(--ink); }
+  .warn { color:var(--warn); } .bad { color:var(--bad); } .ok { color:var(--ok); } .muted { color:var(--muted); font-size:13px; }
+  details { border-top:1px solid var(--line); padding:8px 0; } summary { cursor:pointer; }
+  pre { white-space:pre-wrap; margin:6px 0 0; font:13px/1.4 ui-monospace, Consolas, monospace; background:var(--bg); padding:8px; border-radius:6px; }
+  select, button { font:inherit; padding:4px 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>EntiApp · monitor del backend <span class="muted">(propuesta de prueba)</span></h1>
+  <div>Ventana:
+    <select id="horas"><option value="1">1 h</option><option value="6">6 h</option><option value="24" selected>24 h</option><option value="168">7 días</option></select>
+    <button id="recargar">Recargar</button> <span id="estado" class="muted"></span>
+  </div>
+</header>
+<main id="main"></main>
+<script>
+const $ = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, attrs);
+  for (const k of kids) e.append(k instanceof Node ? k : document.createTextNode(k ?? "")); return e; };
+const fmt = (v) => typeof v === "number" ? v.toLocaleString("es-CO", { maximumFractionDigits: 5 }) : (v ?? "—");
+
+function table(rows, cols, bar) {
+  if (rows == null) return $("p", { className: "bad" }, "Sin datos: el servicio no respondió.");
+  if (!rows.length) return $("p", { className: "muted" }, "Aún no hay datos en esta ventana.");
+  const max = bar ? Math.max(...rows.map((r) => Number(r[bar]) || 0), 1) : 0;
+  const t = $("table"); const head = $("tr");
+  for (const [k, label] of cols) head.append($("th", { className: typeof rows[0][k] === "number" ? "num" : "" }, label));
+  if (bar) head.append($("th"));
+  t.append(head);
+  for (const r of rows) { const tr = $("tr");
+    for (const [k] of cols) tr.append($("td", { className: typeof r[k] === "number" ? "num" : "" }, Array.isArray(r[k]) ? r[k].join(", ") : fmt(r[k])));
+    if (bar) { const b = $("div", { className: "bar" }), i = $("i"); i.style.width = (100 * (Number(r[bar]) || 0) / max) + "%"; b.append(i); tr.append($("td", {}, b)); }
+    t.append(tr); }
+  return t;
+}
+const card = (title, body, wide) => $("section", { className: wide ? "wide" : "" }, $("h2", {}, title), body);
+
+async function load() {
+  const estado = document.getElementById("estado"); estado.textContent = "cargando…";
+  const r = await fetch(`/monitor/datos?horas=${document.getElementById("horas").value}`, { credentials: "same-origin" });
+  if (!r.ok) { estado.textContent = `error ${r.status}`; return; }
+  const d = await r.json(), ch = d.clickhouse, pg = d.postgres, m = document.getElementById("main");
+  m.replaceChildren();
+  const s = (ch.resumen || [])[0];
+  if (s) { const k = $("div", { className: "kpis" });
+    for (const [key, label] of [["turnos","turnos"],["sesiones","sesiones"],["p50_ms","p50 total (ms)"],["p95_ms","p95 total (ms)"],
+      ["costo_usd","costo estimado (USD)"],["costo_por_turno_usd","USD por turno"],["errores","errores"],["con_pregunta","con pregunta"],
+      ["con_conciliacion","con conciliación"],["con_canal_en_linea","con canal en línea"],["remitidos","remitidos a persona"],["frases_descartadas","frases descartadas"]])
+      k.append($("div", { className: "kpi" }, $("b", {}, fmt(Number(s[key]))), $("span", {}, label)));
+    m.append(card("Resumen", k, true));
+  } else m.append(card("Resumen", $("p", { className: "bad" }, "ClickHouse no respondió (puede estar despertando: reintente en 20 s)."), true));
+  m.append(card("Latencia por etapa", table(ch.etapas, [["etapa","etapa"],["n","n"],["p50_ms","p50 ms"],["p95_ms","p95 ms"]], "p50_ms")));
+  m.append(card("Por vía", table(ch.por_via, [["via","vía"],["turnos","turnos"],["costo_medio_usd","USD medio"],["p50_ms","p50 ms"]], "turnos")));
+  m.append(card("Tokens por modelo", table(ch.tokens, [["modelo","modelo"],["clase","clase"],["tokens","tokens"]], "tokens")));
+  const calls = ch.llamadas_hoy; if (calls) for (const c of calls) c.uso = c.cupo_diario ? `${Math.round(100 * c.llamadas / c.cupo_diario)} % del cupo` : "";
+  m.append(card("Llamadas de hoy (Croma: 100 por endpoint)", table(calls, [["servicio","servicio"],["llamadas","llamadas"],["uso","uso"]], "llamadas")));
+  m.append(card("Tipo de respuesta y certeza", table(ch.por_tipo, [["tipo","tipo"],["certeza","certeza"],["turnos","turnos"]], "turnos")));
+  m.append(card("Submaterias más consultadas", table(ch.submaterias, [["submateria_id","submateria"],["rama","rama"],["turnos","turnos"]], "turnos")));
+  m.append(card("Errores", table(ch.errores, [["error_code","código"],["n","n"]], "n")));
+  m.append(card("Base de casos que crece (ClickHouse)", table(ch.enriquecimiento, [["resultado","resultado"],["n","n"],["costo_usd","USD"],["p50_ms","p50 ms"]], "n")));
+  m.append(card("Turnos por hora", table(ch.por_hora, [["hora","hora"],["turnos","turnos"],["costo_usd","USD"]], "turnos")));
+  const e = pg.enriquecimientos;
+  m.append(card("Casos nuevos (Postgres)", e ? $("div", {}, $("p", {}, `Casos nuevos en la base: ${e.casos_nuevos_en_la_base}`),
+    table(e.ultimos_7_dias, [["resultado","resultado (7 días)"],["n","n"]], "n")) : $("p", { className: "bad" }, "Postgres no respondió.")));
+  const turns = $("div"); turns.append($("p", { className: "muted" }, d.notas.turnos));
+  if (pg.turnos == null) turns.append($("p", { className: "bad" }, "Postgres no respondió."));
+  else for (const t of pg.turnos) turns.append($("details", {},
+      $("summary", {}, `${new Date(t.creado).toLocaleString("es-CO")} · ${t.via} · ${t.submateria_id || "sin ruta"} · ${t.certeza} · ${t.tipo} · ${t.puertas.join(", ")} · ${t.ms} ms`),
+      $("pre", {}, "Pregunta: " + t.pregunta), $("pre", {}, "Respuesta: " + t.respuesta)));
+  m.append(card("Últimas preguntas y respuestas (redactadas)", turns, true));
+  m.append($("p", { className: "muted" }, d.notas.costo));
+  estado.textContent = `actualizado ${new Date().toLocaleTimeString("es-CO")}`;
+}
+document.getElementById("recargar").onclick = load;
+document.getElementById("horas").onchange = load;
+load();
+</script>
+</body>
+</html>

@@ -44,6 +44,17 @@ CREATE TABLE IF NOT EXISTS ciudadania_events (
 ) ENGINE = MergeTree ORDER BY (ts, submateria_id)
 """
 
+# Columnas agregadas después (métricas): la tabla en la nube ya existe, así que se agregan si faltan.
+EVENTS_COLUMNS = [
+    "via LowCardinality(String) DEFAULT ''",
+    "tokens Map(String, UInt32)",           # "modelo|in", "modelo|out", "modelo|cache_read", "voyage|in"
+    "calls Map(String, UInt16)",            # llamadas de red reales: "croma:/co/...", "jev", "voyage"
+    "cost_usd Float64 DEFAULT 0",           # estimado con los precios de app/observability/meter.py
+    "conciliacion Bool DEFAULT false",      # la tarjeta mostró dónde conciliar gratis
+    "canales UInt8 DEFAULT 0",              # canales en línea en la primera puerta
+    "resultado LowCardinality(String) DEFAULT ''",  # enriquecimiento: caso_nuevo, version_nueva, sin_fuente_oficial…
+]
+
 
 class EventSink(Protocol):
     def emit(self, event: dict[str, Any]) -> None: ...
@@ -71,8 +82,11 @@ class ClickHouseSink:
 
     def start(self) -> None:
         """Crea la tabla sin frenar el arranque: ClickHouse Cloud puede tardar en despertar."""
-        self._pool.submit(self._safe, lambda: httpx.post(
-            self.url, params={"query": EVENTS_DDL}, auth=self.auth, timeout=60).raise_for_status())
+        def ddl() -> None:
+            for q in [EVENTS_DDL, *(f"ALTER TABLE ciudadania_events ADD COLUMN IF NOT EXISTS {c}" for c in EVENTS_COLUMNS)]:
+                httpx.post(self.url, params={"query": q}, auth=self.auth, timeout=60).raise_for_status()
+
+        self._pool.submit(self._safe, ddl)
 
     def emit(self, event: dict[str, Any]) -> None:
         self._pool.submit(self._safe, lambda: self._insert(event))

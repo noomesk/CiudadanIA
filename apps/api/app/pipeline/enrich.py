@@ -29,7 +29,8 @@ from app.db.local_store import LocalStore
 from app.integrations import croma
 from app.integrations.redis_store import digest, get_redis
 from app.llm.client import LLMClient, LLMError
-from app.pipeline import refine
+from app.observability import meter
+from app.pipeline import refine, verify_log
 from app.schemas.caso import Autoridad, Caso, CasoPropuesta, Fuente
 from app.schemas.models import Extraction
 
@@ -169,6 +170,7 @@ async def run(ext: Extraction, llm: LLMClient, store: LocalStore,
     case_key = key(ext)
     if not await _lock(case_key):
         return None
+    m = meter.start()  # su propio medidor: el turno que lo lanzó ya se registró
     t0, row = time.monotonic(), {"clave": case_key, "rama": ext.rama_id}
     try:
         data = topic(ext, store)
@@ -195,6 +197,11 @@ async def run(ext: Extraction, llm: LLMClient, store: LocalStore,
     except _ERRORS as exc:
         log.warning("Bitácora de enriquecimiento no guardada: %s", type(exc).__name__)
     log.info("enriquecimiento %s %s en %d ms", row["resultado"], row.get("caso_id", ""), row["ms"])
+    verify_log.log_event({
+        "ts": datetime.now(UTC).isoformat(), "channel": "fondo", "mode": "enriquecimiento",
+        "llm_provider": getattr(llm, "name", ""), "rama": ext.rama_id or "", "resultado": row["resultado"],
+        "error_code": "", "latency_ms": {"total": row["ms"]}, **m.fields(),
+    })
     return row
 
 

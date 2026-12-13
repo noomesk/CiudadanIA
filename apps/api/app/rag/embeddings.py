@@ -11,6 +11,7 @@ from typing import Literal, Protocol
 import httpx
 
 from app.config import get_settings
+from app.observability import meter
 
 VOYAGE_URL = "https://api.voyageai.com/v1/embeddings"
 
@@ -39,5 +40,7 @@ class VoyageEmbeddings:
             timeout=timeout,
         )
         r.raise_for_status()
-        return [d["embedding"] for d in r.json()["data"]]
+        body = r.json()
+        meter.call("voyage", tokens_used=int(body.get("usage", {}).get("total_tokens", 0) or 0))
+        return [d["embedding"] for d in body["data"]]
 

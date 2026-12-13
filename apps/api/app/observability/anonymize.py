@@ -13,7 +13,7 @@ from typing import Any
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE = re.compile(r"(?<!\d)(?:\+?57\s?)?(?:3\d{2}|60\d)[\s-]?\d{3}[\s-]?\d{4}(?!\d)")
 _ID = re.compile(r"(?<!\d)\d{1,3}(?:[.\s]?\d{3}){2,3}(?!\d)")
-_NAME = re.compile(r"\b(me llamo|mi nombre es|soy)\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){0,3})")
+_NAME = re.compile(r"\b((?i:me llamo|mi nombre es|soy))\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){0,3})")
 
 
 def scrub(text: str) -> str:
@@ -32,6 +32,7 @@ ALLOWED_FIELDS = {
     "submateria_id", "rama", "certeza", "primary_doors", "referred", "clarify_count", "has_location",
     "codigo_dane", "has_office", "rules_applied", "verify_dropped", "error_code", "latency_ms",
     "rules_version", "jev_fit", "procedures_count", "tipo", "foto",
+    "via", "tokens", "calls", "cost_usd", "conciliacion", "canales", "resultado",
 }
 
 
