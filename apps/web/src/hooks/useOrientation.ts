@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
-import { orient } from "../api/client";
-import type { RouteCard, ServerEvent } from "../api/protocol";
+import { endSession, orient } from "../api/client";
+import type { RouteCard, ServerEvent, Via } from "../api/protocol";
 import type { Ubicacion } from "./usePrefs";
 
 export type Phase = "idle" | "thinking" | "clarifying" | "result" | "error";
@@ -11,21 +11,25 @@ export type OrientationState = {
   questions: string[];
   card: RouteCard | null;
   text: string;
+  /** Último aviso de espera del backend ("Estoy buscando en las rutas…"). */
+  status: string;
   streaming: boolean;
   error: { message: string; guided: boolean } | null;
 };
 
 const INITIAL: OrientationState = {
-  phase: "idle", relato: "", questions: [], card: null, text: "", streaming: false, error: null,
+  phase: "idle", relato: "", questions: [], card: null, text: "", status: "", streaming: false, error: null,
 };
 
 export function useOrientation(ubicacion: Ubicacion) {
   const [state, setState] = useState<OrientationState>(INITIAL);
   const abortRef = useRef<AbortController | null>(null);
+  // Sesión anónima del backend: se reutiliza en los turnos de la misma conversación y se borra al cerrar.
+  const sessionRef = useRef<string | null>(null);
 
   const run = useCallback(
     /** `silent`: vuelve a pedir la ruta (p. ej. al cambiar la ubicación) sin salir de la pantalla de resultado. */
-    async (relato: string, answers: string[] = [], opts: { silent?: boolean } = {}) => {
+    async (relato: string, answers: string[] = [], opts: { silent?: boolean; via?: Via } = {}) => {
       abortRef.current?.abort();
       const ctrl = new AbortController();
       abortRef.current = ctrl;
@@ -40,6 +44,11 @@ export function useOrientation(ubicacion: Ubicacion) {
       const onEvent = (ev: ServerEvent) => {
         setState((s) => {
           switch (ev.type) {
+            case "session":
+              sessionRef.current = ev.session_token;
+              return s;
+            case "status":
+              return { ...s, status: ev.text };
             case "clarifying_question":
               return silent ? s : { ...s, phase: "clarifying", questions: ev.questions };
             case "route_card":
@@ -57,7 +66,11 @@ export function useOrientation(ubicacion: Ubicacion) {
       };
 
       try {
-        await orient({ text: relato, answers, ...loc }, onEvent, ctrl.signal);
+        await orient(
+          { text: relato, answers, via: opts.via ?? "texto", session_token: sessionRef.current ?? undefined, ...loc },
+          onEvent,
+          ctrl.signal,
+        );
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         if (silent) return setState((s) => ({ ...s, streaming: false }));
@@ -72,6 +85,8 @@ export function useOrientation(ubicacion: Ubicacion) {
 
   const reset = useCallback(() => {
     abortRef.current?.abort();
+    endSession(sessionRef.current);
+    sessionRef.current = null;
     setState(INITIAL);
   }, []);
 

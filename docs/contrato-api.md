@@ -490,7 +490,7 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 |---|---|
 | `nombre`, `tipo` | Nombre y código de puerta |
 | `direccion`, `municipio` | Para mostrar |
-| `telefono` | Texto de la fuente, tal cual (puede traer varios números, extensiones e indicativos viejos). Para mostrar como respaldo; **para los botones use `telefonos`** |
+| `telefono` | Texto para mostrar, con cada número ya en el formato vigente (`(601) 594 1000, 383030 Ext. 12`): las extensiones y lo que no se pudo convertir con seguridad quedan como vienen. **Para los botones use `telefonos`** |
 | `telefonos` | `Telefono[]` (§7.4.1): hasta 3 números listos para marcar. Vacía si el texto no trae un número que se pueda interpretar con seguridad: entonces no pinte el botón Llamar |
 | `correo`, `horario` | Pueden venir vacíos |
 | `correo_url` | `mailto:` del primer correo válido, en minúscula. Vacío si no hay |
@@ -504,7 +504,7 @@ El servidor envía **todos los campos**, aunque estén vacíos (`""`, `[]` o `nu
 
 #### 7.4.1 `Telefono`
 
-Normalizado con el plan de marcación de la CRC (vigente desde el 1-dic-2021): los fijos son de 10 dígitos `60X` + 7 (el indicativo viejo de un dígito es la `X`: `(571)5941000` → `(601) 594 1000`), los celulares `3XX` de 10 dígitos y las líneas gratuitas `01 8000`. Lo que no se puede interpretar con seguridad se descarta; el texto original sigue en `telefono`.
+Normalizado con el plan de marcación de la CRC (vigente desde el 1-dic-2021): los fijos son de 10 dígitos `60X` + 7 (el indicativo viejo de un dígito es la `X`: `(571)5941000` → `(601) 594 1000`), los celulares `3XX` de 10 dígitos y las líneas gratuitas `01 8000`. Lo que no se puede interpretar con seguridad no se ofrece para marcar (sigue escrito en `telefono`). Un número de 7 dígitos que las fuentes escriben sin indicativo en varias regiones es una línea nacional: toma el indicativo que los datos prueban (p. ej. ICBF `437 7630` → 601) o, sin prueba, no se convierte.
 
 | Campo | Qué es |
 |---|---|
@@ -642,7 +642,7 @@ function AccionesSede({ sede }: { sede: Office }) {
   "preguntas": [],
   "fuentes": [{"titulo": "Taxonomía · Arriendo", "ref": "data/json/taxonomia.json#CIV01", "url": null}],
   "sede": {"nombre": "CENTRO DE ARBITRAJE Y CONCILIACIÓN DE BOGOTÁ", "tipo": "CC",
-           "direccion": "Avenida Calle 26 # 68D-35 Piso 8", "telefono": "(571)5941000, 383030",
+           "direccion": "Avenida Calle 26 # 68D-35 Piso 8", "telefono": "(601) 594 1000, 383030",
            "horario": "Lunes a viernes de 8:00 a. m. a 5:00 p. m.", "municipio": "BOGOTÁ", "distancia_km": null,
            "nota": "Hay 94 sedes en su municipio: comparta su ubicación para ver la más cercana.",
            "correo": "ccbsalitre@ccb.org.co", "lat": 4.685444, "lon": -74.055489,
@@ -652,7 +652,7 @@ function AccionesSede({ sede }: { sede: Office }) {
   "estado_validacion": "verificada (taxonomia.json)",
   "conciliacion": {"requisito": "requisito", "municipio": "BOGOTÁ, D.C.",
                    "gratuitos": [{"nombre": "COLEGIO MAYOR DE NUESTRA SEÑORA DEL ROSARIO", "tipo": "Consultorio jurídico (gratis)",
-                                  "gratuito": true, "direccion": "CALLE 12 C # 6 - 25", "telefono": "2970200 Ext: 2362", "correo": "…"}],
+                                  "gratuito": true, "direccion": "CALLE 12 C # 6 - 25", "telefono": "(601) 297 0200 Ext: 2362", "correo": "…"}],
                    "total_en_municipio": 126, "gratuitos_en_municipio": 43,
                    "nota": "Los consultorios jurídicos de las universidades y las entidades públicas concilian gratis; …",
                    "directorio_url": "…"},
@@ -884,6 +884,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.4.0 (teléfonos) | Sin campos nuevos: `telefono` de la sede y de los centros de conciliación sale siempre con los números en el formato vigente (antes, el texto de la fuente con indicativos viejos), igual en los datos del repo y en Postgres. Las líneas nacionales sin indicativo ya no toman el del departamento |
 | 1.4.0 | Acciones de contacto. La sede (`Office`) trae `telefonos` (hasta 3, listos para marcar con el plan de la CRC: `texto`, `marcar`, `ext`, `tipo`, `tel_url` y `whatsapp_url` en celulares), `correo_url`, `como_llegar` (rutas en carro, transporte público, a pie, bicicleta y Waze, con `precision` y `nota`; sin el origen de la persona) y `vcard`. Los centros de conciliación traen `telefonos` y `correo_url`; las líneas de emergencia, `tel_url`. Solo se agregan campos: `telefono`, `correo` y `mapa_url` siguen igual |
 | 1.3.0 (voz) | Sin cambios de mensajes: se corrige la privacidad de la voz. La API no recibe audio, pero el navegador puede enviarlo a su proveedor (Google en Chrome y Edge, Apple en Safari); aviso junto al micrófono (§10) |
 | 1.3.0 (guía) | Sin cambios de mensajes: guía de integración completa (endpoints, errores, flujos, privacidad y pendientes del front), producción en `https://ciudadania-api.vercel.app`, cualquier origen permitido, reconexión del WebSocket (corte a los 300 s) y arranque en frío |

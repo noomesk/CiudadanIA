@@ -84,7 +84,7 @@ def test_completar_y_vcard():
     assert o.correo_url == "mailto:com@gov.co" and o.mapa_url == o.como_llegar.ver_mapa
     assert o.vcard.startswith("BEGIN:VCARD\r\nVERSION:3.0\r\n") and o.vcard.endswith("END:VCARD\r\n")
     assert "FN:Comisaría de Familia\\, Chapinero" in o.vcard and "TEL;TYPE=WORK,VOICE:+576013808331,120" in o.vcard
-    assert o.telefono == "(571)3808331 Ext. 120"  # el texto original no cambia
+    assert o.telefono == "(601) 380 8331 Ext. 120"  # siempre en el formato vigente
 
 
 def test_cobertura_sobre_toda_la_matriz():
@@ -102,3 +102,58 @@ def test_cobertura_sobre_toda_la_matriz():
                                                           float(r["lon"]) if r["lon"] else None, r["precision"]))
     assert con_tel / len(rows) > 0.6
     assert con_ruta / len(rows) > 0.99
+
+
+@pytest.mark.parametrize("texto,dane,esperado", [
+    ("(571)5941000, 383030", "11001", "(601) 594 1000, 383030"),          # el de 6 dígitos no se adivina: queda
+    ("2970200 Ext: 2362", "11001", "(601) 297 0200 Ext: 2362"),           # la extensión queda como viene
+    ("(574)4165566, 4093440 Ext. 403000", "05001", "(604) 416 5566, (604) 409 3440 Ext. 403000"),
+    ("(571)4377630, 3241900 Ext. 148001 a 148017, 148900", "11001",       # rangos y extensiones: intactos
+     "(601) 437 7630, (601) 324 1900 Ext. 148001 a 148017, 148900"),
+    ("Conmutador: 3808331 opción 2", "11001", "Conmutador: (601) 380 8331 opción 2"),
+    ("310-2719206", None, "310 271 9206"),
+    ("3808331", None, "3808331"),                                         # sin municipio no se convierte
+    ("01 8000 912345", None, "01 8000 912 345"),
+    ("155", None, "155"),
+    ("+57 3183489982", None, "318 348 9982"),                             # sin prefijos sueltos
+    ("57 (608) 7282091", None, "(608) 728 2091"),
+    ("(3235873219", None, "323 587 3219"),
+    ("NO REPORTA", None, "NO REPORTA"),
+    ("", None, ""),
+    ("3001111111, 3002222222, 3003333333, 3004444444", None,              # en el texto van todos, no solo 3
+     "300 111 1111, 300 222 2222, 300 333 3333, 300 444 4444"),
+])
+def test_texto_vigente(texto, dane, esperado):
+    assert contacto.texto_vigente(texto, dane) == esperado
+    assert contacto.texto_vigente(esperado, dane) == esperado            # idempotente: convertir dos veces no cambia
+
+
+def test_la_sede_y_el_centro_salen_con_el_telefono_convertido():
+    sede = contacto.completar(Office(nombre="X", tipo="CC", telefono="(571)5941000", fuente="prueba"), "11001")
+    assert sede.telefono == "(601) 594 1000" and sede.telefonos[0].texto == sede.telefono
+
+
+def test_linea_nacional_sin_indicativo(monkeypatch):
+    """Un número de 7 dígitos que la fuente pone en varias regiones no toma el indicativo del departamento."""
+    monkeypatch.setattr(contacto, "SIN_INDICATIVO", {"4377630": "601", "5555555": None})
+    assert marcar("4377630", "08001") == [("+576014377630", "", "fijo")]          # el que prueban los datos
+    assert contacto.texto_vigente("4377630", "08001") == "(601) 437 7630"
+    assert marcar("5555555", "08001") == [] and contacto.texto_vigente("5555555", "08001") == "5555555"
+    assert marcar("(575)3301234, 5555555") == [("+576053301234", "", "fijo"), ("+576055555555", "", "fijo")]  # hereda
+
+
+def test_la_lista_de_lineas_nacionales_viene_con_la_api():
+    assert contacto.SIN_INDICATIVO.get("4377630") == "601"  # ICBF: aparece sin indicativo en todo el país
+
+
+def test_los_datos_del_repo_ya_estan_en_el_formato_vigente():
+    """Si alguien sube datos con el formato viejo, esto falla: corra scripts/normalizar_telefonos.py."""
+    import json
+    viejos = []
+    for path in sorted(glob.glob(str(ROOT / "data" / "geo" / "salida" / "matriz_puntos_*.csv"))):
+        for r in csv.DictReader(open(path, encoding="utf-8", newline="")):
+            if contacto.texto_vigente(r["telefono"], r["codigo_dane"]) != r["telefono"]:
+                viejos.append(r["telefono"])
+    for r in json.loads((ROOT / "data" / "json" / "directorio_puertas.json").read_text(encoding="utf-8")):
+        viejos += [v for k, v in r.items() if k.endswith("_telefono") and contacto.texto_vigente(v, r["codigo_dane"]) != v]
+    assert viejos == [], f"{len(viejos)} teléfonos en formato viejo, p. ej. {viejos[:5]}"

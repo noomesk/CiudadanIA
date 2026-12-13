@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 
 type Tone = "plain" | "night" | "lime" | "cream" | "flame";
@@ -37,7 +37,7 @@ export function SectionTitle({ icon, children, tone: _tone }: { icon: IconName; 
 
 type ButtonProps = {
   children: ReactNode;
-  onClick?: () => void;
+  onClick?: (e: MouseEvent<HTMLElement>) => void;
   icon?: IconName;
   /** Ícono a la derecha (flecha), como los CTA de la referencia. */
   trailing?: IconName;
@@ -67,7 +67,7 @@ export function Button({ children, onClick, icon, trailing, variant = "primary",
   );
   if (href) {
     return (
-      <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+      <a href={href} onClick={onClick} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
         {content}
       </a>
     );

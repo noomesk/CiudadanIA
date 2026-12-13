@@ -403,6 +403,14 @@ for x in out:
     if x["lat"]: x["google_maps_busqueda"] = gbusca(x["nombre"], x["direccion"], x["municipio"], x["departamento"], "Colombia")
     for k, v in x.items():  # caracteres de control que traen algunas fuentes rompen el XML del KML
         if isinstance(v, str): x[k] = re.sub(r"\s+", " ", re.sub(r"[\x00-\x1f\x7f]", " ", v)).strip().replace("]]>", "]] >")
+# Teléfonos en el formato vigente (plan de la CRC: 60X + 7 dígitos, celulares 3XX), con la misma regla que la API
+# (apps/api/app/pipeline/contacto.py). Solo cambia la forma de escribir el número; lo dudoso queda como viene.
+try:
+    import sys; sys.path.insert(0, os.path.join(AQUI, "..", "..", "apps", "api"))
+    from app.pipeline.contacto import texto_vigente
+    for x in out: x["telefono"] = texto_vigente(x["telefono"], x["codigo_dane"])
+except ImportError:  # sin el entorno de la API: corra después scripts/normalizar_telefonos.py
+    print("Aviso: teléfonos sin convertir al formato vigente (falta el entorno de apps/api)")
 con = [x for x in out if x["lat"]]
 
 for d in ("kml", "mymaps", "geojson"): os.makedirs(os.path.join(S, d), exist_ok=True)
