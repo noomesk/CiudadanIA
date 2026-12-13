@@ -34,7 +34,8 @@ def _digits(text: str) -> set[str]:
 
 
 def allowed_refs(card: RouteCard) -> tuple[set[tuple[str, str, str]], set[str]]:
-    corpus = " ".join(card.normas + card.notas + [card.conciliacion_previa or "", card.requisito_previo, card.plazo, card.abogado])
+    doors = [f"{d.que_atiende} {d.norma}" for d in card.primera_puerta + card.otras_puertas]
+    corpus = " ".join(card.normas + card.notas + doors + [card.conciliacion_previa or "", card.requisito_previo, card.plazo, card.abogado])
     norms = _norm_keys(corpus)
     phones: set[str] = set()
     if card.sede:

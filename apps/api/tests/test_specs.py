@@ -209,3 +209,30 @@ def test_spoken_lead_only_uses_card_data():
 
 def _card_base() -> dict:
     return {"submateria_id": "X01", "submateria": "Prueba", "rama": "Familia", "certeza": "alta"}
+
+
+@pytest.mark.parametrize("relato, habla, trato", [
+    ("Sumercé, el patrón no me quiere pagar la cosecha", "cundiboyacense", "sumerce"),
+    ("Parce, qué pues, el arrendador no me devuelve la plata", "paisa", "usted"),
+    ("Ajá y eche, el vecino me tiene la música a todo volumen", "costeno", "usted"),
+    ("Ayúdame, no me pagan la cuota de mi hijo", "neutro", "tu"),
+    ("Mi arrendador no me devuelve el depósito", "neutro", "usted"),
+])
+def test_habla_detected_without_model(relato, habla, trato):
+    from app.utils.habla import detect
+    assert detect(relato) == (habla, trato)
+
+
+def test_spoken_lead_uses_the_persons_trato():
+    from app.pipeline.compose import spoken_lead
+    from app.schemas.models import Door
+    card = RouteCard.model_validate({**_card_base(), "primera_puerta": [Door(codigo="X", nombre="Comisaría de familia")]})
+    assert spoken_lead(card, "tu").startswith("Tu primera puerta es Comisaría")
+    assert spoken_lead(card, "sumerce").startswith("Sumercé, su primera puerta es Comisaría")
+    assert spoken_lead(card).startswith("Su primera puerta es Comisaría")
+
+
+def test_sumerce_only_if_the_person_said_it():
+    from app.utils.habla import checked_trato
+    assert checked_trato("sumerce", "Ajá mi llave, el vecino no deja dormir") == "usted"
+    assert checked_trato("sumerce", "Sumercé, ¿a dónde voy?") == "sumerce"

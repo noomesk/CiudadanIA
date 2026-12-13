@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pydantic import BaseModel
 
 from app.config import get_settings
+from app.db import entities
 from app.db.local_store import LocalStore, get_store
 from app.llm.client import LLMClient, LLMError, get_llm
 from app.observability.anonymize import hash_session
@@ -292,7 +293,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     t = mark("evidence", t)
 
     # 5 · Ruta (motor determinista) — va antes de clarify porque la certeza sale del motor
-    decision = refine.apply(route.run(deps.store, ext, relato), ev.case)
+    decision = entities.annotate(refine.apply(route.run(deps.store, ext, relato), ev.case), deps.store)
     t = mark("route", t)
 
     # 3 · Aclaración
@@ -323,7 +324,7 @@ async def run(inp: PipelineInput, deps: Deps | None = None) -> AsyncIterator[Bas
     # 7 · Redacción + 8 · verificación por frase, dentro del tiempo que quede
     yield WRITING
     left = max(1.0, s.turn_budget_s - (time.perf_counter() - t0))
-    async for piece in _stream_verified(compose.run(deps.llm, card, relato, left, voice=inp.voice), card, stats):
+    async for piece in _stream_verified(compose.run(deps.llm, card, relato, left, voice=inp.voice, habla=ext.habla, trato=ext.trato), card, stats):
         yield TokenMsg(text=piece)
     mark("compose", t)
 
