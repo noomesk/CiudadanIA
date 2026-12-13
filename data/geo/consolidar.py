@@ -139,7 +139,8 @@ for x in oficiales + geo_externos:
 # Descarta "oficiales" que en realidad son centroides: muchas sedes distintas en el mismo punto exacto.
 rep = collections.Counter((round(x["_lat"], 5), round(x["_lon"], 5), x["_archivo"]) for x in oficiales)
 # (varias sedes pueden compartir edificio: solo se descartan si además están a <= 300 m del centroide municipal)
-def es_centroide(x):
+def es_centroide(x):  # un punto que la fuente ya declara aproximado (cabecera, centro poblado) no es un centroide disfrazado
+    if x.get("_prec") in APROX: return False
     c = cent.get(x["codigo_dane"])
     return rep[(round(x["_lat"], 5), round(x["_lon"], 5), x["_archivo"])] >= 4 and c is not None and km(x["_lat"], x["_lon"], *c) <= 0.3
 oficiales = [x for x in oficiales if not es_centroide(x)] + geo_externos

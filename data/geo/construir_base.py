@@ -83,7 +83,33 @@ def corregir_municipio(cd, nombre, tel, lat, lon):
     if cd == "76113" and re.search(r"\bDE (GUADALAJARA DE )?BUGA\b", n):
         return "76111", "GUADALAJARA DE BUGA"
     return cd, None
-filas = []
+dane_nombre = {}
+for x in csv.DictReader(open(f_div, encoding="utf-8")): dane_nombre[(x["departamento"], x["municipio"])] = x["codigo_dane"]
+ORIP_SNR = collections.defaultdict(set)
+f_snr = os.path.join(AQUI, "fuentes", "snr_sedes.csv")
+if os.path.exists(f_snr):
+    for x in csv.DictReader(open(f_snr, encoding="utf-8")):
+        if x["codigo_entidad"] == "ORIP": ORIP_SNR[norm(x["municipio"])].add(x["codigo_dane"])
+ORIP_ALIAS = {"PATIA EL BORDO": "19532", "SAN ANDRES ISLA": "88001", "MOMPOS": "13468", "PUERTO INIRIDA": "94001", "AGUA DE DIOS": "25001",
+              "SALAZAR DE LAS PALMAS": "54660", "SANTA ROSA DE VITERBO": "15693", "SANTA ROSA D": "15693", "SAN ANDRES I": "88001"}
+def dane_del_nombre(c, nombre, dep, cd):
+    """Notarías y oficinas de registro: LegalApp las pone a menudo en otro municipio del departamento,
+    pero el nombre dice cuál es ("Notaría Única de Teorama - Norte de Santander"). Si el nombre nombra
+    sin ambigüedad otro municipio del mismo departamento, se usa ese."""
+    if c not in ("NOT", "ORIP"): return cd
+    n = norm(nombre.split(" - ")[0])
+    m = re.search(r".*\bDE ([A-Z ]+)$", n)
+    if not m: return cd
+    mun = re.sub(r"^(EL CIRCULO DE |CIRCULO DE )", "", m.group(1)).strip()
+    if c == "ORIP":  # las 197 oficinas de la SNR son la lista completa: si el nombre apunta a una sola, manda esa
+        for k, v in ORIP_ALIAS.items():
+            if k in n: return v
+        for suf in [n.split(" DE ", i)[-1] for i in range(1, n.count(" DE ") + 1)][::-1]:
+            cands = ORIP_SNR.get(suf, set()) or set().union(*[v for k, v in ORIP_SNR.items() if k.endswith(" " + suf) or k.startswith(suf + " ")] or [set()])
+            if len(cands) == 1: return next(iter(cands))
+    if cd and norm(mun) in {norm(m) for (d, m), cc in dane_nombre.items() if cc == cd}: return cd
+    return cod_dane(dep, mun) or cd
+filas = []; n_nombre = 0
 la = list(csv.DictReader(open(os.path.join(RAIZ, "legalapp_instituciones.csv"), encoding="utf-8")))
 pc = collections.Counter((x["latitud"], x["longitud"]) for x in la if x["latitud"])
 for x in la:
@@ -99,6 +125,8 @@ for x in la:
     centroide = bool(lat is not None and pc[(x["latitud"], x["longitud"])] >= 3)
     cd_forzado, mn = corregir_municipio(cd_forzado or cod_dane(x["departamento"], x["municipio"]), x["nombre"], x["telefono"], lat, lon)
     if mn: x["municipio"] = mn; x["departamento"] = {"63001": "QUINDÍO", "76111": "VALLE DEL CAUCA"}[cd_forzado]
+    antes = cd_forzado or cod_dane(x["departamento"], x["municipio"]); nuevo = dane_del_nombre(c, x["nombre"], x["departamento"], antes)
+    if nuevo and nuevo != antes: cd_forzado = nuevo; x["municipio"] = next(mm for (dd, mm), cc in dane_nombre.items() if cc == nuevo); n_nombre += 1
     filas.append(dict(id=f"LA{x['id']}", fuente_registro="LegalApp (MinJusticia)", codigo_entidad=c, capa=capa, tipo_institucion=x["tipo_institucion"].strip(),
         nombre=x["nombre"].strip(), departamento=x["departamento"].strip(), municipio=x["municipio"].strip(), codigo_dane=cd_forzado or cod_dane(x["departamento"], x["municipio"]),
         localidad=x["localidad"].strip(), direccion=x["direccion"].strip(), telefono=x["telefono"].strip(), correo=x["correo"].strip(), web=(x["web"] or x["portal_web"]).strip(),
@@ -114,6 +142,6 @@ for i, x in enumerate(csv.DictReader(open(os.path.join(RAIZ, "sedes_por_localida
 cols = list(filas[0].keys())
 with open(os.path.join(AQUI, "base_entidades.csv"), "w", encoding="utf-8", newline="") as f:
     w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(filas)
-print(len(filas), "entidades;", sum(1 for x in filas if not x["codigo_dane"]), "sin DANE;",
+print(n_nombre, "notarías u oficinas de registro reubicadas por su nombre;", len(filas), "entidades;", sum(1 for x in filas if not x["codigo_dane"]), "sin DANE;",
       collections.Counter(x["legalapp_es_centroide"] for x in filas))
 print(collections.Counter(x["codigo_entidad"] for x in filas).most_common())
