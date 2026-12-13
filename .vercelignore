@@ -1,0 +1,22 @@
+# Solo sube lo que la imagen de la API necesita (nada de apps/web, eval, .env ni .git).
+/*
+!Dockerfile.vercel
+!Dockerfile.vercel.dockerignore
+!apps
+apps/*
+!apps/api
+apps/api/.venv
+apps/api/tests
+apps/api/var
+apps/api/.env*
+**/__pycache__
+!data
+data/*
+!data/json
+!data/guia_respuesta.md
+!data/prompt_clasificador.md
+!data/geo
+data/geo/*
+!data/geo/salida
+data/geo/salida/*
+!data/geo/salida/matriz_puntos_*.csv
