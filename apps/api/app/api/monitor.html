@@ -25,6 +25,11 @@
   details { border-top:1px solid var(--line); padding:8px 0; } summary { cursor:pointer; }
   pre { white-space:pre-wrap; margin:6px 0 0; font:13px/1.4 ui-monospace, Consolas, monospace; background:var(--bg); padding:8px; border-radius:6px; }
   select, button { font:inherit; padding:4px 8px; }
+  h3 { font-size:15px; margin:0 0 8px; }
+  .cols { display:flex; align-items:flex-end; gap:3px; height:120px; border-bottom:1px solid var(--line); padding-top:6px; }
+  .cols div { flex:1; min-width:4px; background:var(--ink); border-radius:3px 3px 0 0; position:relative; }
+  .cols div:hover::after { content:attr(data-t); position:absolute; bottom:100%; left:50%; transform:translateX(-50%); background:#fff; border:1px solid var(--line); padding:2px 6px; border-radius:4px; font-size:12px; white-space:nowrap; }
+  .legend { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
 </style>
 </head>
 <body>
@@ -57,13 +62,56 @@ function table(rows, cols, bar) {
 }
 const card = (title, body, wide) => $("section", { className: wide ? "wide" : "" }, $("h2", {}, title), body);
 
+// Gráfica de columnas sin dependencias: una barra por día.
+function columnas(rows, key, label) {
+  if (!rows || !rows.length) return $("p", { className: "muted" }, "Aún no hay datos en esta ventana.");
+  const max = Math.max(...rows.map((r) => r.n), 1), box = $("div", { className: "cols" });
+  for (const r of rows) { const b = $("div"); b.style.height = (100 * r.n / max) + "%"; b.dataset.t = `${r[key]}: ${r.n} ${label}`; box.append(b); }
+  return $("div", {}, box, $("div", { className: "legend" }, $("span", {}, rows[0][key]), $("span", {}, rows[rows.length - 1][key])));
+}
+const kpis = (pairs) => { const k = $("div", { className: "kpis" });
+  for (const [v, label] of pairs) k.append($("div", { className: "kpi" }, $("b", {}, fmt(v)), $("span", {}, label))); return k; };
+
+function tablero(m, t) {
+  if (!t) { m.append(card("Tablero de uso y proceso", $("p", { className: "bad" }, "El almacén de eventos no respondió."), true)); return; }
+  const u = t.uso, p = t.proceso, c = t.croma, cl = t.claude, v = t.voz;
+  m.append(card(`Tablero de uso y proceso (fuente: ${t.fuente})`, kpis([
+    [u.turnos, "turnos"], [u.casos, "casos (sesiones)"], [u.sesiones_activas, `sesiones activas (${u.sesiones_activas_minutos} min)`],
+    [p.rutas_dadas, "rutas dadas"], [p.preguntas_de_aclaracion, "preguntas de aclaración"], [p.rehacer_ruta, "rehacer_ruta"],
+    [p.proteccion_o_emergencia, "protección o emergencia"], [u.turnos_con_error, "turnos con error"],
+    [c.llamadas, "llamadas a Croma"], [cl.costo_usd, "costo Claude (USD)"], [v.audios, "audios de voz"], [v.turnos_por_voz, "turnos por voz"]]), true));
+  m.append(card("Casos nuevos por día", columnas(u.casos_nuevos_por_dia, "dia", "casos")));
+  m.append(card("Turnos por día", columnas(u.turnos_por_dia, "dia", "turnos")));
+  m.append(card("Regla de primer nivel", table(p.primer_nivel, [["regla","regla"],["n","turnos"]], "n")));
+  m.append(card("Latencia por paso (p50 / p95)", table(t.latencias, [["paso","paso"],["n","n"],["p50_ms","p50 ms"],["p95_ms","p95 ms"]], "p95_ms")));
+  m.append(card("Croma", $("div", {}, kpis([[c.llamadas, "llamadas"], [c.turnos_con_croma, "turnos con Croma"], [c.errores, "errores"],
+    [c.latencia_p50_ms, "p50 ms por llamada"], [c.latencia_p95_ms, "p95 ms por llamada"]]),
+    table(p.croma_regla_3, [["resultado","regla 3"],["n","turnos"]], "n"), table(c.por_endpoint, [["endpoint","endpoint"],["n","llamadas"]], "n"))));
+  m.append(card("Claude", $("div", {}, kpis([[cl.errores, "errores"], [cl.costo_usd, "USD estimado"]]),
+    table(cl.llamadas, [["modelo","modelo"],["n","respuestas"]], "n"), table(cl.tokens, [["modelo","modelo"],["clase","clase"],["total","tokens"]], "total"))));
+  m.append(card("Voz", $("div", {}, kpis([[v.audios, "audios"], [v.cache, "caché acertada"], [v.generados, "generados"], [v.errores, "errores o límite"],
+    [v.p50_ms, "p50 ms"], [v.p95_ms, "p95 ms"]]), table(v.por_resultado, [["resultado","resultado"],["n","n"]], "n"))));
+  m.append(card("Seguimiento (/v1/explicar)", table(p.explicar, [["resultado","resultado"],["n","n"]], "n")));
+  m.append(card("Materias", table(p.materias, [["materia","materia"],["n","turnos"]], "n")));
+  m.append(card("Primera entidad de la ruta", table(p.primera_entidad, [["entidad","entidad"],["n","turnos"]], "n")));
+  m.append(card("Etapa del caso", table(p.rutas_con_etapa, [["etapa","etapa"],["n","turnos"]], "n")));
+  m.append(card("Por canal", table(u.por_canal, [["canal","canal"],["n","turnos"]], "n")));
+  m.append(card("Errores (tablero)", table(u.errores, [["error_code","código"],["n","n"]], "n")));
+  m.append(card("Curaduría (tablero)", table(t.curaduria, [["resultado","peor hallazgo"],["n","turnos"]], "n")));
+  m.append(card("Contraparte y acciones", $("div", {}, table(p.contraparte_rol, [["rol","rol de la contraparte"],["n","turnos"]], "n"),
+    table(p.acciones, [["accion","acción"],["n","turnos"]], "n"))));
+}
+
 async function load() {
   const estado = document.getElementById("estado"); estado.textContent = "cargando…";
   const r = await fetch(`/monitor/datos?horas=${document.getElementById("horas").value}`, { credentials: "same-origin" });
   if (!r.ok) { estado.textContent = `error ${r.status}`; return; }
   const d = await r.json(), ch = d.clickhouse, pg = d.postgres, m = document.getElementById("main");
   m.replaceChildren();
-  const s = (ch.resumen || [])[0];
+  tablero(m, d.tablero);
+  if (!d.clickhouse_configurado) m.append(card("ClickHouse", $("p", { className: "muted" }, "Sin CLICKHOUSE_URL: el tablero de arriba usa el archivo local var/events.jsonl. Las secciones de ClickHouse se omiten."), true));
+  const s = d.clickhouse_configurado ? (ch.resumen || [])[0] : null;
+  if (d.clickhouse_configurado) {
   if (s) { const k = $("div", { className: "kpis" });
     for (const [key, label] of [["turnos","turnos"],["sesiones","sesiones"],["p50_ms","p50 total (ms)"],["p95_ms","p95 total (ms)"],
       ["costo_usd","costo estimado (USD)"],["costo_por_turno_usd","USD por turno"],["errores","errores"],["con_pregunta","con pregunta"],
@@ -82,6 +130,7 @@ async function load() {
   m.append(card("Curaduría (ClickHouse)", table(ch.curaduria, [["resultado","peor hallazgo"],["n","turnos"],["costo_usd","USD"],["p50_ms","p50 ms"]], "n")));
   m.append(card("Base de casos que crece (ClickHouse)", table(ch.enriquecimiento, [["resultado","resultado"],["n","n"],["costo_usd","USD"],["p50_ms","p50 ms"]], "n")));
   m.append(card("Turnos por hora", table(ch.por_hora, [["hora","hora"],["turnos","turnos"],["costo_usd","USD"]], "turnos")));
+  }
   const e = pg.enriquecimientos;
   m.append(card("Casos nuevos (Postgres)", e ? $("div", {}, $("p", {}, `Casos nuevos en la base: ${e.casos_nuevos_en_la_base}`),
     table(e.ultimos_7_dias, [["resultado","resultado (7 días)"],["n","n"]], "n")) : $("p", { className: "bad" }, "Postgres no respondió.")));
