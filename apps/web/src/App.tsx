@@ -17,7 +17,7 @@ export default function App() {
   const prefs = usePrefs();
   const online = useOnline();
   const { state, run, reset } = useOrientation(prefs.ubicacion);
-  const [guided, setGuided] = useState(false);
+  const [guided, setGuided] = useState<false | { rama?: string }>(false);
   const [sheet, setSheet] = useState(false);
 
   useEffect(() => {
@@ -42,6 +42,7 @@ export default function App() {
   };
 
   let content;
+  const dark = state.phase === "thinking";
   if (state.phase === "thinking") content = <ThinkingScreen relato={state.relato} />;
   else if (state.phase === "clarifying")
     content = (
@@ -55,50 +56,52 @@ export default function App() {
     );
   else if (state.phase === "error")
     content = (
-      <Card className="mt-6 text-center">
-        <Icon name="wifiOff" className="mx-auto size-12 text-danger" />
-        <p className="mt-3 text-xl font-bold">Algo salió mal</p>
-        <p className="mt-2 text-muted">{state.error?.message}</p>
-        <div className="mt-5 grid gap-2">
-          {state.error?.guided && <Button icon="grid" onClick={() => { reset(); setGuided(true); }}>Usar el modo guiado</Button>}
-          <Button variant="secondary" icon="refresh" onClick={() => void run(state.relato)}>Intentar de nuevo</Button>
-        </div>
-      </Card>
+      <div className="mx-auto max-w-[900px] px-3 pt-8 sm:px-10">
+        <Card>
+          <Icon name="wifiOff" className="size-10" strokeWidth={1.6} />
+          <p className="mt-5 text-[clamp(2rem,5vw,3.4rem)] leading-none tracking-[-0.03em]">Algo <span className="serif-em">salió mal</span></p>
+          <p className="mt-3 text-muted">{state.error?.message}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {state.error?.guided && <Button trailing="arrow" onClick={() => { reset(); setGuided({}); }}>Usar el modo guiado</Button>}
+            <Button variant="secondary" icon="refresh" onClick={() => void run(state.relato)}>Intentar de nuevo</Button>
+          </div>
+        </Card>
+      </div>
     );
-  else if (guided) content = <GuidedScreen onPick={submit} onBack={() => setGuided(false)} />;
-  else content = <HomeScreen onSubmit={submit} onGuided={() => setGuided(true)} />;
+  else if (guided) content = <GuidedScreen onPick={submit} onBack={() => setGuided(false)} initialRama={guided.rama} />;
+  else content = <HomeScreen onSubmit={submit} onGuided={(rama) => setGuided({ rama })} />;
 
   return (
-    <div className="min-h-dvh">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2">
+    <div className={`min-h-dvh transition-colors duration-500 ${dark ? "bg-night" : ""}`}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-full focus:bg-lime focus:px-4 focus:py-2">
         Saltar al contenido
       </a>
       <Header a11y={prefs.a11y} onToggleA11y={() => prefs.setA11y(!prefs.a11y)} ubicacion={prefs.ubicacion}
-        onPickUbicacion={() => setSheet(true)} onHome={goHome} />
+        onPickUbicacion={() => setSheet(true)} onHome={goHome} dark={dark} />
 
       {!online && (
-        <div className="bg-warning-soft px-4 py-2 text-center text-sm font-semibold text-warning" role="status">
+        <div className="bg-cream px-4 py-2 text-center text-sm font-medium text-night" role="status">
           Sin conexión: puedes usar el modo guiado y las rutas guardadas.
         </div>
       )}
       {USE_MOCK && (
-        <div className="bg-accent-soft px-4 py-1 text-center text-xs font-semibold text-warning">
+        <div className="bg-night px-4 py-1 text-center text-xs tracking-wide text-lime">
           Maqueta con datos de ejemplo (VITE_USE_MOCK)
         </div>
       )}
 
-      <main
-        id="main"
-        className={state.phase === "idle" && !guided ? "mx-auto w-full max-w-[1280px] px-4 py-5 sm:px-8" : "mx-auto w-full max-w-xl px-4 py-5"}
-      >
+      <main id="main">
         {content}
       </main>
 
       {state.phase === "idle" && (
-        <footer className="mx-auto max-w-xl px-4 pb-8 text-center text-xs text-muted">
-          Esta herramienta orienta: no es asesoría legal ni reemplaza a un abogado.
-          <br />
-          Datos: LegalApp (MinJusticia), directorio de puertas y taxonomía del equipo CiudadanIA.
+        <footer className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 pb-32 pt-4 text-sm text-muted sm:flex-row sm:items-end sm:justify-between sm:px-10">
+          <p className="max-w-sm leading-snug">
+            ~ EntiApp, orientación ciudadana para saber a qué puerta tocar. Orienta: no es asesoría legal ni reemplaza a un abogado.
+          </p>
+          <p className="max-w-sm leading-snug sm:text-right">
+            Datos: LegalApp (MinJusticia), directorio de puertas y taxonomía del equipo de Derecho.
+          </p>
         </footer>
       )}
 

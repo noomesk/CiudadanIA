@@ -39,7 +39,7 @@ def norm(s):
     s = unicodedata.normalize("NFD", (s or "").upper()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", re.sub(r"[^A-Z0-9 ]", " ", s)).strip()
 VACIAS = set("DE LA EL LOS LAS DEL Y EN MUNICIPAL MUNICIPIO OFICINA SEDE".split())
-def tokens(s): return {t for t in norm(s).split() if t not in VACIAS and len(t) > 1}
+def tokens(s): return {(t.lstrip("0") or "0") if t.isdigit() else t for t in norm(s).split() if t not in VACIAS and (len(t) > 1 or t.isdigit())}  # 001 = 01 = 1
 def dir_clave(s):
     s = norm(s)
     s = re.sub(r"\b(CARRERA|CRA|KRA|KR|CR)\b", "CR", s); s = re.sub(r"\b(CALLE|CLL|CL)\b", "CL", s)
@@ -148,23 +148,43 @@ oficiales = [x for x in oficiales if not es_centroide(x)] + geo_externos
 por_cm = collections.defaultdict(list)
 for b in base: por_cm[(b["codigo_entidad"], b["codigo_dane"])].append(b)
 asignado, nuevos, pares = {}, [], []
-n_of = collections.Counter((o["codigo_entidad"], o["codigo_dane"]) for o in oficiales)
+n_of = collections.Counter((o["codigo_entidad"], o["codigo_dane"]) for o in oficiales if o.get("_prec", "sede_oficial") == "sede_oficial")  # puntos exactos por municipio
 for k, o in enumerate(oficiales):
     cands = por_cm.get((o["codigo_entidad"], o["codigo_dane"]), [])
     to, do = tokens(o.get("nombre")), set(dir_clave(o.get("direccion")).split())
+    no = {t for t in to if t.isdigit()}
     for b in cands:
+        nb = {t for t in tokens(b["nombre"]) if t.isdigit()}
+        if no and nb and no != nb: continue  # "Juzgado 001" y "Juzgado 002" son despachos distintos aunque compartan edificio
         sc = max(jacc(to, tokens(b["nombre"])), jacc(do, set(dir_clave(b["direccion"]).split())) if len(do) >= 3 else 0)
         if sc >= 0.45 or (len(cands) == 1 and n_of[(o["codigo_entidad"], o["codigo_dane"])] == 1): pares.append((sc, k, b["id"]))
 usado = set()
-for sc, k, bid in sorted(pares, key=lambda t: -t[0]):  # emparejamiento uno a uno, primero los más parecidos
+def es_exacto(k): return oficiales[k].get("_prec", "sede_oficial") == "sede_oficial"
+# emparejamiento uno a uno: primero los puntos exactos de la sede y, entre ellos, los más parecidos;
+# así una fila de directorio ubicada por dirección no le quita la sede a un punto exacto
+for sc, k, bid in sorted(pares, key=lambda t: (not es_exacto(t[1]), -t[0])):
     if k in usado or bid in asignado: continue
     asignado[bid] = (oficiales[k], sc); usado.add(k)
+# una fila de directorio sin punto exacto que coincide claramente con una sede ya ubicada es la misma sede: no se repite
+dir_fusionados = 0
+for sc, k, bid in pares:
+    if k not in usado and not es_exacto(k) and sc >= 0.6 and bid in asignado:
+        usado.add(k); dir_fusionados += 1
+# "Estación Córdoba" del directorio y "Estación de Policía" de LegalApp en Córdoba son la misma estación principal
+GEN_POL = set("ESTACION POLICIA POLICIAL EST NACIONAL COMANDO DISTRITO".split())
+def estacion_principal(nombre, municipio): return not (tokens(nombre) - GEN_POL - tokens(municipio))
+for k, o in enumerate(oficiales):
+    if k in usado or es_exacto(k) or o["codigo_entidad"] != "POL" or not estacion_principal(o["nombre"], o.get("municipio", "")): continue
+    for b in por_cm.get(("POL", o["codigo_dane"]), []):
+        if estacion_principal(b["nombre"], b.get("municipio", "")):
+            if b["id"] not in asignado: asignado[b["id"]] = (o, 0.5)
+            usado.add(k); dir_fusionados += 1; break
 nuevos = [o for k, o in enumerate(oficiales) if k not in usado]
-# Duplicados entre fuentes: misma entidad a menos de ~50 m de un punto ya tomado. Gana la fuente oficial sobre OpenStreetMap.
+# Duplicados entre fuentes: misma entidad a menos de ~50 m de un punto ya tomado. Gana el punto exacto sobre el ubicado por dirección, y la fuente oficial sobre OpenStreetMap.
 def celda(o): return (o["codigo_entidad"], round(o["_lat"] / 0.0005), round(o["_lon"] / 0.0005))
 ocupadas = {celda(o): o["_archivo"] for o, _ in asignado.values()}
 antes, quedan = len(nuevos), []
-for o in sorted(nuevos, key=lambda o: ("osm" in (o["_archivo"] + o.get("fuente", "")).lower(), o["_archivo"] == "geocodificado.csv")):
+for o in sorted(nuevos, key=lambda o: (o.get("_prec", "sede_oficial") != "sede_oficial", "osm" in (o["_archivo"] + o.get("fuente", "")).lower(), o["_archivo"] == "geocodificado.csv")):
     c = celda(o)
     vecinas = {(c[0], c[1] + i, c[2] + j) for i in (-1, 0, 1) for j in (-1, 0, 1)}
     # dentro de una misma fuente se conservan (varias inspecciones o despachos en un mismo edificio)
@@ -474,7 +494,7 @@ def pct(v, q): return round(v[min(len(v) - 1, int(q * len(v)))], 3) if v else No
 control = dict(sedes_comparadas=len(dist_control), mediana_km=pct(dist_control, .5), p75_km=pct(dist_control, .75), p90_km=pct(dist_control, .9),
                a_menos_de_300m=sum(d <= .3 for d in dist_control), a_menos_de_1km=sum(d <= 1 for d in dist_control))
 res = dict(cobertura=cobertura, afinado=dict(afinado), control_geocodificacion_vs_oficial=control, alertas_municipio=sum(1 for x in out if x["alerta"]), total=len(out), con_coordenada=len(con), por_precision=dict(collections.Counter(x["precision"] for x in out)),
-    puntos_oficiales_leidos=len(oficiales), emparejados_con_base=len(asignado), oficiales_nuevos=len(nuevos), duplicados_quitados=duplicados_quitados, sedes_fusionadas=len(quitar), dane_asignado_por_poligono=dane_asignado, geocodificados_leidos=len(geo),
+    puntos_oficiales_leidos=len(oficiales), emparejados_con_base=len(asignado), oficiales_nuevos=len(nuevos), duplicados_quitados=duplicados_quitados, directorio_ya_ubicado=dir_fusionados, sedes_fusionadas=len(quitar), dane_asignado_por_poligono=dane_asignado, geocodificados_leidos=len(geo),
     municipios_con_poligono=len(poli), municipios_con_centroide=len(cent), descartes_por_validacion=dict(motivos),
     sede_compartida=sum(1 for x in out if x["sede_compartida"] == "sí"),
     por_entidad={c: dict(collections.Counter(x["precision"] for x in out if x["codigo_entidad"] == c)) for c in sorted({x["codigo_entidad"] for x in out})})

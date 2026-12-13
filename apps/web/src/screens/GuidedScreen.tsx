@@ -1,63 +1,64 @@
 import { useState } from "react";
 import taxonomia from "../mocks/taxonomia-guiada.json";
-import { Icon, type IconName } from "../components/Icon";
+import { BottomNav } from "../components/BottomNav";
+import { Icon } from "../components/Icon";
+import { ArrowRow, Eyebrow } from "../components/ui";
 
 type Sub = { id: string; nombre: string; ejemplos: string };
 type Rama = { id: string; rama: string; que_cubre: string; submaterias: Sub[] };
 const RAMAS = (taxonomia as { ramas: Rama[] }).ramas;
 
-const ICONS: Record<string, IconName> = {
-  FAM: "person", LAB: "list", SSO: "shield", CIV: "door", COM: "gift", PEN: "alert", POL: "speaker",
-  ADM: "scale", SPD: "refresh", CON: "scale", VIC: "shield", AGR: "pin", AMB: "pin", PNT: "door",
-};
+type Props = { onPick: (relato: string) => void; onBack: () => void; initialRama?: string };
 
 /** Modo guiado: la persona elige tema y subtema (taxonomía del equipo de Derecho). */
-export function GuidedScreen({ onPick, onBack }: { onPick: (relato: string) => void; onBack: () => void }) {
-  const [rama, setRama] = useState<Rama | null>(null);
+export function GuidedScreen({ onPick, onBack, initialRama }: Props) {
+  const [rama, setRama] = useState<Rama | null>(() => RAMAS.find((r) => r.id === initialRama) ?? null);
+  const pad = (n: number) => String(n + 1).padStart(2, "0");
 
   return (
-    <div className="flex flex-col gap-4">
-      <button onClick={rama ? () => setRama(null) : onBack} className="flex items-center gap-2 self-start font-semibold text-primary">
-        <Icon name="back" className="size-5" /> {rama ? "Todos los temas" : "Volver"}
+    <div className="mx-auto max-w-[1100px] px-5 pb-36 pt-6 sm:px-10">
+      <button onClick={rama ? () => setRama(null) : onBack} className="group flex items-center gap-2 text-sm font-medium link-line">
+        <Icon name="back" className="size-4 transition-transform group-hover:-translate-x-1" strokeWidth={1.8} />
+        {rama ? "Todos los temas" : "Volver al inicio"}
       </button>
 
       {!rama ? (
         <>
-          <h1 className="text-2xl font-extrabold text-primary-strong">¿Sobre qué es tu problema?</h1>
-          <div className="grid grid-cols-2 gap-3">
-            {RAMAS.map((r) => (
-              <button key={r.id} onClick={() => setRama(r)}
-                className="flex min-h-28 flex-col items-start gap-2 rounded-card bg-surface p-4 text-left shadow-card transition hover:ring-2 hover:ring-primary/40">
-                <span className="grid size-10 place-items-center rounded-full bg-primary-soft text-primary">
-                  <Icon name={ICONS[r.id] ?? "door"} className="size-5" />
-                </span>
-                <span className="font-bold leading-snug">{r.rama}</span>
-              </button>
+          <header className="mt-10 animate-fade-up">
+            <Eyebrow>Modo guiado · {RAMAS.length} temas</Eyebrow>
+            <h1 className="mt-4 text-[clamp(2.8rem,8vw,6.5rem)] font-normal leading-[0.95] tracking-[-0.04em]">
+              ¿Sobre qué es tu <span className="serif-em">problema</span>?
+            </h1>
+          </header>
+          <div className="mt-10 border-b border-night/15">
+            {RAMAS.map((r, i) => (
+              <ArrowRow key={r.id} index={pad(i)} title={r.rama} hint={`${r.submaterias.length} situaciones`} onClick={() => setRama(r)} />
             ))}
           </div>
         </>
       ) : (
         <>
-          <div>
-            <h1 className="text-2xl font-extrabold text-primary-strong">{rama.rama}</h1>
-            <p className="mt-1 text-muted">{rama.que_cubre}</p>
-          </div>
-          <ul className="flex flex-col gap-2">
-            {rama.submaterias.map((s) => (
-              <li key={s.id}>
-                <button onClick={() => onPick(s.ejemplos.split(";")[0].trim())}
-                  className="flex w-full items-center gap-3 rounded-card bg-surface p-4 text-left shadow-card hover:ring-2 hover:ring-primary/40">
-                  <span>
-                    <span className="block font-bold">{s.nombre}</span>
-                    <span className="text-sm text-muted">{s.ejemplos}</span>
-                  </span>
-                  <Icon name="chevron" className="ml-auto size-5 shrink-0 text-primary" />
-                </button>
-              </li>
+          <header className="mt-10 animate-fade-up" key={rama.id}>
+            <Eyebrow>Tema</Eyebrow>
+            <h1 className="mt-4 text-[clamp(2.6rem,7vw,5.5rem)] font-normal leading-[0.95] tracking-[-0.04em]">{rama.rama}</h1>
+            <p className="mt-5 max-w-2xl text-lg text-muted">{rama.que_cubre}</p>
+          </header>
+          <p className="mt-10 text-sm text-muted">Elige lo que más se parece a tu caso:</p>
+          <div className="mt-2 border-b border-night/15">
+            {rama.submaterias.map((s, i) => (
+              <ArrowRow key={s.id} index={pad(i)} title={s.nombre} hint={s.ejemplos} onClick={() => onPick(s.ejemplos.split(";")[0].trim())} />
             ))}
-          </ul>
+          </div>
         </>
       )}
+
+      <BottomNav
+        tabs={[
+          { key: "caso", label: "Contar mi caso", onClick: onBack },
+          { key: "tema", label: "Elegir tema", onClick: () => setRama(null) },
+        ]}
+        active="tema"
+      />
     </div>
   );
 }
