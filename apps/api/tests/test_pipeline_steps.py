@@ -245,3 +245,51 @@ def test_triage_victima_del_conflicto_conserva_la_ruta_con_la_linea():
 
 def test_triage_maltrato_a_persona_mayor_trae_la_123():
     assert [l.numero for l in triage.lineas_sin_corte("mi tío le grita a mi abuela", "FAM09").lineas] == ["123"]
+
+
+@pytest.mark.parametrize("frase", ["No puedo decirte si vas a ganar.", "Eso no es un delito.", "Sí, es legal lo que hizo.",
+                                   "Tienes toda la razón.", "Te deben pagar la liquidación.", "Lo seguro es demandar.",
+                                   "La sentencia T-999 de 2031 dice que sí."])
+def test_filtro_quita_palabras_vetadas_y_sentencias_inventadas(frase):
+    from app.pipeline.verify_log import verify_sentence
+    from app.schemas.models import RouteCard
+    card = RouteCard.model_validate({"submateria_id": "X01", "submateria": "Prueba", "rama": "Laboral", "certeza": "alta"})
+    assert not verify_sentence(frase, card)
+
+
+def test_filtro_deja_pasar_frases_normales():
+    from app.pipeline.verify_log import verify_sentence
+    from app.schemas.models import RouteCard
+    card = RouteCard.model_validate({"submateria_id": "X01", "submateria": "Prueba", "rama": "Laboral", "certeza": "alta"})
+    for f in ["Tu primera puerta es la Inspección de trabajo.", "Puedes pedir asesoría legal gratis en un consultorio jurídico.",
+              "Ve a un lugar seguro.", "Allí revisan tu caso."]:
+        assert verify_sentence(f, card), f
+
+
+@pytest.mark.parametrize("relato, linea", [("Me quiero matar, ya no aguanto", "riesgo_propia_vida"),
+                                            ("Mi marido está afuera con un cuchillo", "riesgo_vida"),
+                                            ("Acaba de pegarme y me tiene encerrada", "riesgo_vida"),
+                                            ("Me van a matar si no pago", "riesgo_vida")])
+def test_triage_corta_peligro_que_antes_se_escapaba(relato, linea):
+    from app.pipeline import triage
+    t = triage.run(relato)
+    assert t.triggered and linea in t.reasons
+
+
+@pytest.mark.parametrize("relato", ["Mi esposo no me pega, pero no me da plata para los niños",
+                                    "Antes me pegaba, ya nos separamos y quiero el divorcio",
+                                    "Me pega mucho el sol en la obra y no me dan agua",
+                                    "Tengo 15 años de experiencia y me despidieron",
+                                    "No quiero vivir más en ese apartamento, el dueño no arregla nada",
+                                    "La EPS me violó el derecho a la salud"])
+def test_triage_no_corta_negaciones_pasado_ni_frases_hechas(relato):
+    from app.pipeline import triage
+    assert not triage.run(relato).triggered
+
+
+@pytest.mark.parametrize("relato, tramite", [("Quiero registrar el nombre de mi negocio como marca", True),
+                                             ("Necesito formalizar mi negocio", True),
+                                             ("Mi socio se quedó con la plata del negocio", False)])
+def test_alcance_negocio_no_es_conflicto(relato, tramite):
+    from app.pipeline import entiapp
+    assert (entiapp.alcance(relato) is not None) == tramite

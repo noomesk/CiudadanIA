@@ -141,3 +141,21 @@ def test_respuesta_sin_markdown_ni_articulos():
     from app.api.explicar import _limpia
     assert _limpia("Normas:\n\n- **Ley 1751 de 2015**: salud.\n- Ley 1122 de 2007 art. 41, modificada.") == \
         "Normas: Ley 1751 de 2015: salud. Ley 1122 de 2007, modificada."
+
+
+@pytest.mark.parametrize("pregunta", ["¿Eso es legal?", "¿Es ilegal lo que hizo mi jefe?", "¿Mi arrendador cometió un delito?",
+                                      "¿Voy a ganar?", "¿Tengo la razón?", "¿eso es delito?", "¿Está permitido que me descuenten?"])
+def test_pedir_que_califique_da_respuesta_fija_sin_ia(client, monkeypatch, pregunta):
+    llm = FakeLLM(ExplicacionLLM(respuesta="Sí, es legal.", nuevo_caso=False))
+    monkeypatch.setattr(explicar, "get_llm", lambda: llm)
+    body = client.post("/v1/explicar", json={"pregunta": pregunta, "card": _card()}).json()
+    r = body["respuesta"].lower()
+    assert r.startswith("no puedo decirte si algo está permitido") and "consultorio jurídico" in r
+    for vetada in ("delito", "ilegal", "es legal", "vas a ganar", "razón"):
+        assert vetada not in r
+
+
+@pytest.mark.parametrize("pregunta", ["¿Qué tengo que llevar?", "¿Qué ley me respalda?", "¿Necesito asesoría legal?",
+                                      "¿Dónde queda la inspección?"])
+def test_preguntas_normales_no_se_toman_como_calificar(pregunta):
+    assert not explicar.pide_calificar(pregunta)

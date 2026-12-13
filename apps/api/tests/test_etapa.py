@@ -66,3 +66,10 @@ class _Fake:
     async def explain(self, *a, **k):
         from app.llm.schemas import ExplicacionLLM
         return ExplicacionLLM(respuesta="Ve al juzgado de familia.", nuevo_caso=False)
+
+
+@pytest.mark.parametrize("texto", ["Quedamos en que me pagaba y no ha pagado", "¿Qué dice la sentencia si no pago?",
+                                   "Mi hermano no se presentó a trabajar y no le pagan"])
+def test_tratos_de_palabra_y_preguntas_no_son_avance_del_caso(texto):
+    from app.pipeline.etapa import detectar
+    assert detectar(texto) is None
