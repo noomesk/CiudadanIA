@@ -1,4 +1,4 @@
-# Contrato de la API · versión 1.4.0
+# Contrato de la API · versión 1.5.0
 
 Guía para integrar el front con el backend (`apps/api`): cada endpoint, cada mensaje, la tarjeta de ruta, el manejo de errores y los flujos completos con ejemplos reales de producción.
 
@@ -102,6 +102,8 @@ Vercel apaga la instancia tras ~5 minutos sin tráfico. **La primera petición e
 | [`WS /v1/ws`](#45-websocket-v1ws) | Conversación por WebSocket (texto y voz) | 101 / 403 |
 | [`POST /v1/session/delete`](#46-post-v1sessiondelete) | Borrar la sesión anónima | 200 / 422 |
 | [`GET /v1/offices`](#47-get-v1offices) | Sedes de una puerta cerca de la persona | 200 / 404 / 422 |
+| [`GET /v1/voz/estado`](#48-voz-get-v1vozestado-y-post-v1voz) | ¿Está disponible la lectura en voz alta? | 200 |
+| [`POST /v1/voz`](#48-voz-get-v1vozestado-y-post-v1voz) | Leer en voz alta el texto de una respuesta (audio) | 200 audio / 422 / 429 / 503 |
 | `GET /docs`, `GET /openapi.json` | Documentación interactiva y esquema | 200 |
 | `GET /monitor` | Tablero interno (HTTP Basic). **No es para el front**; está fuera del contrato | 200 / 401 / 404 |
 
@@ -202,7 +204,7 @@ Una consulta por petición; la respuesta es un stream de eventos. **Es el canal 
 `200`, `Content-Type: text/event-stream`. Cada evento es una línea `data: <JSON>` seguida de una línea en blanco:
 
 ```
-data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.4.0"}
+data: {"type":"session","session_token":"kvJOQVl-Gl9xs4dZn5jzEaxYbD9_tzQR","version":"1.5.0"}
 
 data: {"type":"status","stage":"recibido","text":"Con mucho gusto. Ya estoy revisando su caso."}
 
@@ -390,6 +392,39 @@ GET /v1/offices?codigo=COM&lat=4.65&lon=-74.06&limit=1
 | 422 | Sin `lat`+`lon` ni `codigo_dane`, o fuera de rango | `{"detail":"Envía lat y lon, o codigo_dane"}` o el detalle de validación |
 
 Los campos de `Office` están en §7.4.
+
+### 4.8 Voz: `GET /v1/voz/estado` y `POST /v1/voz`
+
+Lectura en voz alta de la respuesta con una voz neural (VoiceStudio/OmniVoice en un PC del equipo con GPU, detrás de un túnel). **Es opcional**: si el PC está apagado, `estado.disponible` es `false` y `POST /v1/voz` responde 503; la app sigue igual (puede usar la voz del navegador, `speechSynthesis`). La voz no cuenta en `/v1/servicios` ni en `/health/deep`.
+
+`GET /v1/voz/estado` (consulta guardada 30 s; nunca devuelve la URL del PC):
+
+```json
+{"disponible": true, "ms": 180, "max_caracteres": 1500, "formato": "mp3"}
+```
+
+`POST /v1/voz` con `{"texto": "…", "session_token": "…"}` devuelve el audio (`audio/mpeg` con el formato por defecto) en el cuerpo:
+
+| Código | Cuándo | Qué hacer |
+|---|---|---|
+| 200 | Audio listo | Reproducirlo (`new Audio(URL.createObjectURL(blob))`) |
+| 422 | Texto vacío o de más de `max_caracteres` | Partir la respuesta por párrafos y pedir uno a la vez |
+| 429 | Más de 10 audios por minuto desde la misma IP | Esperar; mientras, usar la voz del navegador |
+| 503 | PC apagado, túnel caído o sin configurar | Usar la voz del navegador |
+
+- Mande **solo el texto de la respuesta** (lo que dice la app), nunca el relato de la persona: el texto viaja al PC del equipo.
+- La primera lectura después de un rato sin uso tarda unos segundos más (el modelo se carga en la GPU).
+
+```ts
+async function escuchar(texto: string) {
+  const r = await fetch(`${API}/v1/voz`, { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: JSON.stringify({ texto }) });
+  if (!r.ok) return speechSynthesis.speak(new SpeechSynthesisUtterance(texto));  // respaldo del navegador
+  new Audio(URL.createObjectURL(await r.blob())).play();
+}
+```
+
+La voz, la velocidad y el estilo se ajustan en el servidor (variables `VOZ_VOZ`, `VOZ_VELOCIDAD`, `VOZ_INSTRUCCIONES`), sin cambiar el front.
 
 ## 5. Mensajes del servidor
 
@@ -728,7 +763,7 @@ Ejemplos reales de producción (13-dic-2026). Tiempos desde el envío.
 Petición: `{"text": "Mi arrendador no me quiere devolver el depósito del apartamento", "codigo_dane": "11001"}`
 
 ```
-0,6 s  session      {"session_token":"kvJO…","version":"1.4.0"}
+0,6 s  session      {"session_token":"kvJO…","version":"1.5.0"}
 0,6 s  status       recibido · "Con mucho gusto. Ya estoy revisando su caso."
        status       buscando · "Estoy buscando en las rutas de justicia del Ministerio de Justicia."
 2,4 s  route_card   CIV01 Arriendo · primera puerta: Centro de conciliación, Conciliador en equidad
@@ -884,6 +919,7 @@ Con `COMPOSE_EFFORT=low` (el valor actual), Sonnet empieza a escribir en ~0,5 s 
 
 | Versión | Qué cambió |
 |---|---|
+| 1.5.0 | Lectura en voz alta: `GET /v1/voz/estado` y `POST /v1/voz` (§4.8). Opcional: sin el PC de la voz, responde 503 y la app sigue igual |
 | 1.4.0 (teléfonos) | Sin campos nuevos: `telefono` de la sede y de los centros de conciliación sale siempre con los números en el formato vigente (antes, el texto de la fuente con indicativos viejos), igual en los datos del repo y en Postgres. Las líneas nacionales sin indicativo ya no toman el del departamento |
 | 1.4.0 | Acciones de contacto. La sede (`Office`) trae `telefonos` (hasta 3, listos para marcar con el plan de la CRC: `texto`, `marcar`, `ext`, `tipo`, `tel_url` y `whatsapp_url` en celulares), `correo_url`, `como_llegar` (rutas en carro, transporte público, a pie, bicicleta y Waze, con `precision` y `nota`; sin el origen de la persona) y `vcard`. Los centros de conciliación traen `telefonos` y `correo_url`; las líneas de emergencia, `tel_url`. Solo se agregan campos: `telefono`, `correo` y `mapa_url` siguen igual |
 | 1.3.0 (voz) | Sin cambios de mensajes: se corrige la privacidad de la voz. La API no recibe audio, pero el navegador puede enviarlo a su proveedor (Google en Chrome y Edge, Apple en Safari); aviso junto al micrófono (§10) |

@@ -74,6 +74,10 @@ class Sessions:
             return False
         return await self._under(token, s.rate_limit_per_min)
 
+    async def under(self, who: str, limit: int) -> bool:
+        """Cuenta una petición de `who` y dice si sigue bajo `limit` por minuto (para límites aparte, p. ej. la voz)."""
+        return await self._under(who, limit)
+
     async def _under(self, who: str, limit: int) -> bool:
         if store := get_redis():
             key = f"rl:{digest(who)}:{int(time.time() // 60)}"

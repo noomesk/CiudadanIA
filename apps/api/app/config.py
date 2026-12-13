@@ -59,6 +59,19 @@ class Settings(BaseSettings):
     # Voz
     stt_provider: Literal["mock", "example_real"] = "mock"
     stt_api_key: str = ""
+    # Lectura en voz alta de la respuesta (POST /v1/voz): VoiceStudio/OmniVoice en el PC del equipo, por un túnel.
+    # Sin VOZ_URL queda apagada (503). Ver scripts/voz_pc y docs/contrato-api.md.
+    voz_url: str = ""                     # p. ej. https://<dominio>.ngrok-free.app (sin la ruta)
+    voz_api_key: str = ""                 # la VOICESTUDIO_API_KEY del contenedor
+    voz_modelo: str = "omnivoice"
+    voz_voz: str = "alloy"                # perfil de voz de VoiceStudio o nombre OpenAI (= voz por defecto del motor)
+    voz_idioma: str = "es"
+    voz_velocidad: float = 1.0            # 0,25 a 4,0
+    voz_instrucciones: str = ""           # estilo, p. ej. "tono cálido y pausado"
+    voz_formato: Literal["mp3", "opus", "aac", "wav"] = "mp3"
+    voz_timeout_s: float = 60.0
+    voz_max_caracteres: int = 1500
+    voz_por_minuto: int = 10              # por sesión o IP: cada audio usa la GPU del PC
 
     # Seguridad
     allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

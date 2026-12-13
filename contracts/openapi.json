@@ -1352,7 +1352,7 @@
             "type": "string"
           },
           "version": {
-            "default": "1.4.0",
+            "default": "1.5.0",
             "description": "Versión del contrato de la API",
             "title": "Version",
             "type": "string"
@@ -1721,13 +1721,75 @@
         ],
         "title": "ValidationError",
         "type": "object"
+      },
+      "VozEstado": {
+        "properties": {
+          "disponible": {
+            "title": "Disponible",
+            "type": "boolean"
+          },
+          "formato": {
+            "title": "Formato",
+            "type": "string"
+          },
+          "max_caracteres": {
+            "title": "Max Caracteres",
+            "type": "integer"
+          },
+          "ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ms"
+          }
+        },
+        "required": [
+          "disponible",
+          "max_caracteres",
+          "formato"
+        ],
+        "title": "VozEstado",
+        "type": "object"
+      },
+      "VozRequest": {
+        "properties": {
+          "session_token": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "El de la sesión del chat, si hay",
+            "title": "Session Token"
+          },
+          "texto": {
+            "description": "Texto de la respuesta que se va a leer (no el relato de la persona)",
+            "minLength": 1,
+            "title": "Texto",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texto"
+        ],
+        "title": "VozRequest",
+        "type": "object"
       }
     }
   },
   "info": {
     "description": "Orienta a la persona hacia la autoridad competente. No es asesoría legal.",
     "title": "CiudadanIA · ¿A qué puerta toco?",
-    "version": "1.4.0"
+    "version": "1.5.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -2013,6 +2075,71 @@
         "summary": "Delete Session",
         "tags": [
           "chat"
+        ]
+      }
+    },
+    "/v1/voz": {
+      "post": {
+        "operationId": "voz_v1_voz_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VozRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "audio/mpeg": {}
+            },
+            "description": "Audio de la respuesta"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Demasiados audios seguidos"
+          },
+          "503": {
+            "description": "La voz no está disponible (PC apagado o sin configurar)"
+          }
+        },
+        "summary": "Voz",
+        "tags": [
+          "voz"
+        ]
+      }
+    },
+    "/v1/voz/estado": {
+      "get": {
+        "description": "Si la lectura en voz alta está disponible ahora (consulta guardada 30 s). Nunca devuelve la URL.",
+        "operationId": "voz_estado_v1_voz_estado_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VozEstado"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Voz Estado",
+        "tags": [
+          "voz"
         ]
       }
     },
