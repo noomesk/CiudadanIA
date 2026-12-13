@@ -95,7 +95,7 @@ async def ws_endpoint(ws: WebSocket) -> None:
             if isinstance(msg, LocationMsg):
                 location = msg.model_dump(exclude={"type"}, exclude_none=True)
             elif isinstance(msg, TextMsg):
-                await run_pipeline(msg.text, session_mode, foto=msg.foto, answers=msg.answers, via=msg.via)
+                await run_pipeline(msg.text, session_mode, foto=msg.foto, answers=msg.answers, hechos=msg.hechos, via=msg.via)
             elif isinstance(msg, DeleteSession):
                 await sessions.delete(token)
                 token, location = None, {}
